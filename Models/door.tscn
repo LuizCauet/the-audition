@@ -1,0 +1,5 @@
+[gd_scene load_steps=2 format=3 uid="uid://diahmojgy4jcv"]
+
+[ext_resource type="PackedScene" uid="uid://cw2mhat2kbqhg" path="res://Models/door.blend" id="1_4c7i8"]
+
+[node name="door" instance=ExtResource("1_4c7i8")]

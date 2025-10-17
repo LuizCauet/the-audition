@@ -1,0 +1,12 @@
+extends Area3D
+
+@onready var timer = get_node("/root/Main/Stage/Timer/Timer")
+@onready var Song1 = get_node("/root/Main/Audio/Song1")
+
+func _ready():
+	connect("body_entered", Callable(self, "_on_body_entered"))
+
+func _on_body_entered(body):
+	if body.name == "Player":
+		timer.start()
+		Song1.play()

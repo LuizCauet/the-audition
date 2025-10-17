@@ -1,0 +1,5 @@
+[gd_scene load_steps=2 format=3 uid="uid://b223acaxtssao"]
+
+[ext_resource type="PackedScene" uid="uid://bsx8iga48cxna" path="res://Models/wooden_table_02_4k.gltf/wooden_table_02_4k.gltf" id="1_u4ffc"]
+
+[node name="wooden_table_02_4k" instance=ExtResource("1_u4ffc")]

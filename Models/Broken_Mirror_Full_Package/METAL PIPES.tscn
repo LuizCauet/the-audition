@@ -1,0 +1,5 @@
+[gd_scene load_steps=2 format=3 uid="uid://djd5qttnoxwc"]
+
+[ext_resource type="PackedScene" uid="uid://bmt41yqybinjl" path="res://Models/modular_pipes_4k.gltf/modular_pipes_4k.gltf" id="1_321g8"]
+
+[node name="modular_pipes_4k" instance=ExtResource("1_321g8")]

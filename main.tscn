@@ -1,0 +1,1065 @@
+[gd_scene load_steps=66 format=3 uid="uid://cg5f3fbeltow3"]
+
+[ext_resource type="Texture2D" uid="uid://bm5fyg7t7kyxv" path="res://Textures/wood_planks_dirt_4k.gltf/textures/wood_planks_dirt_diff_4k.jpg" id="1_1bvp3"]
+[ext_resource type="Texture2D" uid="uid://buupsjpi3x1v4" path="res://Textures/painted_concrete_02_4k.gltf/textures/painted_concrete_02_diff_4k.jpg" id="1_h2yge"]
+[ext_resource type="PackedScene" uid="uid://bs72ogkvdd7d6" path="res://Addons/proto_controller/proto_controller.tscn" id="1_ig7tw"]
+[ext_resource type="Material" uid="uid://wbrl3efhb5i1" path="res://Materials/BrickWall.tres" id="3_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://bthtgk7qfqq8" path="res://Models/lamp_21/scene.gltf" id="3_2cqfq"]
+[ext_resource type="Material" uid="uid://du6haphlfafh" path="res://Materials/BigWall.tres" id="4_7mycd"]
+[ext_resource type="Material" uid="uid://d3gttutmgwt6g" path="res://Materials/Ceiling.tres" id="4_lquwl"]
+[ext_resource type="Material" uid="uid://d1sm8gymxu7sg" path="res://Materials/MainFloor.tres" id="5_272bh"]
+[ext_resource type="PackedScene" uid="uid://bsx8iga48cxna" path="res://Models/wooden_table_02_4k.gltf/wooden_table_02_4k.gltf" id="8_5vw27"]
+[ext_resource type="PackedScene" uid="uid://jcc60enoxfs5" path="res://Models/Broken_Mirror_Full_Package/Broken Mirror.tscn" id="9_4c57u"]
+[ext_resource type="PackedScene" uid="uid://cw2mhat2kbqhg" path="res://Models/door.blend" id="9_kek77"]
+[ext_resource type="PackedScene" uid="uid://bvxxktrqofeec" path="res://Models/security_camera_01_4k.gltf/security_camera_01_4k.gltf" id="11_efxa6"]
+[ext_resource type="PackedScene" uid="uid://uk2cug51oyqb" path="res://Models/cardboard_box_01_4k.gltf/cardboard_box_01_4k.gltf" id="12_dg77c"]
+[ext_resource type="Shader" uid="uid://bq2tlpvlo2avy" path="res://Shader/tv.gdshader" id="12_yaehf"]
+[ext_resource type="PackedScene" uid="uid://20umd4xgmrhx" path="res://Models/Television_01_4k.gltf/Television_01_4k.gltf" id="13_ycdy4"]
+[ext_resource type="ArrayMesh" uid="uid://dvj6v8h751nex" path="res://Models/modular_pipes_4k.gltf/Singled Out Pipes/200cm thin metal pipe.res" id="14_w48qg"]
+[ext_resource type="PackedScene" uid="uid://c1ok8k208owvb" path="res://Models/old_couch/scene.gltf" id="15_vivmo"]
+[ext_resource type="PackedScene" uid="uid://dq7ovkaf7viwa" path="res://Models/Box_Panel_Spot_Light_Texture/Box_Panel_Spot_Light_Texture/Box_Panel_Spot_Light.fbx" id="18_074og"]
+[ext_resource type="Script" uid="uid://u3rhmw02dw5q" path="res://Scripts/color_lights.gd" id="18_come4"]
+[ext_resource type="Script" uid="uid://bp3pc54bhc2wc" path="res://Scripts/LightPanel.gd" id="19_4k2k6"]
+[ext_resource type="Script" uid="uid://bmjetrb7wmm7y" path="res://Scripts/meter.gd" id="19_b1qrp"]
+[ext_resource type="ArrayMesh" uid="uid://bqy4dmv6ui11l" path="res://Models/StraightBar/SquareTrussStraightSegment_21_Obj.obj" id="19_cegan"]
+[ext_resource type="Script" uid="uid://d15ddlovomijk" path="res://Scripts/BGM.gd" id="19_jq2sk"]
+[ext_resource type="AudioStream" uid="uid://dudajilrpf2cb" path="res://Audio/78 G#min 110bpm.mp3" id="20_82xsv"]
+[ext_resource type="Material" uid="uid://f3parxuebt8o" path="res://Materials/LightPanel.tres" id="20_facbu"]
+[ext_resource type="Script" uid="uid://dormkrtf5h4wd" path="res://Scripts/lightPanelOffBeat.gd" id="21_0rl1p"]
+[ext_resource type="Material" uid="uid://d1bsbm1jjcjcl" path="res://Materials/LightPanelOffBeat.tres" id="22_b1qrp"]
+[ext_resource type="Script" uid="uid://bit6c4f8pvoa8" path="res://Scripts/RightPanel.gd" id="26_h8e4i"]
+[ext_resource type="Script" uid="uid://2frkxa4n34vb" path="res://Scripts/Timer.gd" id="27_4lmeg"]
+[ext_resource type="Script" uid="uid://bl622oaq0a241" path="res://EnteredStage.gd" id="28_0cp0l"]
+[ext_resource type="AudioStream" uid="uid://cyv3q1pq3441h" path="res://Audio/Individual Notes/D4.ogg" id="30_seu75"]
+[ext_resource type="AudioStream" uid="uid://bubqb0e0aqp2g" path="res://Audio/Individual Notes/A4.ogg" id="31_htxhm"]
+[ext_resource type="AudioStream" uid="uid://dkhkyg0ivkcyg" path="res://Audio/Individual Notes/A#4.ogg" id="32_h8e4i"]
+[ext_resource type="AudioStream" uid="uid://c3r316gqmjuk0" path="res://Audio/Individual Notes/D5.ogg" id="33_4lmeg"]
+[ext_resource type="AudioStream" uid="uid://dj3nb8nbf1ej0" path="res://Audio/Individual Notes/F5.ogg" id="34_0cp0l"]
+[ext_resource type="AudioStream" uid="uid://cifkcwg7b7o5x" path="res://Audio/Individual Notes/G5.ogg" id="35_d2t1y"]
+[ext_resource type="AudioStream" uid="uid://8go2tkw4by2v" path="res://Audio/Individual Notes/A5.ogg" id="36_gngh3"]
+[ext_resource type="AudioStream" uid="uid://cyvtniu15a1hp" path="res://Audio/Individual Notes/A#5.ogg" id="37_0n3wm"]
+[ext_resource type="AudioStream" uid="uid://drpjsqlob34ld" path="res://Audio/Individual Notes/C6.ogg" id="38_qnost"]
+[ext_resource type="AudioStream" uid="uid://pgn4fiovdxce" path="res://Audio/Individual Notes/D6.ogg" id="39_wnkbs"]
+[ext_resource type="AudioStream" uid="uid://c75rthoxvk2cj" path="res://Audio/Song1 Demo.ogg" id="41_4lmeg"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_272bh"]
+sky_top_color = Color(0, 0, 0, 1)
+sky_horizon_color = Color(0.148457, 0.142072, 0.134655, 1)
+ground_bottom_color = Color(0.154164, 0.128624, 0.0989578, 1)
+ground_horizon_color = Color(0.148457, 0.142072, 0.134655, 1)
+
+[sub_resource type="Sky" id="Sky_5vw27"]
+sky_material = SubResource("ProceduralSkyMaterial_272bh")
+
+[sub_resource type="Environment" id="Environment_kek77"]
+background_mode = 2
+sky = SubResource("Sky_5vw27")
+tonemap_mode = 2
+glow_enabled = true
+fog_enabled = true
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.02
+volumetric_fog_anisotropy = 0.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ig7tw"]
+albedo_texture = ExtResource("1_1bvp3")
+uv1_scale = Vector3(2, 2, 2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_272bh"]
+albedo_color = Color(0.753984, 0.753984, 0.753984, 1)
+albedo_texture = ExtResource("1_h2yge")
+uv1_scale = Vector3(2, 2, 2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5vw27"]
+albedo_color = Color(0.753984, 0.753984, 0.753984, 1)
+albedo_texture = ExtResource("1_h2yge")
+uv1_scale = Vector3(4, 4, 4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vivmo"]
+size = Vector3(1, 0.0146484, 1.02649)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2cqfq"]
+size = Vector3(1.38135, 0.0603485, 0.526855)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_2cqfq"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_074og"]
+viewport_path = NodePath("GreenRoom/TVViewport")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cegan"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("12_yaehf")
+shader_parameter/tv_texture = SubResource("ViewportTexture_074og")
+shader_parameter/curvature = 1.0
+shader_parameter/scanline_strength = 0.3
+shader_parameter/vignette_strength = 0.4
+shader_parameter/glow_strength = 0.1
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_yaehf"]
+size = Vector3(0.717163, 0.0611572, 2.01758)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kek77"]
+size = Vector3(0.0535889, 0.0236583, 0.64151)
+
+[sub_resource type="Animation" id="Animation_4c57u"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(4.07806, 0.462795, 5.31861)]
+}
+
+[sub_resource type="Animation" id="Animation_kek77"]
+resource_name = "door open"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 1.64061, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.333333, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(4.07806, 0.462795, 5.31861), Vector3(3.9197, 0.462795, 5.33487), Vector3(3.76419, 0.462795, 5.54999)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_efxa6"]
+_data = {
+&"RESET": SubResource("Animation_4c57u"),
+&"door open": SubResource("Animation_kek77")
+}
+
+[sub_resource type="FogMaterial" id="FogMaterial_cegan"]
+density = 0.4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_82xsv"]
+albedo_color = Color(0.450648, 0.450648, 0.450648, 1)
+metallic = 0.7
+roughness = 0.34
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_htxhm"]
+size = Vector3(1, 1, 0.1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4k2k6"]
+emission_enabled = true
+emission = Color(1, 0, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4lmeg"]
+emission_enabled = true
+emission_energy_multiplier = 4.0
+
+[sub_resource type="FontFile" id="FontFile_come4"]
+cache/0/100/0/ascent = 0.0
+cache/0/100/0/descent = 0.0
+cache/0/100/0/underline_position = 0.0
+cache/0/100/0/underline_thickness = 0.0
+cache/0/100/0/scale = 1.0
+cache/0/16/0/ascent = 0.0
+cache/0/16/0/descent = 0.0
+cache/0/16/0/underline_position = 0.0
+cache/0/16/0/underline_thickness = 0.0
+cache/0/16/0/scale = 1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0cp0l"]
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_d2t1y"]
+size = Vector3(1.5884094, 1, 0.040039063)
+
+[node name="Main" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_kek77")
+
+[node name="GreyBox" type="CSGCombiner3D" parent="."]
+use_collision = true
+
+[node name="Backstage Floor" type="CSGBox3D" parent="GreyBox"]
+transform = Transform3D(19.9075, 0, 0, 0, 0.3444, 0, 0, 0, 17.3743, 2.46778, 0, 5.48382)
+use_collision = true
+size = Vector3(0.521362, 1, 0.160309)
+material = SubResource("StandardMaterial3D_ig7tw")
+
+[node name="Green Room" type="CSGCombiner3D" parent="GreyBox"]
+use_collision = true
+
+[node name="Front" type="CSGBox3D" parent="GreyBox/Green Room"]
+transform = Transform3D(1.14641e-15, -2, -1.75575e-07, -2.62268e-08, -8.74228e-08, 4.01669, -0.59992, 0, -1.75551e-07, 5.87057, 0.910745, 4.00628)
+size = Vector3(0.5, 1.91565, 0.452759)
+material = ExtResource("3_1bvp3")
+
+[node name="Behind" type="CSGBox3D" parent="GreyBox/Green Room"]
+transform = Transform3D(1.14641e-15, -2, -1.75575e-07, -2.62268e-08, -8.74228e-08, 4.01669, -0.59992, 0, -1.75551e-07, 5.87057, 0.879119, 7)
+size = Vector3(0.5, 1.91565, 0.437012)
+material = ExtResource("3_1bvp3")
+
+[node name="Right" type="CSGBox3D" parent="GreyBox/Green Room"]
+transform = Transform3D(0.6, 0, 0, 0, -8.74228e-08, -2.671, 0, 2, -1.16753e-07, 6.39312, 0.647823, 5.597)
+use_collision = true
+size = Vector3(0.5, 1.56604, 0.864258)
+material = ExtResource("3_1bvp3")
+
+[node name="Wall+Door" type="CSGCombiner3D" parent="GreyBox/Green Room"]
+transform = Transform3D(0.108377, 0, 0, 0, -8.74228e-08, -2.671, 0, 2, -1.16753e-07, 4.04495, 0.647823, 5.33784)
+
+[node name="Left" type="CSGBox3D" parent="GreyBox/Green Room/Wall+Door"]
+transform = Transform3D(1, 0, 0, 0, 1, 3.55271e-15, 0, 0, 1, 0, 0.0545063, 0)
+use_collision = true
+size = Vector3(0.5, 1.41589, 0.864258)
+material = ExtResource("3_1bvp3")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="GreyBox/Green Room/Wall+Door"]
+transform = Transform3D(1.26737, 0, 0, 0, -3.0598e-08, 0.344335, 0, -0.524148, -1.12705e-08, -0.28978, -0.0305231, -0.0604811)
+operation = 2
+size = Vector3(1, 0.971802, 0.926331)
+material = ExtResource("3_1bvp3")
+
+[node name="Ceiling Light" parent="GreyBox/Green Room" instance=ExtResource("3_2cqfq")]
+transform = Transform3D(0.314089, 0, 0, 0, 0.314089, 0, 0, 0, 0.314089, 5.71185, 1.74696, 5.16148)
+
+[node name="Hallway 1" type="CSGCombiner3D" parent="GreyBox"]
+transform = Transform3D(4.91, 0, 0, 0, 2, 0, 0, 0, 0.116, 1.701, 0.829, 4.43297)
+use_collision = true
+
+[node name="Hallway wall 1" type="CSGBox3D" parent="GreyBox/Hallway 1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0129547, 0, 2.45707)
+use_collision = true
+size = Vector3(0.979279, 1, 1)
+material = ExtResource("3_1bvp3")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="GreyBox/Hallway 1"]
+transform = Transform3D(-2.84512e-08, 0, -0.0236253, 0, 1, 0, 27.5505, 0, -4.37114e-08, -0.810936, 0.360809, -0.893909)
+use_collision = true
+size = Vector3(1.06737, 1.72162, 1)
+material = ExtResource("4_lquwl")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="GreyBox/Hallway 1"]
+transform = Transform3D(-1.63978e-08, 0, -0.0236253, 0, 1, 0, 15.8786, 0, -4.37114e-08, -0.491371, 0.338867, -6.25549)
+use_collision = true
+size = Vector3(1.15256, 1.67773, 1)
+material = ExtResource("4_lquwl")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="GreyBox/Hallway 1"]
+transform = Transform3D(1.29815, 0, 0, 0, 1, 0, 0, 0, 1, -0.167916, 0, 11.611)
+use_collision = true
+material = ExtResource("3_1bvp3")
+
+[node name="Stairs" type="CSGBox3D" parent="GreyBox/Hallway 1"]
+transform = Transform3D(-1.37352e-08, 0, -0.297049, 0, 0.288783, 0, 13.3004, 0, -5.49599e-07, -0.651614, -0.209484, -7.06662)
+use_collision = true
+size = Vector3(1.27325, 0.888733, 1)
+material = ExtResource("4_lquwl")
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="GreyBox/Hallway 1/Stairs"]
+transform = Transform3D(0.672224, 0.866025, 0, -1.16433, 0.5, 0, 7.10543e-15, 0, 1, 0.606366, 0.286286, 0)
+operation = 2
+use_collision = true
+size = Vector3(1, 0.888733, 1)
+material = SubResource("StandardMaterial3D_272bh")
+
+[node name="Hallway 2" type="CSGCombiner3D" parent="GreyBox"]
+use_collision = true
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="GreyBox/Hallway 2"]
+transform = Transform3D(-0.0240521, 0, 0.115997, 0, 2, 0, -3.19582, 0, -0.000873022, -0.724252, 1.51992, -3.60976)
+use_collision = true
+size = Vector3(0.931881, 1.69092, 1)
+material = ExtResource("4_7mycd")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="GreyBox/Hallway 2"]
+transform = Transform3D(-0.0138623, 0, 0.115997, 0, 2, 0, -1.84189, 0, -0.000873018, -2.312, 1.52199, -2.61532)
+use_collision = true
+size = Vector3(0.995972, 1.69299, 1)
+material = ExtResource("4_lquwl")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="GreyBox/Hallway 2"]
+transform = Transform3D(-6.37383, 0, -0.000873031, 0, 2, 0, 0.047971, 0, -0.115999, -3.27893, 1.53798, -5.04683)
+use_collision = true
+size = Vector3(0.791382, 1.70898, 1)
+material = ExtResource("3_1bvp3")
+
+[node name="Stairs" type="CSGBox3D" parent="GreyBox/Hallway 2"]
+transform = Transform3D(-0.0116087, 0, 1.50514, 0, 0.577566, 0, -1.54246, 0, -0.011328, -1.52333, 0.410032, -2.60738)
+use_collision = true
+size = Vector3(1.19083, 0.888733, 1.07317)
+material = ExtResource("4_lquwl")
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="GreyBox/Hallway 2/Stairs"]
+transform = Transform3D(0.672224, 0.866025, 0, -1.16433, 0.5, 0, 7.10543e-15, 0, 1, 0.606366, 0.286286, 0)
+operation = 2
+use_collision = true
+size = Vector3(1, 0.888733, 1)
+material = ExtResource("4_lquwl")
+
+[node name="Hallway wall 2" type="CSGBox3D" parent="GreyBox/Hallway 2"]
+transform = Transform3D(-4.90986, 0, -0.000873015, 0, 2, 0, 0.0369526, 0, -0.115997, -3.94921, 1.52126, -3.47268)
+use_collision = true
+size = Vector3(0.689698, 1.69226, 1)
+material = ExtResource("3_1bvp3")
+
+[node name="ClubWalls" type="CSGCombiner3D" parent="GreyBox"]
+transform = Transform3D(4.20688, 0, 2.66454e-15, 0, 0.517745, 0, 1.42109e-13, 0, 0.116, 3.27984, 1.6904, 3.51462)
+
+[node name="Right" type="CSGBox3D" parent="GreyBox/ClubWalls"]
+transform = Transform3D(1, 0, -5.29396e-23, 0, 1, 0, 2.1684e-19, 0, 1, 0, 0, 0)
+use_collision = true
+size = Vector3(1.91845, 6.07176, 1)
+material = ExtResource("4_7mycd")
+
+[node name="Back" type="CSGBox3D" parent="GreyBox/ClubWalls"]
+transform = Transform3D(-4.37112e-08, 0, 0.0275739, 0, 1, 0, -36.2662, 0, -4.37114e-08, 0.94504, -0.00892329, -37.991)
+use_collision = true
+size = Vector3(2.12007, 6.05392, 1)
+material = ExtResource("4_7mycd")
+
+[node name="Left" type="CSGBox3D" parent="GreyBox/ClubWalls"]
+transform = Transform3D(-1.5151, 0, -0.000207525, 0, 3.86291, 0, 0.413543, 0, -0.999991, -0.00752413, -0.294392, -73.8218)
+use_collision = true
+size = Vector3(1.27087, 1.70898, 1)
+material = ExtResource("4_7mycd")
+
+[node name="MainFloor" type="CSGBox3D" parent="GreyBox"]
+transform = Transform3D(19.9075, 0, 0, 0, 0.3444, 0, 0, 0, 17.3743, 1.31613, 0, -0.956866)
+use_collision = true
+size = Vector3(0.696426, 1, 0.53875)
+material = ExtResource("5_272bh")
+
+[node name="MainCeiling" type="CSGBox3D" parent="GreyBox"]
+transform = Transform3D(1, 0, 0, 0, 0.0568484, 0, 0, 0, 4.01861, 1.90366, 3.21113, -0.772091)
+size = Vector3(10.7106, 1, 2.13429)
+material = ExtResource("4_lquwl")
+
+[node name="Smaller Ceiling" type="CSGCombiner3D" parent="GreyBox"]
+use_collision = true
+
+[node name="Smaller Ceiling Ramp" type="CSGBox3D" parent="GreyBox/Smaller Ceiling"]
+transform = Transform3D(1, 0, 0, 0, 0.0495806, -3.47954, 0, 0.0394318, 5.26804, -1.48294, 2.12386, 4.18062)
+size = Vector3(1.71291, 1, 0.190313)
+material = ExtResource("4_lquwl")
+
+[node name="Wall" type="CSGBox3D" parent="GreyBox/Smaller Ceiling"]
+transform = Transform3D(1, 0, 0, 0, -2.76907e-09, -6.31343, 0, 0.0633491, -2.75969e-07, -1.50371, 3.02757, 3.67441)
+size = Vector3(1.62557, 1, 0.190313)
+material = ExtResource("4_lquwl")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="GreyBox/Smaller Ceiling"]
+transform = Transform3D(1, 0, 0, 0, 0.160428, 0, 0, 0, 0.831406, -1.53397, 1.81574, 4.27208)
+operation = 2
+size = Vector3(1.59888, 1, 0.496399)
+
+[node name="Smaller Ceiling" type="CSGBox3D" parent="GreyBox/Smaller Ceiling"]
+transform = Transform3D(1, 0, 0, 0, 0.0568484, 0, 0, 0, 4.01861, 2.83375, 1.77887, 5.61589)
+size = Vector3(10.2599, 1, 0.744447)
+material = ExtResource("4_lquwl")
+
+[node name="VIP_TOP_FLOOR" type="CSGCombiner3D" parent="GreyBox"]
+use_collision = true
+
+[node name="VIP_Floor3" type="CSGBox3D" parent="GreyBox/VIP_TOP_FLOOR"]
+transform = Transform3D(-6.74401e-08, 0, -2.82944, 0, 0.577565, 0, 1.54285, 0, -1.23679e-07, 5.17467, 1.81248, 0.43278)
+use_collision = true
+size = Vector3(4.2689, 0.167511, 1.49872)
+material = ExtResource("4_lquwl")
+
+[node name="Top Floor Barricade" type="CSGBox3D" parent="GreyBox/VIP_TOP_FLOOR"]
+transform = Transform3D(4.20687, 0, 9.76996e-15, 0, 0.517745, 0, -7.95808e-13, 0, 0.116, 1.17269, 2.10677, -2.31122)
+use_collision = true
+size = Vector3(0.916685, 1.20331, 1)
+
+[node name="Top Floor Barricade2" type="CSGBox3D" parent="GreyBox/VIP_TOP_FLOOR"]
+transform = Transform3D(-1.83888e-07, 0, 0.116, 0, 0.517745, 0, -4.20689, 0, -5.07053e-09, 3.04298, 2.10677, 0.712175)
+use_collision = true
+size = Vector3(1.4395, 1.20331, 1)
+
+[node name="VIP_TOP_FLOOR" type="CSGBox3D" parent="GreyBox/VIP_TOP_FLOOR"]
+transform = Transform3D(-6.744e-08, 0, -2.82944, 0, 0.577565, 0, 1.54285, 0, -1.23679e-07, 3.28426, 1.81248, -3.70988)
+use_collision = true
+size = Vector3(1.73679, 0.167511, 2.83496)
+material = ExtResource("4_lquwl")
+
+[node name="VIP_Floor" type="CSGCombiner3D" parent="GreyBox"]
+use_collision = true
+
+[node name="Barricade" type="CSGCombiner3D" parent="GreyBox/VIP_Floor"]
+transform = Transform3D(4.20687, 0, 9.76996e-15, 0, 0.517745, 0, -7.95808e-13, 0, 0.116, -0.0976846, 0.482244, -2.40698)
+
+[node name="ClubWall6" type="CSGBox3D" parent="GreyBox/VIP_Floor/Barricade"]
+transform = Transform3D(1, 0, -2.11758e-22, 0, 1, 0, -8.67362e-19, 0, 1, 1.58298, 0, 0)
+use_collision = true
+size = Vector3(0.31274, 1.40479, 1)
+material = ExtResource("4_lquwl")
+
+[node name="ClubWall5" type="CSGBox3D" parent="GreyBox/VIP_Floor/Barricade"]
+transform = Transform3D(1, 0, -2.11758e-22, 0, 1, 0, 4.33681e-19, 0, 1, 0.79101, 0, 0)
+use_collision = true
+size = Vector3(0.866363, 1.40479, 1)
+material = ExtResource("4_lquwl")
+
+[node name="VIP Barricade" type="CSGBox3D" parent="GreyBox/VIP_Floor/Barricade"]
+transform = Transform3D(1, 0, -2.11758e-22, 0, 1, 0, -8.67362e-19, 0, 1, 0, 0, 0)
+use_collision = true
+size = Vector3(0.31274, 1.40479, 1)
+material = ExtResource("4_lquwl")
+
+[node name="VIP_Floor" type="CSGBox3D" parent="GreyBox/VIP_Floor"]
+transform = Transform3D(-6.744e-08, 0, -2.82944, 0, 0.577565, 0, 1.54285, 0, -1.23679e-07, 3.28426, 0.325172, -3.80564)
+use_collision = true
+size = Vector3(1.73679, 0.594879, 2.83496)
+material = SubResource("StandardMaterial3D_5vw27")
+
+[node name="Stairs" type="CSGBox3D" parent="GreyBox/VIP_Floor/VIP_Floor"]
+transform = Transform3D(-1.44459, 1.01754, 4.3725e-08, -0.9541, -1.54058, 1.3136e-08, 7.56946e-08, -2.42528e-08, 1, 0.893768, 0.237275, 0.814009)
+operation = 2
+size = Vector3(0.44751, 0.568848, 0.3)
+material = ExtResource("4_lquwl")
+
+[node name="Stairs2" type="CSGBox3D" parent="GreyBox/VIP_Floor/VIP_Floor"]
+transform = Transform3D(-1.44456, 1.01752, 4.37237e-08, -0.9541, -1.54058, 1.3136e-08, 7.56945e-08, -2.42528e-08, 1, 0.893762, 0.237275, -0.774362)
+operation = 2
+size = Vector3(0.44751, 0.568848, 0.3)
+material = ExtResource("4_lquwl")
+
+[node name="Stage" type="CSGCombiner3D" parent="GreyBox"]
+use_collision = true
+
+[node name="StageWalls" type="CSGBox3D" parent="GreyBox/Stage"]
+transform = Transform3D(-1.83889e-07, 0, -0.116, 0, 2, 0, 4.20689, 0, -5.07053e-09, -3.40399, 1.52712, 0.455989)
+use_collision = true
+size = Vector3(1.06737, 1.69812, 1)
+material = ExtResource("4_lquwl")
+
+[node name="StageWalls2" type="CSGBox3D" parent="GreyBox/Stage"]
+transform = Transform3D(1.1826, 0, 9.76996e-15, 0, 2, 0, -3.55271e-14, 0, 0.116, -2.8609, 1.52712, 2.65599)
+use_collision = true
+size = Vector3(1, 1.69812, 1)
+material = ExtResource("4_lquwl")
+
+[node name="StageWalls3" type="CSGBox3D" parent="GreyBox/Stage"]
+transform = Transform3D(1.1826, 0, 9.76996e-15, 0, 2, 0, -3.55271e-14, 0, 0.116, -2.8609, 1.52712, -1.75267)
+use_collision = true
+size = Vector3(1, 1.69812, 1)
+material = ExtResource("4_lquwl")
+
+[node name="Stage" type="CSGBox3D" parent="GreyBox/Stage"]
+transform = Transform3D(-6.744e-08, 0, -2.82944, 0, 0.577565, 0, 1.54285, 0, -1.23679e-07, -2.08725, 0.410032, 0.262133)
+use_collision = true
+size = Vector3(3.12107, 0.888733, 0.983887)
+material = ExtResource("4_lquwl")
+
+[node name="DJ Area" type="CSGCombiner3D" parent="GreyBox"]
+transform = Transform3D(0.9707539, 0, 0, 0, 0.18068443, 0, 0, 0, 1.8211119, 1.7320172, 0.31808448, 0.567871)
+
+[node name="DJStand" type="CSGBox3D" parent="GreyBox/DJ Area"]
+transform = Transform3D(1, 0, 0, 0, 0.9999999, 0, 0, 0, 1, 0, 0, 0)
+size = Vector3(1, 3.0986328, 1)
+material = ExtResource("4_7mycd")
+
+[node name="DJ Table" type="CSGCombiner3D" parent="GreyBox/DJ Area"]
+
+[node name="DJ Table" type="CSGBox3D" parent="GreyBox/DJ Area/DJ Table"]
+transform = Transform3D(1, 0, 0, 0, 0.053350765, 0, 0, 0, 1, -0.30932617, 3.5163097, 0)
+size = Vector3(0.38134766, 3.0986328, 1)
+material = ExtResource("4_7mycd")
+
+[node name="Leg" type="CSGBox3D" parent="GreyBox/DJ Area/DJ Table"]
+transform = Transform3D(1.0301272, 0, 0, 0, 5.5344973, 0, 0, 0, 0.54911506, -0.0030812025, 2.275784, -0.4942301)
+size = Vector3(0.95739746, 0.47558594, 0.021118164)
+material = ExtResource("4_7mycd")
+
+[node name="Leg2" type="CSGBox3D" parent="GreyBox/DJ Area/DJ Table"]
+transform = Transform3D(1.0301272, 0, 0, 0, 5.5344944, 0, 0, 0, 0.54911506, -0.0040872097, 2.275784, 0.49487522)
+size = Vector3(0.95544434, 0.47558594, 0.021118164)
+material = ExtResource("4_7mycd")
+
+[node name="LeftTable" type="CSGBox3D" parent="GreyBox/DJ Area/DJ Table"]
+transform = Transform3D(1.0111256, 0, 0, 0, -4.3711353e-08, -0.99999017, 0, 1, -4.371139e-08, 0.18123126, 3.5743594, -0.406986)
+size = Vector3(0.62091064, 0.17837524, 0.021118164)
+material = ExtResource("4_7mycd")
+
+[node name="RightTable" type="CSGBox3D" parent="GreyBox/DJ Area"]
+transform = Transform3D(1, 0, 0, 0, -4.3711353e-08, -1.0257922, 0, 1, -4.4839126e-08, 0.18562579, 3.5874376, 0.40707102)
+size = Vector3(0.6296997, 0.18765259, 0.021118164)
+material = ExtResource("4_7mycd")
+
+[node name="GreenRoom" type="Node3D" parent="."]
+
+[node name="Couch" parent="GreenRoom" instance=ExtResource("15_vivmo")]
+transform = Transform3D(-0.08007, 0, -5.94116e-09, 0, 0.067959, 0, 6.99994e-09, 0, -0.067959, 5.1778, 0.168548, 6.33833)
+
+[node name="Collision" type="StaticBody3D" parent="GreenRoom/Couch"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 7.10543e-15, 0, 1, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GreenRoom/Couch/Collision"]
+transform = Transform3D(21.7136, 0, 1.03455e-11, 0, 18.2967, 0, -3.06954e-11, 0, 8.7351, 0, 2.35397, 0.115707)
+shape = SubResource("BoxShape3D_vivmo")
+
+[node name="Pipes" type="Node3D" parent="GreenRoom"]
+transform = Transform3D(-7.04763e-08, 0, 1, 0, 1, 0, -1.61231, 0, -4.37114e-08, 5.12038, 1.6415, 7.21731)
+
+[node name="200CmThinMetalPipe" type="MeshInstance3D" parent="GreenRoom/Pipes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 7.10543e-15, 0, 1, 0, 0, 0)
+mesh = ExtResource("14_w48qg")
+skeleton = NodePath("../../..")
+
+[node name="200CmThinMetalPipe2" type="MeshInstance3D" parent="GreenRoom/Pipes"]
+transform = Transform3D(-1, 0, -5.42221e-08, 0, 1, 0, 1.40953e-07, 0, -1, 2.01827, 0, -0.0904207)
+mesh = ExtResource("14_w48qg")
+skeleton = NodePath("../../..")
+
+[node name="200CmThinMetalPipe3" type="MeshInstance3D" parent="GreenRoom/Pipes"]
+transform = Transform3D(-4.37114e-08, 0, 0.620228, 0, 1, 0, -1.61231, 0, -4.37114e-08, 1.67928, 0.0734774, 1.58183)
+mesh = ExtResource("14_w48qg")
+skeleton = NodePath("../../..")
+
+[node name="200CmThinMetalPipe4" type="MeshInstance3D" parent="GreenRoom/Pipes"]
+transform = Transform3D(1.31134e-07, 0, -0.620228, 0, 1, 0, 1.61231, 0, 1.31134e-07, 1.72748, 0.0720934, -1.67225)
+mesh = ExtResource("14_w48qg")
+skeleton = NodePath("../../..")
+
+[node name="TableCorner" type="Node3D" parent="GreenRoom"]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 5.31396, 0.178957, 4.42659)
+
+[node name="BrokenMirror" parent="GreenRoom/TableCorner" instance=ExtResource("9_4c57u")]
+transform = Transform3D(-0.757027, -7.42079e-09, 6.57641e-08, 0, 0.752253, 0.0848839, -6.61814e-08, 0.0848839, -0.752253, -1.11743, 0.866163, 0.67447)
+
+[node name="wooden_table_02_4k" parent="GreenRoom/TableCorner" instance=ExtResource("8_5vw27")]
+transform = Transform3D(-1.70412, 0, 6.37804e-08, 0, 0.745642, 0, -1.48979e-07, 0, -0.729563, -0.53709, -0.006633, -0.00753021)
+
+[node name="cardboard_box_01_4k3" parent="GreenRoom/TableCorner" instance=ExtResource("12_dg77c")]
+
+[node name="cardboard_box_01_4k4" parent="GreenRoom/TableCorner" instance=ExtResource("12_dg77c")]
+transform = Transform3D(0.676324, 0, -0.659168, 0, 0.944414, 0, 0.659168, 0, 0.676324, -0.484, 0, 0)
+
+[node name="cardboard_box_01_4k5" parent="GreenRoom/TableCorner" instance=ExtResource("12_dg77c")]
+transform = Transform3D(0.351182, 0, 0.306237, 0, 0.465951, 0, -0.306237, 0, 0.351182, -0.484, 0.311399, -0.0772099)
+
+[node name="Collision" type="StaticBody3D" parent="GreenRoom/TableCorner"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GreenRoom/TableCorner/Collision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.250354, 0.565084, -0.00258064)
+shape = SubResource("BoxShape3D_2cqfq")
+
+[node name="TV + Stand" type="Node3D" parent="GreenRoom"]
+transform = Transform3D(0.349392, 0, 0.46014, 0, 0.577758, 0, -0.46014, 0, 0.349392, 4.59776, 0.815081, 4.75982)
+
+[node name="Television_01_4k" parent="GreenRoom/TV + Stand" instance=ExtResource("13_ycdy4")]
+
+[node name="TvScreen" type="MeshInstance3D" parent="GreenRoom/TV + Stand/Television_01_4k"]
+transform = Transform3D(0.207248, 8.9407e-08, -9.07752e-16, -5.38185e-16, -3.49691e-08, -0.171935, -2.31617e-08, 0.8, -1.33342e-08, -0.0670648, 0.259939, 0.192465)
+mesh = SubResource("PlaneMesh_2cqfq")
+surface_material_override/0 = SubResource("ShaderMaterial_cegan")
+
+[node name="cardboard_box_01_4k" parent="GreenRoom/TV + Stand" instance=ExtResource("12_dg77c")]
+transform = Transform3D(1.0467, 0, -1.37848, 0, 1.73083, 0, 1.37848, 0, 1.0467, 0.160078, -1.10102, -0.407572)
+
+[node name="cardboard_box_01_4k2" parent="GreenRoom/TV + Stand" instance=ExtResource("12_dg77c")]
+transform = Transform3D(0.0510553, 0, -1.45475, 0, 1.45565, 0, 1.45475, 0, 0.0510553, 0.0683618, -0.477146, -0.0845299)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="GreenRoom/TV + Stand"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GreenRoom/TV + Stand/StaticBody3D"]
+transform = Transform3D(1, 0, 1.04308e-07, 0, 1.00003, 0, 0, 0, 0.292767, 0.0275288, -0.0466921, -0.0913811)
+shape = SubResource("BoxShape3D_yaehf")
+
+[node name="security_camera_01_4k" parent="GreenRoom" instance=ExtResource("11_efxa6")]
+transform = Transform3D(0.564154, 0.145418, 0.367285, 0, 0.640341, -0.253529, -0.395025, 0.207679, 0.524537, 4.20221, 1.50888, 4.28009)
+
+[node name="Door" type="StaticBody3D" parent="GreenRoom"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.07806, 0.462795, 5.31861)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GreenRoom/Door"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 1.42109e-14, 0, 1, -0.0235271, -0.227886, -0.0417027)
+shape = SubResource("BoxShape3D_kek77")
+
+[node name="door" parent="GreenRoom/Door" instance=ExtResource("9_kek77")]
+transform = Transform3D(6.61577e-08, 0, -0.4, 0, 0.566478, 0, 0.504504, 0, 5.24537e-08, -0.0242968, 0.383014, 0.284514)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="GreenRoom/Door"]
+libraries = {
+&"": SubResource("AnimationLibrary_efxa6")
+}
+autoplay = "door open"
+
+[node name="Lighting" type="Node3D" parent="GreenRoom"]
+
+[node name="Red" type="OmniLight3D" parent="GreenRoom/Lighting"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.70998, 1.27278, 5.146)
+light_color = Color(0.833681, 0, 0.0996185, 1)
+light_energy = 0.515
+omni_range = 1.29143
+
+[node name="Green" type="OmniLight3D" parent="GreenRoom/Lighting"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.51667, 1.00377, 4.78149)
+light_color = Color(0, 0.268782, 0.183261, 1)
+light_energy = 0.676
+
+[node name="Hallway Green" type="OmniLight3D" parent="GreenRoom/Lighting"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.30796, 1.53946, 5.49631)
+light_color = Color(0, 0.268782, 0.183261, 1)
+light_energy = 0.515
+
+[node name="TVViewport" type="SubViewport" parent="GreenRoom"]
+size = Vector2i(1920, 1080)
+
+[node name="CCTV" type="Camera3D" parent="GreenRoom/TVViewport"]
+transform = Transform3D(0.728144, 0.3418, -0.594121, 1.49012e-08, 0.866792, 0.498669, 0.685425, -0.363103, 0.631149, -0.358184, 2.7591, 3.26813)
+
+[node name="Stage" type="Node3D" parent="."]
+
+[node name="Stage Lighting" type="Node3D" parent="Stage"]
+
+[node name="TimerLight" type="OmniLight3D" parent="Stage/Stage Lighting"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8584402, 2.10274, 0.171939)
+visible = false
+light_color = Color(0.416754, 8.48304e-07, 2.16588e-07, 1)
+
+[node name="Spotlight Right" parent="Stage/Stage Lighting" instance=ExtResource("18_074og")]
+transform = Transform3D(-0.07453702, -0.1568772, -0.13163567, 3.3015963e-16, 0.1400837, -0.16694532, 0.20478877, -0.05709864, -0.04791147, -0.597577, 2.9258418, 2.1784422)
+
+[node name="Stage Spotlight" type="SpotLight3D" parent="Stage/Stage Lighting/Spotlight Right"]
+transform = Transform3D(-0.9905896, -0.13274118, -0.03334628, -0.13683164, 0.9659277, 0.21968313, 0.003049098, 0.22217865, -0.97500116, 0.026889801, 1.4807262, 0.6942234)
+light_energy = 0.5
+light_specular = 16.0
+spot_range = 4.227
+spot_angle = 15.91
+
+[node name="Spotlight Right2" parent="Stage/Stage Lighting" instance=ExtResource("18_074og")]
+transform = Transform3D(0.037843436, -0.16440894, -0.13795558, 2.2213764e-09, 0.1400837, -0.16694532, 0.21462083, 0.028989732, 0.024325285, -0.591318, 2.9258418, -1.310501)
+
+[node name="Stage Spotlight2" type="SpotLight3D" parent="Stage/Stage Lighting/Spotlight Right2"]
+transform = Transform3D(-0.9905896, -0.13274123, -0.03334628, -0.13683169, 0.9659277, 0.21968327, 0.0030490682, 0.22217879, -0.97500116, 0.026890755, 1.4807262, 0.69422245)
+light_energy = 0.5
+light_specular = 16.0
+spot_range = 4.227
+spot_angle = 15.91
+
+[node name="Color Lights" type="Node3D" parent="Stage/Stage Lighting"]
+transform = Transform3D(0.225347, -0.138768, -0.240354, -3.48192e-09, 0.309606, -0.178751, 0.277537, 0.112673, 0.195156, -0.450012, 2.33564, -0.197818)
+script = ExtResource("18_come4")
+
+[node name="Purple" parent="Stage/Stage Lighting/Color Lights" instance=ExtResource("18_074og")]
+transform = Transform3D(0.946408, -0.16363, -0.283416, 0.16363, 0.987646, -0.023809, 0.283416, -0.023809, 0.960154, 0.0998044, -0.393398, -0.950808)
+
+[node name="Spotlight" type="SpotLight3D" parent="Stage/Stage Lighting/Color Lights/Purple"]
+transform = Transform3D(-0.986422, 0.159832, 0.0377494, 0.163357, 0.931263, 0.325675, 0.0168985, 0.327419, -0.944728, -0.110732, 1.3877, 0.786639)
+light_color = Color(0.245316, 0.0389577, 0.388951, 1)
+light_energy = 4.0
+light_specular = 16.0
+
+[node name="Red" parent="Stage/Stage Lighting/Color Lights" instance=ExtResource("18_074og")]
+transform = Transform3D(0.946408, -0.16363, -0.283416, 0.16363, 0.987646, -0.023809, 0.283416, -0.023809, 0.960154, 1.40271, 0.135553, -0.0346375)
+
+[node name="Spotlight" type="SpotLight3D" parent="Stage/Stage Lighting/Color Lights/Red"]
+transform = Transform3D(-0.986229, 0.0103745, 0.165059, 0.0660649, 0.939658, 0.335677, -0.151617, 0.341959, -0.927403, -0.19292, 1.37274, 0.760733)
+visible = false
+light_color = Color(1, 0, 0, 1)
+light_energy = 3.0
+light_specular = 16.0
+
+[node name="Blue" parent="Stage/Stage Lighting/Color Lights" instance=ExtResource("18_074og")]
+transform = Transform3D(0.875202, -0.243315, -0.421435, 0.243315, 0.969844, -0.0546422, 0.421434, -0.0546423, 0.906749, 2.70562, 0.664504, 0.881533)
+
+[node name="Spotlight" type="SpotLight3D" parent="Stage/Stage Lighting/Color Lights/Blue"]
+transform = Transform3D(-0.986831, 0.156574, 0.040597, 0.161214, 0.931607, 0.32576, 0.0131852, 0.328015, -0.944581, -0.0411408, 1.3718, 0.759106)
+visible = false
+light_color = Color(0, 0, 1, 1)
+light_energy = 3.0
+light_specular = 16.0
+
+[node name="Yellow" parent="Stage/Stage Lighting/Color Lights" instance=ExtResource("18_074og")]
+transform = Transform3D(0.655983, -0.37831, -0.655252, 0.37831, 0.91504, -0.149567, 0.655252, -0.149567, 0.742335, 4.00853, 1.19346, 1.7977)
+
+[node name="Spotlight" type="SpotLight3D" parent="Stage/Stage Lighting/Color Lights/Yellow"]
+transform = Transform3D(-0.989229, 0.133022, 0.0610872, 0.145744, 0.933874, 0.326556, -0.0136087, 0.331941, -0.943202, -0.0441287, 1.37932, 0.772127)
+visible = false
+light_color = Color(0.775685, 0.687773, 0, 1)
+light_energy = 3.0
+light_volumetric_fog_energy = 1.338
+light_specular = 16.0
+
+[node name="FogVolume" type="FogVolume" parent="Stage/Stage Lighting/Color Lights"]
+transform = Transform3D(4.457277, -2.0376092e-09, 5.489577, -2.744786, 6.12391, 2.2286367, -4.754127, -3.5356295, 3.8601236, 1.0250455, -6.7623196, -5.421254)
+size = Vector3(4.2000003, 1.61316, 3.6000001)
+material = SubResource("FogMaterial_cegan")
+
+[node name="Stage Metal Support" type="Node3D" parent="Stage"]
+
+[node name="StageTopBar" type="Node3D" parent="Stage/Stage Metal Support"]
+transform = Transform3D(-3.67176e-10, 0, 0.0084, 0, 0.0084, 0, -0.0084, 0, -3.67176e-10, -0.7, 3, 2.4)
+
+[node name="SquareTrussStraightSegment21Obj" type="MeshInstance3D" parent="Stage/Stage Metal Support/StageTopBar"]
+transform = Transform3D(1, 0, -3.55271e-15, 0, 1, 0, 3.55271e-15, 0, 1, 476.191, 0, 2.28882e-05)
+mesh = ExtResource("19_cegan")
+skeleton = NodePath("../../../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_82xsv")
+
+[node name="SquareTrussStraightSegment21Obj2" type="MeshInstance3D" parent="Stage/Stage Metal Support/StageTopBar"]
+transform = Transform3D(1, 0, -3.55271e-15, 0, 1, 0, 3.55271e-15, 0, 1, 357.143, 0, 1.52588e-05)
+mesh = ExtResource("19_cegan")
+skeleton = NodePath("../../../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_82xsv")
+
+[node name="SquareTrussStraightSegment21Obj3" type="MeshInstance3D" parent="Stage/Stage Metal Support/StageTopBar"]
+transform = Transform3D(1, 0, -3.55271e-15, 0, 1, 0, 3.55271e-15, 0, 1, 238.095, 0, 1.52588e-05)
+mesh = ExtResource("19_cegan")
+skeleton = NodePath("../../../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_82xsv")
+
+[node name="SquareTrussStraightSegment21Obj4" type="MeshInstance3D" parent="Stage/Stage Metal Support/StageTopBar"]
+transform = Transform3D(1, 0, -3.55271e-15, 0, 1, 0, 3.55271e-15, 0, 1, 119.048, 0, 7.62939e-06)
+mesh = ExtResource("19_cegan")
+skeleton = NodePath("../../../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_82xsv")
+
+[node name="SquareTrussStraightSegment21Obj5" type="MeshInstance3D" parent="Stage/Stage Metal Support/StageTopBar"]
+transform = Transform3D(1, 0, -3.55271e-15, 0, 1, 0, 3.55271e-15, 0, 1, 0, 0, 0)
+mesh = ExtResource("19_cegan")
+skeleton = NodePath("../../../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_82xsv")
+
+[node name="StageTopBarL" type="Node3D" parent="Stage/Stage Metal Support"]
+transform = Transform3D(-0.0084, 0, -7.34351e-10, 0, 0.0084, 0, 7.34351e-10, 0, -0.0084, 0.8, 3, -1.6)
+
+[node name="SquareTrussStraightSegment21Obj" type="MeshInstance3D" parent="Stage/Stage Metal Support/StageTopBarL"]
+transform = Transform3D(1, 0, -3.55271e-15, 0, 1, 0, 3.55271e-15, 0, 1, 476.191, 0, 2.28882e-05)
+mesh = ExtResource("19_cegan")
+skeleton = NodePath("../../../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_82xsv")
+
+[node name="SquareTrussStraightSegment21Obj2" type="MeshInstance3D" parent="Stage/Stage Metal Support/StageTopBarL"]
+transform = Transform3D(1, 0, -3.55271e-15, 0, 1, 0, 3.55271e-15, 0, 1, 357.143, 0, 1.52588e-05)
+mesh = ExtResource("19_cegan")
+skeleton = NodePath("../../../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_82xsv")
+
+[node name="SquareTrussStraightSegment21Obj3" type="MeshInstance3D" parent="Stage/Stage Metal Support/StageTopBarL"]
+transform = Transform3D(1, 0, -3.55271e-15, 0, 1, 0, 3.55271e-15, 0, 1, 238.095, 0, 1.52588e-05)
+mesh = ExtResource("19_cegan")
+skeleton = NodePath("../../../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_82xsv")
+
+[node name="StageTopBarR" type="Node3D" parent="Stage/Stage Metal Support"]
+transform = Transform3D(-0.0084, 0, -7.34351e-10, 0, 0.0084, 0, 7.34351e-10, 0, -0.0084, 0.8, 3, 2.5)
+
+[node name="SquareTrussStraightSegment21Obj" type="MeshInstance3D" parent="Stage/Stage Metal Support/StageTopBarR"]
+transform = Transform3D(1, 0, -3.55271e-15, 0, 1, 0, 3.55271e-15, 0, 1, 476.191, 0, 2.28882e-05)
+mesh = ExtResource("19_cegan")
+skeleton = NodePath("../../../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_82xsv")
+
+[node name="SquareTrussStraightSegment21Obj2" type="MeshInstance3D" parent="Stage/Stage Metal Support/StageTopBarR"]
+transform = Transform3D(1, 0, -3.55271e-15, 0, 1, 0, 3.55271e-15, 0, 1, 357.143, 0, 1.52588e-05)
+mesh = ExtResource("19_cegan")
+skeleton = NodePath("../../../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_82xsv")
+
+[node name="SquareTrussStraightSegment21Obj3" type="MeshInstance3D" parent="Stage/Stage Metal Support/StageTopBarR"]
+transform = Transform3D(1, 0, -3.55271e-15, 0, 1, 0, 3.55271e-15, 0, 1, 238.095, 0, 1.52588e-05)
+mesh = ExtResource("19_cegan")
+skeleton = NodePath("../../../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_82xsv")
+
+[node name="StageVerticalBar2" type="Node3D" parent="Stage/Stage Metal Support"]
+transform = Transform3D(3.67176e-10, -0.0084, 3.20995e-17, -0.0084, -3.67176e-10, -7.34351e-10, 7.34351e-10, 0, -0.0084, -0.6, 4.6, 2.6)
+
+[node name="SquareTrussStraightSegment21Obj" type="MeshInstance3D" parent="Stage/Stage Metal Support/StageVerticalBar2"]
+transform = Transform3D(1, 0, -3.55271e-15, 0, 1, 0, 3.55271e-15, 0, 1, 476.191, 0, 2.28882e-05)
+mesh = ExtResource("19_cegan")
+skeleton = NodePath("../../../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_82xsv")
+
+[node name="SquareTrussStraightSegment21Obj2" type="MeshInstance3D" parent="Stage/Stage Metal Support/StageVerticalBar2"]
+transform = Transform3D(1, 0, -3.55271e-15, 0, 1, 0, 3.55271e-15, 0, 1, 357.143, 0, 1.52588e-05)
+mesh = ExtResource("19_cegan")
+skeleton = NodePath("../../../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_82xsv")
+
+[node name="SquareTrussStraightSegment21Obj3" type="MeshInstance3D" parent="Stage/Stage Metal Support/StageVerticalBar2"]
+transform = Transform3D(1, 0, -3.55271e-15, 0, 1, 0, 3.55271e-15, 0, 1, 238.095, 0, 1.52588e-05)
+mesh = ExtResource("19_cegan")
+skeleton = NodePath("../../../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_82xsv")
+
+[node name="StageVerticalBar1" type="Node3D" parent="Stage/Stage Metal Support"]
+transform = Transform3D(3.67176e-10, -0.0084, 3.20995e-17, -0.0084, -3.67176e-10, -7.34351e-10, 7.34351e-10, 0, -0.0084, -0.6, 4.6, -2)
+
+[node name="SquareTrussStraightSegment21Obj" type="MeshInstance3D" parent="Stage/Stage Metal Support/StageVerticalBar1"]
+transform = Transform3D(1, 0, -3.55271e-15, 0, 1, 0, 3.55271e-15, 0, 1, 476.191, 0, 2.28882e-05)
+mesh = ExtResource("19_cegan")
+skeleton = NodePath("../../../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_82xsv")
+
+[node name="SquareTrussStraightSegment21Obj2" type="MeshInstance3D" parent="Stage/Stage Metal Support/StageVerticalBar1"]
+transform = Transform3D(1, 0, -3.55271e-15, 0, 1, 0, 3.55271e-15, 0, 1, 357.143, 0, 1.52588e-05)
+mesh = ExtResource("19_cegan")
+skeleton = NodePath("../../../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_82xsv")
+
+[node name="SquareTrussStraightSegment21Obj3" type="MeshInstance3D" parent="Stage/Stage Metal Support/StageVerticalBar1"]
+transform = Transform3D(1, 0, -3.55271e-15, 0, 1, 0, 3.55271e-15, 0, 1, 238.095, 0, 1.52588e-05)
+mesh = ExtResource("19_cegan")
+skeleton = NodePath("../../../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_82xsv")
+
+[node name="BGMStopHitBox" type="Area3D" parent="Stage"]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.59999996, 0.8, 5.2000003)
+script = ExtResource("19_jq2sk")
+
+[node name="HallwayCollisionShape" type="CollisionShape3D" parent="Stage/BGMStopHitBox"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.029999733, 0, 0.049999952)
+shape = SubResource("BoxShape3D_htxhm")
+debug_color = Color(0, 0.6, 0.7019608, 0.41960785)
+
+[node name="Meter" type="CSGBox3D" parent="Stage"]
+transform = Transform3D(2.9, 0, 0, 0, -0.232, 0, 0, 0, 2.9, 1.635, 3.0488, 0.51)
+size = Vector3(1.3, 0.2, 1.2)
+material = SubResource("StandardMaterial3D_4k2k6")
+script = ExtResource("19_b1qrp")
+
+[node name="Light Panels" type="Node3D" parent="Stage"]
+
+[node name="Light Panel" type="CSGBox3D" parent="Stage/Light Panels"]
+transform = Transform3D(-1.2676303e-07, 0.232, 0, 2.9, 1.0141042e-08, 0, 0, 0, 8.120001, 7.1349998, 2.6887999, -0.8304002)
+size = Vector3(0.3, 0.2, 1.02)
+material = ExtResource("20_facbu")
+script = ExtResource("19_4k2k6")
+
+[node name="Light Panel2" type="CSGBox3D" parent="Stage/Light Panels"]
+transform = Transform3D(1.584386e-14, -1.0141042e-08, 8.120001, 2.8999999, 1.0141042e-08, 0, 1.2676304e-07, -0.232, -3.549365e-07, 3.3743587, 2.6887999, -4.876546)
+size = Vector3(0.3, 0.2, 0.86413085)
+material = ExtResource("20_facbu")
+script = ExtResource("19_4k2k6")
+
+[node name="Light Panel4" type="Node3D" parent="Stage/Light Panels"]
+transform = Transform3D(1.1385336e-14, -1.0141042e-08, 5.769, 2.0839286, 1.0141042e-08, 0, 9.109143e-08, -0.232, -2.52171e-07, 3.3923378, 1.5843717, -4.876546)
+
+[node name="Light Panel4" type="CSGBox3D" parent="Stage/Light Panels/Light Panel4"]
+transform = Transform3D(1, 0, -4.2351647e-22, -5.684342e-14, 1, 1.1368684e-13, 0, -1.110223e-16, 1.0000001, 0, 0, 0)
+size = Vector3(0.04172364, 0.2, 0.22618042)
+material = ExtResource("22_b1qrp")
+script = ExtResource("21_0rl1p")
+
+[node name="Light Panel5" type="CSGBox3D" parent="Stage/Light Panels/Light Panel4"]
+transform = Transform3D(1, 0, -1.6940659e-21, -1.7053026e-13, 1, 3.410605e-13, 2.1175824e-22, -2.220446e-16, 1.0000001, -0.07224834, 0, 0)
+size = Vector3(0.04172364, 0.2, 0.22618042)
+material = ExtResource("22_b1qrp")
+script = ExtResource("21_0rl1p")
+
+[node name="Light Panel6" type="CSGBox3D" parent="Stage/Light Panels/Light Panel4"]
+transform = Transform3D(1, 0, -1.6940659e-21, -1.7053026e-13, 1, 3.410605e-13, 2.1175824e-22, -2.220446e-16, 1.0000001, -0.15282631, 0, 0)
+size = Vector3(0.04172364, 0.2, 0.22618042)
+material = ExtResource("22_b1qrp")
+script = ExtResource("21_0rl1p")
+
+[node name="Light Panel7" type="CSGBox3D" parent="Stage/Light Panels/Light Panel4"]
+transform = Transform3D(1, 0, -1.2705494e-21, -1.1368684e-13, 1, 2.2737368e-13, 1.0587912e-22, -2.220446e-16, 1.0000001, -0.22468454, 0, 0)
+size = Vector3(0.04172364, 0.2, 0.22618042)
+material = ExtResource("22_b1qrp")
+script = ExtResource("21_0rl1p")
+
+[node name="Light Panel5" type="Node3D" parent="Stage/Light Panels"]
+transform = Transform3D(1.1385336e-14, -1.0141042e-08, 5.769, 2.0839286, 1.0141042e-08, 0, 9.109143e-08, -0.232, -2.52171e-07, 1.3451543, 1.5843717, -4.876546)
+
+[node name="Light Panel4" type="CSGBox3D" parent="Stage/Light Panels/Light Panel5"]
+transform = Transform3D(1, 0, -4.2351647e-22, -5.684342e-14, 1, 1.1368684e-13, 0, -1.110223e-16, 1.0000001, 0, 0, 0)
+size = Vector3(0.04172364, 0.2, 0.22618042)
+material = ExtResource("20_facbu")
+script = ExtResource("19_4k2k6")
+
+[node name="Light Panel5" type="CSGBox3D" parent="Stage/Light Panels/Light Panel5"]
+transform = Transform3D(1, 0, -1.2705494e-21, -1.1368684e-13, 1, 2.2737368e-13, 1.0587912e-22, -2.220446e-16, 1.0000001, -0.08104408, 0, 0)
+size = Vector3(0.04172364, 0.2, 0.22618042)
+material = ExtResource("20_facbu")
+script = ExtResource("19_4k2k6")
+
+[node name="Light Panel6" type="CSGBox3D" parent="Stage/Light Panels/Light Panel5"]
+transform = Transform3D(1, 0, -1.6940659e-21, -1.7053026e-13, 1, 3.410605e-13, 2.1175824e-22, -2.220446e-16, 1.0000001, -0.15456033, 0, 0)
+size = Vector3(0.04172364, 0.2, 0.22618042)
+material = ExtResource("20_facbu")
+script = ExtResource("19_4k2k6")
+
+[node name="Light Panel7" type="CSGBox3D" parent="Stage/Light Panels/Light Panel5"]
+transform = Transform3D(1, 0, -1.6940659e-21, -1.7053026e-13, 1, 3.410605e-13, 2.1175824e-22, -2.220446e-16, 1.0000001, -0.22863108, 0, 0)
+size = Vector3(0.04172364, 0.2, 0.22618042)
+material = ExtResource("20_facbu")
+script = ExtResource("19_4k2k6")
+
+[node name="Light Panel6" type="Node3D" parent="Stage/Light Panels"]
+transform = Transform3D(1.1385336e-14, -1.0141042e-08, 5.769, 2.0839286, 1.0141042e-08, 0, 9.109143e-08, -0.232, -2.52171e-07, 5.4005713, 1.5843717, -4.876546)
+
+[node name="Light Panel4" type="CSGBox3D" parent="Stage/Light Panels/Light Panel6"]
+transform = Transform3D(1, 0, -4.2351647e-22, -5.684342e-14, 1, 1.1368684e-13, 0, -1.110223e-16, 1.0000001, 0, 0, 0)
+size = Vector3(0.04172364, 0.2, 0.22618042)
+material = ExtResource("20_facbu")
+script = ExtResource("19_4k2k6")
+
+[node name="Light Panel5" type="CSGBox3D" parent="Stage/Light Panels/Light Panel6"]
+transform = Transform3D(1, 0, -1.2705494e-21, -1.1368684e-13, 1, 2.2737368e-13, 1.0587912e-22, -2.220446e-16, 1.0000001, -0.08104408, 0, 0)
+size = Vector3(0.04172364, 0.2, 0.22618042)
+material = ExtResource("20_facbu")
+script = ExtResource("19_4k2k6")
+
+[node name="Light Panel6" type="CSGBox3D" parent="Stage/Light Panels/Light Panel6"]
+transform = Transform3D(1, 0, -1.6940659e-21, -1.7053026e-13, 1, 3.410605e-13, 2.1175824e-22, -2.220446e-16, 1.0000001, -0.15456033, 0, 0)
+size = Vector3(0.04172364, 0.2, 0.22618042)
+material = ExtResource("20_facbu")
+script = ExtResource("19_4k2k6")
+
+[node name="Light Panel7" type="CSGBox3D" parent="Stage/Light Panels/Light Panel6"]
+transform = Transform3D(1, 0, -1.6940659e-21, -1.7053026e-13, 1, 3.410605e-13, 2.1175824e-22, -2.220446e-16, 1.0000001, -0.22863108, 0, 0)
+size = Vector3(0.04172364, 0.2, 0.22618042)
+material = ExtResource("20_facbu")
+script = ExtResource("19_4k2k6")
+
+[node name="LightPanel3" type="Node3D" parent="Stage/Light Panels"]
+
+[node name="Light Panel3" type="CSGBox3D" parent="Stage/Light Panels/LightPanel3"]
+transform = Transform3D(-9.1091415e-08, 0.232, 0, 2.0839288, 1.0141042e-08, 0, 0, 0, 8.120001, 7.1349998, 1.566056, -0.8304002)
+size = Vector3(0.059301764, 0.2, 1.02)
+material = ExtResource("20_facbu")
+script = ExtResource("19_4k2k6")
+
+[node name="Light Panel4" type="CSGBox3D" parent="Stage/Light Panels/LightPanel3"]
+transform = Transform3D(-9.1091415e-08, 0.232, 0, 2.0839288, 1.0141042e-08, 0, 0, 0, 8.120001, 7.1349998, 1.3693514, -0.8304002)
+size = Vector3(0.059301764, 0.2, 1.02)
+material = ExtResource("20_facbu")
+script = ExtResource("19_4k2k6")
+
+[node name="Light Panel5" type="CSGBox3D" parent="Stage/Light Panels/LightPanel3"]
+transform = Transform3D(-9.1091415e-08, 0.232, 0, 2.0839288, 1.0141042e-08, 0, 0, 0, 8.120001, 7.1349998, 1.1499362, -0.8304002)
+size = Vector3(0.059301764, 0.2, 1.02)
+material = ExtResource("20_facbu")
+script = ExtResource("19_4k2k6")
+
+[node name="TEXT PANEL" type="CSGBox3D" parent="Stage/Light Panels"]
+transform = Transform3D(2.9, 0, 0, 0, 1.0141042e-08, -2.9, 0, -0.232, -1.2676303e-07, 3.2148252, 1.6736054, 3.46553)
+size = Vector3(2.5719483, 0.2, 1.0758178)
+material = SubResource("StandardMaterial3D_4lmeg")
+script = ExtResource("26_h8e4i")
+
+[node name="Label3D" type="Label3D" parent="Stage/Light Panels/TEXT PANEL"]
+transform = Transform3D(-1.808166, -3.0493018e-07, 4.9002943e-14, 6.811748e-14, -3.9153e-06, -1, 1.580751e-07, -3.48799, 1.1225093e-06, 0, 0.26462364, -0.08290815)
+text = "MAKE"
+font = SubResource("FontFile_come4")
+font_size = 100
+outline_size = 0
+
+[node name="Timer" type="CSGBox3D" parent="Stage"]
+transform = Transform3D(1, 0, 0, 0, 0.45281947, 0, 0, 0, 1, 2.9932296, 2.1116254, 0.5567703)
+size = Vector3(0.019470215, 0.92297363, 1.7664795)
+material = SubResource("StandardMaterial3D_0cp0l")
+script = ExtResource("27_4lmeg")
+
+[node name="Label3D" type="Label3D" parent="Stage/Timer"]
+transform = Transform3D(-7.6713484e-08, 0, -1, 0, 3.44, 0, 1.755, 0, -4.371139e-08, -0.14261198, 0, 0)
+modulate = Color(1, 0, 0, 1)
+text = "01:30:00:00"
+outline_size = 0
+
+[node name="Timer" type="Timer" parent="Stage/Timer"]
+wait_time = 96.0
+one_shot = true
+
+[node name="Area3D" type="Area3D" parent="Stage"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5756584, 0)
+script = ExtResource("28_0cp0l")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Stage/Area3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5225763, 0.5182912, 2.4612913)
+shape = SubResource("BoxShape3D_d2t1y")
+debug_fill = false
+
+[node name="Player" parent="." instance=ExtResource("1_ig7tw")]
+transform = Transform3D(0.47025102, 0, 0.16989481, 0, 0.5, 0, -0.16989481, 0, 0.47025102, 5.685532, 0.17550054, 5.7775674)
+has_gravity = false
+can_jump = false
+base_speed = 1.5
+
+[node name="D4" type="AudioStreamPlayer" parent="Player"]
+stream = ExtResource("30_seu75")
+volume_db = -10.0
+
+[node name="A4" type="AudioStreamPlayer" parent="Player"]
+stream = ExtResource("31_htxhm")
+volume_db = -10.0
+
+[node name="A#4" type="AudioStreamPlayer" parent="Player"]
+stream = ExtResource("32_h8e4i")
+volume_db = -10.0
+
+[node name="D5" type="AudioStreamPlayer" parent="Player"]
+stream = ExtResource("33_4lmeg")
+volume_db = -10.0
+
+[node name="F5" type="AudioStreamPlayer" parent="Player"]
+stream = ExtResource("34_0cp0l")
+volume_db = -10.0
+
+[node name="G5" type="AudioStreamPlayer" parent="Player"]
+stream = ExtResource("35_d2t1y")
+volume_db = -10.0
+
+[node name="A5" type="AudioStreamPlayer" parent="Player"]
+stream = ExtResource("36_gngh3")
+volume_db = -10.0
+
+[node name="A#5" type="AudioStreamPlayer" parent="Player"]
+stream = ExtResource("37_0n3wm")
+volume_db = -10.0
+
+[node name="C6" type="AudioStreamPlayer" parent="Player"]
+stream = ExtResource("38_qnost")
+volume_db = -10.0
+
+[node name="D6" type="AudioStreamPlayer" parent="Player"]
+stream = ExtResource("39_wnkbs")
+volume_db = -10.0
+
+[node name="Audio" type="Node3D" parent="."]
+
+[node name="BGM" type="AudioStreamPlayer3D" parent="Audio"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3000001, 1.7, 0.5)
+stream = ExtResource("20_82xsv")
+volume_db = -7.0
+autoplay = true
+
+[node name="Song1" type="AudioStreamPlayer3D" parent="Audio"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3000001, 1.7, 0.5)
+stream = ExtResource("41_4lmeg")
+volume_db = -7.0
+
+[node name="OmniLight3D" type="OmniLight3D" parent="."]
+visible = false

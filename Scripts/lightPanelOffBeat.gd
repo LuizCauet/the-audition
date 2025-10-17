@@ -1,0 +1,26 @@
+extends CSGBox3D
+
+var speed = 10
+var colors = [Color.BLACK, Color.BLACK, Color.RED]
+var t = 0.0
+var mat: StandardMaterial3D
+
+func _ready():
+	mat = material_override
+	if mat == null:
+		mat = get_material()
+	if mat == null:
+		mat = StandardMaterial3D.new()
+		mat.emission_enabled = true
+		material_override = mat
+
+func _process(delta):
+	if mat == null:
+		return
+
+	t += delta * speed
+	var segment = int(t) % colors.size()
+	var local_t = fmod(t, 1.0)
+	var c1 = colors[segment]
+	var c2 = colors[(segment + 1) % colors.size()]
+	mat.emission = c1.lerp(c2, local_t)

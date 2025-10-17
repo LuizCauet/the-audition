@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://dkhkyg0ivkcyg"
+path="res://.godot/imported/A#4.ogg-8993084426e22b7fba627ba94e84180e.oggvorbisstr"
+
+[deps]
+
+source_file="res://Audio/Individual Notes/A#4.ogg"
+dest_files=["res://.godot/imported/A#4.ogg-8993084426e22b7fba627ba94e84180e.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0.0
+bpm=0.0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,468 @@
+{
+  "accessors": [
+    {
+      "bufferView": 2,
+      "componentType": 5126,
+      "count": 8155,
+      "max": [
+        0.2748033106327057,
+        0.27480337023735046,
+        0.015337205491960049
+      ],
+      "min": [
+        -0.27480319142341614,
+        -0.2748030722141266,
+        -1.3400129079818726
+      ],
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 2,
+      "byteOffset": 97860,
+      "componentType": 5126,
+      "count": 8155,
+      "max": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "min": [
+        -1.0,
+        -1.0,
+        -1.0
+      ],
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 3,
+      "componentType": 5126,
+      "count": 8155,
+      "max": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "min": [
+        -1.0,
+        -1.0,
+        -1.0,
+        1.0
+      ],
+      "type": "VEC4"
+    },
+    {
+      "bufferView": 1,
+      "componentType": 5126,
+      "count": 8155,
+      "max": [
+        0.997591495513916,
+        0.9972066283226013
+      ],
+      "min": [
+        0.002410709857940674,
+        0.0024088360369205475
+      ],
+      "type": "VEC2"
+    },
+    {
+      "bufferView": 1,
+      "byteOffset": 65240,
+      "componentType": 5126,
+      "count": 8155,
+      "max": [
+        0.997591495513916,
+        0.9972066283226013
+      ],
+      "min": [
+        0.002410709857940674,
+        0.0024088360369205475
+      ],
+      "type": "VEC2"
+    },
+    {
+      "bufferView": 1,
+      "byteOffset": 130480,
+      "componentType": 5126,
+      "count": 8155,
+      "max": [
+        0.997591495513916,
+        0.9972066283226013
+      ],
+      "min": [
+        0.002410709857940674,
+        0.0024088360369205475
+      ],
+      "type": "VEC2"
+    },
+    {
+      "bufferView": 1,
+      "byteOffset": 195720,
+      "componentType": 5126,
+      "count": 8155,
+      "max": [
+        0.997591495513916,
+        0.9972066283226013
+      ],
+      "min": [
+        0.002410709857940674,
+        0.0024088360369205475
+      ],
+      "type": "VEC2"
+    },
+    {
+      "bufferView": 0,
+      "componentType": 5125,
+      "count": 26436,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 2,
+      "byteOffset": 195720,
+      "componentType": 5126,
+      "count": 816,
+      "max": [
+        0.24996089935302734,
+        0.24996091425418854,
+        -1.0371685028076172
+      ],
+      "min": [
+        -0.24996091425418854,
+        -0.24996091425418854,
+        -1.3290307521820068
+      ],
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 2,
+      "byteOffset": 205512,
+      "componentType": 5126,
+      "count": 816,
+      "max": [
+        0.9999974966049194,
+        0.9999974966049194,
+        1.0
+      ],
+      "min": [
+        -0.9999974966049194,
+        -0.9999974966049194,
+        -1.0
+      ],
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 3,
+      "byteOffset": 130480,
+      "componentType": 5126,
+      "count": 816,
+      "max": [
+        1.0,
+        0.9998726844787598,
+        0.9999423027038574,
+        -1.0
+      ],
+      "min": [
+        -0.9914534687995911,
+        -0.9737337827682495,
+        -0.9999964833259583,
+        -1.0
+      ],
+      "type": "VEC4"
+    },
+    {
+      "bufferView": 1,
+      "byteOffset": 260960,
+      "componentType": 5126,
+      "count": 816,
+      "max": [
+        0.9973353147506714,
+        0.986118495464325
+      ],
+      "min": [
+        0.0026585597079247236,
+        0.002667346503585577
+      ],
+      "type": "VEC2"
+    },
+    {
+      "bufferView": 0,
+      "byteOffset": 105744,
+      "componentType": 5125,
+      "count": 2154,
+      "type": "SCALAR"
+    }
+  ],
+  "asset": {
+    "extras": {
+      "author": "Prince Obrymec (https://sketchfab.com/prince-obrymec)",
+      "license": "SKETCHFAB Standard (https://sketchfab.com/licenses)",
+      "source": "https://sketchfab.com/3d-models/lamp-21-f4de4462d25f4ba68e65ed717737ee4b",
+      "title": "Lamp 21"
+    },
+    "generator": "Sketchfab-16.72.0",
+    "version": "2.0"
+  },
+  "bufferViews": [
+    {
+      "buffer": 0,
+      "byteLength": 114360,
+      "name": "floatBufferViews",
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteLength": 267488,
+      "byteOffset": 114360,
+      "byteStride": 8,
+      "name": "floatBufferViews",
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteLength": 215304,
+      "byteOffset": 381848,
+      "byteStride": 12,
+      "name": "floatBufferViews",
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteLength": 143536,
+      "byteOffset": 597152,
+      "byteStride": 16,
+      "name": "floatBufferViews",
+      "target": 34962
+    }
+  ],
+  "buffers": [
+    {
+      "byteLength": 740688,
+      "uri": "scene.bin"
+    }
+  ],
+  "images": [
+    {
+      "uri": "textures/hanging_industrial_lamp_baseColor.jpeg"
+    },
+    {
+      "uri": "textures/hanging_industrial_lamp_metallicRoughness.png"
+    },
+    {
+      "uri": "textures/hanging_industrial_lamp_normal.png"
+    },
+    {
+      "uri": "textures/hanging_industrial_lamp_glass_metallicRoughness.png"
+    },
+    {
+      "uri": "textures/hanging_industrial_lamp_glass_normal.png"
+    }
+  ],
+  "materials": [
+    {
+      "doubleSided": true,
+      "name": "hanging_industrial_lamp",
+      "normalTexture": {
+        "index": 2
+      },
+      "occlusionTexture": {
+        "index": 1
+      },
+      "pbrMetallicRoughness": {
+        "baseColorTexture": {
+          "index": 0
+        },
+        "metallicRoughnessTexture": {
+          "index": 1
+        }
+      }
+    },
+    {
+      "doubleSided": true,
+      "name": "hanging_industrial_lamp_glass",
+      "normalTexture": {
+        "index": 4
+      },
+      "occlusionTexture": {
+        "index": 3
+      },
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.8,
+          0.8,
+          0.8,
+          1.0
+        ],
+        "metallicFactor": 0.0,
+        "metallicRoughnessTexture": {
+          "index": 3
+        },
+        "roughnessFactor": 0.76
+      }
+    }
+  ],
+  "meshes": [
+    {
+      "name": "hanging_industrial_lamp_hanging_industrial_lamp_0",
+      "primitives": [
+        {
+          "attributes": {
+            "NORMAL": 1,
+            "POSITION": 0,
+            "TANGENT": 2,
+            "TEXCOORD_0": 3,
+            "TEXCOORD_1": 4,
+            "TEXCOORD_2": 5,
+            "TEXCOORD_3": 6
+          },
+          "indices": 7,
+          "material": 0,
+          "mode": 4
+        }
+      ]
+    },
+    {
+      "name": "hanging_industrial_lamp_hanging_industrial_lamp_glass_0",
+      "primitives": [
+        {
+          "attributes": {
+            "NORMAL": 9,
+            "POSITION": 8,
+            "TANGENT": 10,
+            "TEXCOORD_0": 11
+          },
+          "indices": 12,
+          "material": 1,
+          "mode": 4
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "children": [
+        1
+      ],
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        2.220446049250313e-16,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        2.220446049250313e-16,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "name": "Sketchfab_model"
+    },
+    {
+      "children": [
+        2
+      ],
+      "matrix": [
+        0.009999999776482582,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.009999999776482582,
+        0.0,
+        0.0,
+        -0.009999999776482582,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "name": "66ef5a0289b74896b946c2e0d618f16b.fbx"
+    },
+    {
+      "children": [
+        3
+      ],
+      "name": "RootNode"
+    },
+    {
+      "children": [
+        4,
+        5
+      ],
+      "matrix": [
+        100.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -4.371139006309477e-06,
+        -99.9999999999999,
+        0.0,
+        0.0,
+        99.9999999999999,
+        -4.371139006309477e-06,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "name": "hanging_industrial_lamp"
+    },
+    {
+      "mesh": 0,
+      "name": "hanging_industrial_lamp_hanging_industrial_lamp_0"
+    },
+    {
+      "mesh": 1,
+      "name": "hanging_industrial_lamp_hanging_industrial_lamp_glass_0"
+    }
+  ],
+  "samplers": [
+    {
+      "magFilter": 9729,
+      "minFilter": 9987,
+      "wrapS": 10497,
+      "wrapT": 10497
+    }
+  ],
+  "scene": 0,
+  "scenes": [
+    {
+      "name": "Sketchfab_Scene",
+      "nodes": [
+        0
+      ]
+    }
+  ],
+  "textures": [
+    {
+      "sampler": 0,
+      "source": 0
+    },
+    {
+      "sampler": 0,
+      "source": 1
+    },
+    {
+      "sampler": 0,
+      "source": 2
+    },
+    {
+      "sampler": 0,
+      "source": 3
+    },
+    {
+      "sampler": 0,
+      "source": 4
+    }
+  ]
+}

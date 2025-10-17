@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://jcc60enoxfs5"]
+
+[ext_resource type="PackedScene" uid="uid://bfjtc1igftjv0" path="res://Models/Broken_Mirror_Full_Package/Broken Mirror.blend" id="1_oy31l"]
+
+[node name="BrokenMirror" type="Node3D"]
+
+[node name="Broken Mirror" parent="." instance=ExtResource("1_oy31l")]
+transform = Transform3D(-2.18557e-07, -1, 0, 1, -2.18557e-07, 0, 0, 0, 1, -1.1, 0, 0.6)

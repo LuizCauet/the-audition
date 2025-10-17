@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" load_steps=2 format=3 uid="uid://d3gttutmgwt6g"]
+
+[ext_resource type="Texture2D" uid="uid://drkktjvk5u5ek" path="res://Textures/ceiling_interior_4k.gltf/textures/ceiling_interior_diff_4k.jpg" id="1_y2735"]
+
+[resource]
+albedo_color = Color(0.270222, 0.270222, 0.270222, 1)
+albedo_texture = ExtResource("1_y2735")
+uv1_scale = Vector3(5, 5, 5)

@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" load_steps=2 format=3 uid="uid://du6haphlfafh"]
+
+[ext_resource type="Texture2D" uid="uid://b6o3x7ihxvl3n" path="res://Textures/large_floor_tiles_02_4k.gltf/textures/large_floor_tiles_02_diff_4k.jpg" id="1_45fxk"]
+
+[resource]
+albedo_color = Color(0.366595, 0.366595, 0.366595, 1)
+albedo_texture = ExtResource("1_45fxk")
+uv1_scale = Vector3(0.8, 0.8, 0.8)

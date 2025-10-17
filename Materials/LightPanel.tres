@@ -1,0 +1,5 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://f3parxuebt8o"]
+
+[resource]
+emission_enabled = true
+emission_energy_multiplier = 4.0
