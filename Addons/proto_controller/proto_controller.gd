@@ -57,6 +57,24 @@ var freeflying : bool = false
 var key_playing := {}
 var key_bindings_D_MINOR := []
 
+# Move Validation, Start at Q
+var current_string = 3
+var current_fret = 1
+# Define the layout as arrays per string
+var strings := {
+	3: [KEY_Q, KEY_W, KEY_E, KEY_R],
+	2: [KEY_A, KEY_S, KEY_D, KEY_F],
+	1: [KEY_Z, KEY_X, KEY_C, KEY_V],
+}
+
+func get_string_and_fret(key_code: int) -> Dictionary:
+	for string_num in strings.keys():
+		var index = strings[string_num].find(key_code)
+		if index != -1:
+			return {"string": string_num, "fret": index + 1}
+	return {"string": -1, "fret": -1}
+
+
 func _ready() -> void:
 	check_input_mappings()
 	look_rotation.y = rotation.y
@@ -76,9 +94,8 @@ func _ready() -> void:
 	{"key": KEY_C, "player": $C6} ,
 	{"key": KEY_V, "player": $D6} ,
 	
-]
-	print("binds set up!")
-
+	]
+	
 func _unhandled_input(event: InputEvent) -> void:
 	# Mouse capturing
 	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
@@ -96,6 +113,24 @@ func _unhandled_input(event: InputEvent) -> void:
 			enable_freefly()
 		else:
 			disable_freefly()
+	
+func isValidMove(key_code, currentFret: int) -> bool:
+	var target_string = get_string_and_fret(key_code)["string"] # 3, 2, or 1
+	var target_fret = get_string_and_fret(key_code)["fret"] # 1, 2, 3, or 4
+	print("\nValidating Move:")
+	print("target_string ", target_string)
+	print("target_fret ", target_fret)
+	
+	if target_fret == currentFret and target_string == current_string:
+		print("Valid Move: Same Key")
+		return true
+	elif abs(target_fret - currentFret) == target_string:
+		print("Valid Move: ", target_fret, "- ", currentFret, "== ", target_fret - currentFret)
+		return true
+	else:
+		print("Invalid Move ", target_fret, "- ", currentFret, "== ", target_fret - currentFret)
+		return false
+	
 
 var D_MINOR = 1
 var currentScale = D_MINOR
@@ -106,8 +141,17 @@ func handle_key_input(binding: Dictionary):
 	
 	if Input.is_key_pressed(key_code):
 		if not key_playing.get(key_code, false):
-			player.play()
-			key_playing[key_code] = true
+			if isValidMove(key_code, current_fret):
+				player.play()
+				key_playing[key_code] = true
+				
+				var key_info = get_string_and_fret(key_code)
+				current_fret = key_info["fret"]
+				current_string = key_info["string"]
+			else: # Invalid Move
+				# Reduce Points
+				# Play shitty sound
+				pass
 	else:
 		if key_playing.get(key_code, false):
 			player.stop()
@@ -118,14 +162,6 @@ func _physics_process(delta: float) -> void:
 	if currentScale == D_MINOR:
 		for binding in key_bindings_D_MINOR:
 			handle_key_input(binding)
-	
-	# If freeflying, handle freefly and nothing else
-	if can_freefly and freeflying:
-		var input_dir := Input.get_vector(input_left, input_right, input_forward, input_back)
-		var motion := (head.global_basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
-		motion *= freefly_speed * delta
-		move_and_collide(motion)
-		return
 	
 	# Apply gravity to velocity
 	if has_gravity:
