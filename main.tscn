@@ -1,8 +1,9 @@
-[gd_scene load_steps=66 format=3 uid="uid://cg5f3fbeltow3"]
+[gd_scene load_steps=76 format=3 uid="uid://cg5f3fbeltow3"]
 
 [ext_resource type="Texture2D" uid="uid://bm5fyg7t7kyxv" path="res://Textures/wood_planks_dirt_4k.gltf/textures/wood_planks_dirt_diff_4k.jpg" id="1_1bvp3"]
 [ext_resource type="Texture2D" uid="uid://buupsjpi3x1v4" path="res://Textures/painted_concrete_02_4k.gltf/textures/painted_concrete_02_diff_4k.jpg" id="1_h2yge"]
 [ext_resource type="PackedScene" uid="uid://bs72ogkvdd7d6" path="res://Addons/proto_controller/proto_controller.tscn" id="1_ig7tw"]
+[ext_resource type="Script" uid="uid://d1qj0cm1s4vb3" path="res://main.gd" id="1_wnkbs"]
 [ext_resource type="Material" uid="uid://wbrl3efhb5i1" path="res://Materials/BrickWall.tres" id="3_1bvp3"]
 [ext_resource type="PackedScene" uid="uid://bthtgk7qfqq8" path="res://Models/lamp_21/scene.gltf" id="3_2cqfq"]
 [ext_resource type="Material" uid="uid://du6haphlfafh" path="res://Materials/BigWall.tres" id="4_7mycd"]
@@ -29,7 +30,7 @@
 [ext_resource type="Material" uid="uid://d1bsbm1jjcjcl" path="res://Materials/LightPanelOffBeat.tres" id="22_b1qrp"]
 [ext_resource type="Script" uid="uid://bit6c4f8pvoa8" path="res://Scripts/RightPanel.gd" id="26_h8e4i"]
 [ext_resource type="Script" uid="uid://2frkxa4n34vb" path="res://Scripts/Timer.gd" id="27_4lmeg"]
-[ext_resource type="Script" uid="uid://bl622oaq0a241" path="res://EnteredStage.gd" id="28_0cp0l"]
+[ext_resource type="Script" uid="uid://bl622oaq0a241" path="res://Scripts/EnteredStage.gd" id="28_0cp0l"]
 [ext_resource type="AudioStream" uid="uid://cyv3q1pq3441h" path="res://Audio/Individual Notes/D4.ogg" id="30_seu75"]
 [ext_resource type="AudioStream" uid="uid://bubqb0e0aqp2g" path="res://Audio/Individual Notes/A4.ogg" id="31_htxhm"]
 [ext_resource type="AudioStream" uid="uid://dkhkyg0ivkcyg" path="res://Audio/Individual Notes/A#4.ogg" id="32_h8e4i"]
@@ -40,7 +41,12 @@
 [ext_resource type="AudioStream" uid="uid://cyvtniu15a1hp" path="res://Audio/Individual Notes/A#5.ogg" id="37_0n3wm"]
 [ext_resource type="AudioStream" uid="uid://drpjsqlob34ld" path="res://Audio/Individual Notes/C6.ogg" id="38_qnost"]
 [ext_resource type="AudioStream" uid="uid://pgn4fiovdxce" path="res://Audio/Individual Notes/D6.ogg" id="39_wnkbs"]
+[ext_resource type="AudioStream" uid="uid://b2lsel1b18r3i" path="res://Audio/Fail Sounds/Fail #1.ogg" id="40_0n3wm"]
 [ext_resource type="AudioStream" uid="uid://c75rthoxvk2cj" path="res://Audio/Song1 Demo.ogg" id="41_4lmeg"]
+[ext_resource type="AudioStream" uid="uid://s1hppfygvutf" path="res://Audio/Fail Sounds/Fail #2.ogg" id="41_qnost"]
+[ext_resource type="AudioStream" uid="uid://bgqicjjc2w5bj" path="res://Audio/Fail Sounds/Fail #3.ogg" id="42_wnkbs"]
+[ext_resource type="AudioStream" uid="uid://jfu3sqres3el" path="res://Audio/Fail Sounds/Fail #4.ogg" id="43_f6a44"]
+[ext_resource type="PackedScene" uid="uid://bhbmhyssrpft1" path="res://Scenes/MainMenu.tscn" id="46_qnost"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_272bh"]
 sky_top_color = Color(0, 0, 0, 1)
@@ -99,9 +105,6 @@ shader_parameter/glow_strength = 0.1
 [sub_resource type="BoxShape3D" id="BoxShape3D_yaehf"]
 size = Vector3(0.717163, 0.0611572, 2.01758)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_kek77"]
-size = Vector3(0.0535889, 0.0236583, 0.64151)
-
 [sub_resource type="Animation" id="Animation_4c57u"]
 length = 0.001
 tracks/0/type = "value"
@@ -114,7 +117,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0, 0, 0)]
+"values": [Vector3(0, -1.5707964, 0)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -126,7 +129,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(4.07806, 0.462795, 5.31861)]
+"values": [Vector3(4.035752, 0.82984877, 5.620817)]
 }
 
 [sub_resource type="Animation" id="Animation_kek77"]
@@ -138,10 +141,10 @@ tracks/0/path = NodePath(".:rotation")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 1),
+"times": PackedFloat32Array(0, 0.23333333),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector3(0, 0, 0), Vector3(0, 1.64061, 0)]
+"values": [Vector3(0, -1.5707964, 0), Vector3(0, -1.5707964, 0)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -150,10 +153,10 @@ tracks/1/path = NodePath(".:position")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.333333, 1),
-"transitions": PackedFloat32Array(1, 1, 1),
+"times": PackedFloat32Array(0, 0.23333333),
+"transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector3(4.07806, 0.462795, 5.31861), Vector3(3.9197, 0.462795, 5.33487), Vector3(3.76419, 0.462795, 5.54999)]
+"values": [Vector3(4.035752, 0.82984877, 5.620817), Vector3(4.035752, 0.82984877, 6.277774)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_efxa6"]
@@ -161,6 +164,8 @@ _data = {
 &"RESET": SubResource("Animation_4c57u"),
 &"door open": SubResource("Animation_kek77")
 }
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_qnost"]
 
 [sub_resource type="FogMaterial" id="FogMaterial_cegan"]
 density = 0.4
@@ -199,7 +204,98 @@ albedo_color = Color(0, 0, 0, 1)
 [sub_resource type="BoxShape3D" id="BoxShape3D_d2t1y"]
 size = Vector3(1.5884094, 1, 0.040039063)
 
+[sub_resource type="Animation" id="Animation_qnost"]
+resource_name = "LeaveGreenRoom"
+length = 10.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.45, 5, 6.49),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(5.699549, 0.21104026, 5.833089), Vector3(4.565366, 0.21104026, 5.253687), Vector3(0.017980099, 0.21104026, 5.253687), Vector3(-1.4060414, 0.21104026, 5.253687)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.45, 5, 6.49),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0.4831595, 0), Vector3(0, 1.5707964, 0), Vector3(0, 1.5707964, 0), Vector3(0.07215191, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_wnkbs"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(5.699549, 0.21104026, 5.833089)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0.4831595, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_f6a44"]
+resource_name = "hallwayToStage"
+length = 3.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.95, 1.6666666, 3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-1.4060414, 0.21104026, 5.253687), Vector3(-1.4060416, 0.21104026, 4.5488143), Vector3(-1.4060416, 0.67293876, 3.599327), Vector3(-2.0568728, 0.67293876, 1.9158232)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.6666666, 2.4, 3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0, 0), Vector3(0, 0, 0), Vector3(0, -1.1864399, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_f6a44"]
+_data = {
+&"LeaveGreenRoom": SubResource("Animation_qnost"),
+&"RESET": SubResource("Animation_wnkbs"),
+&"hallwayToStage": SubResource("Animation_f6a44")
+}
+
 [node name="Main" type="Node3D"]
+script = ExtResource("1_wnkbs")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_kek77")
@@ -594,24 +690,22 @@ transform = Transform3D(0.0510553, 0, -1.45475, 0, 1.45565, 0, 1.45475, 0, 0.051
 transform = Transform3D(1, 0, 1.04308e-07, 0, 1.00003, 0, 0, 0, 0.292767, 0.0275288, -0.0466921, -0.0913811)
 shape = SubResource("BoxShape3D_yaehf")
 
+[node name="TVViewport" type="SubViewport" parent="GreenRoom"]
+size = Vector2i(1920, 1080)
+
+[node name="CCTV" type="Camera3D" parent="GreenRoom/TVViewport"]
+transform = Transform3D(0.728144, 0.3418, -0.594121, 1.49012e-08, 0.866792, 0.498669, 0.685425, -0.363103, 0.631149, -0.358184, 2.7591, 3.26813)
+
 [node name="security_camera_01_4k" parent="GreenRoom" instance=ExtResource("11_efxa6")]
 transform = Transform3D(0.564154, 0.145418, 0.367285, 0, 0.640341, -0.253529, -0.395025, 0.207679, 0.524537, 4.20221, 1.50888, 4.28009)
 
-[node name="Door" type="StaticBody3D" parent="GreenRoom"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.07806, 0.462795, 5.31861)
+[node name="door" parent="GreenRoom" instance=ExtResource("9_kek77")]
+transform = Transform3D(-2.2052571e-08, 0, -0.4, 0, 0.566478, 0, 0.504504, 0, -1.7484556e-08, 4.035752, 0.82984877, 5.620817)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="GreenRoom/Door"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 1.42109e-14, 0, 1, -0.0235271, -0.227886, -0.0417027)
-shape = SubResource("BoxShape3D_kek77")
-
-[node name="door" parent="GreenRoom/Door" instance=ExtResource("9_kek77")]
-transform = Transform3D(6.61577e-08, 0, -0.4, 0, 0.566478, 0, 0.504504, 0, 5.24537e-08, -0.0242968, 0.383014, 0.284514)
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="GreenRoom/Door"]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="GreenRoom/door"]
 libraries = {
 &"": SubResource("AnimationLibrary_efxa6")
 }
-autoplay = "door open"
 
 [node name="Lighting" type="Node3D" parent="GreenRoom"]
 
@@ -631,11 +725,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.30796, 1.53946, 5.49631)
 light_color = Color(0, 0.268782, 0.183261, 1)
 light_energy = 0.515
 
-[node name="TVViewport" type="SubViewport" parent="GreenRoom"]
-size = Vector2i(1920, 1080)
+[node name="DoorArea" type="Area3D" parent="GreenRoom"]
+transform = Transform3D(0.06983503, 0, 0, 0, 1.2769378, 0, 0, 0, 0.6153409, 4.0508156, 0.8419842, 5.279171)
 
-[node name="CCTV" type="Camera3D" parent="GreenRoom/TVViewport"]
-transform = Transform3D(0.728144, 0.3418, -0.594121, 1.49012e-08, 0.866792, 0.498669, 0.685425, -0.363103, 0.631149, -0.358184, 2.7591, 3.26813)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GreenRoom/DoorArea"]
+shape = SubResource("BoxShape3D_qnost")
 
 [node name="Stage" type="Node3D" parent="."]
 
@@ -993,20 +1087,26 @@ outline_size = 0
 wait_time = 96.0
 one_shot = true
 
-[node name="Area3D" type="Area3D" parent="Stage"]
+[node name="StageEntrance" type="Area3D" parent="Stage"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5756584, 0)
 script = ExtResource("28_0cp0l")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Stage/Area3D"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Stage/StageEntrance"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5225763, 0.5182912, 2.4612913)
 shape = SubResource("BoxShape3D_d2t1y")
 debug_fill = false
 
 [node name="Player" parent="." instance=ExtResource("1_ig7tw")]
-transform = Transform3D(0.47025102, 0, 0.16989481, 0, 0.5, 0, -0.16989481, 0, 0.47025102, 5.685532, 0.17550054, 5.7775674)
+transform = Transform3D(0.44276595, 0, 0.23228978, 0, 0.5, 0, -0.23228978, 0, 0.44276595, 5.699549, 0.21104026, 5.833089)
+can_move = false
 has_gravity = false
 can_jump = false
 base_speed = 1.5
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Player"]
+libraries = {
+&"": SubResource("AnimationLibrary_f6a44")
+}
 
 [node name="D4" type="AudioStreamPlayer" parent="Player"]
 stream = ExtResource("30_seu75")
@@ -1048,6 +1148,20 @@ volume_db = -10.0
 stream = ExtResource("39_wnkbs")
 volume_db = -10.0
 
+[node name="Fail Sounds" type="Node3D" parent="Player"]
+
+[node name="Fail1" type="AudioStreamPlayer" parent="Player/Fail Sounds"]
+stream = ExtResource("40_0n3wm")
+
+[node name="Fail2" type="AudioStreamPlayer" parent="Player/Fail Sounds"]
+stream = ExtResource("41_qnost")
+
+[node name="Fail3" type="AudioStreamPlayer" parent="Player/Fail Sounds"]
+stream = ExtResource("42_wnkbs")
+
+[node name="Fail4" type="AudioStreamPlayer" parent="Player/Fail Sounds"]
+stream = ExtResource("43_f6a44")
+
 [node name="Audio" type="Node3D" parent="."]
 
 [node name="BGM" type="AudioStreamPlayer3D" parent="Audio"]
@@ -1061,5 +1175,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3000001, 1.7, 0.5)
 stream = ExtResource("41_4lmeg")
 volume_db = -7.0
 
-[node name="OmniLight3D" type="OmniLight3D" parent="."]
-visible = false
+[node name="MainMenu" parent="." instance=ExtResource("46_qnost")]
+
+[connection signal="input_event" from="GreenRoom/DoorArea" to="." method="_on_door_area_input_event"]
+[connection signal="input_event" from="Stage/StageEntrance" to="." method="_on_stage_entrance_input_event"]

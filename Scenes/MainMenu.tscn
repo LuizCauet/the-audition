@@ -1,0 +1,35 @@
+[gd_scene load_steps=2 format=3 uid="uid://bhbmhyssrpft1"]
+
+[ext_resource type="Script" uid="uid://d4go3e2kq37rr" path="res://Scenes/main_menu.gd" id="1_tt5f1"]
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_tt5f1")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Start" type="Button" parent="CanvasLayer"]
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = 23.0
+offset_right = 106.0
+offset_bottom = 73.0
+grow_vertical = 2
+theme_override_font_sizes/font_size = 30
+text = "Start"
+
+[node name="Title2" type="Label" parent="CanvasLayer"]
+offset_top = 112.0
+offset_right = 283.0
+offset_bottom = 179.0
+theme_override_font_sizes/font_size = 60
+text = "the audition"
+horizontal_alignment = 1
+
+[connection signal="pressed" from="CanvasLayer/Start" to="." method="_on_start_pressed"]

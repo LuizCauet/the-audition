@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://s1hppfygvutf"
+path="res://.godot/imported/Fail #2.ogg-185e538ae15662b5c99419f68e0e6177.oggvorbisstr"
+
+[deps]
+
+source_file="res://Audio/Fail Sounds/Fail #2.ogg"
+dest_files=["res://.godot/imported/Fail #2.ogg-185e538ae15662b5c99419f68e0e6177.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

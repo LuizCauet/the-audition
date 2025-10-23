@@ -98,10 +98,10 @@ func _ready() -> void:
 	
 func _unhandled_input(event: InputEvent) -> void:
 	# Mouse capturing
-	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
-		capture_mouse()
-	if Input.is_key_pressed(KEY_ESCAPE):
-		release_mouse()
+	#if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+	#	capture_mouse()
+	#if Input.is_key_pressed(KEY_ESCAPE):
+	#	#release_mouse()
 	
 	# Look around
 	if mouse_captured and event is InputEventMouseMotion:
@@ -117,23 +117,26 @@ func _unhandled_input(event: InputEvent) -> void:
 func isValidMove(key_code, currentFret: int) -> bool:
 	var target_string = get_string_and_fret(key_code)["string"] # 3, 2, or 1
 	var target_fret = get_string_and_fret(key_code)["fret"] # 1, 2, 3, or 4
-	print("\nValidating Move:")
-	print("target_string ", target_string)
-	print("target_fret ", target_fret)
+	
+	# Debug
+	#print("\nValidating Move:")
+	#print("target_string ", target_string)
+	#print("target_fret ", target_fret)
 	
 	if target_fret == currentFret and target_string == current_string:
-		print("Valid Move: Same Key")
+		# print("Valid Move: Same Key")
 		return true
 	elif abs(target_fret - currentFret) == target_string:
-		print("Valid Move: ", target_fret, "- ", currentFret, "== ", target_fret - currentFret)
+		# print("Valid Move: ", target_fret, "- ", currentFret, "== ", target_fret - currentFret)
 		return true
 	else:
-		print("Invalid Move ", target_fret, "- ", currentFret, "== ", target_fret - currentFret)
+		# print("Invalid Move ", target_fret, "- ", currentFret, "== ", target_fret - currentFret)
 		return false
 	
 
 var D_MINOR = 1
 var currentScale = D_MINOR
+var wasPunished = false	
 
 func handle_key_input(binding: Dictionary):
 	var key_code = binding["key"]
@@ -144,14 +147,21 @@ func handle_key_input(binding: Dictionary):
 			if isValidMove(key_code, current_fret):
 				player.play()
 				key_playing[key_code] = true
+				wasPunished = false # Resetting this on valid moves
 				
 				var key_info = get_string_and_fret(key_code)
 				current_fret = key_info["fret"]
 				current_string = key_info["string"]
-			else: # Invalid Move
+			elif wasPunished == false: # Invalid Move
 				# Reduce Points
-				# Play shitty sound
-				pass
+				var randomNumber = randi_range(1, 4)
+				var path = "Fail Sounds/Fail%d" % randomNumber
+				var FailPlayer: AudioStreamPlayer = get_node(path)
+				FailPlayer.play() # Play shitty sound
+				wasPunished = true
+			else: # Invalid move but already punished
+				print("\n| Player Already Punished! |")
+				
 	else:
 		if key_playing.get(key_code, false):
 			player.stop()
