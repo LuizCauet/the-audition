@@ -169,9 +169,10 @@ func handle_key_input(binding: Dictionary):
 
 func _physics_process(delta: float) -> void:
 	
-	if currentScale == D_MINOR:
-		for binding in key_bindings_D_MINOR:
-			handle_key_input(binding)
+	if Globals.playingEnabled:
+		if currentScale == D_MINOR:
+			for binding in key_bindings_D_MINOR:
+				handle_key_input(binding)
 	
 	# Apply gravity to velocity
 	if has_gravity:
