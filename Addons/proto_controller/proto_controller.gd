@@ -53,6 +53,10 @@ var freeflying : bool = false
 @onready var head: Node3D = $Head
 @onready var collider: CollisionShape3D = $Collider
 
+# Points Tracking For Testing
+@onready var ScoreLabel: Label3D = get_node("/root/Main/ScoreLabel")
+var points = 0
+
 # Key Playing Handling Setup
 var key_playing := {}
 var key_bindings_D_MINOR := []
@@ -67,6 +71,7 @@ var strings := {
 	1: [KEY_Z, KEY_X, KEY_C, KEY_V],
 }
 
+# Returns Dictionary with keys "string":int and "fret":int
 func get_string_and_fret(key_code: int) -> Dictionary:
 	for string_num in strings.keys():
 		var index = strings[string_num].find(key_code)
@@ -82,6 +87,8 @@ func _ready() -> void:
 	
 	key_bindings_D_MINOR = [
 	{"key": KEY_Q, "player": $D4} ,
+	{"key": KEY_W, "player": $"Fail Sounds/Fail1"},
+	{"key": KEY_E, "player": $"Fail Sounds/Fail1"},
 	{"key": KEY_R, "player": $A4} ,
 	
 	{"key": KEY_A, "player": $'A#4'} ,
@@ -138,6 +145,11 @@ var D_MINOR = 1
 var currentScale = D_MINOR
 var wasPunished = false	
 
+var previousKeyCode;
+var previousString;
+var currentString;
+var points_to_gain = 100
+
 func handle_key_input(binding: Dictionary):
 	var key_code = binding["key"]
 	var player: AudioStreamPlayer = binding["player"]
@@ -145,22 +157,36 @@ func handle_key_input(binding: Dictionary):
 	if Input.is_key_pressed(key_code):
 		if not key_playing.get(key_code, false):
 			if isValidMove(key_code, current_fret):
+				currentString = get_string_and_fret(key_code)["string"]
+				
+				# Diminishing returns on repetition
+				if previousString == currentString or previousKeyCode == key_code:
+					points_to_gain -= 10
+				else: # currentString !+ prevString or prevKey != key_code
+					points_to_gain = 100				
+				
+				print(previousString)
+				print(currentString)
+				print(points_to_gain)
+				print()
+				
+				previousString = currentString
+				previousKeyCode = key_code
+					
 				player.play()
 				key_playing[key_code] = true
-				wasPunished = false # Resetting this on valid moves
+				points += points_to_gain
 				
 				var key_info = get_string_and_fret(key_code)
 				current_fret = key_info["fret"]
 				current_string = key_info["string"]
-			elif wasPunished == false: # Invalid Move
+			else: # Invalid Move
 				# Reduce Points
 				var randomNumber = randi_range(1, 4)
 				var path = "Fail Sounds/Fail%d" % randomNumber
 				var FailPlayer: AudioStreamPlayer = get_node(path)
 				FailPlayer.play() # Play shitty sound
-				wasPunished = true
-			else: # Invalid move but already punished
-				print("\n| Player Already Punished! |")
+				points -= 10 # -10 points per frame held down
 				
 	else:
 		if key_playing.get(key_code, false):
@@ -169,6 +195,12 @@ func handle_key_input(binding: Dictionary):
 
 func _physics_process(delta: float) -> void:
 	
+	ScoreLabel.text = "Score: %d" % [points]
+	if points > 0:
+		pass # Change to Green
+	if points < 0:
+		pass #change to red
+		
 	if Globals.playingEnabled:
 		if currentScale == D_MINOR:
 			for binding in key_bindings_D_MINOR:

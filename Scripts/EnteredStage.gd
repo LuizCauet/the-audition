@@ -11,3 +11,4 @@ func _on_body_entered(body):
 		Globals.playingEnabled = true
 		timer.start()
 		Song1.play()
+		BeatManager.start()

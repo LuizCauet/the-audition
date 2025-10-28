@@ -1177,5 +1177,9 @@ volume_db = -7.0
 
 [node name="MainMenu" parent="." instance=ExtResource("46_qnost")]
 
+[node name="ScoreLabel" type="Label3D" parent="."]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.9782659, 0.99465543, 1.4056449)
+text = "Score: 0000"
+
 [connection signal="input_event" from="GreenRoom/DoorArea" to="." method="_on_door_area_input_event"]
 [connection signal="input_event" from="Stage/StageEntrance" to="." method="_on_stage_entrance_input_event"]
