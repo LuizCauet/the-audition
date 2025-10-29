@@ -11,11 +11,21 @@ func _scale_ui():
 	var scale_factor = viewport_size / base_size
 	scale = Vector2(min(scale_factor.x, scale_factor.y), min(scale_factor.x, scale_factor.y))
 
-
 func _on_start_pressed() -> void:
 	$CanvasLayer.hide()
 	hide()
-	var randomTime = randf_range(15, 30)
-	$GreenRoomDoorTimer.wait_time = randomTime
+	$GreenRoomDoorTimer.wait_time = _randomizeWaitTime()
 	$GreenRoomDoorTimer.start()
+
+func _randomizeWaitTime() -> float:
+	var random = randf()
+	var wait_time : float
 	
+	if random < 0.1:
+		wait_time = randf_range(5, 15)
+	elif random < 0.8:
+		wait_time = randf_range(15, 25)
+	else:
+		wait_time = randf_range(25, 40)
+	
+	return wait_time

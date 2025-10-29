@@ -10,5 +10,6 @@ func _on_body_entered(body):
 	if body.name == "Player":
 		Globals.playingEnabled = true
 		timer.start()
+		BeatManager.set_bpm(160)
 		Song1.play()
 		BeatManager.start()

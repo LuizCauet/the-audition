@@ -1,9 +1,16 @@
 extends Node3D
 
+enum {PURPLE, RED, BLUE, YELLOW}
 
-
-func _on_beat(_beat_count):
-	pass
+func _on_beat(_beat_count: int):
+	print(str(_beat_count))
+	
+	# (FL Beat Marker * 4) - 4 cause I think FL starts at 1 and Godot at 0
+	
+	if _beat_count == 128:
+		_activate_light(RED)
+	if _beat_count == 192:
+		_activate_light(PURPLE)
 
 var lights: Array[Light3D] = []
 var current_index: int = 0
@@ -19,13 +26,11 @@ func _ready() -> void:
 			lights.append(spotlight)
 				
 	if lights.size() > 0:
-		_activate_light(0)
+		_activate_light(PURPLE)
 
 func _process(_delta: float) -> void:
 	if lights.size() == 0:
 		return
-	
-	_activate_light(0)
 
 func _activate_light(index: int) -> void:
 	for i in range(lights.size()):
