@@ -1,14 +1,102 @@
+# Mostly Clicks & Animations
+
 extends Node3D
 
-func _on_door_area_input_event(camera: Node, event: InputEvent, event_position: Vector3, normal: Vector3, shape_idx: int) -> void:
-	#print("Door Area Entered")
-	if event is InputEventMouseButton and event.pressed:
-		print("Door Clicked")
+var animating = false
+var inspecting = false
+var inspectedObject
+enum {SSM, TV}
+
+# Door Clicking
+var door_open = false
+var door_clicked = false
+
+
+func _on_door_area_input_event(_camera: Node, event: InputEvent, _event_position: Vector3, _normal: Vector3, _shape_idx: int) -> void: # Eliminated Extra Parameters
+	if not inspecting and door_open and event is InputEventMouseButton and event.pressed:
+		Input.set_default_cursor_shape(Input.CURSOR_ARROW)
+		door_clicked = true
 		$Player/AnimationPlayer.play("LeaveGreenRoom")
 
+func _on_door_area_mouse_entered() -> void:
+	if not inspecting and door_open and not door_clicked:
+		Input.set_default_cursor_shape(Input.CURSOR_POINTING_HAND)
+
+func _on_door_area_mouse_exited() -> void:
+	if door_open:
+		Input.set_default_cursor_shape(Input.CURSOR_ARROW)
 
 
-func _on_stage_entrance_input_event(camera: Node, event: InputEvent, event_position: Vector3, normal: Vector3, shape_idx: int) -> void:
+func _on_stage_entrance_input_event(_camera: Node, event: InputEvent, _event_position: Vector3, _normal: Vector3, _shape_idx: int) -> void:
 	if event is InputEventMouseButton and event.pressed:
-		print("Enter Stage")
+		Input.set_default_cursor_shape(Input.CURSOR_ARROW)
 		$Player/AnimationPlayer.play("hallwayToStage")
+
+func _on_stage_entrance_mouse_entered() -> void:
+	Input.set_default_cursor_shape(Input.CURSOR_POINTING_HAND)
+
+func _on_stage_entrance_mouse_exited() -> void:
+	Input.set_default_cursor_shape(Input.CURSOR_ARROW)
+	
+
+# SSM Clicking
+
+func _on_ssm_input_event(_camera: Node, event: InputEvent, _event_position: Vector3, _normal: Vector3, _shape_idx: int) -> void:
+	if event is InputEventMouseButton and event.pressed:
+		if not inspecting and not animating:
+			$GreenRoom/SSM/SSM_Animation.play("inspect_SSM")
+			animating = true
+			inspecting = true
+			inspectedObject = SSM
+		elif not animating:
+			$GreenRoom/SSM/SSM_Animation.play("uninspect")
+			inspecting = false
+
+func _on_ssm_animation_animation_finished(_anim_name: StringName) -> void:
+	animating = false
+
+func _on_ssm_mouse_entered() -> void:
+	Input.set_default_cursor_shape(Input.CURSOR_POINTING_HAND)
+
+func _on_ssm_mouse_exited() -> void:
+	Input.set_default_cursor_shape(Input.CURSOR_ARROW)
+
+# TV Clicking
+
+func _on_tv_area_input_event(_camera: Node, event: InputEvent, _event_position: Vector3, _normal: Vector3, _shape_idx: int) -> void:	
+	if event is InputEventMouseButton and event.pressed:
+		if not inspecting and not animating:
+			$"GreenRoom/TV + Stand/Television_01_4k"/TV_AnimationPlayer.play("inspect_TV")
+			animating = true
+			inspecting = true
+			inspectedObject = TV
+		elif not animating:
+			Input.set_default_cursor_shape(Input.CURSOR_ARROW)
+			$"GreenRoom/TV + Stand/Television_01_4k/TV_AnimationPlayer".play("uninspect")
+			inspecting = false
+
+func _on_tv_area_mouse_entered() -> void:
+	Input.set_default_cursor_shape(Input.CURSOR_POINTING_HAND)
+
+func _on_tv_area_mouse_exited() -> void:
+	Input.set_default_cursor_shape(Input.CURSOR_ARROW)
+
+func _on_tv_animation_player_animation_finished(_anim_name: StringName) -> void:
+	animating = false
+
+# Door Knocking
+
+func _on_green_room_door_timer_timeout() -> void:
+	$GreenRoom/DoorKnocking.play()
+	if inspecting:
+		inspecting = false
+		if inspectedObject == TV:
+			$"GreenRoom/TV + Stand/Television_01_4k/TV_AnimationPlayer".play("break_inspect")
+		elif inspectedObject == SSM:
+			Input.set_default_cursor_shape(Input.CURSOR_ARROW)
+			$GreenRoom/SSM/SSM_Animation.play("break_inspect")
+
+func _on_door_knocking_finished() -> void:
+	$GreenRoom/door/AnimationPlayer.play("door open")
+	$GreenRoom/door/DoorOpenSFX.play()
+	door_open = true

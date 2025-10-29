@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://ca5xfbqiy71jy"
+path="res://.godot/imported/knocking-door-2-397993 trimmed and distorted.ogg-1928730963a7138fb82a5c3a8a34593e.oggvorbisstr"
+
+[deps]
+
+source_file="res://Audio/SFX/knocking-door-2-397993 trimmed and distorted.ogg"
+dest_files=["res://.godot/imported/knocking-door-2-397993 trimmed and distorted.ogg-1928730963a7138fb82a5c3a8a34593e.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

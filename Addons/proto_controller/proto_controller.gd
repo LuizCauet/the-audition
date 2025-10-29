@@ -165,11 +165,6 @@ func handle_key_input(binding: Dictionary):
 				else: # currentString !+ prevString or prevKey != key_code
 					points_to_gain = 100				
 				
-				print(previousString)
-				print(currentString)
-				print(points_to_gain)
-				print()
-				
 				previousString = currentString
 				previousKeyCode = key_code
 					
@@ -186,7 +181,7 @@ func handle_key_input(binding: Dictionary):
 				var path = "Fail Sounds/Fail%d" % randomNumber
 				var FailPlayer: AudioStreamPlayer = get_node(path)
 				FailPlayer.play() # Play shitty sound
-				points -= 10 # -10 points per frame held down
+				points -= 50 # per frame held down
 				
 	else:
 		if key_playing.get(key_code, false):

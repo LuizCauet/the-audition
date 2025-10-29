@@ -15,5 +15,7 @@ func _scale_ui():
 func _on_start_pressed() -> void:
 	$CanvasLayer.hide()
 	hide()
-	doorAnimationPlayer.play("door open")
+	var randomTime = randf_range(15, 30)
+	$GreenRoomDoorTimer.wait_time = randomTime
+	$GreenRoomDoorTimer.start()
 	

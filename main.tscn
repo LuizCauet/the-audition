@@ -1,4 +1,4 @@
-[gd_scene load_steps=76 format=3 uid="uid://cg5f3fbeltow3"]
+[gd_scene load_steps=93 format=3 uid="uid://cg5f3fbeltow3"]
 
 [ext_resource type="Texture2D" uid="uid://bm5fyg7t7kyxv" path="res://Textures/wood_planks_dirt_4k.gltf/textures/wood_planks_dirt_diff_4k.jpg" id="1_1bvp3"]
 [ext_resource type="Texture2D" uid="uid://buupsjpi3x1v4" path="res://Textures/painted_concrete_02_4k.gltf/textures/painted_concrete_02_diff_4k.jpg" id="1_h2yge"]
@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://bsx8iga48cxna" path="res://Models/wooden_table_02_4k.gltf/wooden_table_02_4k.gltf" id="8_5vw27"]
 [ext_resource type="PackedScene" uid="uid://jcc60enoxfs5" path="res://Models/Broken_Mirror_Full_Package/Broken Mirror.tscn" id="9_4c57u"]
 [ext_resource type="PackedScene" uid="uid://cw2mhat2kbqhg" path="res://Models/door.blend" id="9_kek77"]
+[ext_resource type="Material" uid="uid://bjanjbgjgb3xj" path="res://Materials/Speaker.tres" id="9_uypp3"]
 [ext_resource type="PackedScene" uid="uid://bvxxktrqofeec" path="res://Models/security_camera_01_4k.gltf/security_camera_01_4k.gltf" id="11_efxa6"]
 [ext_resource type="PackedScene" uid="uid://uk2cug51oyqb" path="res://Models/cardboard_box_01_4k.gltf/cardboard_box_01_4k.gltf" id="12_dg77c"]
 [ext_resource type="Shader" uid="uid://bq2tlpvlo2avy" path="res://Shader/tv.gdshader" id="12_yaehf"]
@@ -20,12 +21,15 @@
 [ext_resource type="PackedScene" uid="uid://c1ok8k208owvb" path="res://Models/old_couch/scene.gltf" id="15_vivmo"]
 [ext_resource type="PackedScene" uid="uid://dq7ovkaf7viwa" path="res://Models/Box_Panel_Spot_Light_Texture/Box_Panel_Spot_Light_Texture/Box_Panel_Spot_Light.fbx" id="18_074og"]
 [ext_resource type="Script" uid="uid://u3rhmw02dw5q" path="res://Scripts/color_lights.gd" id="18_come4"]
+[ext_resource type="Texture2D" uid="uid://cyac87qjefukc" path="res://Textures/SSM.png" id="18_f6a44"]
+[ext_resource type="AudioStream" uid="uid://dutlnlrhwvlmt" path="res://Audio/SFX/metal-lever-1-106665_trimmed.ogg" id="18_hrvbo"]
 [ext_resource type="Script" uid="uid://bp3pc54bhc2wc" path="res://Scripts/LightPanel.gd" id="19_4k2k6"]
 [ext_resource type="Script" uid="uid://bmjetrb7wmm7y" path="res://Scripts/meter.gd" id="19_b1qrp"]
 [ext_resource type="ArrayMesh" uid="uid://bqy4dmv6ui11l" path="res://Models/StraightBar/SquareTrussStraightSegment_21_Obj.obj" id="19_cegan"]
 [ext_resource type="Script" uid="uid://d15ddlovomijk" path="res://Scripts/BGM.gd" id="19_jq2sk"]
 [ext_resource type="AudioStream" uid="uid://dudajilrpf2cb" path="res://Audio/78 G#min 110bpm.mp3" id="20_82xsv"]
 [ext_resource type="Material" uid="uid://f3parxuebt8o" path="res://Materials/LightPanel.tres" id="20_facbu"]
+[ext_resource type="AudioStream" uid="uid://ca5xfbqiy71jy" path="res://Audio/SFX/knocking-door-2-397993 trimmed and distorted.ogg" id="20_uypp3"]
 [ext_resource type="Script" uid="uid://dormkrtf5h4wd" path="res://Scripts/lightPanelOffBeat.gd" id="21_0rl1p"]
 [ext_resource type="Material" uid="uid://d1bsbm1jjcjcl" path="res://Materials/LightPanelOffBeat.tres" id="22_b1qrp"]
 [ext_resource type="Script" uid="uid://bit6c4f8pvoa8" path="res://Scripts/RightPanel.gd" id="26_h8e4i"]
@@ -81,9 +85,6 @@ albedo_color = Color(0.753984, 0.753984, 0.753984, 1)
 albedo_texture = ExtResource("1_h2yge")
 uv1_scale = Vector3(4, 4, 4)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_vivmo"]
-size = Vector3(1, 0.0146484, 1.02649)
-
 [sub_resource type="BoxShape3D" id="BoxShape3D_2cqfq"]
 size = Vector3(1.38135, 0.0603485, 0.526855)
 
@@ -102,6 +103,126 @@ shader_parameter/scanline_strength = 0.3
 shader_parameter/vignette_strength = 0.4
 shader_parameter/glow_strength = 0.1
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_0cbny"]
+size = Vector3(1.0595703, 0.68878174, 0.9003296)
+
+[sub_resource type="Animation" id="Animation_6iyjs"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../../../Player:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(5.699549, 0.21104026, 5.833089)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../../../Player:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0.48315957, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_4w656"]
+resource_name = "break_inspect"
+length = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../../../Player:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.23333335),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(4.9432282, 0.21104026, 5.0532274), Vector3(5.699549, 0.21104026, 5.833089)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../../../Player:rotation")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.23333335),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(-0.13562955, 0.89294547, 3.7598173e-09), Vector3(0, 0.48315957, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_blkrb"]
+resource_name = "inspect_TV"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../../../Player:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(5.699549, 0.21104026, 5.833089), Vector3(4.9432282, 0.21104026, 5.0532274)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../../../Player:rotation")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0.48315957, 0), Vector3(-0.13562955, 0.89294547, 3.7598173e-09)]
+}
+
+[sub_resource type="Animation" id="Animation_abqjc"]
+resource_name = "uninspect"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../../../Player:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(4.9432282, 0.21104026, 5.0532274), Vector3(5.699549, 0.21104026, 5.833089)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../../../Player:rotation")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(-0.13562955, 0.89294547, 3.7598173e-09), Vector3(0, 0.48315957, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_4w656"]
+_data = {
+&"RESET": SubResource("Animation_6iyjs"),
+&"break_inspect": SubResource("Animation_4w656"),
+&"inspect_TV": SubResource("Animation_blkrb"),
+&"uninspect": SubResource("Animation_abqjc")
+}
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_yaehf"]
 size = Vector3(0.717163, 0.0611572, 2.01758)
 
@@ -110,26 +231,14 @@ length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath(".:rotation")
+tracks/0/path = NodePath(".:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0, -1.5707964, 0)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath(".:position")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector3(4.035752, 0.82984877, 5.620817)]
+"values": [Vector3(4.035752, 0.82984877, 5.612889)]
 }
 
 [sub_resource type="Animation" id="Animation_kek77"]
@@ -137,26 +246,14 @@ resource_name = "door open"
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath(".:rotation")
+tracks/0/path = NodePath(".:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.23333333),
-"transitions": PackedFloat32Array(1, 1),
+"times": PackedFloat32Array(0, 0.23333333, 0.26),
+"transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [Vector3(0, -1.5707964, 0), Vector3(0, -1.5707964, 0)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath(".:position")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.23333333),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector3(4.035752, 0.82984877, 5.620817), Vector3(4.035752, 0.82984877, 6.277774)]
+"values": [Vector3(4.035752, 0.82984877, 5.612889), Vector3(4.035752, 0.82984877, 6.277774), Vector3(4.0348186, 0.82984877, 6.277774)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_efxa6"]
@@ -166,6 +263,229 @@ _data = {
 }
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_qnost"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0cbny"]
+albedo_texture = ExtResource("18_f6a44")
+uv1_scale = Vector3(0.415, 0.76, 0.76)
+uv1_offset = Vector3(0.235, 0.145, 0)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_hrvbo"]
+material = SubResource("StandardMaterial3D_0cbny")
+size = Vector2(0.2, 0.28)
+
+[sub_resource type="Animation" id="Animation_hrvbo"]
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(4.9969425, 0.78704274, 4.6200314)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.59814453, 0.5981445, 0.59814453)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../../Player:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(5.699549, 0.21104026, 5.833089)]
+}
+
+[sub_resource type="Animation" id="Animation_e71vb"]
+resource_name = "break_inspect"
+length = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.23333333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(5.430056, 1.0822033, 5.2857842), Vector3(4.9969425, 0.78704274, 4.6200314)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:rotation")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.23333333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(1.3368348, 0.5358162, 2.6864532e-08), Vector3(0, 0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:scale")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.23333333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(1.3120142, 1.3120141, 1.3120143), Vector3(0.59814453, 0.5981445, 0.59814453)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../../Player:position")
+tracks/3/interp = 2
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.23333335),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(5.535301, 0.21104026, 5.5200167), Vector3(5.699549, 0.21104026, 5.833089)]
+}
+
+[sub_resource type="Animation" id="Animation_0cbny"]
+resource_name = "inspect_SSM"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(4.9969425, 0.78704274, 4.6200314), Vector3(5.430056, 1.0822033, 5.2857842)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:rotation")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(1.3368348, 0.5358162, 2.6864532e-08)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../../Player:position")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(5.699549, 0.21104026, 5.833089), Vector3(5.535301, 0.21104026, 5.5200167)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".:scale")
+tracks/3/interp = 2
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0.59814453, 0.5981445, 0.59814453), Vector3(1.3120142, 1.3120141, 1.3120143)]
+}
+
+[sub_resource type="Animation" id="Animation_uypp3"]
+resource_name = "uninspect"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(5.430056, 1.0822033, 5.2857842), Vector3(4.9969425, 0.78704274, 4.6200314)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:rotation")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(1.3368348, 0.5358162, 2.6864532e-08), Vector3(0, 0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:scale")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(1.3120142, 1.3120141, 1.3120143), Vector3(0.59814453, 0.5981445, 0.59814453)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../../Player:position")
+tracks/3/interp = 2
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(5.535301, 0.21104026, 5.5200167), Vector3(5.699549, 0.21104026, 5.833089)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_uypp3"]
+_data = {
+&"RESET": SubResource("Animation_hrvbo"),
+&"break_inspect": SubResource("Animation_e71vb"),
+&"inspect_SSM": SubResource("Animation_0cbny"),
+&"uninspect": SubResource("Animation_uypp3")
+}
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_f6a44"]
 
 [sub_resource type="FogMaterial" id="FogMaterial_cegan"]
 density = 0.4
@@ -579,48 +899,51 @@ material = ExtResource("4_lquwl")
 transform = Transform3D(0.9707539, 0, 0, 0, 0.18068443, 0, 0, 0, 1.8211119, 1.7320172, 0.31808448, 0.567871)
 
 [node name="DJStand" type="CSGBox3D" parent="GreyBox/DJ Area"]
-transform = Transform3D(1, 0, 0, 0, 0.9999999, 0, 0, 0, 1, 0, 0, 0)
-size = Vector3(1, 3.0986328, 1)
+transform = Transform3D(1, 0, 0, 0, 0.99998987, 0, 0, 0, 1, 0.18609619, 0, 0)
+size = Vector3(0.6278076, 3.0986328, 1)
 material = ExtResource("4_7mycd")
 
 [node name="DJ Table" type="CSGCombiner3D" parent="GreyBox/DJ Area"]
 
 [node name="DJ Table" type="CSGBox3D" parent="GreyBox/DJ Area/DJ Table"]
-transform = Transform3D(1, 0, 0, 0, 0.053350765, 0, 0, 0, 1, -0.30932617, 3.5163097, 0)
+transform = Transform3D(1, 0, 0, 0, 0.053350758, 0, 0, 0, 0.6398669, -0.30932617, 3.5163097, 0)
 size = Vector3(0.38134766, 3.0986328, 1)
 material = ExtResource("4_7mycd")
 
 [node name="Leg" type="CSGBox3D" parent="GreyBox/DJ Area/DJ Table"]
-transform = Transform3D(1.0301272, 0, 0, 0, 5.5344973, 0, 0, 0, 0.54911506, -0.0030812025, 2.275784, -0.4942301)
-size = Vector3(0.95739746, 0.47558594, 0.021118164)
-material = ExtResource("4_7mycd")
-
-[node name="Leg2" type="CSGBox3D" parent="GreyBox/DJ Area/DJ Table"]
-transform = Transform3D(1.0301272, 0, 0, 0, 5.5344944, 0, 0, 0, 0.54911506, -0.0040872097, 2.275784, 0.49487522)
-size = Vector3(0.95544434, 0.47558594, 0.021118164)
+transform = Transform3D(1.0301272, 0, 0, 0, 5.5343986, 0, 0, 0, 0.54911506, 0.108693, 1.5123202, -0.31166402)
+size = Vector3(1.174408, 0.7298584, 0.021118164)
 material = ExtResource("4_7mycd")
 
 [node name="LeftTable" type="CSGBox3D" parent="GreyBox/DJ Area/DJ Table"]
-transform = Transform3D(1.0111256, 0, 0, 0, -4.3711353e-08, -0.99999017, 0, 1, -4.371139e-08, 0.18123126, 3.5743594, -0.406986)
-size = Vector3(0.62091064, 0.17837524, 0.021118164)
+transform = Transform3D(1.0111256, 0, 0, 0, -4.3711353e-08, -0.9999846, 0, 1, -4.371139e-08, 0.40592515, 3.5559998, -0.397)
+size = Vector3(0.89204407, 0.17837524, 0.021118164)
+material = ExtResource("4_7mycd")
+
+[node name="Leg2" type="CSGBox3D" parent="GreyBox/DJ Area/DJ Table"]
+transform = Transform3D(1.0301272, 0, 0, 0, 5.534393, 0, 0, 0, 0.54911506, 0.108693, 1.5297161, 0.31922075)
+size = Vector3(1.174408, 0.736145, 0.021118164)
 material = ExtResource("4_7mycd")
 
 [node name="RightTable" type="CSGBox3D" parent="GreyBox/DJ Area"]
-transform = Transform3D(1, 0, 0, 0, -4.3711353e-08, -1.0257922, 0, 1, -4.4839126e-08, 0.18562579, 3.5874376, 0.40707102)
-size = Vector3(0.6296997, 0.18765259, 0.021118164)
+transform = Transform3D(1, 0, 0, 0, -4.3711353e-08, -1.0257922, 0, 1, -4.4839126e-08, 0.41624534, 3.5743837, 0.40539935)
+size = Vector3(0.8832092, 0.18765259, 0.021118164)
 material = ExtResource("4_7mycd")
+
+[node name="Speaker2" type="CSGBox3D" parent="GreyBox"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4850029, 0.756, -0.29368645)
+size = Vector3(0.40960693, 1.1541748, 0.5548401)
+material = ExtResource("9_uypp3")
+
+[node name="Speaker3" type="CSGBox3D" parent="GreyBox"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5084646, 0.756, 1.426)
+size = Vector3(0.36608887, 1.1541748, 0.5548401)
+material = ExtResource("9_uypp3")
 
 [node name="GreenRoom" type="Node3D" parent="."]
 
 [node name="Couch" parent="GreenRoom" instance=ExtResource("15_vivmo")]
 transform = Transform3D(-0.08007, 0, -5.94116e-09, 0, 0.067959, 0, 6.99994e-09, 0, -0.067959, 5.1778, 0.168548, 6.33833)
-
-[node name="Collision" type="StaticBody3D" parent="GreenRoom/Couch"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 7.10543e-15, 0, 1, 0, 0, 0)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="GreenRoom/Couch/Collision"]
-transform = Transform3D(21.7136, 0, 1.03455e-11, 0, 18.2967, 0, -3.06954e-11, 0, 8.7351, 0, 2.35397, 0.115707)
-shape = SubResource("BoxShape3D_vivmo")
 
 [node name="Pipes" type="Node3D" parent="GreenRoom"]
 transform = Transform3D(-7.04763e-08, 0, 1, 0, 1, 0, -1.61231, 0, -4.37114e-08, 5.12038, 1.6415, 7.21731)
@@ -678,6 +1001,17 @@ transform = Transform3D(0.207248, 8.9407e-08, -9.07752e-16, -5.38185e-16, -3.496
 mesh = SubResource("PlaneMesh_2cqfq")
 surface_material_override/0 = SubResource("ShaderMaterial_cegan")
 
+[node name="TV_Area" type="Area3D" parent="GreenRoom/TV + Stand/Television_01_4k"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GreenRoom/TV + Stand/Television_01_4k/TV_Area"]
+transform = Transform3D(0.52024984, 0, 0, 0, 0.52027375, 0, 0, 0, 0.52024984, -0.015492916, 0.26895833, -0.023420334)
+shape = SubResource("BoxShape3D_0cbny")
+
+[node name="TV_AnimationPlayer" type="AnimationPlayer" parent="GreenRoom/TV + Stand/Television_01_4k"]
+libraries = {
+&"": SubResource("AnimationLibrary_4w656")
+}
+
 [node name="cardboard_box_01_4k" parent="GreenRoom/TV + Stand" instance=ExtResource("12_dg77c")]
 transform = Transform3D(1.0467, 0, -1.37848, 0, 1.73083, 0, 1.37848, 0, 1.0467, 0.160078, -1.10102, -0.407572)
 
@@ -697,15 +1031,18 @@ size = Vector2i(1920, 1080)
 transform = Transform3D(0.728144, 0.3418, -0.594121, 1.49012e-08, 0.866792, 0.498669, 0.685425, -0.363103, 0.631149, -0.358184, 2.7591, 3.26813)
 
 [node name="security_camera_01_4k" parent="GreenRoom" instance=ExtResource("11_efxa6")]
-transform = Transform3D(0.564154, 0.145418, 0.367285, 0, 0.640341, -0.253529, -0.395025, 0.207679, 0.524537, 4.20221, 1.50888, 4.28009)
+transform = Transform3D(0.476769, 0.18295628, 0.46209577, 3.7437026e-08, 0.6403409, -0.25352898, -0.4969967, 0.17551053, 0.4432886, 4.20221, 1.50888, 4.28009)
 
 [node name="door" parent="GreenRoom" instance=ExtResource("9_kek77")]
-transform = Transform3D(-2.2052571e-08, 0, -0.4, 0, 0.566478, 0, 0.504504, 0, -1.7484556e-08, 4.035752, 0.82984877, 5.620817)
+transform = Transform3D(-2.2052571e-08, 0, -0.4, 0, 0.566478, 0, 0.504504, 0, -1.7484556e-08, 4.035752, 0.82984877, 5.612889)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="GreenRoom/door"]
 libraries = {
 &"": SubResource("AnimationLibrary_efxa6")
 }
+
+[node name="DoorOpenSFX" type="AudioStreamPlayer3D" parent="GreenRoom/door"]
+stream = ExtResource("18_hrvbo")
 
 [node name="Lighting" type="Node3D" parent="GreenRoom"]
 
@@ -730,6 +1067,25 @@ transform = Transform3D(0.06983503, 0, 0, 0, 1.2769378, 0, 0, 0, 0.6153409, 4.05
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="GreenRoom/DoorArea"]
 shape = SubResource("BoxShape3D_qnost")
+
+[node name="SSM" type="MeshInstance3D" parent="GreenRoom"]
+transform = Transform3D(0.59814453, 0, 0, 0, 0.5981445, 0, 0, 0, 0.59814453, 4.9969425, 0.78704274, 4.6200314)
+mesh = SubResource("PlaneMesh_hrvbo")
+
+[node name="SSM_Animation" type="AnimationPlayer" parent="GreenRoom/SSM"]
+libraries = {
+&"": SubResource("AnimationLibrary_uypp3")
+}
+
+[node name="SSM" type="Area3D" parent="GreenRoom/SSM"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GreenRoom/SSM/SSM"]
+transform = Transform3D(0.23392735, 0, 0, 0, 0.23392735, 0, 0, 0, 0.23392735, 0, 0, 0)
+shape = SubResource("BoxShape3D_f6a44")
+
+[node name="DoorKnocking" type="AudioStreamPlayer3D" parent="GreenRoom"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.7278142, 1.1067152, 5.2624674)
+stream = ExtResource("20_uypp3")
 
 [node name="Stage" type="Node3D" parent="."]
 
@@ -1096,6 +1452,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5225763, 0.5182912, 2.4612
 shape = SubResource("BoxShape3D_d2t1y")
 debug_fill = false
 
+[node name="SpotLight3D" type="SpotLight3D" parent="Stage"]
+transform = Transform3D(0.8149862, 0.027145736, -0.578844, 0.5794801, -0.038178016, 0.81409144, 1.5023092e-10, -0.9989022, -0.046844967, -0.037693143, 2.608393, 0.22529125)
+light_color = Color(1, 0, 0, 1)
+light_energy = 8.612
+spot_angle = 32.77
+spot_angle_attenuation = 3.4822025
+
 [node name="Player" parent="." instance=ExtResource("1_ig7tw")]
 transform = Transform3D(0.44276595, 0, 0.23228978, 0, 0.5, 0, -0.23228978, 0, 0.44276595, 5.699549, 0.21104026, 5.833089)
 can_move = false
@@ -1177,9 +1540,27 @@ volume_db = -7.0
 
 [node name="MainMenu" parent="." instance=ExtResource("46_qnost")]
 
+[node name="GreenRoomDoorTimer" type="Timer" parent="MainMenu"]
+wait_time = 30.0
+one_shot = true
+
 [node name="ScoreLabel" type="Label3D" parent="."]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.9782659, 0.99465543, 1.4056449)
 text = "Score: 0000"
 
+[connection signal="input_event" from="GreenRoom/TV + Stand/Television_01_4k/TV_Area" to="." method="_on_tv_area_input_event"]
+[connection signal="mouse_entered" from="GreenRoom/TV + Stand/Television_01_4k/TV_Area" to="." method="_on_tv_area_mouse_entered"]
+[connection signal="mouse_exited" from="GreenRoom/TV + Stand/Television_01_4k/TV_Area" to="." method="_on_tv_area_mouse_exited"]
+[connection signal="animation_finished" from="GreenRoom/TV + Stand/Television_01_4k/TV_AnimationPlayer" to="." method="_on_tv_animation_player_animation_finished"]
 [connection signal="input_event" from="GreenRoom/DoorArea" to="." method="_on_door_area_input_event"]
+[connection signal="mouse_entered" from="GreenRoom/DoorArea" to="." method="_on_door_area_mouse_entered"]
+[connection signal="mouse_exited" from="GreenRoom/DoorArea" to="." method="_on_door_area_mouse_exited"]
+[connection signal="animation_finished" from="GreenRoom/SSM/SSM_Animation" to="." method="_on_ssm_animation_animation_finished"]
+[connection signal="input_event" from="GreenRoom/SSM/SSM" to="." method="_on_ssm_input_event"]
+[connection signal="mouse_entered" from="GreenRoom/SSM/SSM" to="." method="_on_ssm_mouse_entered"]
+[connection signal="mouse_exited" from="GreenRoom/SSM/SSM" to="." method="_on_ssm_mouse_exited"]
+[connection signal="finished" from="GreenRoom/DoorKnocking" to="." method="_on_door_knocking_finished"]
 [connection signal="input_event" from="Stage/StageEntrance" to="." method="_on_stage_entrance_input_event"]
+[connection signal="mouse_entered" from="Stage/StageEntrance" to="." method="_on_stage_entrance_mouse_entered"]
+[connection signal="mouse_exited" from="Stage/StageEntrance" to="." method="_on_stage_entrance_mouse_exited"]
+[connection signal="timeout" from="MainMenu/GreenRoomDoorTimer" to="." method="_on_green_room_door_timer_timeout"]
