@@ -30,6 +30,7 @@ func _on_door_area_mouse_exited() -> void:
 func _on_stage_entrance_input_event(_camera: Node, event: InputEvent, _event_position: Vector3, _normal: Vector3, _shape_idx: int) -> void:
 	if event is InputEventMouseButton and event.pressed:
 		Input.set_default_cursor_shape(Input.CURSOR_ARROW)
+		# Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 		$Player/AnimationPlayer.play("hallwayToStage")
 
 func _on_stage_entrance_mouse_entered() -> void:

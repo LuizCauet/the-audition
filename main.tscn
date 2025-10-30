@@ -1,4 +1,4 @@
-[gd_scene load_steps=93 format=3 uid="uid://cg5f3fbeltow3"]
+[gd_scene load_steps=103 format=3 uid="uid://cg5f3fbeltow3"]
 
 [ext_resource type="Texture2D" uid="uid://bm5fyg7t7kyxv" path="res://Textures/wood_planks_dirt_4k.gltf/textures/wood_planks_dirt_diff_4k.jpg" id="1_1bvp3"]
 [ext_resource type="Texture2D" uid="uid://buupsjpi3x1v4" path="res://Textures/painted_concrete_02_4k.gltf/textures/painted_concrete_02_diff_4k.jpg" id="1_h2yge"]
@@ -50,7 +50,17 @@
 [ext_resource type="AudioStream" uid="uid://bgqicjjc2w5bj" path="res://Audio/Fail Sounds/Fail #3.ogg" id="42_wnkbs"]
 [ext_resource type="AudioStream" uid="uid://jfu3sqres3el" path="res://Audio/Fail Sounds/Fail #4.ogg" id="43_f6a44"]
 [ext_resource type="PackedScene" uid="uid://bhbmhyssrpft1" path="res://Scenes/MainMenu.tscn" id="46_qnost"]
+[ext_resource type="AudioStream" uid="uid://ddpmjsp4v2l8w" path="res://Audio/Individual Notes/A#3.ogg" id="49_rm4vd"]
+[ext_resource type="AudioStream" uid="uid://cs3uesmkicuin" path="res://Audio/Individual Notes/B3.ogg" id="50_pjyto"]
 [ext_resource type="AudioStream" uid="uid://cn8qjr5tta6fx" path="res://Audio/Song1.ogg" id="50_uypp3"]
+[ext_resource type="AudioStream" uid="uid://b4qhsyph3iaac" path="res://Audio/Individual Notes/C#4.ogg" id="51_sm6fg"]
+[ext_resource type="AudioStream" uid="uid://cvqfluuag3xnk" path="res://Audio/Individual Notes/D#4.ogg" id="52_b17eg"]
+[ext_resource type="AudioStream" uid="uid://rlofeddmeelq" path="res://Audio/Individual Notes/F#4.ogg" id="53_ntx8l"]
+[ext_resource type="AudioStream" uid="uid://dak1qysxqf8sw" path="res://Audio/Individual Notes/B4.ogg" id="54_uatky"]
+[ext_resource type="AudioStream" uid="uid://c0lmow1lqnmjf" path="res://Audio/Individual Notes/C#5.ogg" id="55_rqtf5"]
+[ext_resource type="AudioStream" uid="uid://b53igmx8odu58" path="res://Audio/Individual Notes/D#5.ogg" id="56_1vm84"]
+[ext_resource type="AudioStream" uid="uid://btjvuo8rlbcw3" path="res://Audio/Individual Notes/F#5.ogg" id="57_wu3dr"]
+[ext_resource type="AudioStream" uid="uid://db0ne22p858gx" path="res://Audio/Individual Notes/C#6.ogg" id="58_cyx1q"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_272bh"]
 sky_top_color = Color(0, 0, 0, 1)
@@ -1125,6 +1135,7 @@ transform = Transform3D(0.946408, -0.16363, -0.283416, 0.16363, 0.987646, -0.023
 
 [node name="Spotlight" type="SpotLight3D" parent="Stage/Stage Lighting/Color Lights/Purple"]
 transform = Transform3D(-0.986422, 0.159832, 0.0377494, 0.163357, 0.931263, 0.325675, 0.0168985, 0.327419, -0.944728, -0.110732, 1.3877, 0.786639)
+visible = false
 light_color = Color(0.245316, 0.0389577, 0.388951, 1)
 light_energy = 4.0
 light_specular = 16.0
@@ -1436,11 +1447,11 @@ script = ExtResource("27_4lmeg")
 [node name="Label3D" type="Label3D" parent="Stage/Timer"]
 transform = Transform3D(-7.6713484e-08, 0, -1, 0, 3.44, 0, 1.755, 0, -4.371139e-08, -0.14261198, 0, 0)
 modulate = Color(1, 0, 0, 1)
-text = "01:30:00:00"
+text = "00:00:00:00"
 outline_size = 0
 
 [node name="Timer" type="Timer" parent="Stage/Timer"]
-wait_time = 96.0
+wait_time = 135.0
 one_shot = true
 
 [node name="StageEntrance" type="Area3D" parent="Stage"]
@@ -1461,55 +1472,11 @@ spot_angle_attenuation = 3.4822025
 
 [node name="Player" parent="." instance=ExtResource("1_ig7tw")]
 transform = Transform3D(0.44276595, 0, 0.23228978, 0, 0.5, 0, -0.23228978, 0, 0.44276595, 5.699549, 0.21104026, 5.833089)
-can_move = false
-has_gravity = false
-can_jump = false
-base_speed = 1.5
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Player"]
 libraries = {
 &"": SubResource("AnimationLibrary_f6a44")
 }
-
-[node name="D4" type="AudioStreamPlayer" parent="Player"]
-stream = ExtResource("30_seu75")
-volume_db = -10.0
-
-[node name="A4" type="AudioStreamPlayer" parent="Player"]
-stream = ExtResource("31_htxhm")
-volume_db = -10.0
-
-[node name="A#4" type="AudioStreamPlayer" parent="Player"]
-stream = ExtResource("32_h8e4i")
-volume_db = -10.0
-
-[node name="D5" type="AudioStreamPlayer" parent="Player"]
-stream = ExtResource("33_4lmeg")
-volume_db = -10.0
-
-[node name="F5" type="AudioStreamPlayer" parent="Player"]
-stream = ExtResource("34_0cp0l")
-volume_db = -10.0
-
-[node name="G5" type="AudioStreamPlayer" parent="Player"]
-stream = ExtResource("35_d2t1y")
-volume_db = -10.0
-
-[node name="A5" type="AudioStreamPlayer" parent="Player"]
-stream = ExtResource("36_gngh3")
-volume_db = -10.0
-
-[node name="A#5" type="AudioStreamPlayer" parent="Player"]
-stream = ExtResource("37_0n3wm")
-volume_db = -10.0
-
-[node name="C6" type="AudioStreamPlayer" parent="Player"]
-stream = ExtResource("38_qnost")
-volume_db = -10.0
-
-[node name="D6" type="AudioStreamPlayer" parent="Player"]
-stream = ExtResource("39_wnkbs")
-volume_db = -10.0
 
 [node name="Fail Sounds" type="Node3D" parent="Player"]
 
@@ -1524,6 +1491,88 @@ stream = ExtResource("42_wnkbs")
 
 [node name="Fail4" type="AudioStreamPlayer" parent="Player/Fail Sounds"]
 stream = ExtResource("43_f6a44")
+
+[node name="IndividualNotes" type="Node3D" parent="Player"]
+
+[node name="D4" type="AudioStreamPlayer" parent="Player/IndividualNotes"]
+stream = ExtResource("30_seu75")
+volume_db = -10.0
+
+[node name="A4" type="AudioStreamPlayer" parent="Player/IndividualNotes"]
+stream = ExtResource("31_htxhm")
+volume_db = -10.0
+
+[node name="A#4" type="AudioStreamPlayer" parent="Player/IndividualNotes"]
+stream = ExtResource("32_h8e4i")
+volume_db = -10.0
+
+[node name="D5" type="AudioStreamPlayer" parent="Player/IndividualNotes"]
+stream = ExtResource("33_4lmeg")
+volume_db = -10.0
+
+[node name="F5" type="AudioStreamPlayer" parent="Player/IndividualNotes"]
+stream = ExtResource("34_0cp0l")
+volume_db = -10.0
+
+[node name="G5" type="AudioStreamPlayer" parent="Player/IndividualNotes"]
+stream = ExtResource("35_d2t1y")
+volume_db = -10.0
+
+[node name="A5" type="AudioStreamPlayer" parent="Player/IndividualNotes"]
+stream = ExtResource("36_gngh3")
+volume_db = -10.0
+
+[node name="A#5" type="AudioStreamPlayer" parent="Player/IndividualNotes"]
+stream = ExtResource("37_0n3wm")
+volume_db = -10.0
+
+[node name="C6" type="AudioStreamPlayer" parent="Player/IndividualNotes"]
+stream = ExtResource("38_qnost")
+volume_db = -10.0
+
+[node name="D6" type="AudioStreamPlayer" parent="Player/IndividualNotes"]
+stream = ExtResource("39_wnkbs")
+volume_db = -10.0
+
+[node name="A#3" type="AudioStreamPlayer" parent="Player/IndividualNotes"]
+stream = ExtResource("49_rm4vd")
+volume_db = -10.0
+
+[node name="B3" type="AudioStreamPlayer" parent="Player/IndividualNotes"]
+stream = ExtResource("50_pjyto")
+volume_db = -10.0
+
+[node name="C#4" type="AudioStreamPlayer" parent="Player/IndividualNotes"]
+stream = ExtResource("51_sm6fg")
+volume_db = -10.0
+
+[node name="D#4" type="AudioStreamPlayer" parent="Player/IndividualNotes"]
+stream = ExtResource("52_b17eg")
+volume_db = -10.0
+
+[node name="F#4" type="AudioStreamPlayer" parent="Player/IndividualNotes"]
+stream = ExtResource("53_ntx8l")
+volume_db = -10.0
+
+[node name="B4" type="AudioStreamPlayer" parent="Player/IndividualNotes"]
+stream = ExtResource("54_uatky")
+volume_db = -10.0
+
+[node name="C#5" type="AudioStreamPlayer" parent="Player/IndividualNotes"]
+stream = ExtResource("55_rqtf5")
+volume_db = -10.0
+
+[node name="D#5" type="AudioStreamPlayer" parent="Player/IndividualNotes"]
+stream = ExtResource("56_1vm84")
+volume_db = -10.0
+
+[node name="F#5" type="AudioStreamPlayer" parent="Player/IndividualNotes"]
+stream = ExtResource("57_wu3dr")
+volume_db = -10.0
+
+[node name="C#6" type="AudioStreamPlayer" parent="Player/IndividualNotes"]
+stream = ExtResource("58_cyx1q")
+volume_db = -10.0
 
 [node name="Audio" type="Node3D" parent="."]
 

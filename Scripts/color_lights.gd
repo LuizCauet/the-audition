@@ -3,8 +3,6 @@ extends Node3D
 enum {PURPLE, RED, BLUE, YELLOW}
 
 func _on_beat(_beat_count: int):
-	print(str(_beat_count))
-	
 	# (FL Beat Marker * 4) - 4 cause I think FL starts at 1 and Godot at 0
 	
 	if _beat_count == 128:
