@@ -13,7 +13,7 @@ var door_clicked = false
 
 
 func _on_door_area_input_event(_camera: Node, event: InputEvent, _event_position: Vector3, _normal: Vector3, _shape_idx: int) -> void: # Eliminated Extra Parameters
-	if not inspecting and door_open and event is InputEventMouseButton and event.pressed:
+	if not inspecting and door_open and event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		Input.set_default_cursor_shape(Input.CURSOR_ARROW)
 		door_clicked = true
 		$Player/AnimationPlayer.play("LeaveGreenRoom")
@@ -28,7 +28,7 @@ func _on_door_area_mouse_exited() -> void:
 
 
 func _on_stage_entrance_input_event(_camera: Node, event: InputEvent, _event_position: Vector3, _normal: Vector3, _shape_idx: int) -> void:
-	if event is InputEventMouseButton and event.pressed:
+	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		Input.set_default_cursor_shape(Input.CURSOR_ARROW)
 		# Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 		$Player/AnimationPlayer.play("hallwayToStage")
@@ -43,7 +43,7 @@ func _on_stage_entrance_mouse_exited() -> void:
 # SSM Clicking
 
 func _on_ssm_input_event(_camera: Node, event: InputEvent, _event_position: Vector3, _normal: Vector3, _shape_idx: int) -> void:
-	if event is InputEventMouseButton and event.pressed:
+	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		if not inspecting and not animating:
 			$GreenRoom/SSM/SSM_Animation.play("inspect_SSM")
 			animating = true
@@ -65,7 +65,7 @@ func _on_ssm_mouse_exited() -> void:
 # TV Clicking
 
 func _on_tv_area_input_event(_camera: Node, event: InputEvent, _event_position: Vector3, _normal: Vector3, _shape_idx: int) -> void:	
-	if event is InputEventMouseButton and event.pressed:
+	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		if not inspecting and not animating:
 			$"GreenRoom/TV + Stand/Television_01_4k"/TV_AnimationPlayer.play("inspect_TV")
 			animating = true

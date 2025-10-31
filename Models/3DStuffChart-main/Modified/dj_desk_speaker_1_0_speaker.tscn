@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3 uid="uid://nqw52khjpwq2"]
+
+[ext_resource type="PackedScene" uid="uid://b7oyc3l8rx86b" path="res://Models/3DStuffChart-main/DJDeskSpeaker1.0Speaker.glb" id="1_1lam4"]
+[ext_resource type="Material" uid="uid://dd0cpgpie66x2" path="res://Materials/black.tres" id="2_bhbu5"]
+
+[node name="DJDeskSpeaker1_0Speaker" instance=ExtResource("1_1lam4")]
+
+[node name="Cube_002" parent="." index="0"]
+surface_material_override/0 = ExtResource("2_bhbu5")

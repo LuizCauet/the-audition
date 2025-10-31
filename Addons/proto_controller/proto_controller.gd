@@ -134,6 +134,7 @@ var previousString;
 var currentString;
 var points_to_gain = 100
 
+
 func handle_key_input(binding: Dictionary):
 	var key_code = binding["key"]
 	var player: AudioStreamPlayer = binding["player"]

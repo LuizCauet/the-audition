@@ -1,4 +1,4 @@
-[gd_scene load_steps=103 format=3 uid="uid://cg5f3fbeltow3"]
+[gd_scene load_steps=110 format=3 uid="uid://cg5f3fbeltow3"]
 
 [ext_resource type="Texture2D" uid="uid://bm5fyg7t7kyxv" path="res://Textures/wood_planks_dirt_4k.gltf/textures/wood_planks_dirt_diff_4k.jpg" id="1_1bvp3"]
 [ext_resource type="Texture2D" uid="uid://buupsjpi3x1v4" path="res://Textures/painted_concrete_02_4k.gltf/textures/painted_concrete_02_diff_4k.jpg" id="1_h2yge"]
@@ -12,7 +12,6 @@
 [ext_resource type="PackedScene" uid="uid://bsx8iga48cxna" path="res://Models/wooden_table_02_4k.gltf/wooden_table_02_4k.gltf" id="8_5vw27"]
 [ext_resource type="PackedScene" uid="uid://jcc60enoxfs5" path="res://Models/Broken_Mirror_Full_Package/Broken Mirror.tscn" id="9_4c57u"]
 [ext_resource type="PackedScene" uid="uid://cw2mhat2kbqhg" path="res://Models/door.blend" id="9_kek77"]
-[ext_resource type="Material" uid="uid://bjanjbgjgb3xj" path="res://Materials/Speaker.tres" id="9_uypp3"]
 [ext_resource type="PackedScene" uid="uid://bvxxktrqofeec" path="res://Models/security_camera_01_4k.gltf/security_camera_01_4k.gltf" id="11_efxa6"]
 [ext_resource type="PackedScene" uid="uid://uk2cug51oyqb" path="res://Models/cardboard_box_01_4k.gltf/cardboard_box_01_4k.gltf" id="12_dg77c"]
 [ext_resource type="Shader" uid="uid://bq2tlpvlo2avy" path="res://Shader/tv.gdshader" id="12_yaehf"]
@@ -61,6 +60,11 @@
 [ext_resource type="AudioStream" uid="uid://b53igmx8odu58" path="res://Audio/Individual Notes/D#5.ogg" id="56_1vm84"]
 [ext_resource type="AudioStream" uid="uid://btjvuo8rlbcw3" path="res://Audio/Individual Notes/F#5.ogg" id="57_wu3dr"]
 [ext_resource type="AudioStream" uid="uid://db0ne22p858gx" path="res://Audio/Individual Notes/C#6.ogg" id="58_cyx1q"]
+[ext_resource type="PackedScene" uid="uid://b7oyc3l8rx86b" path="res://Models/3DStuffChart-main/DJDeskSpeaker1.0Speaker.glb" id="62_pjyto"]
+[ext_resource type="PackedScene" uid="uid://nqw52khjpwq2" path="res://Models/3DStuffChart-main/Modified/dj_desk_speaker_1_0_speaker.tscn" id="62_sm6fg"]
+[ext_resource type="PackedScene" uid="uid://diqva5d06quve" path="res://Models/3DStuffChart-main/Modified/DJMainDesk.glb" id="63_sm6fg"]
+[ext_resource type="PackedScene" uid="uid://c1ivyasb52mw5" path="res://Models/3DStuffChart-main/Modified/DJSideDesk.glb" id="64_b17eg"]
+[ext_resource type="PackedScene" uid="uid://cgavfhxk2cvt5" path="res://Models/dj.glb" id="65_ntx8l"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_272bh"]
 sky_top_color = Color(0, 0, 0, 1)
@@ -534,6 +538,44 @@ albedo_color = Color(0, 0, 0, 1)
 [sub_resource type="BoxShape3D" id="BoxShape3D_d2t1y"]
 size = Vector3(1.5884094, 1, 0.040039063)
 
+[sub_resource type="Animation" id="Animation_ntx8l"]
+resource_name = "wobblebabywobblebabywobble"
+length = 10.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.21, 0.35, 0.56, 0.65, 0.77, 0.8, 1, 1.02, 1.25, 1.6, 2, 3, 3.21, 3.35, 3.56, 3.65, 3.8, 4, 4.19, 5, 7.41, 10),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.22574082, -1.5707964, -1.0038546e-08), Vector3(0.2257408, -1.4911569, -1.0038544e-08), Vector3(0.2257408, -1.528158, -1.0038542e-08), Vector3(0.2257408, -1.6129984, -7.780437e-09), Vector3(0.22574082, -1.5559261, -6.8257204e-09), Vector3(0.19504091, -1.4757653, -0.003002055), Vector3(0.17532328, -1.456128, -0.00595581), Vector3(0.22574082, -1.5707964, -1.0038546e-08), Vector3(0.22574082, -1.5722861, -1.0038546e-08), Vector3(0.2257408, -1.589419, -1.0038544e-08), Vector3(0.22574078, -1.5531266, -9.810775e-09), Vector3(0.22514747, -1.4590952, 0.0052359877), Vector3(0.22574082, -1.5707964, -1.0038546e-08), Vector3(0.2257408, -1.4911569, -1.0038544e-08), Vector3(0.2257408, -1.528158, -1.0038542e-08), Vector3(0.2257408, -1.6129984, -7.780437e-09), Vector3(0.22574082, -1.5559261, -6.8257204e-09), Vector3(0.22574084, -1.4549413, -6.6098975e-09), Vector3(0.22574082, -1.5707964, -1.0038546e-08), Vector3(0.1401287, -1.6365727, 0.005779302), Vector3(0.22574082, -1.5707964, -1.0038546e-08), Vector3(0.18415451, -1.421165, 0.0004073677), Vector3(0.22574082, -1.5707964, -1.0038546e-08)]
+}
+
+[sub_resource type="Animation" id="Animation_uatky"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.22574082, -1.5707964, -1.0038546e-08)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_rqtf5"]
+_data = {
+&"RESET": SubResource("Animation_uatky"),
+&"wobblebabywobblebabywobble": SubResource("Animation_ntx8l")
+}
+
 [sub_resource type="Animation" id="Animation_qnost"]
 resource_name = "LeaveGreenRoom"
 length = 10.0
@@ -596,7 +638,7 @@ tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
 tracks/0/path = NodePath(".:position")
-tracks/0/interp = 1
+tracks/0/interp = 2
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.95, 1.6666666, 3),
@@ -608,7 +650,7 @@ tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
 tracks/1/path = NodePath(".:rotation")
-tracks/1/interp = 1
+tracks/1/interp = 2
 tracks/1/loop_wrap = true
 tracks/1/keys = {
 "times": PackedFloat32Array(0, 1.6666666, 2.4, 3),
@@ -910,6 +952,7 @@ transform = Transform3D(0.9707539, 0, 0, 0, 0.18068443, 0, 0, 0, 1.8211119, 1.73
 
 [node name="DJStand" type="CSGBox3D" parent="GreyBox/DJ Area"]
 transform = Transform3D(1, 0, 0, 0, 0.99998987, 0, 0, 0, 1, 0.18609619, 0, 0)
+visible = false
 size = Vector3(0.6278076, 3.0986328, 1)
 material = ExtResource("4_7mycd")
 
@@ -939,16 +982,6 @@ material = ExtResource("4_7mycd")
 transform = Transform3D(1, 0, 0, 0, -4.3711353e-08, -1.0257922, 0, 1, -4.4839126e-08, 0.41624534, 3.5743837, 0.40539935)
 size = Vector3(0.8832092, 0.18765259, 0.021118164)
 material = ExtResource("4_7mycd")
-
-[node name="Speaker2" type="CSGBox3D" parent="GreyBox"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4850029, 0.756, -0.29368645)
-size = Vector3(0.40960693, 1.1541748, 0.5548401)
-material = ExtResource("9_uypp3")
-
-[node name="Speaker3" type="CSGBox3D" parent="GreyBox"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5084646, 0.756, 1.426)
-size = Vector3(0.36608887, 1.1541748, 0.5548401)
-material = ExtResource("9_uypp3")
 
 [node name="GreenRoom" type="Node3D" parent="."]
 
@@ -1464,11 +1497,43 @@ shape = SubResource("BoxShape3D_d2t1y")
 debug_fill = false
 
 [node name="SpotLight3D" type="SpotLight3D" parent="Stage"]
-transform = Transform3D(0.8149862, 0.027145736, -0.578844, 0.5794801, -0.038178016, 0.81409144, 1.5023092e-10, -0.9989022, -0.046844967, -0.037693143, 2.608393, 0.22529125)
+transform = Transform3D(0.6868466, 0.034047037, -0.7260043, 0.72680235, -0.032175314, 0.6860927, -1.7718733e-09, -0.9989022, -0.046844978, -0.037693143, 2.608393, 0.22529125)
 light_color = Color(1, 0, 0, 1)
 light_energy = 8.612
 spot_angle = 32.77
 spot_angle_attenuation = 3.4822025
+
+[node name="Speakers" type="Node3D" parent="Stage"]
+
+[node name="Speaker" parent="Stage/Speakers" instance=ExtResource("62_pjyto")]
+transform = Transform3D(-1.4381047e-08, 0, -0.286, 0, 0.341, 0, 0.329, 0, -1.2501458e-08, 1.521, 0.172, 1.497)
+
+[node name="DJDeskSpeaker1_0Speaker" parent="Stage/Speakers" instance=ExtResource("62_sm6fg")]
+transform = Transform3D(-1.512414e-08, 0, -0.282, 0, 0.346, 0, 0.346, 0, -1.2326612e-08, 1.513, 0.175, 1.489)
+
+[node name="Speaker2" parent="Stage/Speakers" instance=ExtResource("62_pjyto")]
+transform = Transform3D(-1.4360706e-08, 0, -0.2860821, 0, 0.3408232, 0, 0.3285347, 0, -1.2505045e-08, 1.5211161, 0.17220092, -0.34117603)
+
+[node name="DJDeskSpeaker1_0Speaker2" parent="Stage/Speakers" instance=ExtResource("62_sm6fg")]
+transform = Transform3D(-1.5139957e-08, 0, -0.28183678, 0, 0.34636185, 0, 0.34636185, 0, -1.2319476e-08, 1.5132024, 0.17459054, -0.34899473)
+
+[node name="DJMainDesk" parent="Stage" instance=ExtResource("63_sm6fg")]
+transform = Transform3D(-8.167588e-09, 0, 0.18685263, 0, 0.18685263, 0, -0.18685263, 0, -8.167588e-09, 1.4285092, 0.960121, 0.57011664)
+
+[node name="DJSideDesk" parent="Stage" instance=ExtResource("64_b17eg")]
+transform = Transform3D(0.169, 0, 0, 0, 0.187, 0, 0, 0, 0.169, 2.1809442, 0.96022034, -0.14007643)
+
+[node name="DJSideDesk2" parent="Stage" instance=ExtResource("64_b17eg")]
+transform = Transform3D(-0.16899998, 0, -1.4774448e-08, 0, 0.187, 0, 1.4774448e-08, 0, -0.16899998, 2.1809442, 0.96022034, 1.2763822)
+
+[node name="dj" parent="Stage" instance=ExtResource("65_ntx8l")]
+transform = Transform3D(-1.0964779e-08, -0.05918872, -0.25772873, -2.5872218e-09, 0.25772873, -0.05918872, 0.2644379, 6.735076e-11, -1.126568e-08, 2.2818534, 0.13205093, 0.44105905)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Stage/dj"]
+libraries = {
+&"": SubResource("AnimationLibrary_rqtf5")
+}
+autoplay = "wobblebabywobblebabywobble"
 
 [node name="Player" parent="." instance=ExtResource("1_ig7tw")]
 transform = Transform3D(0.44276595, 0, 0.23228978, 0, 0.5, 0, -0.23228978, 0, 0.44276595, 5.699549, 0.21104026, 5.833089)
