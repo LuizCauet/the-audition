@@ -1,4 +1,4 @@
-[gd_scene load_steps=110 format=3 uid="uid://cg5f3fbeltow3"]
+[gd_scene load_steps=114 format=3 uid="uid://cg5f3fbeltow3"]
 
 [ext_resource type="Texture2D" uid="uid://bm5fyg7t7kyxv" path="res://Textures/wood_planks_dirt_4k.gltf/textures/wood_planks_dirt_diff_4k.jpg" id="1_1bvp3"]
 [ext_resource type="Texture2D" uid="uid://buupsjpi3x1v4" path="res://Textures/painted_concrete_02_4k.gltf/textures/painted_concrete_02_diff_4k.jpg" id="1_h2yge"]
@@ -43,6 +43,8 @@
 [ext_resource type="AudioStream" uid="uid://8go2tkw4by2v" path="res://Audio/Individual Notes/A5.ogg" id="36_gngh3"]
 [ext_resource type="AudioStream" uid="uid://cyvtniu15a1hp" path="res://Audio/Individual Notes/A#5.ogg" id="37_0n3wm"]
 [ext_resource type="AudioStream" uid="uid://drpjsqlob34ld" path="res://Audio/Individual Notes/C6.ogg" id="38_qnost"]
+[ext_resource type="PackedScene" uid="uid://dtaenha2w8ld0" path="res://Models/low poly man 2.glb" id="38_uatky"]
+[ext_resource type="PackedScene" uid="uid://bifvush5atnal" path="res://Models/low poly female.blend" id="39_rqtf5"]
 [ext_resource type="AudioStream" uid="uid://pgn4fiovdxce" path="res://Audio/Individual Notes/D6.ogg" id="39_wnkbs"]
 [ext_resource type="AudioStream" uid="uid://b2lsel1b18r3i" path="res://Audio/Fail Sounds/Fail #1.ogg" id="40_0n3wm"]
 [ext_resource type="AudioStream" uid="uid://s1hppfygvutf" path="res://Audio/Fail Sounds/Fail #2.ogg" id="41_qnost"]
@@ -65,6 +67,7 @@
 [ext_resource type="PackedScene" uid="uid://diqva5d06quve" path="res://Models/3DStuffChart-main/Modified/DJMainDesk.glb" id="63_sm6fg"]
 [ext_resource type="PackedScene" uid="uid://c1ivyasb52mw5" path="res://Models/3DStuffChart-main/Modified/DJSideDesk.glb" id="64_b17eg"]
 [ext_resource type="PackedScene" uid="uid://cgavfhxk2cvt5" path="res://Models/dj.glb" id="65_ntx8l"]
+[ext_resource type="AudioStream" uid="uid://c6s1h7isjn3p3" path="res://Audio/fuzzy-jumpscare-80560.mp3" id="67_1vm84"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_272bh"]
 sky_top_color = Color(0, 0, 0, 1)
@@ -280,6 +283,8 @@ _data = {
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0cbny"]
 albedo_texture = ExtResource("18_f6a44")
+emission_enabled = true
+emission = Color(0.07284262, 0.072842635, 0.072842605, 1)
 uv1_scale = Vector3(0.415, 0.76, 0.76)
 uv1_offset = Vector3(0.235, 0.145, 0)
 
@@ -298,7 +303,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(4.9969425, 0.78704274, 4.6200314)]
+"values": [Vector3(5.1712217, 0.840603, 4.274323)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -310,7 +315,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0, 0, 0)]
+"values": [Vector3(1.1867541, 0, 0)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -347,10 +352,10 @@ tracks/0/path = NodePath(".:position")
 tracks/0/interp = 2
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.23333333),
+"times": PackedFloat32Array(0, 0.25),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector3(5.430056, 1.0822033, 5.2857842), Vector3(4.9969425, 0.78704274, 4.6200314)]
+"values": [Vector3(5.430056, 1.0822033, 5.2857842), Vector3(5.1712217, 0.840603, 4.274323)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -359,10 +364,10 @@ tracks/1/path = NodePath(".:rotation")
 tracks/1/interp = 2
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.23333333),
+"times": PackedFloat32Array(0, 0.25),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector3(1.3368348, 0.5358162, 2.6864532e-08), Vector3(0, 0, 0)]
+"values": [Vector3(1.3368348, 0.5358162, 2.6864532e-08), Vector3(1.1867541, 0, 0)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -371,7 +376,7 @@ tracks/2/path = NodePath(".:scale")
 tracks/2/interp = 2
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.23333333),
+"times": PackedFloat32Array(0, 0.25),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Vector3(1.3120142, 1.3120141, 1.3120143), Vector3(0.59814453, 0.5981445, 0.59814453)]
@@ -401,7 +406,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 1),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector3(4.9969425, 0.78704274, 4.6200314), Vector3(5.430056, 1.0822033, 5.2857842)]
+"values": [Vector3(5.1712217, 0.840603, 4.274323), Vector3(5.430056, 1.0822033, 5.2857842)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -413,7 +418,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0, 1),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector3(0, 0, 0), Vector3(1.3368348, 0.5358162, 2.6864532e-08)]
+"values": [Vector3(1.1867541, 0, 0), Vector3(1.3368348, 0.5358162, 2.6864532e-08)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -452,7 +457,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 1),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector3(5.430056, 1.0822033, 5.2857842), Vector3(4.9969425, 0.78704274, 4.6200314)]
+"values": [Vector3(5.430056, 1.0822033, 5.2857842), Vector3(5.1712217, 0.840603, 4.274323)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -464,7 +469,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0, 1),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector3(1.3368348, 0.5358162, 2.6864532e-08), Vector3(0, 0, 0)]
+"values": [Vector3(1.3368348, 0.5358162, 2.6864532e-08), Vector3(1.1867541, 0, 0)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -538,6 +543,61 @@ albedo_color = Color(0, 0, 0, 1)
 [sub_resource type="BoxShape3D" id="BoxShape3D_d2t1y"]
 size = Vector3(1.5884094, 1, 0.040039063)
 
+[sub_resource type="Animation" id="Animation_uatky"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.22574082, -1.5707964, -1.0038546e-08)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(2.2818534, 0.13205093, 0.44105905)]
+}
+
+[sub_resource type="Animation" id="Animation_rqtf5"]
+resource_name = "kill"
+length = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.26666668),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(2.2818534, 0.13205093, 0.44105905), Vector3(-0.99482614, 0.23205093, 1.1893681), Vector3(-0.633816, 0.13205093, 1.601574)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.26666668),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0.22574082, -1.5707964, -1.0038546e-08), Vector3(0.6473426, -1.1415151, 0), Vector3(0.22574082, -1.3055063, -1.0038544e-08)]
+}
+
 [sub_resource type="Animation" id="Animation_ntx8l"]
 resource_name = "wobblebabywobblebabywobble"
 length = 10.0
@@ -555,24 +615,10 @@ tracks/0/keys = {
 "values": [Vector3(0.22574082, -1.5707964, -1.0038546e-08), Vector3(0.2257408, -1.4911569, -1.0038544e-08), Vector3(0.2257408, -1.528158, -1.0038542e-08), Vector3(0.2257408, -1.6129984, -7.780437e-09), Vector3(0.22574082, -1.5559261, -6.8257204e-09), Vector3(0.19504091, -1.4757653, -0.003002055), Vector3(0.17532328, -1.456128, -0.00595581), Vector3(0.22574082, -1.5707964, -1.0038546e-08), Vector3(0.22574082, -1.5722861, -1.0038546e-08), Vector3(0.2257408, -1.589419, -1.0038544e-08), Vector3(0.22574078, -1.5531266, -9.810775e-09), Vector3(0.22514747, -1.4590952, 0.0052359877), Vector3(0.22574082, -1.5707964, -1.0038546e-08), Vector3(0.2257408, -1.4911569, -1.0038544e-08), Vector3(0.2257408, -1.528158, -1.0038542e-08), Vector3(0.2257408, -1.6129984, -7.780437e-09), Vector3(0.22574082, -1.5559261, -6.8257204e-09), Vector3(0.22574084, -1.4549413, -6.6098975e-09), Vector3(0.22574082, -1.5707964, -1.0038546e-08), Vector3(0.1401287, -1.6365727, 0.005779302), Vector3(0.22574082, -1.5707964, -1.0038546e-08), Vector3(0.18415451, -1.421165, 0.0004073677), Vector3(0.22574082, -1.5707964, -1.0038546e-08)]
 }
 
-[sub_resource type="Animation" id="Animation_uatky"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:rotation")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector3(0.22574082, -1.5707964, -1.0038546e-08)]
-}
-
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_rqtf5"]
 _data = {
 &"RESET": SubResource("Animation_uatky"),
+&"kill": SubResource("Animation_rqtf5"),
 &"wobblebabywobblebabywobble": SubResource("Animation_ntx8l")
 }
 
@@ -1112,7 +1158,7 @@ transform = Transform3D(0.06983503, 0, 0, 0, 1.2769378, 0, 0, 0, 0.6153409, 4.05
 shape = SubResource("BoxShape3D_qnost")
 
 [node name="SSM" type="MeshInstance3D" parent="GreenRoom"]
-transform = Transform3D(0.59814453, 0, 0, 0, 0.5981445, 0, 0, 0, 0.59814453, 4.9969425, 0.78704274, 4.6200314)
+transform = Transform3D(0.59814453, 0, 0, 0, 0.22410755, -0.5545743, 0, 0.55457425, 0.22410758, 5.1712217, 0.840603, 4.274323)
 mesh = SubResource("PlaneMesh_hrvbo")
 
 [node name="SSM_Animation" type="AnimationPlayer" parent="GreenRoom/SSM"]
@@ -1535,6 +1581,1151 @@ libraries = {
 }
 autoplay = "wobblebabywobblebabywobble"
 
+[node name="Opponent Placeholder" parent="Stage" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.27350348, 0, 0.6590268, 0, 0.7135268, 0, -0.6590268, 0, 0.27350348, -2.0531502, 0.66621816, -0.91150725)
+
+[node name="Crowd" type="Node3D" parent="Stage"]
+
+[node name="Row1" type="Node3D" parent="Stage/Crowd"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.42725706)
+
+[node name="low poly female" parent="Stage/Crowd/Row1" instance=ExtResource("39_rqtf5")]
+transform = Transform3D(0.17029798, 0, -0.69837874, 0, 0.71884227, 0, 0.69837874, 0, 0.17029798, -0.54255354, 0.17621762, -0.6197706)
+
+[node name="low poly female2" parent="Stage/Crowd/Row1" instance=ExtResource("39_rqtf5")]
+transform = Transform3D(0.107343405, 0, -0.7107824, 0, 0.71884227, 0, 0.7107824, 0, 0.107343405, -0.54255354, 0.17621762, 0.52597296)
+
+[node name="low poly female3" parent="Stage/Crowd/Row1" instance=ExtResource("39_rqtf5")]
+transform = Transform3D(-0.2356686, 0, -0.67911315, 0, 0.71884227, 0, 0.67911315, 0, -0.2356686, -0.54255354, 0.17621762, 1.5235888)
+
+[node name="Man" parent="Stage/Crowd/Row1" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.401844, 0, -0.58961165, 0, 0.7135267, 0, 0.58961165, 0, 0.401844, -0.4881517, 0.21315819, -1.0031066)
+
+[node name="Man2" parent="Stage/Crowd/Row1" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.44627315, 0, -0.5567412, 0, 0.7135267, 0, 0.5567412, 0, 0.44627315, -0.4881517, 0.21315819, -1.5019691)
+
+[node name="Man4" parent="Stage/Crowd/Row1" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.20543301, 0, -0.6833138, 0, 0.7135267, 0, 0.6833138, 0, 0.20543301, -0.4881517, 0.21315819, -0.24081212)
+
+[node name="Man5" parent="Stage/Crowd/Row1" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.16770758, 0, -0.6935377, 0, 0.7135267, 0, 0.6935377, 0, 0.16770758, -0.4881517, 0.21315819, 0.14582771)
+
+[node name="Man7" parent="Stage/Crowd/Row1" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.2730204, 0, -0.6592271, 0, 0.7135267, 0, 0.6592271, 0, 0.2730204, -0.4881517, 0.21315819, 0.88250786)
+
+[node name="Man8" parent="Stage/Crowd/Row1" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.112444215, 0, -0.704611, 0, 0.7135267, 0, 0.704611, 0, 0.112444215, -0.4881517, 0.21315819, 1.1968892)
+
+[node name="Man10" parent="Stage/Crowd/Row1" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.17198935, 0, -0.6924883, 0, 0.7135267, 0, 0.6924883, 0, 0.17198935, -0.4881517, 0.21315819, 1.8140323)
+
+[node name="Man11" parent="Stage/Crowd/Row1" instance=ExtResource("38_uatky")]
+transform = Transform3D(-0.23512556, 0, -0.6736738, 0, 0.7135267, 0, 0.6736738, 0, -0.23512556, -0.4881517, 0.21315819, 2.106586)
+
+[node name="Row2" type="Node3D" parent="Stage/Crowd"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.23803115, 0, 0.5765414)
+
+[node name="low poly female" parent="Stage/Crowd/Row2" instance=ExtResource("39_rqtf5")]
+transform = Transform3D(0.17029798, 0, -0.69837874, 0, 0.71884227, 0, 0.69837874, 0, 0.17029798, -0.54255354, 0.17621762, -0.6197706)
+
+[node name="low poly female2" parent="Stage/Crowd/Row2" instance=ExtResource("39_rqtf5")]
+transform = Transform3D(0.107343405, 0, -0.7107824, 0, 0.71884227, 0, 0.7107824, 0, 0.107343405, -0.54255354, 0.17621762, 0.52597296)
+
+[node name="low poly female3" parent="Stage/Crowd/Row2" instance=ExtResource("39_rqtf5")]
+transform = Transform3D(-0.2356686, 0, -0.67911315, 0, 0.71884227, 0, 0.67911315, 0, -0.2356686, -0.54255354, 0.17621762, 1.5235888)
+
+[node name="Man" parent="Stage/Crowd/Row2" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.401844, 0, -0.58961165, 0, 0.7135267, 0, 0.58961165, 0, 0.401844, -0.4881517, 0.21315819, -1.0031066)
+
+[node name="Man2" parent="Stage/Crowd/Row2" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.44627315, 0, -0.5567412, 0, 0.7135267, 0, 0.5567412, 0, 0.44627315, -0.4881517, 0.21315819, -1.5019691)
+
+[node name="Man4" parent="Stage/Crowd/Row2" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.20543301, 0, -0.6833138, 0, 0.7135267, 0, 0.6833138, 0, 0.20543301, -0.4881517, 0.21315819, -0.24081212)
+
+[node name="Man5" parent="Stage/Crowd/Row2" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.16770758, 0, -0.6935377, 0, 0.7135267, 0, 0.6935377, 0, 0.16770758, -0.4881517, 0.21315819, 0.14582771)
+
+[node name="Man7" parent="Stage/Crowd/Row2" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.2730204, 0, -0.6592271, 0, 0.7135267, 0, 0.6592271, 0, 0.2730204, -0.4881517, 0.21315819, 0.88250786)
+
+[node name="Man8" parent="Stage/Crowd/Row2" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.112444215, 0, -0.704611, 0, 0.7135267, 0, 0.704611, 0, 0.112444215, -0.4881517, 0.21315819, 1.1968892)
+
+[node name="Man10" parent="Stage/Crowd/Row2" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.17198935, 0, -0.6924883, 0, 0.7135267, 0, 0.6924883, 0, 0.17198935, -0.4881517, 0.21315819, 1.8140323)
+
+[node name="Man11" parent="Stage/Crowd/Row2" instance=ExtResource("38_uatky")]
+transform = Transform3D(-0.23512556, 0, -0.6736738, 0, 0.7135267, 0, 0.6736738, 0, -0.23512556, -0.4881517, 0.21315819, 2.106586)
+
+[node name="Row3" type="Node3D" parent="Stage/Crowd"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.465177, 0, 0.30816472)
+
+[node name="low poly female" parent="Stage/Crowd/Row3" instance=ExtResource("39_rqtf5")]
+transform = Transform3D(0.17029798, 0, -0.69837874, 0, 0.71884227, 0, 0.69837874, 0, 0.17029798, -0.54255354, 0.17621762, -0.6197706)
+
+[node name="low poly female2" parent="Stage/Crowd/Row3" instance=ExtResource("39_rqtf5")]
+transform = Transform3D(0.107343405, 0, -0.7107824, 0, 0.71884227, 0, 0.7107824, 0, 0.107343405, -0.54255354, 0.17621762, 0.52597296)
+
+[node name="low poly female3" parent="Stage/Crowd/Row3" instance=ExtResource("39_rqtf5")]
+transform = Transform3D(-0.2356686, 0, -0.67911315, 0, 0.71884227, 0, 0.67911315, 0, -0.2356686, -0.54255354, 0.17621762, 1.5235888)
+
+[node name="Man" parent="Stage/Crowd/Row3" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.401844, 0, -0.58961165, 0, 0.7135267, 0, 0.58961165, 0, 0.401844, -0.4881517, 0.21315819, -1.0031066)
+
+[node name="Man2" parent="Stage/Crowd/Row3" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.44627315, 0, -0.5567412, 0, 0.7135267, 0, 0.5567412, 0, 0.44627315, -0.4881517, 0.21315819, -1.5019691)
+
+[node name="Man4" parent="Stage/Crowd/Row3" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.20543301, 0, -0.6833138, 0, 0.7135267, 0, 0.6833138, 0, 0.20543301, -0.4881517, 0.21315819, -0.24081212)
+
+[node name="Man5" parent="Stage/Crowd/Row3" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.16770758, 0, -0.6935377, 0, 0.7135267, 0, 0.6935377, 0, 0.16770758, -0.4881517, 0.21315819, 0.14582771)
+
+[node name="Man7" parent="Stage/Crowd/Row3" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.2730204, 0, -0.6592271, 0, 0.7135267, 0, 0.6592271, 0, 0.2730204, -0.4881517, 0.21315819, 0.88250786)
+
+[node name="Man8" parent="Stage/Crowd/Row3" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.112444215, 0, -0.704611, 0, 0.7135267, 0, 0.704611, 0, 0.112444215, -0.4881517, 0.21315819, 1.1968892)
+
+[node name="Man10" parent="Stage/Crowd/Row3" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.17198935, 0, -0.6924883, 0, 0.7135267, 0, 0.6924883, 0, 0.17198935, -0.4881517, 0.21315819, 1.8140323)
+
+[node name="Man11" parent="Stage/Crowd/Row3" instance=ExtResource("38_uatky")]
+transform = Transform3D(-0.23512556, 0, -0.6736738, 0, 0.7135267, 0, 0.6736738, 0, -0.23512556, -0.4881517, 0.21315819, 2.106586)
+
+[node name="Row4" type="Node3D" parent="Stage/Crowd"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.629553, 0, 0.46506703)
+
+[node name="low poly female" parent="Stage/Crowd/Row4" instance=ExtResource("39_rqtf5")]
+transform = Transform3D(0.17029798, 0, -0.69837874, 0, 0.71884227, 0, 0.69837874, 0, 0.17029798, -0.54255354, 0.17621762, -0.6197706)
+
+[node name="low poly female2" parent="Stage/Crowd/Row4" instance=ExtResource("39_rqtf5")]
+transform = Transform3D(0.107343405, 0, -0.7107824, 0, 0.71884227, 0, 0.7107824, 0, 0.107343405, -0.54255354, 0.17621762, 0.52597296)
+
+[node name="low poly female3" parent="Stage/Crowd/Row4" instance=ExtResource("39_rqtf5")]
+transform = Transform3D(-0.2356686, 0, -0.67911315, 0, 0.71884227, 0, 0.67911315, 0, -0.2356686, -0.54255354, 0.17621762, 1.5235888)
+
+[node name="Man" parent="Stage/Crowd/Row4" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.401844, 0, -0.58961165, 0, 0.7135267, 0, 0.58961165, 0, 0.401844, -0.4881517, 0.21315819, -1.0031066)
+
+[node name="Man2" parent="Stage/Crowd/Row4" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.44627315, 0, -0.5567412, 0, 0.7135267, 0, 0.5567412, 0, 0.44627315, -0.4881517, 0.21315819, -1.5019691)
+
+[node name="Man4" parent="Stage/Crowd/Row4" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.20543301, 0, -0.6833138, 0, 0.7135267, 0, 0.6833138, 0, 0.20543301, -0.4881517, 0.21315819, -0.24081212)
+
+[node name="Man5" parent="Stage/Crowd/Row4" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.16770758, 0, -0.6935377, 0, 0.7135267, 0, 0.6935377, 0, 0.16770758, -0.4881517, 0.21315819, 0.14582771)
+
+[node name="Man7" parent="Stage/Crowd/Row4" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.2730204, 0, -0.6592271, 0, 0.7135267, 0, 0.6592271, 0, 0.2730204, -0.4881517, 0.21315819, 0.88250786)
+
+[node name="Man8" parent="Stage/Crowd/Row4" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.112444215, 0, -0.704611, 0, 0.7135267, 0, 0.704611, 0, 0.112444215, -0.4881517, 0.21315819, 1.1968892)
+
+[node name="Man10" parent="Stage/Crowd/Row4" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.17198935, 0, -0.6924883, 0, 0.7135267, 0, 0.6924883, 0, 0.17198935, -0.4881517, 0.21315819, 1.8140323)
+
+[node name="Man11" parent="Stage/Crowd/Row4" instance=ExtResource("38_uatky")]
+transform = Transform3D(-0.23512556, 0, -0.6736738, 0, 0.7135267, 0, 0.6736738, 0, -0.23512556, -0.4881517, 0.21315819, 2.106586)
+
+[node name="Row5" type="Node3D" parent="Stage/Crowd"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.94786495, 0, -0.07404518)
+
+[node name="low poly female" parent="Stage/Crowd/Row5" instance=ExtResource("39_rqtf5")]
+transform = Transform3D(0.17029798, 0, -0.69837874, 0, 0.71884227, 0, 0.69837874, 0, 0.17029798, -0.54255354, 0.17621762, -0.6197706)
+
+[node name="low poly female2" parent="Stage/Crowd/Row5" instance=ExtResource("39_rqtf5")]
+transform = Transform3D(0.107343405, 0, -0.7107824, 0, 0.71884227, 0, 0.7107824, 0, 0.107343405, -0.54255354, 0.17621762, 0.52597296)
+
+[node name="low poly female3" parent="Stage/Crowd/Row5" instance=ExtResource("39_rqtf5")]
+transform = Transform3D(-0.2356686, 0, -0.67911315, 0, 0.71884227, 0, 0.67911315, 0, -0.2356686, -0.54255354, 0.17621762, 1.5235888)
+
+[node name="Man" parent="Stage/Crowd/Row5" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.401844, 0, -0.58961165, 0, 0.7135267, 0, 0.58961165, 0, 0.401844, -0.4881517, 0.21315819, -1.0031066)
+
+[node name="Man2" parent="Stage/Crowd/Row5" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.44627315, 0, -0.5567412, 0, 0.7135267, 0, 0.5567412, 0, 0.44627315, -0.4881517, 0.21315819, -1.5019691)
+
+[node name="Man4" parent="Stage/Crowd/Row5" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.20543301, 0, -0.6833138, 0, 0.7135267, 0, 0.6833138, 0, 0.20543301, -0.4881517, 0.21315819, -0.24081212)
+
+[node name="Man5" parent="Stage/Crowd/Row5" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.16770758, 0, -0.6935377, 0, 0.7135267, 0, 0.6935377, 0, 0.16770758, -0.4881517, 0.21315819, 0.14582771)
+
+[node name="Man7" parent="Stage/Crowd/Row5" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.2730204, 0, -0.6592271, 0, 0.7135267, 0, 0.6592271, 0, 0.2730204, -0.4881517, 0.21315819, 0.88250786)
+
+[node name="Man8" parent="Stage/Crowd/Row5" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.112444215, 0, -0.704611, 0, 0.7135267, 0, 0.704611, 0, 0.112444215, -0.4881517, 0.21315819, 1.1968892)
+
+[node name="Man10" parent="Stage/Crowd/Row5" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.17198935, 0, -0.6924883, 0, 0.7135267, 0, 0.6924883, 0, 0.17198935, -0.4881517, 0.21315819, 1.8140323)
+
+[node name="Man11" parent="Stage/Crowd/Row5" instance=ExtResource("38_uatky")]
+transform = Transform3D(-0.23512556, 0, -0.6736738, 0, 0.7135267, 0, 0.6736738, 0, -0.23512556, -0.4881517, 0.21315819, 2.106586)
+
+[node name="Row6" type="Node3D" parent="Stage/Crowd"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2077131, 0, 0.68954724)
+
+[node name="low poly female" parent="Stage/Crowd/Row6" instance=ExtResource("39_rqtf5")]
+transform = Transform3D(0.17029798, 0, -0.69837874, 0, 0.71884227, 0, 0.69837874, 0, 0.17029798, -0.54255354, 0.17621762, -0.6197706)
+
+[node name="low poly female2" parent="Stage/Crowd/Row6" instance=ExtResource("39_rqtf5")]
+transform = Transform3D(0.107343405, 0, -0.7107824, 0, 0.71884227, 0, 0.7107824, 0, 0.107343405, -0.54255354, 0.17621762, 0.52597296)
+
+[node name="low poly female3" parent="Stage/Crowd/Row6" instance=ExtResource("39_rqtf5")]
+transform = Transform3D(-0.2356686, 0, -0.67911315, 0, 0.71884227, 0, 0.67911315, 0, -0.2356686, -0.54255354, 0.17621762, 1.5235888)
+
+[node name="Man" parent="Stage/Crowd/Row6" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.401844, 0, -0.58961165, 0, 0.7135267, 0, 0.58961165, 0, 0.401844, -0.4881517, 0.21315819, -1.0031066)
+
+[node name="Man2" parent="Stage/Crowd/Row6" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.44627315, 0, -0.5567412, 0, 0.7135267, 0, 0.5567412, 0, 0.44627315, -0.4881517, 0.21315819, -1.5019691)
+
+[node name="Man4" parent="Stage/Crowd/Row6" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.20543301, 0, -0.6833138, 0, 0.7135267, 0, 0.6833138, 0, 0.20543301, -0.4881517, 0.21315819, -0.24081212)
+
+[node name="Man5" parent="Stage/Crowd/Row6" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.16770758, 0, -0.6935377, 0, 0.7135267, 0, 0.6935377, 0, 0.16770758, -0.4881517, 0.21315819, 0.14582771)
+
+[node name="Man7" parent="Stage/Crowd/Row6" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.2730204, 0, -0.6592271, 0, 0.7135267, 0, 0.6592271, 0, 0.2730204, -0.4881517, 0.21315819, 0.88250786)
+
+[node name="Man8" parent="Stage/Crowd/Row6" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.112444215, 0, -0.704611, 0, 0.7135267, 0, 0.704611, 0, 0.112444215, -0.4881517, 0.21315819, 1.1968892)
+
+[node name="Man10" parent="Stage/Crowd/Row6" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.17198935, 0, -0.6924883, 0, 0.7135267, 0, 0.6924883, 0, 0.17198935, -0.4881517, 0.21315819, 1.8140323)
+
+[node name="Man11" parent="Stage/Crowd/Row6" instance=ExtResource("38_uatky")]
+transform = Transform3D(-0.23512556, 0, -0.6736738, 0, 0.7135267, 0, 0.6736738, 0, -0.23512556, -0.4881517, 0.21315819, 2.106586)
+
+[node name="Row7" type="Node3D" parent="Stage/Crowd"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2014642, 0, 0.42725706)
+
+[node name="low poly female" parent="Stage/Crowd/Row7" instance=ExtResource("39_rqtf5")]
+transform = Transform3D(0.17029798, 0, -0.69837874, 0, 0.71884227, 0, 0.69837874, 0, 0.17029798, -0.54255354, 0.17621762, -0.6197706)
+
+[node name="low poly female2" parent="Stage/Crowd/Row7" instance=ExtResource("39_rqtf5")]
+transform = Transform3D(0.107343405, 0, -0.7107824, 0, 0.71884227, 0, 0.7107824, 0, 0.107343405, -0.54255354, 0.17621762, 0.52597296)
+
+[node name="low poly female3" parent="Stage/Crowd/Row7" instance=ExtResource("39_rqtf5")]
+transform = Transform3D(-0.2356686, 0, -0.67911315, 0, 0.71884227, 0, 0.67911315, 0, -0.2356686, -0.54255354, 0.17621762, 1.5235888)
+
+[node name="Man" parent="Stage/Crowd/Row7" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.401844, 0, -0.58961165, 0, 0.7135267, 0, 0.58961165, 0, 0.401844, -0.4881517, 0.21315819, -1.0031066)
+
+[node name="Man2" parent="Stage/Crowd/Row7" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.44627315, 0, -0.5567412, 0, 0.7135267, 0, 0.5567412, 0, 0.44627315, -0.4881517, 0.21315819, -1.5019691)
+
+[node name="Man4" parent="Stage/Crowd/Row7" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.20543301, 0, -0.6833138, 0, 0.7135267, 0, 0.6833138, 0, 0.20543301, -0.4881517, 0.21315819, -0.24081212)
+
+[node name="Man5" parent="Stage/Crowd/Row7" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.16770758, 0, -0.6935377, 0, 0.7135267, 0, 0.6935377, 0, 0.16770758, -0.4881517, 0.21315819, 0.14582771)
+
+[node name="Man7" parent="Stage/Crowd/Row7" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.2730204, 0, -0.6592271, 0, 0.7135267, 0, 0.6592271, 0, 0.2730204, -0.4881517, 0.21315819, 0.88250786)
+
+[node name="Man8" parent="Stage/Crowd/Row7" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.112444215, 0, -0.704611, 0, 0.7135267, 0, 0.704611, 0, 0.112444215, -0.4881517, 0.21315819, 1.1968892)
+
+[node name="Man10" parent="Stage/Crowd/Row7" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.17198935, 0, -0.6924883, 0, 0.7135267, 0, 0.6924883, 0, 0.17198935, -0.4881517, 0.21315819, 1.8140323)
+
+[node name="Man11" parent="Stage/Crowd/Row7" instance=ExtResource("38_uatky")]
+transform = Transform3D(-0.23512556, 0, -0.6736738, 0, 0.7135267, 0, 0.6736738, 0, -0.23512556, -0.4881517, 0.21315819, 2.106586)
+
+[node name="Row8" type="Node3D" parent="Stage/Crowd"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4394953, 0, 0.5765414)
+
+[node name="low poly female" parent="Stage/Crowd/Row8" instance=ExtResource("39_rqtf5")]
+transform = Transform3D(0.17029798, 0, -0.69837874, 0, 0.71884227, 0, 0.69837874, 0, 0.17029798, -0.54255354, 0.17621762, -0.6197706)
+
+[node name="low poly female2" parent="Stage/Crowd/Row8" instance=ExtResource("39_rqtf5")]
+transform = Transform3D(0.107343405, 0, -0.7107824, 0, 0.71884227, 0, 0.7107824, 0, 0.107343405, -0.54255354, 0.17621762, 0.52597296)
+
+[node name="low poly female3" parent="Stage/Crowd/Row8" instance=ExtResource("39_rqtf5")]
+transform = Transform3D(-0.2356686, 0, -0.67911315, 0, 0.71884227, 0, 0.67911315, 0, -0.2356686, -0.54255354, 0.17621762, 1.5235888)
+
+[node name="Man" parent="Stage/Crowd/Row8" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.401844, 0, -0.58961165, 0, 0.7135267, 0, 0.58961165, 0, 0.401844, -0.4881517, 0.21315819, -1.0031066)
+
+[node name="Man2" parent="Stage/Crowd/Row8" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.44627315, 0, -0.5567412, 0, 0.7135267, 0, 0.5567412, 0, 0.44627315, -0.4881517, 0.21315819, -1.5019691)
+
+[node name="Man4" parent="Stage/Crowd/Row8" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.20543301, 0, -0.6833138, 0, 0.7135267, 0, 0.6833138, 0, 0.20543301, -0.4881517, 0.21315819, -0.24081212)
+
+[node name="Man5" parent="Stage/Crowd/Row8" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.16770758, 0, -0.6935377, 0, 0.7135267, 0, 0.6935377, 0, 0.16770758, -0.4881517, 0.21315819, 0.14582771)
+
+[node name="Man7" parent="Stage/Crowd/Row8" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.2730204, 0, -0.6592271, 0, 0.7135267, 0, 0.6592271, 0, 0.2730204, -0.4881517, 0.21315819, 0.88250786)
+
+[node name="Man8" parent="Stage/Crowd/Row8" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.112444215, 0, -0.704611, 0, 0.7135267, 0, 0.704611, 0, 0.112444215, -0.4881517, 0.21315819, 1.1968892)
+
+[node name="Man10" parent="Stage/Crowd/Row8" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.17198935, 0, -0.6924883, 0, 0.7135267, 0, 0.6924883, 0, 0.17198935, -0.4881517, 0.21315819, 1.8140323)
+
+[node name="Man11" parent="Stage/Crowd/Row8" instance=ExtResource("38_uatky")]
+transform = Transform3D(-0.23512556, 0, -0.6736738, 0, 0.7135267, 0, 0.6736738, 0, -0.23512556, -0.4881517, 0.21315819, 2.106586)
+
+[node name="Row9" type="Node3D" parent="Stage/Crowd"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6666412, 0, 0.30816472)
+
+[node name="low poly female" parent="Stage/Crowd/Row9" instance=ExtResource("39_rqtf5")]
+transform = Transform3D(0.17029798, 0, -0.69837874, 0, 0.71884227, 0, 0.69837874, 0, 0.17029798, -0.54255354, 0.17621762, -0.6197706)
+
+[node name="low poly female2" parent="Stage/Crowd/Row9" instance=ExtResource("39_rqtf5")]
+transform = Transform3D(0.107343405, 0, -0.7107824, 0, 0.71884227, 0, 0.7107824, 0, 0.107343405, -0.54255354, 0.17621762, 0.52597296)
+
+[node name="low poly female3" parent="Stage/Crowd/Row9" instance=ExtResource("39_rqtf5")]
+transform = Transform3D(-0.2356686, 0, -0.67911315, 0, 0.71884227, 0, 0.67911315, 0, -0.2356686, -0.54255354, 0.17621762, 1.5235888)
+
+[node name="Man" parent="Stage/Crowd/Row9" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.401844, 0, -0.58961165, 0, 0.7135267, 0, 0.58961165, 0, 0.401844, -0.4881517, 0.21315819, -1.0031066)
+
+[node name="Man2" parent="Stage/Crowd/Row9" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.44627315, 0, -0.5567412, 0, 0.7135267, 0, 0.5567412, 0, 0.44627315, -0.4881517, 0.21315819, -1.5019691)
+
+[node name="Man4" parent="Stage/Crowd/Row9" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.20543301, 0, -0.6833138, 0, 0.7135267, 0, 0.6833138, 0, 0.20543301, -0.4881517, 0.21315819, -0.24081212)
+
+[node name="Man5" parent="Stage/Crowd/Row9" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.16770758, 0, -0.6935377, 0, 0.7135267, 0, 0.6935377, 0, 0.16770758, -0.4881517, 0.21315819, 0.14582771)
+
+[node name="Man7" parent="Stage/Crowd/Row9" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.2730204, 0, -0.6592271, 0, 0.7135267, 0, 0.6592271, 0, 0.2730204, -0.4881517, 0.21315819, 0.88250786)
+
+[node name="Man8" parent="Stage/Crowd/Row9" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.112444215, 0, -0.704611, 0, 0.7135267, 0, 0.704611, 0, 0.112444215, -0.4881517, 0.21315819, 1.1968892)
+
+[node name="Man10" parent="Stage/Crowd/Row9" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.17198935, 0, -0.6924883, 0, 0.7135267, 0, 0.6924883, 0, 0.17198935, -0.4881517, 0.21315819, 1.8140323)
+
+[node name="Man11" parent="Stage/Crowd/Row9" instance=ExtResource("38_uatky")]
+transform = Transform3D(-0.23512556, 0, -0.6736738, 0, 0.7135267, 0, 0.6736738, 0, -0.23512556, -0.4881517, 0.21315819, 2.106586)
+
+[node name="Row10" type="Node3D" parent="Stage/Crowd"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8310173, 0, 0.46506703)
+
+[node name="low poly female" parent="Stage/Crowd/Row10" instance=ExtResource("39_rqtf5")]
+transform = Transform3D(0.17029798, 0, -0.69837874, 0, 0.71884227, 0, 0.69837874, 0, 0.17029798, -0.54255354, 0.17621762, -0.6197706)
+
+[node name="low poly female2" parent="Stage/Crowd/Row10" instance=ExtResource("39_rqtf5")]
+transform = Transform3D(0.107343405, 0, -0.7107824, 0, 0.71884227, 0, 0.7107824, 0, 0.107343405, -0.54255354, 0.17621762, 0.52597296)
+
+[node name="low poly female3" parent="Stage/Crowd/Row10" instance=ExtResource("39_rqtf5")]
+transform = Transform3D(-0.2356686, 0, -0.67911315, 0, 0.71884227, 0, 0.67911315, 0, -0.2356686, -0.54255354, 0.17621762, 1.5235888)
+
+[node name="Man" parent="Stage/Crowd/Row10" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.401844, 0, -0.58961165, 0, 0.7135267, 0, 0.58961165, 0, 0.401844, -0.4881517, 0.21315819, -1.0031066)
+
+[node name="Man2" parent="Stage/Crowd/Row10" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.44627315, 0, -0.5567412, 0, 0.7135267, 0, 0.5567412, 0, 0.44627315, -0.4881517, 0.21315819, -1.5019691)
+
+[node name="Man4" parent="Stage/Crowd/Row10" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.20543301, 0, -0.6833138, 0, 0.7135267, 0, 0.6833138, 0, 0.20543301, -0.4881517, 0.21315819, -0.24081212)
+
+[node name="Man5" parent="Stage/Crowd/Row10" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.16770758, 0, -0.6935377, 0, 0.7135267, 0, 0.6935377, 0, 0.16770758, -0.4881517, 0.21315819, 0.14582771)
+
+[node name="Man7" parent="Stage/Crowd/Row10" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.2730204, 0, -0.6592271, 0, 0.7135267, 0, 0.6592271, 0, 0.2730204, -0.4881517, 0.21315819, 0.88250786)
+
+[node name="Man8" parent="Stage/Crowd/Row10" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.112444215, 0, -0.704611, 0, 0.7135267, 0, 0.704611, 0, 0.112444215, -0.4881517, 0.21315819, 1.1968892)
+
+[node name="Man10" parent="Stage/Crowd/Row10" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.17198935, 0, -0.6924883, 0, 0.7135267, 0, 0.6924883, 0, 0.17198935, -0.4881517, 0.21315819, 1.8140323)
+
+[node name="Man11" parent="Stage/Crowd/Row10" instance=ExtResource("38_uatky")]
+transform = Transform3D(-0.23512556, 0, -0.6736738, 0, 0.7135267, 0, 0.6736738, 0, -0.23512556, -0.4881517, 0.21315819, 2.106586)
+
+[node name="Row11" type="Node3D" parent="Stage/Crowd"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.149329, 0, -0.07404518)
+
+[node name="low poly female" parent="Stage/Crowd/Row11" instance=ExtResource("39_rqtf5")]
+transform = Transform3D(0.17029798, 0, -0.69837874, 0, 0.71884227, 0, 0.69837874, 0, 0.17029798, -0.54255354, 0.17621762, -0.6197706)
+
+[node name="low poly female2" parent="Stage/Crowd/Row11" instance=ExtResource("39_rqtf5")]
+transform = Transform3D(0.107343405, 0, -0.7107824, 0, 0.71884227, 0, 0.7107824, 0, 0.107343405, -0.54255354, 0.17621762, 0.52597296)
+
+[node name="low poly female3" parent="Stage/Crowd/Row11" instance=ExtResource("39_rqtf5")]
+transform = Transform3D(-0.2356686, 0, -0.67911315, 0, 0.71884227, 0, 0.67911315, 0, -0.2356686, -0.54255354, 0.17621762, 1.5235888)
+
+[node name="Man" parent="Stage/Crowd/Row11" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.401844, 0, -0.58961165, 0, 0.7135267, 0, 0.58961165, 0, 0.401844, -0.4881517, 0.21315819, -1.0031066)
+
+[node name="Man2" parent="Stage/Crowd/Row11" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.44627315, 0, -0.5567412, 0, 0.7135267, 0, 0.5567412, 0, 0.44627315, -0.4881517, 0.21315819, -1.5019691)
+
+[node name="Man4" parent="Stage/Crowd/Row11" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.20543301, 0, -0.6833138, 0, 0.7135267, 0, 0.6833138, 0, 0.20543301, -0.4881517, 0.21315819, -0.24081212)
+
+[node name="Man5" parent="Stage/Crowd/Row11" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.16770758, 0, -0.6935377, 0, 0.7135267, 0, 0.6935377, 0, 0.16770758, -0.4881517, 0.21315819, 0.14582771)
+
+[node name="Man7" parent="Stage/Crowd/Row11" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.2730204, 0, -0.6592271, 0, 0.7135267, 0, 0.6592271, 0, 0.2730204, -0.4881517, 0.21315819, 0.88250786)
+
+[node name="Man8" parent="Stage/Crowd/Row11" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.112444215, 0, -0.704611, 0, 0.7135267, 0, 0.704611, 0, 0.112444215, -0.4881517, 0.21315819, 1.1968892)
+
+[node name="Man10" parent="Stage/Crowd/Row11" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.17198935, 0, -0.6924883, 0, 0.7135267, 0, 0.6924883, 0, 0.17198935, -0.4881517, 0.21315819, 1.8140323)
+
+[node name="Man11" parent="Stage/Crowd/Row11" instance=ExtResource("38_uatky")]
+transform = Transform3D(-0.23512556, 0, -0.6736738, 0, 0.7135267, 0, 0.6736738, 0, -0.23512556, -0.4881517, 0.21315819, 2.106586)
+
+[node name="Row12" type="Node3D" parent="Stage/Crowd"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.4091773, 0, 0.68954724)
+
+[node name="low poly female" parent="Stage/Crowd/Row12" instance=ExtResource("39_rqtf5")]
+transform = Transform3D(0.17029798, 0, -0.69837874, 0, 0.71884227, 0, 0.69837874, 0, 0.17029798, -0.54255354, 0.17621762, -0.6197706)
+
+[node name="low poly female2" parent="Stage/Crowd/Row12" instance=ExtResource("39_rqtf5")]
+transform = Transform3D(0.107343405, 0, -0.7107824, 0, 0.71884227, 0, 0.7107824, 0, 0.107343405, -0.54255354, 0.17621762, 0.52597296)
+
+[node name="low poly female3" parent="Stage/Crowd/Row12" instance=ExtResource("39_rqtf5")]
+transform = Transform3D(-0.2356686, 0, -0.67911315, 0, 0.71884227, 0, 0.67911315, 0, -0.2356686, -0.54255354, 0.17621762, 1.5235888)
+
+[node name="Man" parent="Stage/Crowd/Row12" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.401844, 0, -0.58961165, 0, 0.7135267, 0, 0.58961165, 0, 0.401844, -0.4881517, 0.21315819, -1.0031066)
+
+[node name="Man2" parent="Stage/Crowd/Row12" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.44627315, 0, -0.5567412, 0, 0.7135267, 0, 0.5567412, 0, 0.44627315, -0.4881517, 0.21315819, -1.5019691)
+
+[node name="Man4" parent="Stage/Crowd/Row12" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.20543301, 0, -0.6833138, 0, 0.7135267, 0, 0.6833138, 0, 0.20543301, -0.4881517, 0.21315819, -0.24081212)
+
+[node name="Man5" parent="Stage/Crowd/Row12" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.16770758, 0, -0.6935377, 0, 0.7135267, 0, 0.6935377, 0, 0.16770758, -0.4881517, 0.21315819, 0.14582771)
+
+[node name="Man7" parent="Stage/Crowd/Row12" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.2730204, 0, -0.6592271, 0, 0.7135267, 0, 0.6592271, 0, 0.2730204, -0.4881517, 0.21315819, 0.88250786)
+
+[node name="Man8" parent="Stage/Crowd/Row12" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.112444215, 0, -0.704611, 0, 0.7135267, 0, 0.704611, 0, 0.112444215, -0.4881517, 0.21315819, 1.1968892)
+
+[node name="Man10" parent="Stage/Crowd/Row12" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.17198935, 0, -0.6924883, 0, 0.7135267, 0, 0.6924883, 0, 0.17198935, -0.4881517, 0.21315819, 1.8140323)
+
+[node name="Man11" parent="Stage/Crowd/Row12" instance=ExtResource("38_uatky")]
+transform = Transform3D(-0.23512556, 0, -0.6736738, 0, 0.7135267, 0, 0.6736738, 0, -0.23512556, -0.4881517, 0.21315819, 2.106586)
+
+[node name="Row13" type="Node3D" parent="Stage/Crowd"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.605168, 0, 0.42725706)
+
+[node name="low poly female" parent="Stage/Crowd/Row13" instance=ExtResource("39_rqtf5")]
+transform = Transform3D(0.17029798, 0, -0.69837874, 0, 0.71884227, 0, 0.69837874, 0, 0.17029798, -0.54255354, 0.17621762, -0.6197706)
+
+[node name="low poly female2" parent="Stage/Crowd/Row13" instance=ExtResource("39_rqtf5")]
+transform = Transform3D(0.107343405, 0, -0.7107824, 0, 0.71884227, 0, 0.7107824, 0, 0.107343405, -0.54255354, 0.17621762, 0.52597296)
+
+[node name="low poly female3" parent="Stage/Crowd/Row13" instance=ExtResource("39_rqtf5")]
+transform = Transform3D(-0.2356686, 0, -0.67911315, 0, 0.71884227, 0, 0.67911315, 0, -0.2356686, -0.54255354, 0.17621762, 1.5235888)
+
+[node name="Man" parent="Stage/Crowd/Row13" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.401844, 0, -0.58961165, 0, 0.7135267, 0, 0.58961165, 0, 0.401844, -0.4881517, 0.21315819, -1.0031066)
+
+[node name="Man2" parent="Stage/Crowd/Row13" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.44627315, 0, -0.5567412, 0, 0.7135267, 0, 0.5567412, 0, 0.44627315, -0.4881517, 0.21315819, -1.5019691)
+
+[node name="Man4" parent="Stage/Crowd/Row13" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.20543301, 0, -0.6833138, 0, 0.7135267, 0, 0.6833138, 0, 0.20543301, -0.4881517, 0.21315819, -0.24081212)
+
+[node name="Man5" parent="Stage/Crowd/Row13" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.16770758, 0, -0.6935377, 0, 0.7135267, 0, 0.6935377, 0, 0.16770758, -0.4881517, 0.21315819, 0.14582771)
+
+[node name="Man7" parent="Stage/Crowd/Row13" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.2730204, 0, -0.6592271, 0, 0.7135267, 0, 0.6592271, 0, 0.2730204, -0.4881517, 0.21315819, 0.88250786)
+
+[node name="Man8" parent="Stage/Crowd/Row13" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.112444215, 0, -0.704611, 0, 0.7135267, 0, 0.704611, 0, 0.112444215, -0.4881517, 0.21315819, 1.1968892)
+
+[node name="Man10" parent="Stage/Crowd/Row13" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.17198935, 0, -0.6924883, 0, 0.7135267, 0, 0.6924883, 0, 0.17198935, -0.4881517, 0.21315819, 1.8140323)
+
+[node name="Man11" parent="Stage/Crowd/Row13" instance=ExtResource("38_uatky")]
+transform = Transform3D(-0.23512556, 0, -0.6736738, 0, 0.7135267, 0, 0.6736738, 0, -0.23512556, -0.4881517, 0.21315819, 2.106586)
+
+[node name="Row14" type="Node3D" parent="Stage/Crowd"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.843199, 0, 0.5765414)
+
+[node name="low poly female" parent="Stage/Crowd/Row14" instance=ExtResource("39_rqtf5")]
+transform = Transform3D(0.17029798, 0, -0.69837874, 0, 0.71884227, 0, 0.69837874, 0, 0.17029798, -0.54255354, 0.17621762, -0.6197706)
+
+[node name="low poly female2" parent="Stage/Crowd/Row14" instance=ExtResource("39_rqtf5")]
+transform = Transform3D(0.107343405, 0, -0.7107824, 0, 0.71884227, 0, 0.7107824, 0, 0.107343405, -0.54255354, 0.17621762, 0.52597296)
+
+[node name="low poly female3" parent="Stage/Crowd/Row14" instance=ExtResource("39_rqtf5")]
+transform = Transform3D(-0.2356686, 0, -0.67911315, 0, 0.71884227, 0, 0.67911315, 0, -0.2356686, -0.54255354, 0.17621762, 1.5235888)
+
+[node name="Man" parent="Stage/Crowd/Row14" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.401844, 0, -0.58961165, 0, 0.7135267, 0, 0.58961165, 0, 0.401844, -0.4881517, 0.21315819, -1.0031066)
+
+[node name="Man2" parent="Stage/Crowd/Row14" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.44627315, 0, -0.5567412, 0, 0.7135267, 0, 0.5567412, 0, 0.44627315, -0.4881517, 0.21315819, -1.5019691)
+
+[node name="Man4" parent="Stage/Crowd/Row14" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.20543301, 0, -0.6833138, 0, 0.7135267, 0, 0.6833138, 0, 0.20543301, -0.4881517, 0.21315819, -0.24081212)
+
+[node name="Man5" parent="Stage/Crowd/Row14" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.16770758, 0, -0.6935377, 0, 0.7135267, 0, 0.6935377, 0, 0.16770758, -0.4881517, 0.21315819, 0.14582771)
+
+[node name="Man7" parent="Stage/Crowd/Row14" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.2730204, 0, -0.6592271, 0, 0.7135267, 0, 0.6592271, 0, 0.2730204, -0.4881517, 0.21315819, 0.88250786)
+
+[node name="Man8" parent="Stage/Crowd/Row14" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.112444215, 0, -0.704611, 0, 0.7135267, 0, 0.704611, 0, 0.112444215, -0.4881517, 0.21315819, 1.1968892)
+
+[node name="Man10" parent="Stage/Crowd/Row14" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.17198935, 0, -0.6924883, 0, 0.7135267, 0, 0.6924883, 0, 0.17198935, -0.4881517, 0.21315819, 1.8140323)
+
+[node name="Man11" parent="Stage/Crowd/Row14" instance=ExtResource("38_uatky")]
+transform = Transform3D(-0.23512556, 0, -0.6736738, 0, 0.7135267, 0, 0.6736738, 0, -0.23512556, -0.4881517, 0.21315819, 2.106586)
+
+[node name="Row15" type="Node3D" parent="Stage/Crowd"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.070345, 0, 0.30816472)
+
+[node name="low poly female" parent="Stage/Crowd/Row15" instance=ExtResource("39_rqtf5")]
+transform = Transform3D(0.17029798, 0, -0.69837874, 0, 0.71884227, 0, 0.69837874, 0, 0.17029798, -0.54255354, 0.17621762, -0.6197706)
+
+[node name="low poly female2" parent="Stage/Crowd/Row15" instance=ExtResource("39_rqtf5")]
+transform = Transform3D(0.107343405, 0, -0.7107824, 0, 0.71884227, 0, 0.7107824, 0, 0.107343405, -0.54255354, 0.17621762, 0.52597296)
+
+[node name="low poly female3" parent="Stage/Crowd/Row15" instance=ExtResource("39_rqtf5")]
+transform = Transform3D(-0.2356686, 0, -0.67911315, 0, 0.71884227, 0, 0.67911315, 0, -0.2356686, -0.54255354, 0.17621762, 1.5235888)
+
+[node name="Man" parent="Stage/Crowd/Row15" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.401844, 0, -0.58961165, 0, 0.7135267, 0, 0.58961165, 0, 0.401844, -0.4881517, 0.21315819, -1.0031066)
+
+[node name="Man2" parent="Stage/Crowd/Row15" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.44627315, 0, -0.5567412, 0, 0.7135267, 0, 0.5567412, 0, 0.44627315, -0.4881517, 0.21315819, -1.5019691)
+
+[node name="Man4" parent="Stage/Crowd/Row15" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.20543301, 0, -0.6833138, 0, 0.7135267, 0, 0.6833138, 0, 0.20543301, -0.4881517, 0.21315819, -0.24081212)
+
+[node name="Man5" parent="Stage/Crowd/Row15" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.16770758, 0, -0.6935377, 0, 0.7135267, 0, 0.6935377, 0, 0.16770758, -0.4881517, 0.21315819, 0.14582771)
+
+[node name="Man7" parent="Stage/Crowd/Row15" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.2730204, 0, -0.6592271, 0, 0.7135267, 0, 0.6592271, 0, 0.2730204, -0.4881517, 0.21315819, 0.88250786)
+
+[node name="Man8" parent="Stage/Crowd/Row15" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.112444215, 0, -0.704611, 0, 0.7135267, 0, 0.704611, 0, 0.112444215, -0.4881517, 0.21315819, 1.1968892)
+
+[node name="Man10" parent="Stage/Crowd/Row15" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.17198935, 0, -0.6924883, 0, 0.7135267, 0, 0.6924883, 0, 0.17198935, -0.4881517, 0.21315819, 1.8140323)
+
+[node name="Man11" parent="Stage/Crowd/Row15" instance=ExtResource("38_uatky")]
+transform = Transform3D(-0.23512556, 0, -0.6736738, 0, 0.7135267, 0, 0.6736738, 0, -0.23512556, -0.4881517, 0.21315819, 2.106586)
+
+[node name="Row16" type="Node3D" parent="Stage/Crowd"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.234721, 0, 0.46506703)
+
+[node name="low poly female" parent="Stage/Crowd/Row16" instance=ExtResource("39_rqtf5")]
+transform = Transform3D(0.17029798, 0, -0.69837874, 0, 0.71884227, 0, 0.69837874, 0, 0.17029798, -0.54255354, 0.17621762, -0.6197706)
+
+[node name="low poly female2" parent="Stage/Crowd/Row16" instance=ExtResource("39_rqtf5")]
+transform = Transform3D(0.107343405, 0, -0.7107824, 0, 0.71884227, 0, 0.7107824, 0, 0.107343405, -0.54255354, 0.17621762, 0.52597296)
+
+[node name="low poly female3" parent="Stage/Crowd/Row16" instance=ExtResource("39_rqtf5")]
+transform = Transform3D(-0.2356686, 0, -0.67911315, 0, 0.71884227, 0, 0.67911315, 0, -0.2356686, -0.54255354, 0.17621762, 1.5235888)
+
+[node name="Man" parent="Stage/Crowd/Row16" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.401844, 0, -0.58961165, 0, 0.7135267, 0, 0.58961165, 0, 0.401844, -0.4881517, 0.21315819, -1.0031066)
+
+[node name="Man2" parent="Stage/Crowd/Row16" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.44627315, 0, -0.5567412, 0, 0.7135267, 0, 0.5567412, 0, 0.44627315, -0.4881517, 0.21315819, -1.5019691)
+
+[node name="Man4" parent="Stage/Crowd/Row16" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.20543301, 0, -0.6833138, 0, 0.7135267, 0, 0.6833138, 0, 0.20543301, -0.4881517, 0.21315819, -0.24081212)
+
+[node name="Man5" parent="Stage/Crowd/Row16" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.16770758, 0, -0.6935377, 0, 0.7135267, 0, 0.6935377, 0, 0.16770758, -0.4881517, 0.21315819, 0.14582771)
+
+[node name="Man7" parent="Stage/Crowd/Row16" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.2730204, 0, -0.6592271, 0, 0.7135267, 0, 0.6592271, 0, 0.2730204, -0.4881517, 0.21315819, 0.88250786)
+
+[node name="Man8" parent="Stage/Crowd/Row16" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.112444215, 0, -0.704611, 0, 0.7135267, 0, 0.704611, 0, 0.112444215, -0.4881517, 0.21315819, 1.1968892)
+
+[node name="Man10" parent="Stage/Crowd/Row16" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.17198935, 0, -0.6924883, 0, 0.7135267, 0, 0.6924883, 0, 0.17198935, -0.4881517, 0.21315819, 1.8140323)
+
+[node name="Man11" parent="Stage/Crowd/Row16" instance=ExtResource("38_uatky")]
+transform = Transform3D(-0.23512556, 0, -0.6736738, 0, 0.7135267, 0, 0.6736738, 0, -0.23512556, -0.4881517, 0.21315819, 2.106586)
+
+[node name="Row17" type="Node3D" parent="Stage/Crowd"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.553033, 0, -0.07404518)
+
+[node name="low poly female" parent="Stage/Crowd/Row17" instance=ExtResource("39_rqtf5")]
+transform = Transform3D(0.17029798, 0, -0.69837874, 0, 0.71884227, 0, 0.69837874, 0, 0.17029798, -0.54255354, 0.17621762, -0.6197706)
+
+[node name="low poly female2" parent="Stage/Crowd/Row17" instance=ExtResource("39_rqtf5")]
+transform = Transform3D(0.107343405, 0, -0.7107824, 0, 0.71884227, 0, 0.7107824, 0, 0.107343405, -0.54255354, 0.17621762, 0.52597296)
+
+[node name="low poly female3" parent="Stage/Crowd/Row17" instance=ExtResource("39_rqtf5")]
+transform = Transform3D(-0.2356686, 0, -0.67911315, 0, 0.71884227, 0, 0.67911315, 0, -0.2356686, -0.54255354, 0.17621762, 1.5235888)
+
+[node name="Man" parent="Stage/Crowd/Row17" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.401844, 0, -0.58961165, 0, 0.7135267, 0, 0.58961165, 0, 0.401844, -0.4881517, 0.21315819, -1.0031066)
+
+[node name="Man2" parent="Stage/Crowd/Row17" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.44627315, 0, -0.5567412, 0, 0.7135267, 0, 0.5567412, 0, 0.44627315, -0.4881517, 0.21315819, -1.5019691)
+
+[node name="Man4" parent="Stage/Crowd/Row17" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.20543301, 0, -0.6833138, 0, 0.7135267, 0, 0.6833138, 0, 0.20543301, -0.4881517, 0.21315819, -0.24081212)
+
+[node name="Man5" parent="Stage/Crowd/Row17" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.16770758, 0, -0.6935377, 0, 0.7135267, 0, 0.6935377, 0, 0.16770758, -0.4881517, 0.21315819, 0.14582771)
+
+[node name="Man7" parent="Stage/Crowd/Row17" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.2730204, 0, -0.6592271, 0, 0.7135267, 0, 0.6592271, 0, 0.2730204, -0.4881517, 0.21315819, 0.88250786)
+
+[node name="Man8" parent="Stage/Crowd/Row17" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.112444215, 0, -0.704611, 0, 0.7135267, 0, 0.704611, 0, 0.112444215, -0.4881517, 0.21315819, 1.1968892)
+
+[node name="Man10" parent="Stage/Crowd/Row17" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.17198935, 0, -0.6924883, 0, 0.7135267, 0, 0.6924883, 0, 0.17198935, -0.4881517, 0.21315819, 1.8140323)
+
+[node name="Man11" parent="Stage/Crowd/Row17" instance=ExtResource("38_uatky")]
+transform = Transform3D(-0.23512556, 0, -0.6736738, 0, 0.7135267, 0, 0.6736738, 0, -0.23512556, -0.4881517, 0.21315819, 2.106586)
+
+[node name="Row18" type="Node3D" parent="Stage/Crowd"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.812881, 0, 0.68954724)
+
+[node name="low poly female" parent="Stage/Crowd/Row18" instance=ExtResource("39_rqtf5")]
+transform = Transform3D(0.17029798, 0, -0.69837874, 0, 0.71884227, 0, 0.69837874, 0, 0.17029798, -0.54255354, 0.17621762, -0.6197706)
+
+[node name="low poly female2" parent="Stage/Crowd/Row18" instance=ExtResource("39_rqtf5")]
+transform = Transform3D(0.107343405, 0, -0.7107824, 0, 0.71884227, 0, 0.7107824, 0, 0.107343405, -0.54255354, 0.17621762, 0.52597296)
+
+[node name="low poly female3" parent="Stage/Crowd/Row18" instance=ExtResource("39_rqtf5")]
+transform = Transform3D(-0.2356686, 0, -0.67911315, 0, 0.71884227, 0, 0.67911315, 0, -0.2356686, -0.54255354, 0.17621762, 1.5235888)
+
+[node name="Man" parent="Stage/Crowd/Row18" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.401844, 0, -0.58961165, 0, 0.7135267, 0, 0.58961165, 0, 0.401844, -0.4881517, 0.21315819, -1.0031066)
+
+[node name="Man2" parent="Stage/Crowd/Row18" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.44627315, 0, -0.5567412, 0, 0.7135267, 0, 0.5567412, 0, 0.44627315, -0.4881517, 0.21315819, -1.5019691)
+
+[node name="Man4" parent="Stage/Crowd/Row18" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.20543301, 0, -0.6833138, 0, 0.7135267, 0, 0.6833138, 0, 0.20543301, -0.4881517, 0.21315819, -0.24081212)
+
+[node name="Man5" parent="Stage/Crowd/Row18" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.16770758, 0, -0.6935377, 0, 0.7135267, 0, 0.6935377, 0, 0.16770758, -0.4881517, 0.21315819, 0.14582771)
+
+[node name="Man7" parent="Stage/Crowd/Row18" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.2730204, 0, -0.6592271, 0, 0.7135267, 0, 0.6592271, 0, 0.2730204, -0.4881517, 0.21315819, 0.88250786)
+
+[node name="Man8" parent="Stage/Crowd/Row18" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.112444215, 0, -0.704611, 0, 0.7135267, 0, 0.704611, 0, 0.112444215, -0.4881517, 0.21315819, 1.1968892)
+
+[node name="Man10" parent="Stage/Crowd/Row18" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.17198935, 0, -0.6924883, 0, 0.7135267, 0, 0.6924883, 0, 0.17198935, -0.4881517, 0.21315819, 1.8140323)
+
+[node name="Man11" parent="Stage/Crowd/Row18" instance=ExtResource("38_uatky")]
+transform = Transform3D(-0.23512556, 0, -0.6736738, 0, 0.7135267, 0, 0.6736738, 0, -0.23512556, -0.4881517, 0.21315819, 2.106586)
+
+[node name="Row19" type="Node3D" parent="Stage/Crowd"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.0893984, 0, 0.47395205)
+
+[node name="low poly female" parent="Stage/Crowd/Row19" instance=ExtResource("39_rqtf5")]
+transform = Transform3D(0.17029798, 0, -0.69837874, 0, 0.71884227, 0, 0.69837874, 0, 0.17029798, -0.54255354, 0.17621762, -0.6197706)
+
+[node name="low poly female2" parent="Stage/Crowd/Row19" instance=ExtResource("39_rqtf5")]
+transform = Transform3D(0.107343405, 0, -0.7107824, 0, 0.71884227, 0, 0.7107824, 0, 0.107343405, -0.54255354, 0.17621762, 0.52597296)
+
+[node name="low poly female3" parent="Stage/Crowd/Row19" instance=ExtResource("39_rqtf5")]
+transform = Transform3D(-0.2356686, 0, -0.67911315, 0, 0.71884227, 0, 0.67911315, 0, -0.2356686, -0.54255354, 0.17621762, 1.5235888)
+
+[node name="Man" parent="Stage/Crowd/Row19" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.401844, 0, -0.58961165, 0, 0.7135267, 0, 0.58961165, 0, 0.401844, -0.4881517, 0.21315819, -1.0031066)
+
+[node name="Man2" parent="Stage/Crowd/Row19" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.44627315, 0, -0.5567412, 0, 0.7135267, 0, 0.5567412, 0, 0.44627315, -0.4881517, 0.21315819, -1.5019691)
+
+[node name="Man4" parent="Stage/Crowd/Row19" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.20543301, 0, -0.6833138, 0, 0.7135267, 0, 0.6833138, 0, 0.20543301, -0.4881517, 0.21315819, -0.24081212)
+
+[node name="Man5" parent="Stage/Crowd/Row19" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.16770758, 0, -0.6935377, 0, 0.7135267, 0, 0.6935377, 0, 0.16770758, -0.4881517, 0.21315819, 0.14582771)
+
+[node name="Man7" parent="Stage/Crowd/Row19" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.2730204, 0, -0.6592271, 0, 0.7135267, 0, 0.6592271, 0, 0.2730204, -0.4881517, 0.21315819, 0.88250786)
+
+[node name="Man8" parent="Stage/Crowd/Row19" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.112444215, 0, -0.704611, 0, 0.7135267, 0, 0.704611, 0, 0.112444215, -0.4881517, 0.21315819, 1.1968892)
+
+[node name="Man10" parent="Stage/Crowd/Row19" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.17198935, 0, -0.6924883, 0, 0.7135267, 0, 0.6924883, 0, 0.17198935, -0.4881517, 0.21315819, 1.8140323)
+
+[node name="Man11" parent="Stage/Crowd/Row19" instance=ExtResource("38_uatky")]
+transform = Transform3D(-0.23512556, 0, -0.6736738, 0, 0.7135267, 0, 0.6736738, 0, -0.23512556, -0.4881517, 0.21315819, 2.106586)
+
+[node name="Row20" type="Node3D" parent="Stage/Crowd"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.3165445, 0, 0.20557535)
+
+[node name="low poly female" parent="Stage/Crowd/Row20" instance=ExtResource("39_rqtf5")]
+transform = Transform3D(0.17029798, 0, -0.69837874, 0, 0.71884227, 0, 0.69837874, 0, 0.17029798, -0.54255354, 0.17621762, -0.6197706)
+
+[node name="low poly female2" parent="Stage/Crowd/Row20" instance=ExtResource("39_rqtf5")]
+transform = Transform3D(0.107343405, 0, -0.7107824, 0, 0.71884227, 0, 0.7107824, 0, 0.107343405, -0.54255354, 0.17621762, 0.52597296)
+
+[node name="low poly female3" parent="Stage/Crowd/Row20" instance=ExtResource("39_rqtf5")]
+transform = Transform3D(-0.2356686, 0, -0.67911315, 0, 0.71884227, 0, 0.67911315, 0, -0.2356686, -0.54255354, 0.17621762, 1.5235888)
+
+[node name="Man" parent="Stage/Crowd/Row20" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.401844, 0, -0.58961165, 0, 0.7135267, 0, 0.58961165, 0, 0.401844, -0.4881517, 0.21315819, -1.0031066)
+
+[node name="Man2" parent="Stage/Crowd/Row20" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.44627315, 0, -0.5567412, 0, 0.7135267, 0, 0.5567412, 0, 0.44627315, -0.4881517, 0.21315819, -1.5019691)
+
+[node name="Man4" parent="Stage/Crowd/Row20" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.20543301, 0, -0.6833138, 0, 0.7135267, 0, 0.6833138, 0, 0.20543301, -0.4881517, 0.21315819, -0.24081212)
+
+[node name="Man5" parent="Stage/Crowd/Row20" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.16770758, 0, -0.6935377, 0, 0.7135267, 0, 0.6935377, 0, 0.16770758, -0.4881517, 0.21315819, 0.14582771)
+
+[node name="Man7" parent="Stage/Crowd/Row20" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.2730204, 0, -0.6592271, 0, 0.7135267, 0, 0.6592271, 0, 0.2730204, -0.4881517, 0.21315819, 0.88250786)
+
+[node name="Man8" parent="Stage/Crowd/Row20" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.112444215, 0, -0.704611, 0, 0.7135267, 0, 0.704611, 0, 0.112444215, -0.4881517, 0.21315819, 1.1968892)
+
+[node name="Man10" parent="Stage/Crowd/Row20" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.17198935, 0, -0.6924883, 0, 0.7135267, 0, 0.6924883, 0, 0.17198935, -0.4881517, 0.21315819, 1.8140323)
+
+[node name="Man11" parent="Stage/Crowd/Row20" instance=ExtResource("38_uatky")]
+transform = Transform3D(-0.23512556, 0, -0.6736738, 0, 0.7135267, 0, 0.6736738, 0, -0.23512556, -0.4881517, 0.21315819, 2.106586)
+
+[node name="Row21" type="Node3D" parent="Stage/Crowd"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.480921, 0, 0.36247766)
+
+[node name="low poly female" parent="Stage/Crowd/Row21" instance=ExtResource("39_rqtf5")]
+transform = Transform3D(0.17029798, 0, -0.69837874, 0, 0.71884227, 0, 0.69837874, 0, 0.17029798, -0.54255354, 0.17621762, -0.6197706)
+
+[node name="low poly female2" parent="Stage/Crowd/Row21" instance=ExtResource("39_rqtf5")]
+transform = Transform3D(0.107343405, 0, -0.7107824, 0, 0.71884227, 0, 0.7107824, 0, 0.107343405, -0.54255354, 0.17621762, 0.52597296)
+
+[node name="low poly female3" parent="Stage/Crowd/Row21" instance=ExtResource("39_rqtf5")]
+transform = Transform3D(-0.2356686, 0, -0.67911315, 0, 0.71884227, 0, 0.67911315, 0, -0.2356686, -0.54255354, 0.17621762, 1.5235888)
+
+[node name="Man" parent="Stage/Crowd/Row21" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.401844, 0, -0.58961165, 0, 0.7135267, 0, 0.58961165, 0, 0.401844, -0.4881517, 0.21315819, -1.0031066)
+
+[node name="Man2" parent="Stage/Crowd/Row21" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.44627315, 0, -0.5567412, 0, 0.7135267, 0, 0.5567412, 0, 0.44627315, -0.4881517, 0.21315819, -1.5019691)
+
+[node name="Man4" parent="Stage/Crowd/Row21" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.20543301, 0, -0.6833138, 0, 0.7135267, 0, 0.6833138, 0, 0.20543301, -0.4881517, 0.21315819, -0.24081212)
+
+[node name="Man5" parent="Stage/Crowd/Row21" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.16770758, 0, -0.6935377, 0, 0.7135267, 0, 0.6935377, 0, 0.16770758, -0.4881517, 0.21315819, 0.14582771)
+
+[node name="Man7" parent="Stage/Crowd/Row21" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.2730204, 0, -0.6592271, 0, 0.7135267, 0, 0.6592271, 0, 0.2730204, -0.4881517, 0.21315819, 0.88250786)
+
+[node name="Man8" parent="Stage/Crowd/Row21" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.112444215, 0, -0.704611, 0, 0.7135267, 0, 0.704611, 0, 0.112444215, -0.4881517, 0.21315819, 1.1968892)
+
+[node name="Man10" parent="Stage/Crowd/Row21" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.17198935, 0, -0.6924883, 0, 0.7135267, 0, 0.6924883, 0, 0.17198935, -0.4881517, 0.21315819, 1.8140323)
+
+[node name="Man11" parent="Stage/Crowd/Row21" instance=ExtResource("38_uatky")]
+transform = Transform3D(-0.23512556, 0, -0.6736738, 0, 0.7135267, 0, 0.6736738, 0, -0.23512556, -0.4881517, 0.21315819, 2.106586)
+
+[node name="Row22" type="Node3D" parent="Stage/Crowd"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.7992325, 0, -0.17663455)
+
+[node name="low poly female" parent="Stage/Crowd/Row22" instance=ExtResource("39_rqtf5")]
+transform = Transform3D(0.17029798, 0, -0.69837874, 0, 0.71884227, 0, 0.69837874, 0, 0.17029798, -0.54255354, 0.17621762, -0.6197706)
+
+[node name="low poly female2" parent="Stage/Crowd/Row22" instance=ExtResource("39_rqtf5")]
+transform = Transform3D(0.107343405, 0, -0.7107824, 0, 0.71884227, 0, 0.7107824, 0, 0.107343405, -0.54255354, 0.17621762, 0.52597296)
+
+[node name="low poly female3" parent="Stage/Crowd/Row22" instance=ExtResource("39_rqtf5")]
+transform = Transform3D(-0.2356686, 0, -0.67911315, 0, 0.71884227, 0, 0.67911315, 0, -0.2356686, -0.54255354, 0.17621762, 1.5235888)
+
+[node name="Man" parent="Stage/Crowd/Row22" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.401844, 0, -0.58961165, 0, 0.7135267, 0, 0.58961165, 0, 0.401844, -0.4881517, 0.21315819, -1.0031066)
+
+[node name="Man2" parent="Stage/Crowd/Row22" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.44627315, 0, -0.5567412, 0, 0.7135267, 0, 0.5567412, 0, 0.44627315, -0.4881517, 0.21315819, -1.5019691)
+
+[node name="Man4" parent="Stage/Crowd/Row22" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.20543301, 0, -0.6833138, 0, 0.7135267, 0, 0.6833138, 0, 0.20543301, -0.4881517, 0.21315819, -0.24081212)
+
+[node name="Man5" parent="Stage/Crowd/Row22" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.16770758, 0, -0.6935377, 0, 0.7135267, 0, 0.6935377, 0, 0.16770758, -0.4881517, 0.21315819, 0.14582771)
+
+[node name="Man7" parent="Stage/Crowd/Row22" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.2730204, 0, -0.6592271, 0, 0.7135267, 0, 0.6592271, 0, 0.2730204, -0.4881517, 0.21315819, 0.88250786)
+
+[node name="Man8" parent="Stage/Crowd/Row22" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.112444215, 0, -0.704611, 0, 0.7135267, 0, 0.704611, 0, 0.112444215, -0.4881517, 0.21315819, 1.1968892)
+
+[node name="Man10" parent="Stage/Crowd/Row22" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.17198935, 0, -0.6924883, 0, 0.7135267, 0, 0.6924883, 0, 0.17198935, -0.4881517, 0.21315819, 1.8140323)
+
+[node name="Man11" parent="Stage/Crowd/Row22" instance=ExtResource("38_uatky")]
+transform = Transform3D(-0.23512556, 0, -0.6736738, 0, 0.7135267, 0, 0.6736738, 0, -0.23512556, -0.4881517, 0.21315819, 2.106586)
+
+[node name="Row23" type="Node3D" parent="Stage/Crowd"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.0590806, 0, 0.5869579)
+
+[node name="low poly female" parent="Stage/Crowd/Row23" instance=ExtResource("39_rqtf5")]
+transform = Transform3D(0.17029798, 0, -0.69837874, 0, 0.71884227, 0, 0.69837874, 0, 0.17029798, -0.54255354, 0.17621762, -0.6197706)
+
+[node name="low poly female2" parent="Stage/Crowd/Row23" instance=ExtResource("39_rqtf5")]
+transform = Transform3D(0.107343405, 0, -0.7107824, 0, 0.71884227, 0, 0.7107824, 0, 0.107343405, -0.54255354, 0.17621762, 0.52597296)
+
+[node name="low poly female3" parent="Stage/Crowd/Row23" instance=ExtResource("39_rqtf5")]
+transform = Transform3D(-0.2356686, 0, -0.67911315, 0, 0.71884227, 0, 0.67911315, 0, -0.2356686, -0.54255354, 0.17621762, 1.5235888)
+
+[node name="Man" parent="Stage/Crowd/Row23" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.401844, 0, -0.58961165, 0, 0.7135267, 0, 0.58961165, 0, 0.401844, -0.4881517, 0.21315819, -1.0031066)
+
+[node name="Man2" parent="Stage/Crowd/Row23" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.44627315, 0, -0.5567412, 0, 0.7135267, 0, 0.5567412, 0, 0.44627315, -0.4881517, 0.21315819, -1.5019691)
+
+[node name="Man4" parent="Stage/Crowd/Row23" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.20543301, 0, -0.6833138, 0, 0.7135267, 0, 0.6833138, 0, 0.20543301, -0.4881517, 0.21315819, -0.24081212)
+
+[node name="Man5" parent="Stage/Crowd/Row23" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.16770758, 0, -0.6935377, 0, 0.7135267, 0, 0.6935377, 0, 0.16770758, -0.4881517, 0.21315819, 0.14582771)
+
+[node name="Man7" parent="Stage/Crowd/Row23" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.2730204, 0, -0.6592271, 0, 0.7135267, 0, 0.6592271, 0, 0.2730204, -0.4881517, 0.21315819, 0.88250786)
+
+[node name="Man8" parent="Stage/Crowd/Row23" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.112444215, 0, -0.704611, 0, 0.7135267, 0, 0.704611, 0, 0.112444215, -0.4881517, 0.21315819, 1.1968892)
+
+[node name="Man10" parent="Stage/Crowd/Row23" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.17198935, 0, -0.6924883, 0, 0.7135267, 0, 0.6924883, 0, 0.17198935, -0.4881517, 0.21315819, 1.8140323)
+
+[node name="Man11" parent="Stage/Crowd/Row23" instance=ExtResource("38_uatky")]
+transform = Transform3D(-0.23512556, 0, -0.6736738, 0, 0.7135267, 0, 0.6736738, 0, -0.23512556, -0.4881517, 0.21315819, 2.106586)
+
+[node name="Row24" type="Node3D" parent="Stage/Crowd"]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.7039986, 0.22507435, -4.1766176)
+
+[node name="low poly female" parent="Stage/Crowd/Row24" instance=ExtResource("39_rqtf5")]
+transform = Transform3D(0.17029798, 0, -0.69837874, 0, 0.71884227, 0, 0.69837874, 0, 0.17029798, -0.54255354, 0.17621762, -0.6197706)
+
+[node name="low poly female2" parent="Stage/Crowd/Row24" instance=ExtResource("39_rqtf5")]
+transform = Transform3D(0.107343405, 0, -0.7107824, 0, 0.71884227, 0, 0.7107824, 0, 0.107343405, -0.54255354, 0.17621762, 0.52597296)
+
+[node name="low poly female3" parent="Stage/Crowd/Row24" instance=ExtResource("39_rqtf5")]
+transform = Transform3D(-0.2356686, 0, -0.67911315, 0, 0.71884227, 0, 0.67911315, 0, -0.2356686, -0.54255354, 0.17621762, 1.5235888)
+
+[node name="Man" parent="Stage/Crowd/Row24" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.401844, 0, -0.58961165, 0, 0.7135267, 0, 0.58961165, 0, 0.401844, -0.4881517, 0.21315819, -1.0031066)
+
+[node name="Man2" parent="Stage/Crowd/Row24" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.44627315, 0, -0.5567412, 0, 0.7135267, 0, 0.5567412, 0, 0.44627315, -0.4881517, 0.21315819, -1.5019691)
+
+[node name="Man4" parent="Stage/Crowd/Row24" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.20543301, 0, -0.6833138, 0, 0.7135267, 0, 0.6833138, 0, 0.20543301, -0.4881517, 0.21315819, -0.24081212)
+
+[node name="Man5" parent="Stage/Crowd/Row24" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.16770758, 0, -0.6935377, 0, 0.7135267, 0, 0.6935377, 0, 0.16770758, -0.4881517, 0.21315819, 0.14582771)
+
+[node name="Man7" parent="Stage/Crowd/Row24" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.2730204, 0, -0.6592271, 0, 0.7135267, 0, 0.6592271, 0, 0.2730204, -0.4881517, 0.21315819, 0.88250786)
+
+[node name="Man8" parent="Stage/Crowd/Row24" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.112444215, 0, -0.704611, 0, 0.7135267, 0, 0.704611, 0, 0.112444215, -0.4881517, 0.21315819, 1.1968892)
+
+[node name="Man10" parent="Stage/Crowd/Row24" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.17198935, 0, -0.6924883, 0, 0.7135267, 0, 0.6924883, 0, 0.17198935, -0.4881517, 0.21315819, 1.8140323)
+
+[node name="Man11" parent="Stage/Crowd/Row24" instance=ExtResource("38_uatky")]
+transform = Transform3D(-0.23512556, 0, -0.6736738, 0, 0.7135267, 0, 0.6736738, 0, -0.23512556, -0.4881517, 0.21315819, 2.106586)
+
+[node name="Row25" type="Node3D" parent="Stage/Crowd"]
+transform = Transform3D(0.19327547, 0, 0.98114455, 0, 1, 0, -0.98114455, 0, 0.19327547, 1.088348, 0.22507435, -4.424329)
+
+[node name="low poly female" parent="Stage/Crowd/Row25" instance=ExtResource("39_rqtf5")]
+transform = Transform3D(0.17029798, 0, -0.69837874, 0, 0.71884227, 0, 0.69837874, 0, 0.17029798, -0.54255354, 0.17621762, -0.6197706)
+
+[node name="low poly female2" parent="Stage/Crowd/Row25" instance=ExtResource("39_rqtf5")]
+transform = Transform3D(0.107343405, 0, -0.7107824, 0, 0.71884227, 0, 0.7107824, 0, 0.107343405, -0.54255354, 0.17621762, 0.52597296)
+
+[node name="low poly female3" parent="Stage/Crowd/Row25" instance=ExtResource("39_rqtf5")]
+transform = Transform3D(-0.2356686, 0, -0.67911315, 0, 0.71884227, 0, 0.67911315, 0, -0.2356686, -0.54255354, 0.17621762, 1.5235888)
+
+[node name="Man" parent="Stage/Crowd/Row25" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.401844, 0, -0.58961165, 0, 0.7135267, 0, 0.58961165, 0, 0.401844, -0.4881517, 0.21315819, -1.0031066)
+
+[node name="Man2" parent="Stage/Crowd/Row25" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.44627315, 0, -0.5567412, 0, 0.7135267, 0, 0.5567412, 0, 0.44627315, -0.4881517, 0.21315819, -1.5019691)
+
+[node name="Man4" parent="Stage/Crowd/Row25" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.20543301, 0, -0.6833138, 0, 0.7135267, 0, 0.6833138, 0, 0.20543301, -0.4881517, 0.21315819, -0.24081212)
+
+[node name="Man5" parent="Stage/Crowd/Row25" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.16770758, 0, -0.6935377, 0, 0.7135267, 0, 0.6935377, 0, 0.16770758, -0.4881517, 0.21315819, 0.14582771)
+
+[node name="Man7" parent="Stage/Crowd/Row25" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.2730204, 0, -0.6592271, 0, 0.7135267, 0, 0.6592271, 0, 0.2730204, -0.4881517, 0.21315819, 0.88250786)
+
+[node name="Man8" parent="Stage/Crowd/Row25" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.112444215, 0, -0.704611, 0, 0.7135267, 0, 0.704611, 0, 0.112444215, -0.4881517, 0.21315819, 1.1968892)
+
+[node name="Man10" parent="Stage/Crowd/Row25" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.17198935, 0, -0.6924883, 0, 0.7135267, 0, 0.6924883, 0, 0.17198935, -0.4881517, 0.21315819, 1.8140323)
+
+[node name="Man11" parent="Stage/Crowd/Row25" instance=ExtResource("38_uatky")]
+transform = Transform3D(-0.23512556, 0, -0.6736738, 0, 0.7135267, 0, 0.6736738, 0, -0.23512556, -0.4881517, 0.21315819, 2.106586)
+
+[node name="Row26" type="Node3D" parent="Stage/Crowd"]
+transform = Transform3D(0.07329037, 0, -0.99731064, 0, 1, 0, -0.99731064, 0, -0.07329037, 3.6682231, 0.22507435, -3.1812792)
+
+[node name="low poly female" parent="Stage/Crowd/Row26" instance=ExtResource("39_rqtf5")]
+transform = Transform3D(0.17029798, 0, -0.69837874, 0, 0.71884227, 0, 0.69837874, 0, 0.17029798, -0.54255354, 0.17621762, -0.6197706)
+
+[node name="low poly female3" parent="Stage/Crowd/Row26" instance=ExtResource("39_rqtf5")]
+transform = Transform3D(-0.2356686, 0, -0.67911315, 0, 0.71884227, 0, 0.67911315, 0, -0.2356686, -0.54255354, 0.17621762, 1.5235888)
+
+[node name="Man" parent="Stage/Crowd/Row26" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.401844, 0, -0.58961165, 0, 0.7135267, 0, 0.58961165, 0, 0.401844, -0.4881517, 0.21315819, -1.0031066)
+
+[node name="Man4" parent="Stage/Crowd/Row26" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.20543301, 0, -0.6833138, 0, 0.7135267, 0, 0.6833138, 0, 0.20543301, -0.4881517, 0.21315819, -0.24081212)
+
+[node name="Man7" parent="Stage/Crowd/Row26" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.2730204, 0, -0.6592271, 0, 0.7135267, 0, 0.6592271, 0, 0.2730204, -0.4881517, 0.21315819, 0.88250786)
+
+[node name="Man11" parent="Stage/Crowd/Row26" instance=ExtResource("38_uatky")]
+transform = Transform3D(-0.23512556, 0, -0.6736738, 0, 0.7135267, 0, 0.6736738, 0, -0.23512556, -0.4881517, 0.21315819, 2.106586)
+
+[node name="SmallRow1" type="Node3D" parent="Stage/Crowd"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9123592, 0, 0.8395904)
+
+[node name="low poly female3" parent="Stage/Crowd/SmallRow1" instance=ExtResource("39_rqtf5")]
+transform = Transform3D(-0.2356686, 0, -0.67911315, 0, 0.71884227, 0, 0.67911315, 0, -0.2356686, -0.54255354, 0.17621762, 1.5235888)
+
+[node name="Man8" parent="Stage/Crowd/SmallRow1" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.112444215, 0, -0.704611, 0, 0.7135267, 0, 0.704611, 0, 0.112444215, -0.4881517, 0.21315819, 1.1968892)
+
+[node name="Man10" parent="Stage/Crowd/SmallRow1" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.17198935, 0, -0.6924883, 0, 0.7135267, 0, 0.6924883, 0, 0.17198935, -0.4881517, 0.21315819, 1.8140323)
+
+[node name="Man11" parent="Stage/Crowd/SmallRow1" instance=ExtResource("38_uatky")]
+transform = Transform3D(-0.23512556, 0, -0.6736738, 0, 0.7135267, 0, 0.6736738, 0, -0.23512556, -0.4881517, 0.21315819, 2.106586)
+
+[node name="SmallRow2" type="Node3D" parent="Stage/Crowd"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1471598, 0, 1.0522757)
+
+[node name="low poly female3" parent="Stage/Crowd/SmallRow2" instance=ExtResource("39_rqtf5")]
+transform = Transform3D(-0.2356686, 0, -0.67911315, 0, 0.71884227, 0, 0.67911315, 0, -0.2356686, -0.54255354, 0.17621762, 1.5235888)
+
+[node name="Man8" parent="Stage/Crowd/SmallRow2" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.112444215, 0, -0.704611, 0, 0.7135267, 0, 0.704611, 0, 0.112444215, -0.4881517, 0.21315819, 1.1968892)
+
+[node name="Man10" parent="Stage/Crowd/SmallRow2" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.17198935, 0, -0.6924883, 0, 0.7135267, 0, 0.6924883, 0, 0.17198935, -0.4881517, 0.21315819, 1.8140323)
+
+[node name="Man11" parent="Stage/Crowd/SmallRow2" instance=ExtResource("38_uatky")]
+transform = Transform3D(-0.23512556, 0, -0.6736738, 0, 0.7135267, 0, 0.6736738, 0, -0.23512556, -0.4881517, 0.21315819, 2.106586)
+
+[node name="SmallRow3" type="Node3D" parent="Stage/Crowd"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5204818, 0, 0.7256191)
+
+[node name="low poly female3" parent="Stage/Crowd/SmallRow3" instance=ExtResource("39_rqtf5")]
+transform = Transform3D(-0.2356686, 0, -0.67911315, 0, 0.71884227, 0, 0.67911315, 0, -0.2356686, -0.54255354, 0.17621762, 1.5235888)
+
+[node name="Man8" parent="Stage/Crowd/SmallRow3" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.112444215, 0, -0.704611, 0, 0.7135267, 0, 0.704611, 0, 0.112444215, -0.4881517, 0.21315819, 1.1968892)
+
+[node name="Man10" parent="Stage/Crowd/SmallRow3" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.17198935, 0, -0.6924883, 0, 0.7135267, 0, 0.6924883, 0, 0.17198935, -0.4881517, 0.21315819, 1.8140323)
+
+[node name="Man11" parent="Stage/Crowd/SmallRow3" instance=ExtResource("38_uatky")]
+transform = Transform3D(-0.23512556, 0, -0.6736738, 0, 0.7135267, 0, 0.6736738, 0, -0.23512556, -0.4881517, 0.21315819, 2.106586)
+
+[node name="SmallRow4" type="Node3D" parent="Stage/Crowd"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8963013, 0, 1.0522757)
+
+[node name="low poly female3" parent="Stage/Crowd/SmallRow4" instance=ExtResource("39_rqtf5")]
+transform = Transform3D(-0.2356686, 0, -0.67911315, 0, 0.71884227, 0, 0.67911315, 0, -0.2356686, -0.54255354, 0.17621762, 1.5235888)
+
+[node name="Man8" parent="Stage/Crowd/SmallRow4" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.112444215, 0, -0.704611, 0, 0.7135267, 0, 0.704611, 0, 0.112444215, -0.4881517, 0.21315819, 1.1968892)
+
+[node name="Man10" parent="Stage/Crowd/SmallRow4" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.17198935, 0, -0.6924883, 0, 0.7135267, 0, 0.6924883, 0, 0.17198935, -0.4881517, 0.21315819, 1.8140323)
+
+[node name="Man11" parent="Stage/Crowd/SmallRow4" instance=ExtResource("38_uatky")]
+transform = Transform3D(-0.23512556, 0, -0.6736738, 0, 0.7135267, 0, 0.6736738, 0, -0.23512556, -0.4881517, 0.21315819, 2.106586)
+
+[node name="SmallRow5" type="Node3D" parent="Stage/Crowd"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7307372, 0, -3.1729636)
+
+[node name="low poly female3" parent="Stage/Crowd/SmallRow5" instance=ExtResource("39_rqtf5")]
+transform = Transform3D(-0.2356686, 0, -0.67911315, 0, 0.71884227, 0, 0.67911315, 0, -0.2356686, -0.54255354, 0.17621762, 1.5235888)
+
+[node name="Man8" parent="Stage/Crowd/SmallRow5" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.112444215, 0, -0.704611, 0, 0.7135267, 0, 0.704611, 0, 0.112444215, -0.4881517, 0.21315819, 1.1968892)
+
+[node name="Man10" parent="Stage/Crowd/SmallRow5" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.17198935, 0, -0.6924883, 0, 0.7135267, 0, 0.6924883, 0, 0.17198935, -0.4881517, 0.21315819, 1.8140323)
+
+[node name="Man11" parent="Stage/Crowd/SmallRow5" instance=ExtResource("38_uatky")]
+transform = Transform3D(-0.23512556, 0, -0.6736738, 0, 0.7135267, 0, 0.6736738, 0, -0.23512556, -0.4881517, 0.21315819, 2.106586)
+
+[node name="SmallRow6" type="Node3D" parent="Stage/Crowd"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9655378, 0, -2.9602783)
+
+[node name="low poly female3" parent="Stage/Crowd/SmallRow6" instance=ExtResource("39_rqtf5")]
+transform = Transform3D(-0.2356686, 0, -0.67911315, 0, 0.71884227, 0, 0.67911315, 0, -0.2356686, -0.54255354, 0.17621762, 1.5235888)
+
+[node name="Man8" parent="Stage/Crowd/SmallRow6" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.112444215, 0, -0.704611, 0, 0.7135267, 0, 0.704611, 0, 0.112444215, -0.4881517, 0.21315819, 1.1968892)
+
+[node name="Man10" parent="Stage/Crowd/SmallRow6" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.17198935, 0, -0.6924883, 0, 0.7135267, 0, 0.6924883, 0, 0.17198935, -0.4881517, 0.21315819, 1.8140323)
+
+[node name="Man11" parent="Stage/Crowd/SmallRow6" instance=ExtResource("38_uatky")]
+transform = Transform3D(-0.23512556, 0, -0.6736738, 0, 0.7135267, 0, 0.6736738, 0, -0.23512556, -0.4881517, 0.21315819, 2.106586)
+
+[node name="SmallRow7" type="Node3D" parent="Stage/Crowd"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3388598, 0, -3.2869349)
+
+[node name="low poly female3" parent="Stage/Crowd/SmallRow7" instance=ExtResource("39_rqtf5")]
+transform = Transform3D(-0.2356686, 0, -0.67911315, 0, 0.71884227, 0, 0.67911315, 0, -0.2356686, -0.54255354, 0.17621762, 1.5235888)
+
+[node name="Man8" parent="Stage/Crowd/SmallRow7" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.112444215, 0, -0.704611, 0, 0.7135267, 0, 0.704611, 0, 0.112444215, -0.4881517, 0.21315819, 1.1968892)
+
+[node name="Man10" parent="Stage/Crowd/SmallRow7" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.17198935, 0, -0.6924883, 0, 0.7135267, 0, 0.6924883, 0, 0.17198935, -0.4881517, 0.21315819, 1.8140323)
+
+[node name="Man11" parent="Stage/Crowd/SmallRow7" instance=ExtResource("38_uatky")]
+transform = Transform3D(-0.23512556, 0, -0.6736738, 0, 0.7135267, 0, 0.6736738, 0, -0.23512556, -0.4881517, 0.21315819, 2.106586)
+
+[node name="SmallRow8" type="Node3D" parent="Stage/Crowd"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.7146792, 0, -2.9602783)
+
+[node name="low poly female3" parent="Stage/Crowd/SmallRow8" instance=ExtResource("39_rqtf5")]
+transform = Transform3D(-0.2356686, 0, -0.67911315, 0, 0.71884227, 0, 0.67911315, 0, -0.2356686, -0.54255354, 0.17621762, 1.5235888)
+
+[node name="Man8" parent="Stage/Crowd/SmallRow8" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.112444215, 0, -0.704611, 0, 0.7135267, 0, 0.704611, 0, 0.112444215, -0.4881517, 0.21315819, 1.1968892)
+
+[node name="Man10" parent="Stage/Crowd/SmallRow8" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.17198935, 0, -0.6924883, 0, 0.7135267, 0, 0.6924883, 0, 0.17198935, -0.4881517, 0.21315819, 1.8140323)
+
+[node name="Man11" parent="Stage/Crowd/SmallRow8" instance=ExtResource("38_uatky")]
+transform = Transform3D(-0.23512556, 0, -0.6736738, 0, 0.7135267, 0, 0.6736738, 0, -0.23512556, -0.4881517, 0.21315819, 2.106586)
+
+[node name="Row27" type="Node3D" parent="Stage/Crowd"]
+transform = Transform3D(0.07329037, 0, -0.99731064, 0, 1, 0, -0.99731064, 0, -0.07329037, 1.702143, 1.6265478, -3.1812792)
+
+[node name="low poly female" parent="Stage/Crowd/Row27" instance=ExtResource("39_rqtf5")]
+transform = Transform3D(0.17029798, 0, -0.69837874, 0, 0.71884227, 0, 0.69837874, 0, 0.17029798, -0.54255354, 0.17621762, -0.6197706)
+
+[node name="low poly female3" parent="Stage/Crowd/Row27" instance=ExtResource("39_rqtf5")]
+transform = Transform3D(-0.2356686, 0, -0.67911315, 0, 0.71884227, 0, 0.67911315, 0, -0.2356686, -0.54255354, 0.17621762, 1.5235888)
+
+[node name="Man" parent="Stage/Crowd/Row27" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.401844, 0, -0.58961165, 0, 0.7135267, 0, 0.58961165, 0, 0.401844, -0.4881517, 0.21315819, -1.0031066)
+
+[node name="Man4" parent="Stage/Crowd/Row27" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.20543301, 0, -0.6833138, 0, 0.7135267, 0, 0.6833138, 0, 0.20543301, -0.4881517, 0.21315819, -0.24081212)
+
+[node name="Man7" parent="Stage/Crowd/Row27" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.2730204, 0, -0.6592271, 0, 0.7135267, 0, 0.6592271, 0, 0.2730204, -0.4881517, 0.21315819, 0.88250786)
+
+[node name="Man11" parent="Stage/Crowd/Row27" instance=ExtResource("38_uatky")]
+transform = Transform3D(-0.23512556, 0, -0.6736738, 0, 0.7135267, 0, 0.6736738, 0, -0.23512556, -0.4881517, 0.21315819, 2.106586)
+
+[node name="Row28" type="Node3D" parent="Stage/Crowd"]
+transform = Transform3D(0.07329037, 0, -0.99731064, 0, 1, 0, -0.99731064, 0, -0.07329037, 2.5457327, 1.6265478, -3.573956)
+
+[node name="low poly female" parent="Stage/Crowd/Row28" instance=ExtResource("39_rqtf5")]
+transform = Transform3D(0.17029798, 0, -0.69837874, 0, 0.71884227, 0, 0.69837874, 0, 0.17029798, -0.54255354, 0.17621762, -0.6197706)
+
+[node name="low poly female3" parent="Stage/Crowd/Row28" instance=ExtResource("39_rqtf5")]
+transform = Transform3D(-0.2356686, 0, -0.67911315, 0, 0.71884227, 0, 0.67911315, 0, -0.2356686, -0.54255354, 0.17621762, 1.5235888)
+
+[node name="Man" parent="Stage/Crowd/Row28" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.401844, 0, -0.58961165, 0, 0.7135267, 0, 0.58961165, 0, 0.401844, -0.4881517, 0.21315819, -1.0031066)
+
+[node name="Man4" parent="Stage/Crowd/Row28" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.20543301, 0, -0.6833138, 0, 0.7135267, 0, 0.6833138, 0, 0.20543301, -0.4881517, 0.21315819, -0.24081212)
+
+[node name="Man7" parent="Stage/Crowd/Row28" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.2730204, 0, -0.6592271, 0, 0.7135267, 0, 0.6592271, 0, 0.2730204, -0.4881517, 0.21315819, 0.88250786)
+
+[node name="Man11" parent="Stage/Crowd/Row28" instance=ExtResource("38_uatky")]
+transform = Transform3D(-0.23512556, 0, -0.6736738, 0, 0.7135267, 0, 0.6736738, 0, -0.23512556, -0.4881517, 0.21315819, 2.106586)
+
+[node name="Row29" type="Node3D" parent="Stage/Crowd"]
+transform = Transform3D(0.99731076, 0, 0.07329042, 0, 1, 0, 0.07329042, 0, -0.99731076, 3.7633502, 1.6265478, -0.08127916)
+
+[node name="low poly female" parent="Stage/Crowd/Row29" instance=ExtResource("39_rqtf5")]
+transform = Transform3D(0.17029798, 0, -0.69837874, 0, 0.71884227, 0, 0.69837874, 0, 0.17029798, -0.54255354, 0.17621762, -0.6197706)
+
+[node name="low poly female3" parent="Stage/Crowd/Row29" instance=ExtResource("39_rqtf5")]
+transform = Transform3D(-0.2356686, 0, -0.67911315, 0, 0.71884227, 0, 0.67911315, 0, -0.2356686, -0.54255354, 0.17621762, 1.5235888)
+
+[node name="Man" parent="Stage/Crowd/Row29" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.401844, 0, -0.58961165, 0, 0.7135267, 0, 0.58961165, 0, 0.401844, -0.4881517, 0.21315819, -1.0031066)
+
+[node name="Man4" parent="Stage/Crowd/Row29" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.20543301, 0, -0.6833138, 0, 0.7135267, 0, 0.6833138, 0, 0.20543301, -0.4881517, 0.21315819, -0.24081212)
+
+[node name="Man7" parent="Stage/Crowd/Row29" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.2730204, 0, -0.6592271, 0, 0.7135267, 0, 0.6592271, 0, 0.2730204, -0.4881517, 0.21315819, 0.88250786)
+
+[node name="Man11" parent="Stage/Crowd/Row29" instance=ExtResource("38_uatky")]
+transform = Transform3D(-0.23512556, 0, -0.6736738, 0, 0.7135267, 0, 0.6736738, 0, -0.23512556, -0.4881517, 0.21315819, 2.106586)
+
+[node name="Row30" type="Node3D" parent="Stage/Crowd"]
+transform = Transform3D(0.99731076, 0, 0.07329042, 0, 1, 0, 0.07329042, 0, -0.99731076, 4.06335, 1.6265478, 1.3187208)
+
+[node name="low poly female" parent="Stage/Crowd/Row30" instance=ExtResource("39_rqtf5")]
+transform = Transform3D(0.17029798, 0, -0.69837874, 0, 0.71884227, 0, 0.69837874, 0, 0.17029798, -0.54255354, 0.17621762, -0.6197706)
+
+[node name="low poly female3" parent="Stage/Crowd/Row30" instance=ExtResource("39_rqtf5")]
+transform = Transform3D(-0.2356686, 0, -0.67911315, 0, 0.71884227, 0, 0.67911315, 0, -0.2356686, -0.54255354, 0.17621762, 1.5235888)
+
+[node name="Man" parent="Stage/Crowd/Row30" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.401844, 0, -0.58961165, 0, 0.7135267, 0, 0.58961165, 0, 0.401844, -0.4881517, 0.21315819, -1.0031066)
+
+[node name="Man4" parent="Stage/Crowd/Row30" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.20543301, 0, -0.6833138, 0, 0.7135267, 0, 0.6833138, 0, 0.20543301, -0.4881517, 0.21315819, -0.24081212)
+
+[node name="Man7" parent="Stage/Crowd/Row30" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.2730204, 0, -0.6592271, 0, 0.7135267, 0, 0.6592271, 0, 0.2730204, -0.4881517, 0.21315819, 0.88250786)
+
+[node name="Man11" parent="Stage/Crowd/Row30" instance=ExtResource("38_uatky")]
+transform = Transform3D(-0.23512556, 0, -0.6736738, 0, 0.7135267, 0, 0.6736738, 0, -0.23512556, -0.4881517, 0.21315819, 2.106586)
+
+[node name="SmallRow9" type="Node3D" parent="Stage/Crowd"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.212359, 1.6, 1.0395904)
+
+[node name="low poly female3" parent="Stage/Crowd/SmallRow9" instance=ExtResource("39_rqtf5")]
+transform = Transform3D(-0.2356686, 0, -0.67911315, 0, 0.71884227, 0, 0.67911315, 0, -0.2356686, -0.54255354, 0.17621762, 1.5235888)
+
+[node name="Man8" parent="Stage/Crowd/SmallRow9" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.112444215, 0, -0.704611, 0, 0.7135267, 0, 0.704611, 0, 0.112444215, -0.4881517, 0.21315819, 1.1968892)
+
+[node name="Man10" parent="Stage/Crowd/SmallRow9" instance=ExtResource("38_uatky")]
+transform = Transform3D(0.17198935, 0, -0.6924883, 0, 0.7135267, 0, 0.6924883, 0, 0.17198935, -0.4881517, 0.21315819, 1.8140323)
+
+[node name="Man11" parent="Stage/Crowd/SmallRow9" instance=ExtResource("38_uatky")]
+transform = Transform3D(-0.23512556, 0, -0.6736738, 0, 0.7135267, 0, 0.6736738, 0, -0.23512556, -0.4881517, 0.21315819, 2.106586)
+
 [node name="Player" parent="." instance=ExtResource("1_ig7tw")]
 transform = Transform3D(0.44276595, 0, 0.23228978, 0, 0.5, 0, -0.23228978, 0, 0.44276595, 5.699549, 0.21104026, 5.833089)
 
@@ -1652,6 +2843,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3000001, 1.7, 0.5)
 stream = ExtResource("50_uypp3")
 volume_db = -7.0
 
+[node name="jumpscare" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("67_1vm84")
+
 [node name="MainMenu" parent="." instance=ExtResource("46_qnost")]
 
 [node name="GreenRoomDoorTimer" type="Timer" parent="MainMenu"]
@@ -1659,8 +2853,8 @@ wait_time = 30.0
 one_shot = true
 
 [node name="ScoreLabel" type="Label3D" parent="."]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.9782659, 0.99465543, 1.4056449)
-text = "Score: 0000"
+transform = Transform3D(-3.5512707e-07, -3.0293384, 1.324166e-07, 0, -1.3241659e-07, -3.0293386, 8.12436, -1.3241659e-07, 5.7881132e-15, 0.5800103, 3.0239944, 0.6016637)
+text = "0000"
 
 [connection signal="input_event" from="GreenRoom/TV + Stand/Television_01_4k/TV_Area" to="." method="_on_tv_area_input_event"]
 [connection signal="mouse_entered" from="GreenRoom/TV + Stand/Television_01_4k/TV_Area" to="." method="_on_tv_area_mouse_entered"]
@@ -1677,4 +2871,5 @@ text = "Score: 0000"
 [connection signal="input_event" from="Stage/StageEntrance" to="." method="_on_stage_entrance_input_event"]
 [connection signal="mouse_entered" from="Stage/StageEntrance" to="." method="_on_stage_entrance_mouse_entered"]
 [connection signal="mouse_exited" from="Stage/StageEntrance" to="." method="_on_stage_entrance_mouse_exited"]
+[connection signal="animation_finished" from="Stage/dj/AnimationPlayer" to="." method="_on_dj_animation_player_animation_finished"]
 [connection signal="timeout" from="MainMenu/GreenRoomDoorTimer" to="." method="_on_green_room_door_timer_timeout"]

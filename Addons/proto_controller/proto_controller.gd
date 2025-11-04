@@ -6,7 +6,13 @@ extends CharacterBody3D
 
 # Points Tracking For Testing
 @onready var ScoreLabel: Label3D = get_node("/root/Main/ScoreLabel")
-var points = 0
+
+@onready var DjAnimationPlayer: AnimationPlayer = get_node("/root/Main/Stage/dj/AnimationPlayer")
+@onready var Song1 := get_node("/root/Main/Audio/Song1")
+@onready var jumpscareSFX := get_node("/root/Main/Audio/jumpscare")
+var points := 0
+
+var player_alive := true
 
 # Key Playing Handling Setup
 var key_playing := {}
@@ -14,8 +20,8 @@ var key_bindings_D_MINOR := []
 var key_bindings_D_SHARP_PHRYGIAN := []
 
 # Move Validation, Start at Q
-var current_string = 3
-var current_fret = 1
+var current_string := 3
+var current_fret := 1
 # Define the layout as arrays per string
 var strings := {
 	3: [KEY_Q, KEY_W, KEY_E, KEY_R],
@@ -174,7 +180,15 @@ func handle_key_input(binding: Dictionary):
 			key_playing[key_code] = false
 
 func _physics_process(delta: float) -> void:
-	ScoreLabel.text = "Score: %d" % [points]
+	ScoreLabel.text = "%04d" % [points]
+	if points < -1000 and player_alive:
+		player_alive = false
+		Song1.stop()
+		Globals.playingEnabled = false
+		DjAnimationPlayer.play("kill")
+		jumpscareSFX.play()
+		
+	
 	if points > 0:
 		pass # Change to Green
 	if points < 0:

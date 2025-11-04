@@ -101,3 +101,8 @@ func _on_door_knocking_finished() -> void:
 	$GreenRoom/door/AnimationPlayer.play("door open")
 	$GreenRoom/door/DoorOpenSFX.play()
 	door_open = true
+
+
+func _on_dj_animation_player_animation_finished(anim_name: StringName) -> void:
+	if anim_name == "kill":
+		get_tree().change_scene_to_file("res://main.tscn")
