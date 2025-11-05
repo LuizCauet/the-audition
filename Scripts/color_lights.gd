@@ -4,7 +4,8 @@ enum {PURPLE, RED, BLUE, YELLOW}
 
 func _on_beat(_beat_count: int):
 	# (FL Beat Marker * 4) - 4 cause I think FL starts at 1 and Godot at 0
-	
+	if _beat_count == 8 * 4:
+		_activate_light(PURPLE)
 	if _beat_count == 128:
 		_activate_light(RED)
 	if _beat_count == 192:
@@ -22,9 +23,6 @@ func _ready() -> void:
 		var spotlight := child.get_node_or_null("Spotlight")
 		if spotlight and spotlight is SpotLight3D:
 			lights.append(spotlight)
-				
-	if lights.size() > 0:
-		_activate_light(PURPLE)
 
 func _process(_delta: float) -> void:
 	if lights.size() == 0:

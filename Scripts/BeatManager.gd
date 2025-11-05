@@ -9,7 +9,6 @@ var beat_count = 0
 var subdivision: int = 1 # 1 = quarter notes, 2 = eighths, 4 = sixteenths
 var active = false
 
-
 func _ready():
 	recalculate_interval()
 	
@@ -39,6 +38,7 @@ func stop():
 	active = false
 
 func reset():
+	stop()
 	timer = 0.0
 	beat_count = 0
 	

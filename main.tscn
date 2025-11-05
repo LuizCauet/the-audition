@@ -1,4 +1,4 @@
-[gd_scene load_steps=114 format=3 uid="uid://cg5f3fbeltow3"]
+[gd_scene load_steps=116 format=3 uid="uid://cg5f3fbeltow3"]
 
 [ext_resource type="Texture2D" uid="uid://bm5fyg7t7kyxv" path="res://Textures/wood_planks_dirt_4k.gltf/textures/wood_planks_dirt_diff_4k.jpg" id="1_1bvp3"]
 [ext_resource type="Texture2D" uid="uid://buupsjpi3x1v4" path="res://Textures/painted_concrete_02_4k.gltf/textures/painted_concrete_02_diff_4k.jpg" id="1_h2yge"]
@@ -690,7 +690,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.95, 1.6666666, 3),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 0,
-"values": [Vector3(-1.4060414, 0.21104026, 5.253687), Vector3(-1.4060416, 0.21104026, 4.5488143), Vector3(-1.4060416, 0.67293876, 3.599327), Vector3(-2.0568728, 0.67293876, 1.9158232)]
+"values": [Vector3(-1.4060414, 0.21104026, 5.253687), Vector3(-1.4060416, 0.21104026, 4.5488143), Vector3(-1.4060416, 0.67293876, 3.599327), Vector3(-2.149577, 0.67293876, 1.9533195)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -702,14 +702,72 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0, 1.6666666, 2.4, 3),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 0,
-"values": [Vector3(0, 0, 0), Vector3(0, 0, 0), Vector3(0, 0, 0), Vector3(0, -1.1864399, 0)]
+"values": [Vector3(0, 0, 0), Vector3(0, 0, 0), Vector3(0, -0.5235988, 0), Vector3(0, -1.0119069, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_1vm84"]
+resource_name = "look_at_opponent"
+length = 0.8
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, -1.0119069, 0), Vector3(0, -0.66284096, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-2.1495767, 0.67293876, 1.9533195)]
+}
+
+[sub_resource type="Animation" id="Animation_wu3dr"]
+resource_name = "reset_looking"
+length = 0.8
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, -0.66284096, 0), Vector3(0, -1.0119069, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-2.1495767, 0.67293876, 1.9533195)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_f6a44"]
 _data = {
 &"LeaveGreenRoom": SubResource("Animation_qnost"),
 &"RESET": SubResource("Animation_wnkbs"),
-&"hallwayToStage": SubResource("Animation_f6a44")
+&"hallwayToStage": SubResource("Animation_f6a44"),
+&"look_at_opponent": SubResource("Animation_1vm84"),
+&"reset_looking": SubResource("Animation_wu3dr")
 }
 
 [node name="Main" type="Node3D"]
@@ -1180,27 +1238,22 @@ stream = ExtResource("20_uypp3")
 
 [node name="Stage Lighting" type="Node3D" parent="Stage"]
 
-[node name="TimerLight" type="OmniLight3D" parent="Stage/Stage Lighting"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8584402, 2.10274, 0.171939)
-visible = false
-light_color = Color(0.416754, 8.48304e-07, 2.16588e-07, 1)
-
-[node name="Spotlight Right" parent="Stage/Stage Lighting" instance=ExtResource("18_074og")]
+[node name="PlayerSpotLight" parent="Stage/Stage Lighting" instance=ExtResource("18_074og")]
 transform = Transform3D(-0.07453702, -0.1568772, -0.13163567, 3.3015963e-16, 0.1400837, -0.16694532, 0.20478877, -0.05709864, -0.04791147, -0.597577, 2.9258418, 2.1784422)
 
-[node name="Stage Spotlight" type="SpotLight3D" parent="Stage/Stage Lighting/Spotlight Right"]
+[node name="Spotlight" type="SpotLight3D" parent="Stage/Stage Lighting/PlayerSpotLight"]
 transform = Transform3D(-0.9905896, -0.13274118, -0.03334628, -0.13683164, 0.9659277, 0.21968313, 0.003049098, 0.22217865, -0.97500116, 0.026889801, 1.4807262, 0.6942234)
-light_energy = 0.5
+light_energy = 2.5
 light_specular = 16.0
 spot_range = 4.227
 spot_angle = 15.91
 
-[node name="Spotlight Right2" parent="Stage/Stage Lighting" instance=ExtResource("18_074og")]
+[node name="OpponentSpotLight" parent="Stage/Stage Lighting" instance=ExtResource("18_074og")]
 transform = Transform3D(0.037843436, -0.16440894, -0.13795558, 2.2213764e-09, 0.1400837, -0.16694532, 0.21462083, 0.028989732, 0.024325285, -0.591318, 2.9258418, -1.310501)
 
-[node name="Stage Spotlight2" type="SpotLight3D" parent="Stage/Stage Lighting/Spotlight Right2"]
+[node name="Spotlight" type="SpotLight3D" parent="Stage/Stage Lighting/OpponentSpotLight"]
 transform = Transform3D(-0.9905896, -0.13274123, -0.03334628, -0.13683169, 0.9659277, 0.21968327, 0.0030490682, 0.22217879, -0.97500116, 0.026890755, 1.4807262, 0.69422245)
-light_energy = 0.5
+light_energy = 2.5
 light_specular = 16.0
 spot_range = 4.227
 spot_angle = 15.91
@@ -2727,7 +2780,7 @@ transform = Transform3D(0.17198935, 0, -0.6924883, 0, 0.7135267, 0, 0.6924883, 0
 transform = Transform3D(-0.23512556, 0, -0.6736738, 0, 0.7135267, 0, 0.6736738, 0, -0.23512556, -0.4881517, 0.21315819, 2.106586)
 
 [node name="Player" parent="." instance=ExtResource("1_ig7tw")]
-transform = Transform3D(0.44276595, 0, 0.23228978, 0, 0.5, 0, -0.23228978, 0, 0.44276595, 5.699549, 0.21104026, 5.833089)
+transform = Transform3D(0.4427659, 0, 0.23228976, 0, 0.5, 0, -0.23228976, 0, 0.4427659, 5.699549, 0.21104026, 5.833089)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Player"]
 libraries = {

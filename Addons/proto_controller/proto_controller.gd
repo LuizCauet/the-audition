@@ -20,8 +20,10 @@ var key_bindings_D_MINOR := []
 var key_bindings_D_SHARP_PHRYGIAN := []
 
 # Move Validation, Start at Q
-var current_string := 3
-var current_fret := 1
+var currentStartingString := 3
+var currentStartingFret := 1
+var currentString := 3
+var currentFret := 1
 # Define the layout as arrays per string
 var strings := {
 	3: [KEY_Q, KEY_W, KEY_E, KEY_R],
@@ -37,9 +39,14 @@ func get_string_and_fret(key_code: int) -> Dictionary:
 			return {"string": string_num, "fret": index + 1}
 	return {"string": -1, "fret": -1}
 
+func _on_turn_switch():
+	key_or_turn_switch = true
+	currentString = currentStartingString
+	currentFret = currentStartingFret
 
 func _ready() -> void:
 	BeatManager.connect("beat", self._on_beat)
+	TurnHandler.connect("turnSwitchSignal", self._on_turn_switch)
 	
 	key_bindings_D_MINOR = [
 	{"key": KEY_Q, "player": $IndividualNotes/D4} ,
@@ -77,22 +84,29 @@ func _ready() -> void:
 	
 	]
 
-var key_switch = false
+var key_or_turn_switch = false
 
 func _on_beat(_beat_count):
 	if _beat_count == 128:
-		key_switch = true
+		key_or_turn_switch = true
 		stop_all_players()
 		currentScale = D_SHARP_PHRYGIAN
-		currentString = 3
-		current_fret = 2
+
+		currentStartingString = 3
+		currentStartingFret = 2
+
+		currentString = currentStartingString
+		currentFret = currentStartingFret
 	
 	if _beat_count == 192:
-		key_switch = true
+		key_or_turn_switch = true
 		stop_all_players()
 		currentScale = D_MINOR
-		currentString = 3
-		current_fret = 1
+		currentStartingString = 3
+		currentStartingFret = 1
+		
+		currentString = currentStartingString
+		currentFret = currentStartingFret
 	
 func stop_all_players():
 	for item in key_bindings_D_MINOR:
@@ -107,11 +121,11 @@ func isValidMove(key_code, currentFret: int) -> bool:
 	var target_string = get_string_and_fret(key_code)["string"] # 3, 2, or 1
 	var target_fret = get_string_and_fret(key_code)["fret"] # 1, 2, 3, or 4
 	
-	if key_switch:
+	if key_or_turn_switch:
 		# This Assumes Current String and Current Fret are
 		# 	set to the key where solos should start on key switch.
-		if currentString == target_string and current_fret == target_fret:
-			key_switch = false	
+		if currentString == target_string and currentFret == target_fret:
+			key_or_turn_switch = false	
 			return true
 		else:
 			return false
@@ -121,7 +135,7 @@ func isValidMove(key_code, currentFret: int) -> bool:
 	#print("target_string ", target_string)
 	#print("target_fret ", target_fret)
 	
-	if target_fret == currentFret and target_string == current_string:
+	if target_fret == currentFret and target_string == currentString:
 		# print("Valid Move: Same Key")
 		return true
 	elif abs(target_fret - currentFret) == target_string:
@@ -137,7 +151,6 @@ var currentScale = D_MINOR
 
 var previousKeyCode;
 var previousString;
-var currentString;
 var points_to_gain = 100
 
 
@@ -147,7 +160,7 @@ func handle_key_input(binding: Dictionary):
 	
 	if Input.is_key_pressed(key_code):
 		if not key_playing.get(key_code, false):
-			if isValidMove(key_code, current_fret):
+			if isValidMove(key_code, currentFret):
 				currentString = get_string_and_fret(key_code)["string"]
 				
 				# Diminishing returns on repetition
@@ -164,8 +177,8 @@ func handle_key_input(binding: Dictionary):
 				points += points_to_gain
 				
 				var key_info = get_string_and_fret(key_code)
-				current_fret = key_info["fret"]
-				current_string = key_info["string"]
+				currentFret = key_info["fret"]
+				currentString = key_info["string"]
 			else: # Invalid Move
 				# Reduce Points
 				var randomNumber = randi_range(1, 4)
@@ -183,11 +196,7 @@ func _physics_process(delta: float) -> void:
 	ScoreLabel.text = "%04d" % [points]
 	if points < -1000 and player_alive:
 		player_alive = false
-		Song1.stop()
-		Globals.playingEnabled = false
-		DjAnimationPlayer.play("kill")
-		jumpscareSFX.play()
-		
+		get_node("/root/Main").kill_and_reset()
 	
 	if points > 0:
 		pass # Change to Green

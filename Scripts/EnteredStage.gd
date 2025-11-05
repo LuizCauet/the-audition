@@ -8,7 +8,6 @@ func _ready():
 
 func _on_body_entered(body):
 	if body.name == "Player":
-		Globals.playingEnabled = true
 		timer.wait_time = 60 + 60 + 15
 		timer.start()
 		BeatManager.set_bpm(160)

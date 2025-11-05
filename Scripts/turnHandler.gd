@@ -1,0 +1,73 @@
+extends Node
+
+enum {PLAYER, OPPONENT}
+var currentTurn = null
+var beat_counter := 0
+var BPM := 0
+var beats_per_turn := 4 * 8 # 8 bars
+
+signal turnSwitchSignal
+
+@onready var Player := get_node("/root/Main/Player")
+@onready var PlayerAnimationPlayer := get_node("/root/Main/Player/AnimationPlayer")
+@onready var opponentSpotlight := get_node("/root/Main/Stage/Stage Lighting/OpponentSpotLight/Spotlight")
+@onready var playerSpotLight := get_node("/root/Main/Stage/Stage Lighting/PlayerSpotLight/Spotlight")
+
+func _ready() -> void:
+	BeatManager.connect("beat", self._on_beat)
+
+func _on_beat(_beat_count) -> void:
+	if _beat_count < 4 * 8: # Skip first 8 bars
+		if _beat_count == 4 * 8 - 4:
+			opponentSpotlight.visible = false
+			playerSpotLight.visible = false
+			PlayerAnimationPlayer.play("look_at_opponent")
+		return
+	elif _beat_count == 4 * 8:
+		opponentSpotlight.visible = true
+		return
+
+	if currentTurn == null:
+		initialTurnSetup()
+	
+	print("beat " + str(_beat_count))
+	beat_counter += 1
+	if beat_counter >= beats_per_turn:
+		switchTurn()
+	
+func switchTurn():
+	turnSwitchSignal.emit()
+	beat_counter = 0
+	if currentTurn == PLAYER:
+		start_opponent_turn()
+	else:
+		start_player_turn()
+	
+	# OPPONENT setup but no animation/lights
+func initialTurnSetup():
+	print("OPPONENT'S TURN")
+	Globals.playingEnabled = false
+	currentTurn = OPPONENT
+	
+func start_player_turn():
+	print("PLAYER'S TURN")
+	
+	PlayerAnimationPlayer.play("reset_looking")
+	
+	opponentSpotlight.visible = false
+	playerSpotLight.visible = true
+	
+	Globals.playingEnabled = true
+	currentTurn = PLAYER
+
+func start_opponent_turn():
+	print("OPPONENT'S TURN")
+	
+	PlayerAnimationPlayer.play("look_at_opponent")
+	Player.stop_all_players()
+	
+	opponentSpotlight.visible = true
+	playerSpotLight.visible = false
+	
+	Globals.playingEnabled = false
+	currentTurn = OPPONENT

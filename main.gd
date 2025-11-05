@@ -11,6 +11,18 @@ enum {SSM, TV}
 var door_open = false
 var door_clicked = false
 
+@onready var jumpscare := $Audio/jumpscare
+@onready var song1 := $Audio/Song1
+@onready var DJAnimationPlayer := $Stage/dj/AnimationPlayer
+@onready var Player := $Player
+
+func kill_and_reset():
+	Globals.playingEnabled = false
+	Player.stop_all_players()
+	song1.stop()
+	$"/root/BeatManager".reset()
+	DJAnimationPlayer.play("kill")
+	jumpscare.play()
 
 func _on_door_area_input_event(_camera: Node, event: InputEvent, _event_position: Vector3, _normal: Vector3, _shape_idx: int) -> void: # Eliminated Extra Parameters
 	if not inspecting and door_open and event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
