@@ -8,13 +8,30 @@ var beats_per_turn := 4 * 8 # 8 bars
 
 signal turnSwitchSignal
 
-@onready var Player := get_node("/root/Main/Player")
-@onready var PlayerAnimationPlayer := get_node("/root/Main/Player/AnimationPlayer")
-@onready var opponentSpotlight := get_node("/root/Main/Stage/Stage Lighting/OpponentSpotLight/Spotlight")
-@onready var playerSpotLight := get_node("/root/Main/Stage/Stage Lighting/PlayerSpotLight/Spotlight")
+var Player : CharacterBody3D
+var PlayerAnimationPlayer : AnimationPlayer
+var opponentSpotlight : SpotLight3D
+var playerSpotLight : SpotLight3D
 
 func _ready() -> void:
 	BeatManager.connect("beat", self._on_beat)
+	get_tree().connect("scene_changed", Callable(self, "_on_scene_changed"))
+	Player = get_node("/root/Main/Player")
+	PlayerAnimationPlayer = get_node("/root/Main/Player/AnimationPlayer")
+	opponentSpotlight = get_node("/root/Main/Stage/Stage Lighting/OpponentSpotLight/Spotlight")
+	playerSpotLight = get_node("/root/Main/Stage/Stage Lighting/PlayerSpotLight/Spotlight")
+
+	
+func _on_scene_changed() -> void:	
+	Globals.playingEnabled = false
+	currentTurn = OPPONENT
+	load_references()
+	
+func load_references():
+	Player = get_node("/root/Main/Player")
+	PlayerAnimationPlayer = get_node("/root/Main/Player/AnimationPlayer")
+	opponentSpotlight = get_node("/root/Main/Stage/Stage Lighting/OpponentSpotLight/Spotlight")
+	playerSpotLight = get_node("/root/Main/Stage/Stage Lighting/PlayerSpotLight/Spotlight")
 
 func _on_beat(_beat_count) -> void:
 	if _beat_count < 4 * 8: # Skip first 8 bars
@@ -30,7 +47,6 @@ func _on_beat(_beat_count) -> void:
 	if currentTurn == null:
 		initialTurnSetup()
 	
-	print("beat " + str(_beat_count))
 	beat_counter += 1
 	if beat_counter >= beats_per_turn:
 		switchTurn()
