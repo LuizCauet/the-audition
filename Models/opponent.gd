@@ -1,0 +1,181 @@
+extends Node3D
+
+@export var fail_rate : float
+@export var notes_per_bar : int
+@export var string_change_bias : float
+
+var failPlayers : Array
+var key_to_player_D_MINOR: Dictionary
+var key_to_player_D_SHARP_PHRYGIAN: Dictionary
+var audioNode : Node3D
+
+#   1  2  3  4
+# 3 Q  W  E  R
+# 2 A  S  D  F
+# 1 Z  X  C  V
+
+func _ready() -> void:
+	BeatManager.connect("beat", Callable(self, "_on_beat"))
+	audioNode = get_node("/root/Main/Audio")
+	
+	failPlayers = [
+		audioNode.get_node("Fail Sounds/Fail1"),
+		audioNode.get_node("Fail Sounds/Fail2"),
+		audioNode.get_node("Fail Sounds/Fail3"),
+		audioNode.get_node("Fail Sounds/Fail4")
+		]
+	
+	key_to_player_D_MINOR = {
+	"Q" : audioNode.get_node("IndividualNotes/D4") ,
+	"W" : audioNode.get_node("Fail Sounds/Fail1") ,
+	"E" : audioNode.get_node("Fail Sounds/Fail1") ,
+	"R" : audioNode.get_node("IndividualNotes/A4") ,
+	
+	"A" : audioNode.get_node("IndividualNotes/A#4") ,
+	"S" : audioNode.get_node("IndividualNotes/D5") ,
+	"D" : audioNode.get_node("IndividualNotes/F5") ,
+	"F" : audioNode.get_node("IndividualNotes/G5") ,
+	
+	"Z" : audioNode.get_node("IndividualNotes/A5") ,
+	"X" : audioNode.get_node("IndividualNotes/A#5") ,
+	"C" : audioNode.get_node("IndividualNotes/C6") ,
+	"V" : audioNode.get_node("IndividualNotes/D6")
+	}
+	
+	key_to_player_D_SHARP_PHRYGIAN = {
+	"Q" : audioNode.get_node("IndividualNotes/A#3") ,
+	"W" : audioNode.get_node("IndividualNotes/B3") ,
+	"E" : audioNode.get_node("Fail Sounds/Fail1") ,
+	"R" : audioNode.get_node("IndividualNotes/C#4") ,
+	
+	"A" : audioNode.get_node("IndividualNotes/D#4") ,
+	"S" : audioNode.get_node("IndividualNotes/F#4") ,
+	"D" : audioNode.get_node("IndividualNotes/A#4") ,
+	"F" : audioNode.get_node("IndividualNotes/B4") ,
+	
+	"Z" : audioNode.get_node("IndividualNotes/C#5") ,
+	"X" : audioNode.get_node("IndividualNotes/D#5") ,
+	"C" : audioNode.get_node("IndividualNotes/F#5") ,
+	"V" : audioNode.get_node("IndividualNotes/A#5")
+	}
+	
+var note_map = { 
+	"Q" : {"string": 3, "fret": 1},
+	"W" : {"string": 3, "fret": 2},
+	"E" : {"string": 3, "fret": 3},
+	"R" : {"string": 3, "fret": 4},
+	
+	"A" : {"string": 2, "fret": 1},
+	"S" : {"string": 2, "fret": 2},
+	"D" : {"string": 2, "fret": 3},
+	"F" : {"string": 2, "fret": 4},
+	
+	"Z" : {"string": 1, "fret": 1},
+	"X" : {"string": 1, "fret": 2},
+	"C" : {"string": 1, "fret": 3},
+	"V" : {"string": 1, "fret": 4}
+	}
+var valid_move_map = {
+	"Q" : ["R", "D", "X"],
+	"W" : ["F", "Z", "C"],
+	"E" : ["A", "X", "V"],
+	"R" : ["Q", "S", "C"],
+	
+	"A" : ["R", "D", "X"],
+	"S" : ["F", "Z", "C"],
+	"D" : ["A", "X", "V"],
+	"F" : ["Q", "S", "C"],
+	
+	"Z" : ["R", "D", "X"],
+	"X" : ["F", "Z", "C"],
+	"C" : ["A", "X", "V"],
+	"V" : ["Q", "S", "C"],
+}
+
+var performing := false
+var startingKey : String
+var currentKey : String
+
+var previousPlayer : AudioStreamPlayer
+var currentPlayer : AudioStreamPlayer
+
+var light_to_starting_key = Globals.light_to_starting_key
+
+func _start_performance():
+	
+	performing = true
+	beat_counter = 0
+	startingKey = light_to_starting_key[Globals.currentLight]
+	
+	# Play first note
+	if Globals.currentScale == Globals.SCALES.D_MINOR:
+		currentPlayer = key_to_player_D_MINOR[startingKey]
+	if Globals.currentScale == Globals.SCALES.D_SHARP_PHRYGIAN:
+		currentPlayer = key_to_player_D_SHARP_PHRYGIAN[startingKey]
+	
+	currentKey = startingKey
+	currentPlayer.play()
+	Globals.points += 100
+	
+
+var beat_counter = 0
+var beats_per_bar = 4
+var bars_per_turn = 8
+
+func _on_beat(_beat_count):
+	if not performing:
+		return 
+	
+	beat_counter += 1
+		
+	if (beat_counter - 1) % 2:
+		var random = randf()
+		if random < fail_rate:
+			playInvalidMove()
+			Globals.points += 50
+		else:
+			playValidMove()
+			Globals.points -= 100
+		
+		if beat_counter >= (bars_per_turn * beats_per_bar):
+			performing = false
+			stop_all_players()
+			currentKey = ""
+
+func playValidMove():
+	var next : String
+	var possible_moves : Array
+	
+	if not currentKey: # The first note
+		next = startingKey
+	else:
+		possible_moves = valid_move_map[currentKey]
+		next = possible_moves.pick_random()
+	
+	print("Playing Valid Move: " + next)
+	
+	if currentPlayer:
+		currentPlayer.stop()
+	previousPlayer = currentPlayer
+	
+	if Globals.currentScale == Globals.SCALES.D_MINOR:
+		currentPlayer = key_to_player_D_MINOR[next]
+	elif Globals.currentScale == Globals.SCALES.D_SHARP_PHRYGIAN:
+		currentPlayer = key_to_player_D_SHARP_PHRYGIAN[next]
+		
+	currentPlayer.play()
+	currentKey = next
+		
+func playInvalidMove():
+	currentPlayer.stop()
+	var chosenFailSound : AudioStreamPlayer = failPlayers.pick_random()
+	print("playing fail sound")
+	chosenFailSound.play()
+
+func stop_all_players():
+	for key in key_to_player_D_MINOR.keys():
+		key_to_player_D_MINOR[key].stop()
+	
+	for key in key_to_player_D_SHARP_PHRYGIAN.keys():
+		key_to_player_D_SHARP_PHRYGIAN[key].stop()
+	

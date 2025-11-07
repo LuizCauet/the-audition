@@ -15,10 +15,15 @@ var door_clicked = false
 @onready var song1 := $Audio/Song1
 @onready var DJAnimationPlayer := $Stage/dj/AnimationPlayer
 @onready var Player := $Player
+@onready var Opponent1 := $"Opponents/Opponent 1"
 
 func kill_and_reset():
 	Globals.playingEnabled = false
+	Globals.points = 0
+	Globals.currentScale = Globals.SCALES.D_MINOR
+	Globals.currentLight = -1
 	Player.stop_all_players()
+	Opponent1.stop_all_players()
 	song1.stop()
 	$"/root/BeatManager".reset()
 	DJAnimationPlayer.play("kill")
@@ -63,17 +68,25 @@ func _on_ssm_input_event(_camera: Node, event: InputEvent, _event_position: Vect
 			inspectedObject = SSM
 		elif not animating:
 			$GreenRoom/SSM/SSM_Animation.play("uninspect")
+			animating = true
 			inspecting = false
+
 
 func _on_ssm_animation_animation_finished(_anim_name: StringName) -> void:
 	animating = false
 
 func _on_ssm_mouse_entered() -> void:
 	Input.set_default_cursor_shape(Input.CURSOR_POINTING_HAND)
+	if not animating:
+		$GreenRoom/SSM/SSM_Animation.play("float_up")
+		animating = true
 
 func _on_ssm_mouse_exited() -> void:
 	Input.set_default_cursor_shape(Input.CURSOR_ARROW)
-
+	
+	if not inspecting and not animating:
+		$GreenRoom/SSM/SSM_Animation.play("float_down")
+		animating = true
 # TV Clicking
 
 func _on_tv_area_input_event(_camera: Node, event: InputEvent, _event_position: Vector3, _normal: Vector3, _shape_idx: int) -> void:	
@@ -86,6 +99,7 @@ func _on_tv_area_input_event(_camera: Node, event: InputEvent, _event_position: 
 		elif not animating:
 			Input.set_default_cursor_shape(Input.CURSOR_ARROW)
 			$"GreenRoom/TV + Stand/Television_01_4k/TV_AnimationPlayer".play("uninspect")
+			animating = true
 			inspecting = false
 
 func _on_tv_area_mouse_entered() -> void:
@@ -117,4 +131,4 @@ func _on_door_knocking_finished() -> void:
 
 func _on_dj_animation_player_animation_finished(anim_name: StringName) -> void:
 	if anim_name == "kill":
-		get_tree().change_scene_to_file("res://main.tscn")
+		Transition.fade_to_scene("res://main.tscn")

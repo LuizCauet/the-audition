@@ -38,6 +38,7 @@ func stop():
 	active = false
 
 func reset():
+	print("beat manager reset")
 	stop()
 	timer = 0.0
 	beat_count = 0

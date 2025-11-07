@@ -6,29 +6,27 @@ var beat_counter := 0
 var BPM := 0
 var beats_per_turn := 4 * 8 # 8 bars
 
-signal turnSwitchSignal
-
 var Player : CharacterBody3D
+var opponent = Node3D
 var PlayerAnimationPlayer : AnimationPlayer
 var opponentSpotlight : SpotLight3D
 var playerSpotLight : SpotLight3D
 
 func _ready() -> void:
-	BeatManager.connect("beat", self._on_beat)
 	get_tree().connect("scene_changed", Callable(self, "_on_scene_changed"))
-	Player = get_node("/root/Main/Player")
-	PlayerAnimationPlayer = get_node("/root/Main/Player/AnimationPlayer")
-	opponentSpotlight = get_node("/root/Main/Stage/Stage Lighting/OpponentSpotLight/Spotlight")
-	playerSpotLight = get_node("/root/Main/Stage/Stage Lighting/PlayerSpotLight/Spotlight")
-
+	BeatManager.connect("beat", self._on_beat)
+	load_references()
 	
 func _on_scene_changed() -> void:	
+	print("scence changed")
 	Globals.playingEnabled = false
-	currentTurn = OPPONENT
+	currentTurn = null
+	beat_counter = 0
 	load_references()
 	
 func load_references():
 	Player = get_node("/root/Main/Player")
+	opponent = get_node("/root/Main/Opponents/Opponent 1")
 	PlayerAnimationPlayer = get_node("/root/Main/Player/AnimationPlayer")
 	opponentSpotlight = get_node("/root/Main/Stage/Stage Lighting/OpponentSpotLight/Spotlight")
 	playerSpotLight = get_node("/root/Main/Stage/Stage Lighting/PlayerSpotLight/Spotlight")
@@ -38,10 +36,10 @@ func _on_beat(_beat_count) -> void:
 		if _beat_count == 4 * 8 - 4:
 			opponentSpotlight.visible = false
 			playerSpotLight.visible = false
-			PlayerAnimationPlayer.play("look_at_opponent")
+			#PlayerAnimationPlayer.play("look_at_opponent")
 		return
 	elif _beat_count == 4 * 8:
-		opponentSpotlight.visible = true
+		playerSpotLight.visible = true
 		return
 
 	if currentTurn == null:
@@ -52,18 +50,18 @@ func _on_beat(_beat_count) -> void:
 		switchTurn()
 	
 func switchTurn():
-	turnSwitchSignal.emit()
 	beat_counter = 0
 	if currentTurn == PLAYER:
 		start_opponent_turn()
 	else:
 		start_player_turn()
 	
-	# OPPONENT setup but no animation/lights
+	# PLAYER setup but no animation/lights
 func initialTurnSetup():
-	print("OPPONENT'S TURN")
-	Globals.playingEnabled = false
-	currentTurn = OPPONENT
+	print("PLAYER'S TURN")
+	#opponent._start_performance()
+	Globals.playingEnabled = true
+	currentTurn = PLAYER
 	
 func start_player_turn():
 	print("PLAYER'S TURN")
@@ -78,6 +76,8 @@ func start_player_turn():
 
 func start_opponent_turn():
 	print("OPPONENT'S TURN")
+	
+	opponent._start_performance()
 	
 	PlayerAnimationPlayer.play("look_at_opponent")
 	Player.stop_all_players()

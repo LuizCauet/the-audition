@@ -10,12 +10,13 @@ extends CharacterBody3D
 @onready var DjAnimationPlayer: AnimationPlayer = get_node("/root/Main/Stage/dj/AnimationPlayer")
 @onready var Song1 := get_node("/root/Main/Audio/Song1")
 @onready var jumpscareSFX := get_node("/root/Main/Audio/jumpscare")
-var points := 0
+@onready var audioNode : Node3D = get_node("/root/Main/Audio")
 
 var player_alive := true
 
 # Key Playing Handling Setup
 var key_playing := {}
+
 var key_bindings_D_MINOR := []
 var key_bindings_D_SHARP_PHRYGIAN := []
 
@@ -46,41 +47,40 @@ func _on_turn_switch():
 
 func _ready() -> void:
 	BeatManager.connect("beat", self._on_beat)
-	TurnHandler.connect("turnSwitchSignal", self._on_turn_switch)
 	
 	key_bindings_D_MINOR = [
-	{"key": KEY_Q, "player": $IndividualNotes/D4} ,
-	{"key": KEY_W, "player": $"Fail Sounds/Fail1"},
-	{"key": KEY_E, "player": $"Fail Sounds/Fail1"},
-	{"key": KEY_R, "player": $IndividualNotes/A4} ,
+	{"key": KEY_Q, "player": audioNode.get_node("IndividualNotes/D4")} ,
+	{"key": KEY_W, "player": audioNode.get_node("Fail Sounds/Fail1")},
+	{"key": KEY_E, "player": audioNode.get_node("Fail Sounds/Fail1")},
+	{"key": KEY_R, "player": audioNode.get_node("IndividualNotes/A4")} ,
 	
-	{"key": KEY_A, "player": $'IndividualNotes/A#4'} ,
-	{"key": KEY_S, "player": $IndividualNotes/D5} ,
-	{"key": KEY_D, "player": $IndividualNotes/F5} ,
-	{"key": KEY_F, "player": $IndividualNotes/G5} ,
+	{"key": KEY_A, "player": audioNode.get_node("IndividualNotes/A#4")} ,
+	{"key": KEY_S, "player": audioNode.get_node("IndividualNotes/D5")} ,
+	{"key": KEY_D, "player": audioNode.get_node("IndividualNotes/F5")} ,
+	{"key": KEY_F, "player": audioNode.get_node("IndividualNotes/G5")} ,
 	
-	{"key": KEY_Z, "player": $IndividualNotes/A5} ,
-	{"key": KEY_X, "player": $'IndividualNotes/A#5'} ,
-	{"key": KEY_C, "player": $IndividualNotes/C6} ,
-	{"key": KEY_V, "player": $IndividualNotes/D6}
+	{"key": KEY_Z, "player": audioNode.get_node("IndividualNotes/A5")} ,
+	{"key": KEY_X, "player": audioNode.get_node("IndividualNotes/A#5")} ,
+	{"key": KEY_C, "player": audioNode.get_node("IndividualNotes/C6")} ,
+	{"key": KEY_V, "player": audioNode.get_node("IndividualNotes/D6")}
 	
 	]
 	
 	key_bindings_D_SHARP_PHRYGIAN = [
-	{"key": KEY_Q, "player": $'IndividualNotes/A#3'} ,
-	{"key": KEY_W, "player": $IndividualNotes/B3},
-	{"key": KEY_E, "player": $"Fail Sounds/Fail1"},
-	{"key": KEY_R, "player": $'IndividualNotes/C#4'} ,
+	{"key": KEY_Q, "player": audioNode.get_node("IndividualNotes/A#3")} ,
+	{"key": KEY_W, "player": audioNode.get_node("IndividualNotes/B3")},
+	{"key": KEY_E, "player": audioNode.get_node("Fail Sounds/Fail1")},
+	{"key": KEY_R, "player": audioNode.get_node("IndividualNotes/C#4")} ,
 	
-	{"key": KEY_A, "player": $'IndividualNotes/D#4'} ,
-	{"key": KEY_S, "player": $'IndividualNotes/F#4'} ,
-	{"key": KEY_D, "player": $'IndividualNotes/A#4'} ,
-	{"key": KEY_F, "player": $IndividualNotes/B4} ,
+	{"key": KEY_A, "player": audioNode.get_node("IndividualNotes/D#4")} ,
+	{"key": KEY_S, "player": audioNode.get_node("IndividualNotes/F#4")} ,
+	{"key": KEY_D, "player": audioNode.get_node("IndividualNotes/A#4")} ,
+	{"key": KEY_F, "player": audioNode.get_node("IndividualNotes/B4")} ,
 	
-	{"key": KEY_Z, "player": $'IndividualNotes/C#5'} ,
-	{"key": KEY_X, "player": $'IndividualNotes/D#5'} ,
-	{"key": KEY_C, "player": $'IndividualNotes/F#5'} ,
-	{"key": KEY_V, "player": $'IndividualNotes/A#5'}
+	{"key": KEY_Z, "player": audioNode.get_node("IndividualNotes/C#5")} ,
+	{"key": KEY_X, "player": audioNode.get_node("IndividualNotes/D#5")} ,
+	{"key": KEY_C, "player": audioNode.get_node("IndividualNotes/F#5")} ,
+	{"key": KEY_V, "player": audioNode.get_node("IndividualNotes/A#5")}
 	
 	]
 
@@ -90,7 +90,7 @@ func _on_beat(_beat_count):
 	if _beat_count == 128:
 		key_or_turn_switch = true
 		stop_all_players()
-		currentScale = D_SHARP_PHRYGIAN
+		Globals.currentScale = Globals.SCALES.D_SHARP_PHRYGIAN
 
 		currentStartingString = 3
 		currentStartingFret = 2
@@ -101,7 +101,7 @@ func _on_beat(_beat_count):
 	if _beat_count == 192:
 		key_or_turn_switch = true
 		stop_all_players()
-		currentScale = D_MINOR
+		Globals.currentScale = Globals.SCALES.D_MINOR
 		currentStartingString = 3
 		currentStartingFret = 1
 		
@@ -146,9 +146,7 @@ func isValidMove(key_code, currentFret: int) -> bool:
 		return false
 	
 
-enum {D_MINOR, D_SHARP_PHRYGIAN}
-var currentScale = D_MINOR
-
+# Keys
 var previousKeyCode;
 var previousString;
 var points_to_gain = 100
@@ -174,7 +172,7 @@ func handle_key_input(binding: Dictionary):
 					
 				player.play()
 				key_playing[key_code] = true
-				points += points_to_gain
+				Globals.points += points_to_gain
 				
 				var key_info = get_string_and_fret(key_code)
 				currentFret = key_info["fret"]
@@ -182,10 +180,10 @@ func handle_key_input(binding: Dictionary):
 			else: # Invalid Move
 				# Reduce Points
 				var randomNumber = randi_range(1, 4)
-				var path = "Fail Sounds/Fail%d" % randomNumber
+				var path = "../Audio/Fail Sounds/Fail%d" % randomNumber
 				var FailPlayer: AudioStreamPlayer = get_node(path)
 				FailPlayer.play() # Play shitty sound
-				points -= 50 # per frame held down
+				Globals.points -= 50 # per frame held down
 				
 	else:
 		if key_playing.get(key_code, false):
@@ -193,20 +191,20 @@ func handle_key_input(binding: Dictionary):
 			key_playing[key_code] = false
 
 func _physics_process(delta: float) -> void:
-	ScoreLabel.text = "%04d" % [points]
-	if points < -1000 and player_alive:
+	ScoreLabel.text = "%04d" % [Globals.points]
+	if Globals.points < -5000 and player_alive:
 		player_alive = false
 		get_node("/root/Main").kill_and_reset()
 	
-	if points > 0:
+	if Globals.points > 0:
 		pass # Change to Green
-	if points < 0:
+	if Globals.points < 0:
 		pass #change to red
 		
 	if Globals.playingEnabled:
-		if currentScale == D_MINOR:
+		if Globals.currentScale == Globals.SCALES.D_MINOR:
 			for binding in key_bindings_D_MINOR:
 				handle_key_input(binding)
-		elif currentScale == D_SHARP_PHRYGIAN:
+		elif Globals.currentScale == Globals.SCALES.D_SHARP_PHRYGIAN:
 			for binding in key_bindings_D_SHARP_PHRYGIAN:
 				handle_key_input(binding)
