@@ -8,6 +8,7 @@ func _ready():
 
 func _on_body_entered(body):
 	if body.name == "Player":
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 		timer.wait_time = 60 + 60 + 15
 		timer.start()
 		BeatManager.set_bpm(160)

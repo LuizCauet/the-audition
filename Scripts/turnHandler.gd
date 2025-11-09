@@ -1,5 +1,7 @@
 extends Node
 
+signal onTurnSwitch
+
 enum {PLAYER, OPPONENT}
 var currentTurn = null
 var beat_counter := 0
@@ -51,6 +53,7 @@ func _on_beat(_beat_count) -> void:
 	
 func switchTurn():
 	beat_counter = 0
+	onTurnSwitch.emit()
 	if currentTurn == PLAYER:
 		start_opponent_turn()
 	else:
@@ -65,18 +68,18 @@ func initialTurnSetup():
 	
 func start_player_turn():
 	print("PLAYER'S TURN")
-	
+	Globals.playingEnabled = true
 	PlayerAnimationPlayer.play("reset_looking")
 	
 	opponentSpotlight.visible = false
 	playerSpotLight.visible = true
 	
-	Globals.playingEnabled = true
 	currentTurn = PLAYER
 
 func start_opponent_turn():
 	print("OPPONENT'S TURN")
 	
+	Globals.playingEnabled = false
 	opponent._start_performance()
 	
 	PlayerAnimationPlayer.play("look_at_opponent")
@@ -85,5 +88,4 @@ func start_opponent_turn():
 	opponentSpotlight.visible = true
 	playerSpotLight.visible = false
 	
-	Globals.playingEnabled = false
 	currentTurn = OPPONENT

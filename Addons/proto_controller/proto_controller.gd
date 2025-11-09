@@ -41,12 +41,14 @@ func get_string_and_fret(key_code: int) -> Dictionary:
 	return {"string": -1, "fret": -1}
 
 func _on_turn_switch():
+	print("Turn Switch")
 	key_or_turn_switch = true
 	currentString = currentStartingString
 	currentFret = currentStartingFret
 
 func _ready() -> void:
 	BeatManager.connect("beat", self._on_beat)
+	TurnHandler.connect("onTurnSwitch", self._on_turn_switch)
 	
 	key_bindings_D_MINOR = [
 	{"key": KEY_Q, "player": audioNode.get_node("IndividualNotes/D4")} ,

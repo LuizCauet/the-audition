@@ -132,3 +132,4 @@ func _on_door_knocking_finished() -> void:
 func _on_dj_animation_player_animation_finished(anim_name: StringName) -> void:
 	if anim_name == "kill":
 		Transition.fade_to_scene("res://main.tscn")
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE

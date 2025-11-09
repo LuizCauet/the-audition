@@ -413,6 +413,62 @@ tracks/3/keys = {
 "values": [Vector3(5.535301, 0.21104026, 5.5200167), Vector3(5.699549, 0.21104026, 5.833089)]
 }
 
+[sub_resource type="Animation" id="Animation_0dhbp"]
+resource_name = "float_down"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(5.1712217, 0.91169065, 4.4035845), Vector3(5.1712217, 0.840603, 4.274323)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0.59814453, 0.5981445, 0.59814453), Vector3(0.59814453, 0.5981445, 0.59814453)]
+}
+
+[sub_resource type="Animation" id="Animation_cyx1q"]
+resource_name = "float_up"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(5.1712217, 0.840603, 4.274323), Vector3(5.1712217, 0.91169065, 4.4035845)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:rotation")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(1.1867541, 0, 0), Vector3(1.1867541, 0, 0)]
+}
+
 [sub_resource type="Animation" id="Animation_0cbny"]
 resource_name = "inspect_SSM"
 tracks/0/type = "value"
@@ -513,62 +569,6 @@ tracks/3/keys = {
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Vector3(5.535301, 0.21104026, 5.5200167), Vector3(5.699549, 0.21104026, 5.833089)]
-}
-
-[sub_resource type="Animation" id="Animation_cyx1q"]
-resource_name = "float_up"
-length = 0.3
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:position")
-tracks/0/interp = 2
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.3),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector3(5.1712217, 0.840603, 4.274323), Vector3(5.1712217, 0.91169065, 4.4035845)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath(".:rotation")
-tracks/1/interp = 2
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.3),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector3(1.1867541, 0, 0), Vector3(1.1867541, 0, 0)]
-}
-
-[sub_resource type="Animation" id="Animation_0dhbp"]
-resource_name = "float_down"
-length = 0.5
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:position")
-tracks/0/interp = 2
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.5),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector3(5.1712217, 0.91169065, 4.4035845), Vector3(5.1712217, 0.840603, 4.274323)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath(".:scale")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.5),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector3(0.59814453, 0.5981445, 0.59814453), Vector3(0.59814453, 0.5981445, 0.59814453)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_uypp3"]
