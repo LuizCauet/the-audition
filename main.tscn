@@ -2878,6 +2878,12 @@ fail_rate = 0.1
 [node name="Player" parent="." instance=ExtResource("1_ig7tw")]
 transform = Transform3D(0.44276586, 0, 0.23228973, 0, 0.5, 0, -0.23228973, 0, 0.44276586, 5.699549, 0.21104026, 5.833089)
 
+[node name="low poly man 2" parent="Player" instance=ExtResource("38_uatky")]
+transform = Transform3D(-1.1210704, 0, -0.06898007, 0, 1.1231905, 0, 0.06898007, 0, -1.1210704, 0.009911874, 0, 0.16108856)
+
+[node name="Mesh" parent="Player" index="1"]
+visible = false
+
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Player"]
 libraries = {
 &"": SubResource("AnimationLibrary_f6a44")
@@ -3022,3 +3028,6 @@ text = "0000"
 [connection signal="mouse_exited" from="Stage/StageEntrance" to="." method="_on_stage_entrance_mouse_exited"]
 [connection signal="animation_finished" from="Stage/dj/AnimationPlayer" to="." method="_on_dj_animation_player_animation_finished"]
 [connection signal="timeout" from="MainMenu/GreenRoomDoorTimer" to="." method="_on_green_room_door_timer_timeout"]
+
+[editable path="Player"]
+[editable path="Player/low poly man 2"]
