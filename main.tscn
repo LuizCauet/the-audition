@@ -619,7 +619,7 @@ cache/0/16/0/scale = 1.0
 albedo_color = Color(0, 0, 0, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_d2t1y"]
-size = Vector3(1.3150711, 1, 0.040039063)
+size = Vector3(1.3150711, 1.6566162, 0.040039063)
 
 [sub_resource type="Animation" id="Animation_uatky"]
 length = 0.001
@@ -1686,7 +1686,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5756584, 0)
 script = ExtResource("28_0cp0l")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Stage/StageEntrance"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.532651, 0.5182912, 2.7626224)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.532651, 0.8465993, 2.7626224)
 shape = SubResource("BoxShape3D_d2t1y")
 debug_fill = false
 
@@ -2878,11 +2878,11 @@ fail_rate = 0.1
 [node name="Player" parent="." instance=ExtResource("1_ig7tw")]
 transform = Transform3D(0.44276586, 0, 0.23228973, 0, 0.5, 0, -0.23228973, 0, 0.44276586, 5.699549, 0.21104026, 5.833089)
 
+[node name="Mesh" parent="Player" index="0"]
+visible = false
+
 [node name="low poly man 2" parent="Player" instance=ExtResource("38_uatky")]
 transform = Transform3D(-1.1210704, 0, -0.06898007, 0, 1.1231905, 0, 0.06898007, 0, -1.1210704, 0.009911874, 0, 0.16108856)
-
-[node name="Mesh" parent="Player" index="1"]
-visible = false
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Player"]
 libraries = {
