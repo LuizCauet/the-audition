@@ -119,6 +119,9 @@ func stop_all_players():
 		item["player"].stop()
 		key_playing[item["key"]] = false
 	
+
+var recentKeys = []	
+
 func isValidMove(key_code, currentFret: int) -> bool:
 	var target_string = get_string_and_fret(key_code)["string"] # 3, 2, or 1
 	var target_fret = get_string_and_fret(key_code)["fret"] # 1, 2, 3, or 4
@@ -127,7 +130,11 @@ func isValidMove(key_code, currentFret: int) -> bool:
 		# This Assumes Current String and Current Fret are
 		# 	set to the key where solos should start on key switch.
 		if currentString == target_string and currentFret == target_fret:
-			key_or_turn_switch = false	
+			key_or_turn_switch = false
+			recentKeys.append(key_code)
+			if len(recentKeys) > 8:
+				recentKeys.pop_front()
+				
 			return true
 		else:
 			return false
@@ -139,9 +146,17 @@ func isValidMove(key_code, currentFret: int) -> bool:
 	
 	if target_fret == currentFret and target_string == currentString:
 		# print("Valid Move: Same Key")
+		recentKeys.append(key_code)
+		if len(recentKeys) > 8:
+			recentKeys.pop_front()
+		
 		return true
 	elif abs(target_fret - currentFret) == target_string:
 		# print("Valid Move: ", target_fret, "- ", currentFret, "== ", target_fret - currentFret)
+		recentKeys.append(key_code)
+		if len(recentKeys) > 8:
+			recentKeys.pop_front()
+			
 		return true
 	else:
 		# print("Invalid Move ", target_fret, "- ", currentFret, "== ", target_fret - currentFret)
@@ -161,20 +176,26 @@ func handle_key_input(binding: Dictionary):
 	if Input.is_key_pressed(key_code):
 		if not key_playing.get(key_code, false):
 			if isValidMove(key_code, currentFret):
+				
 				currentString = get_string_and_fret(key_code)["string"]
 				
 				# Diminishing returns on repetition
 				if previousString == currentString or previousKeyCode == key_code:
 					points_to_gain -= 10
-				else: # currentString !+ prevString or prevKey != key_code
-					points_to_gain = 100				
+				else: # currentString != prevString or prevKey != key_code
+					points_to_gain = 100
+					if isPlayerLooping():
+						points_to_gain = 0		
 				
 				previousString = currentString
 				previousKeyCode = key_code
 					
 				player.play()
 				key_playing[key_code] = true
-				Globals.points += points_to_gain
+				if Globals.points + points_to_gain >= 9999:
+					Globals.points = 9999
+				else:
+					Globals.points += points_to_gain
 				
 				var key_info = get_string_and_fret(key_code)
 				currentFret = key_info["fret"]
@@ -191,6 +212,20 @@ func handle_key_input(binding: Dictionary):
 		if key_playing.get(key_code, false):
 			player.stop()
 			key_playing[key_code] = false
+
+# Only detects 4 key loops for now
+func isPlayerLooping() -> bool:
+	if len(recentKeys) < 8:
+		return false
+	
+	var firstHalf = recentKeys.slice(0, 4)
+	var secondHalf = recentKeys.slice(4, 8)
+	
+	if firstHalf == secondHalf:
+		print("Player is a lazy looper")
+		return true
+	else:
+		return false
 
 func _physics_process(delta: float) -> void:
 	ScoreLabel.text = "%04d" % [Globals.points]

@@ -115,7 +115,10 @@ func _start_performance():
 	
 	currentKey = startingKey
 	currentPlayer.play()
-	Globals.points += 100
+	if Globals.points + 100 >= 9999:
+		Globals.points = 9999
+	else:
+		Globals.points += 100
 	
 
 var beat_counter = 0
@@ -132,7 +135,10 @@ func _on_beat(_beat_count):
 		var random = randf()
 		if random < fail_rate:
 			playInvalidMove()
-			Globals.points += 50
+			if Globals.points + 50 >= 9999:
+				Globals.points = 9999
+			else:
+				Globals.points += 50
 		else:
 			playValidMove()
 			Globals.points -= 100
