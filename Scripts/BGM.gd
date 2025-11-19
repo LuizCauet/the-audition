@@ -1,6 +1,6 @@
 extends Area3D
 
-@onready var bgmPlayer = get_node("/root/Main/Audio/BGM")
+@onready var bgmPlayer = get_node("/root/Main/Audio/BGM 78")
 
 func _ready():
 	connect("body_entered", Callable(self, "_on_body_entered"))

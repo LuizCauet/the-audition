@@ -4,4 +4,5 @@
 
 [resource]
 albedo_texture = ExtResource("1_a73ip")
+albedo_texture_force_srgb = true
 uv1_scale = Vector3(1.5, 1.5, 1.5)
