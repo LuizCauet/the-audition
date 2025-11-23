@@ -192,8 +192,8 @@ func handle_key_input(binding: Dictionary):
 					
 				player.play()
 				key_playing[key_code] = true
-				if Globals.points + points_to_gain >= 9999:
-					Globals.points = 9999
+				if Globals.points + points_to_gain >= 5000:
+					Globals.points = 5000
 				else:
 					Globals.points += points_to_gain
 				
