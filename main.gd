@@ -126,6 +126,7 @@ func _on_green_room_door_timer_timeout() -> void:
 		elif inspectedObject == SSM:
 			Input.set_default_cursor_shape(Input.CURSOR_ARROW)
 			$Player/AnimationPlayer.play("break_guitar_inspect")
+			ResetPlayingComponents()
 
 func _on_door_knocking_finished() -> void:
 	$GreenRoom/door/AnimationPlayer.play("door open")
@@ -149,6 +150,7 @@ func _on_guitar_area_input_event(_camera: Node, event: InputEvent, _event_positi
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		if not inspecting and not animating:
 			$Player/AnimationPlayer.play("INSPECT_GUITAR")
+			Player.practicing = true
 			Globals.playingEnabled = true
 			animating = true
 			inspecting = true
@@ -162,6 +164,7 @@ func _on_guitar_area_input_event(_camera: Node, event: InputEvent, _event_positi
 func ResetPlayingComponents():
 	Globals.playingEnabled = false
 	Globals.points = 0
+	Player.practicing = false
 	Player.currentStartingString = 3
 	Player.currentStartingFret = 1
 	Player.currentString = 3

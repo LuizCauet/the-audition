@@ -17,6 +17,7 @@ extends CharacterBody3D
 var blendshape_map := {}
 
 var player_alive := true
+var practicing := false
 
 # Key Playing Handling Setup
 var key_playing := {}
@@ -131,7 +132,6 @@ func stop_all_players():
 		key_playing[item["key"]] = false
 	
 # Pressing/Releasing Guitar Buttons	
-
 var key_to_shape := {
 	KEY_Q: "Q",
 	KEY_W: "W",
@@ -220,8 +220,10 @@ func handle_key_input(binding: Dictionary):
 				# Press Button
 				press_button(key_to_shape[key_code])
 				
+				if practicing:
+					points_to_gain = 0
 				# Diminishing returns on repetition
-				if previousString == currentString or previousKeyCode == key_code:
+				elif previousString == currentString or previousKeyCode == key_code:
 					points_to_gain -= 10
 				else: # currentString != prevString or prevKey != key_code
 					points_to_gain = 100
@@ -246,8 +248,11 @@ func handle_key_input(binding: Dictionary):
 				var randomNumber = randi_range(1, 4)
 				var path = "../Audio/Fail Sounds/Fail%d" % randomNumber
 				var FailPlayer: AudioStreamPlayer = get_node(path)
+				key_playing[key_code] = true
+				press_button(key_to_shape[key_code])
 				FailPlayer.play() # Play shitty sound
-				Globals.points -= 50 # per frame held down
+				if not practicing:
+					Globals.points -= 350 # No longer per frame held down
 				
 	else:
 		if key_playing.get(key_code, false):
@@ -275,11 +280,6 @@ func _physics_process(_delta: float) -> void:
 	if Globals.points < -5000 and player_alive:
 		player_alive = false
 		get_node("/root/Main").kill_and_reset()
-	
-	if Globals.points > 0:
-		pass # Change to Green
-	if Globals.points < 0:
-		pass #change to red
 		
 	if Globals.playingEnabled:
 		if Globals.currentScale == Globals.SCALES.D_MINOR:
