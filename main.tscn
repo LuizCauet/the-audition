@@ -92,27 +92,27 @@
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_5dllo"]
 shader = ExtResource("3_gx4rg")
-shader_parameter/exposure = 1.0650000268375
-shader_parameter/contrast = 1.37600004161
-shader_parameter/saturation = 0.9
+shader_parameter/exposure = 1.606000052535
+shader_parameter/contrast = 1.106000028785
+shader_parameter/saturation = 0.9330000443175
 shader_parameter/enable_pixelate = true
-shader_parameter/pixel_factor = 1.1930000091675
+shader_parameter/pixel_factor = 1.2000000095
 shader_parameter/enable_posterize = true
-shader_parameter/color_levels = 7.0000002375
+shader_parameter/color_levels = 17.7090007461775
 shader_parameter/dither_strength = 0.0
-shader_parameter/chrom_aberration = 0.050000002375
-shader_parameter/vignette_strength = 1.25
-shader_parameter/grain_strength = 0.25
+shader_parameter/chrom_aberration = 0.0
+shader_parameter/vignette_strength = 0.190000009025
+shader_parameter/grain_strength = 0.0
 shader_parameter/tint_color = Vector3(0.95, 1.03, 0.9)
-shader_parameter/tint_strength = 0.15
+shader_parameter/tint_strength = 0.0
 shader_parameter/viewport_size_override = Vector2(0, 0)
-shader_parameter/enable_fried_sharpen = true
-shader_parameter/sharpen_strength = 0.050000002375
-shader_parameter/halo_strength = 0.8
-shader_parameter/enable_microcontrast = true
-shader_parameter/microcontrast_amount = 1.2
-shader_parameter/black_crush = 0.08
-shader_parameter/white_clip = 1.15
+shader_parameter/enable_fried_sharpen = false
+shader_parameter/sharpen_strength = 0.0
+shader_parameter/halo_strength = 0.0
+shader_parameter/enable_microcontrast = false
+shader_parameter/microcontrast_amount = 0.0
+shader_parameter/black_crush = 0.0
+shader_parameter/white_clip = 1.0
 shader_parameter/shadow_noise_strength = 0.0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_0dhbp"]
@@ -1461,12 +1461,12 @@ stream = ExtResource("18_hrvbo")
 [node name="Red" type="OmniLight3D" parent="GreenRoom/Lighting"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.70998, 1.27278, 5.146)
 light_color = Color(0.833681, 0, 0.0996185, 1)
-light_energy = 5.051
+light_energy = 0.0
 omni_range = 1.29143
 
 [node name="Green" type="OmniLight3D" parent="GreenRoom/Lighting"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.606749, 1.00377, 4.782622)
-light_color = Color(0, 0.268782, 0.183261, 1)
+light_color = Color(0, 0.27, 0.004499996, 1)
 light_energy = 5.542
 omni_range = 0.98
 
@@ -1498,15 +1498,16 @@ omni_range = 15.283
 
 [node name="Hallway Green2" type="OmniLight3D" parent="GreenRoom/Lighting"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8835692, 1.4756765, 5.2032046)
-light_color = Color(0, 0.27058825, 0.18431373, 1)
-light_energy = 11.985
+light_color = Color(0, 0.8235172, 0.17040506, 1)
+light_energy = 1.471
 distance_fade_enabled = true
 distance_fade_begin = 0.0
 distance_fade_length = 5.0
-omni_range = 1.852
+omni_range = 2.04
 
 [node name="CornerLight" type="OmniLight3D" parent="GreenRoom/Lighting"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.4593115, 0.40795946, 4.137393)
+visible = false
 light_color = Color(0.30588236, 0, 1, 1)
 light_energy = 0.522
 omni_range = 0.48211405
@@ -1516,7 +1517,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.1838675, 0, 5.6174974)
 spot_range = 1.6993285
 
 [node name="FloorHighlight2" type="SpotLight3D" parent="GreenRoom/Lighting"]
-transform = Transform3D(0.6512512, 0.13259679, 0.74718803, 5.7599108e-09, 0.9846163, -0.17473103, -0.75886226, 0.113793805, 0.6412325, 5.898359, 0.3371587, 5.0537744)
+transform = Transform3D(0.93027675, 0.06410154, 0.36121482, 1.706784e-08, 0.9846163, -0.17473103, -0.36685845, 0.16254823, 0.9159656, 5.898359, 0.3371587, 5.5928836)
+light_energy = 0.12
 spot_range = 1.6993285
 
 [node name="DoorArea" type="Area3D" parent="GreenRoom"]
@@ -1642,6 +1644,20 @@ transform = Transform3D(-0.021671062, 0, 0.03507338, 0, 0.041228358, 0, -0.03507
 
 [node name="Floorfan3" parent="GreenRoom/Props" instance=ExtResource("83_53bls")]
 transform = Transform3D(0.03732165, 0, 0.04467266, 0, 0.05821125, 0, -0.04467263, 0, 0.037321676, 4.5742807, 0.35710993, 4.7651634)
+
+[node name="Hallway Props" type="Node3D" parent="GreenRoom/Props"]
+
+[node name="beercancrushed4" parent="GreenRoom/Props/Hallway Props" instance=ExtResource("87_sn1fb")]
+transform = Transform3D(0.020295002, 0.011970092, -0.0068758833, -2.7819448e-12, 0.0122256335, 0.021283371, 0.013804379, -0.017598256, 0.010108826, 3.4808292, 0.18126695, 5.637996)
+
+[node name="beercancrushedv3" parent="GreenRoom/Props/Hallway Props" instance=ExtResource("86_jbvwl")]
+transform = Transform3D(0.022064924, 0, 0, 0, 0.022064924, 0, 0, 0, 0.022064924, 3.5025826, 0.17210686, 4.8337584)
+
+[node name="beercan4" parent="GreenRoom/Props/Hallway Props" instance=ExtResource("80_yysqy")]
+transform = Transform3D(-0.011238887, -0.02209453, -0.0027969615, 0.0060244254, 0, -0.024207644, 0.021440556, -0.011581693, 0.0053357948, 3.3900313, 0.19606072, 4.870837)
+
+[node name="brokenbeerbottle5" parent="GreenRoom/Props/Hallway Props" instance=ExtResource("81_n5t1e")]
+transform = Transform3D(0.027591163, 6.258611e-16, 0.023341114, -3.3306685e-16, 0.036139727, -1.0658139e-14, -0.023341114, 5.222535e-17, 0.027591163, 2.9856257, 0.17223544, 4.8875294)
 
 [node name="Stage" type="Node3D" parent="."]
 
@@ -3393,6 +3409,19 @@ text = "2"
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.16819374, 4.3739448, -1.3280455)
 modulate = Color(1, 0, 0, 1)
 text = "1"
+[node name="OmniLight3D" type="OmniLight3D" parent="."]
+transform = Transform3D(0.99117166, 0, -0.1325851, 0, 1, 0, 0.1325851, 0, 0.99117166, -0.40181124, 1.1894351, 2.273601)
+light_color = Color(0.4632935, 0, 0.050901026, 1)
+light_energy = 1.489
+omni_range = 2.585
+
+[node name="SpotLight3D" type="SpotLight3D" parent="OmniLight3D"]
+transform = Transform3D(0.15812969, -0.5463876, 0.82246906, -0.15456064, -0.836378, -0.5259115, 0.97524655, -0.04395912, -0.21670622, 3.9712396, 0.17791867, 5.724037)
+light_color = Color(0.6373694, 0.3959155, 0.23030034, 1)
+light_energy = 5.16
+spot_range = 1.268
+spot_attenuation = -2.48
+spot_angle = 23.91
 
 [connection signal="input_event" from="GreenRoom/TV + Stand/Television_01_4k/TV_Area" to="." method="_on_tv_area_input_event"]
 [connection signal="mouse_entered" from="GreenRoom/TV + Stand/Television_01_4k/TV_Area" to="." method="_on_tv_area_mouse_entered"]
