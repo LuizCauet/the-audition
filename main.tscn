@@ -3275,8 +3275,8 @@ light_color = Color(0.4632935, 0, 0.050901026, 1)
 light_energy = 1.489
 omni_range = 2.585
 
-[node name="SpotLight3D" type="SpotLight3D" parent="OmniLight3D"]
-transform = Transform3D(0.15812969, -0.5463876, 0.82246906, -0.15456064, -0.836378, -0.5259115, 0.97524655, -0.04395912, -0.21670622, 3.9712396, 0.17791867, 5.724037)
+[node name="TV light" type="SpotLight3D" parent="OmniLight3D"]
+transform = Transform3D(-0.7623828, 0.2738517, 0.58632535, -0.44407254, -0.88044304, -0.16619174, 0.47071403, -0.38707268, 0.7928446, 6.2516522, -0.15566218, 2.6418514)
 light_color = Color(0.6373694, 0.3959155, 0.23030034, 1)
 light_energy = 5.16
 spot_range = 1.268
