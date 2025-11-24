@@ -3,8 +3,8 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c0g8s3huph028"
-path.s3tc="res://.godot/imported/Untitled_Artwork (64).png-28c7638b3dd2d2ae8f1c5010c8ad4d5f.s3tc.ctex"
-path.etc2="res://.godot/imported/Untitled_Artwork (64).png-28c7638b3dd2d2ae8f1c5010c8ad4d5f.etc2.ctex"
+path.s3tc="res://.godot/imported/Untitled_Artwork (64).png-20c3b42d177b3633fe6048da0cd757de.s3tc.ctex"
+path.etc2="res://.godot/imported/Untitled_Artwork (64).png-20c3b42d177b3633fe6048da0cd757de.etc2.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
@@ -13,8 +13,8 @@ generator_parameters={}
 
 [deps]
 
-source_file="res://textures/Untitled_Artwork (64).png"
-dest_files=["res://.godot/imported/Untitled_Artwork (64).png-28c7638b3dd2d2ae8f1c5010c8ad4d5f.s3tc.ctex", "res://.godot/imported/Untitled_Artwork (64).png-28c7638b3dd2d2ae8f1c5010c8ad4d5f.etc2.ctex"]
+source_file="res://Textures/Untitled_Artwork (64).png"
+dest_files=["res://.godot/imported/Untitled_Artwork (64).png-20c3b42d177b3633fe6048da0cd757de.s3tc.ctex", "res://.godot/imported/Untitled_Artwork (64).png-20c3b42d177b3633fe6048da0cd757de.etc2.ctex"]
 
 [params]
 

@@ -16,6 +16,7 @@ var door_clicked = false
 @onready var DJAnimationPlayer := $Stage/dj/AnimationPlayer
 @onready var Player := $Player
 @onready var Opponent1 := $"Opponents/Opponent 1"
+@onready var PlayerIdleAnim := $Player/idleAnimation
 
 func kill_and_reset():
 	Globals.playingEnabled = false
@@ -29,10 +30,26 @@ func kill_and_reset():
 	DJAnimationPlayer.play("kill")
 	jumpscare.play()
 
+# Stage Entrance
+func _on_stage_entrance_input_event(_camera: Node, event: InputEvent, _event_position: Vector3, _normal: Vector3, _shape_idx: int) -> void:
+	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		Input.set_default_cursor_shape(Input.CURSOR_ARROW)
+		# Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+		$Player/AnimationPlayer.play("hallwayToStage")
+		PlayerIdleAnim.stop()
+
+func _on_stage_entrance_mouse_entered() -> void:
+	Input.set_default_cursor_shape(Input.CURSOR_POINTING_HAND)
+
+func _on_stage_entrance_mouse_exited() -> void:
+	Input.set_default_cursor_shape(Input.CURSOR_ARROW)
+
+# Door Area
 func _on_door_area_input_event(_camera: Node, event: InputEvent, _event_position: Vector3, _normal: Vector3, _shape_idx: int) -> void: # Eliminated Extra Parameters
 	if not inspecting and door_open and event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		Input.set_default_cursor_shape(Input.CURSOR_ARROW)
 		door_clicked = true
+		PlayerIdleAnim.stop()
 		$Player/AnimationPlayer.play("LeaveGreenRoom")
 
 func _on_door_area_mouse_entered() -> void:
@@ -43,25 +60,11 @@ func _on_door_area_mouse_exited() -> void:
 	if door_open:
 		Input.set_default_cursor_shape(Input.CURSOR_ARROW)
 
-
-func _on_stage_entrance_input_event(_camera: Node, event: InputEvent, _event_position: Vector3, _normal: Vector3, _shape_idx: int) -> void:
-	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-		Input.set_default_cursor_shape(Input.CURSOR_ARROW)
-		# Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
-		$Player/AnimationPlayer.play("hallwayToStage")
-
-func _on_stage_entrance_mouse_entered() -> void:
-	Input.set_default_cursor_shape(Input.CURSOR_POINTING_HAND)
-
-func _on_stage_entrance_mouse_exited() -> void:
-	Input.set_default_cursor_shape(Input.CURSOR_ARROW)
-	
-
 # SSM Clicking
-
 func _on_ssm_input_event(_camera: Node, event: InputEvent, _event_position: Vector3, _normal: Vector3, _shape_idx: int) -> void:
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		if not inspecting and not animating:
+			PlayerIdleAnim.stop()
 			$GreenRoom/SSM/SSM_Animation.play("inspect_SSM")
 			animating = true
 			inspecting = true
@@ -70,7 +73,7 @@ func _on_ssm_input_event(_camera: Node, event: InputEvent, _event_position: Vect
 			$GreenRoom/SSM/SSM_Animation.play("uninspect")
 			animating = true
 			inspecting = false
-
+			PlayerIdleAnim.play("idleAnimation")
 
 func _on_ssm_animation_animation_finished(_anim_name: StringName) -> void:
 	animating = false
@@ -87,12 +90,13 @@ func _on_ssm_mouse_exited() -> void:
 	if not inspecting and not animating:
 		$GreenRoom/SSM/SSM_Animation.play("float_down")
 		animating = true
-# TV Clicking
 
+# TV Clicking
 func _on_tv_area_input_event(_camera: Node, event: InputEvent, _event_position: Vector3, _normal: Vector3, _shape_idx: int) -> void:	
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		if not inspecting and not animating:
 			$"GreenRoom/TV + Stand/Television_01_4k"/TV_AnimationPlayer.play("inspect_TV")
+			PlayerIdleAnim.stop()
 			animating = true
 			inspecting = true
 			inspectedObject = TV
@@ -101,6 +105,7 @@ func _on_tv_area_input_event(_camera: Node, event: InputEvent, _event_position: 
 			$"GreenRoom/TV + Stand/Television_01_4k/TV_AnimationPlayer".play("uninspect")
 			animating = true
 			inspecting = false
+			PlayerIdleAnim.play("idleAnimation")
 
 func _on_tv_area_mouse_entered() -> void:
 	Input.set_default_cursor_shape(Input.CURSOR_POINTING_HAND)
@@ -112,7 +117,6 @@ func _on_tv_animation_player_animation_finished(_anim_name: StringName) -> void:
 	animating = false
 
 # Door Knocking
-
 func _on_green_room_door_timer_timeout() -> void:
 	$GreenRoom/DoorKnocking.play()
 	if inspecting:

@@ -19,4 +19,4 @@ ssao_enabled = true
 volumetric_fog_enabled = true
 volumetric_fog_anisotropy = 0.5
 adjustment_enabled = true
-adjustment_saturation = 0.61
+adjustment_saturation = 0.55

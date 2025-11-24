@@ -91,14 +91,14 @@
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_5dllo"]
 shader = ExtResource("3_gx4rg")
-shader_parameter/exposure = 1.15
-shader_parameter/contrast = 1.8
+shader_parameter/exposure = 1.0650000268375
+shader_parameter/contrast = 1.37600004161
 shader_parameter/saturation = 0.9
-shader_parameter/enable_pixelate = false
-shader_parameter/pixel_factor = 2.67600007961
+shader_parameter/enable_pixelate = true
+shader_parameter/pixel_factor = 1.1930000091675
 shader_parameter/enable_posterize = true
 shader_parameter/color_levels = 7.0000002375
-shader_parameter/dither_strength = 0.30000001425
+shader_parameter/dither_strength = 0.0
 shader_parameter/chrom_aberration = 0.050000002375
 shader_parameter/vignette_strength = 1.25
 shader_parameter/grain_strength = 0.25
@@ -958,7 +958,7 @@ material = ExtResource("3_1bvp3")
 transform = Transform3D(0.108377, 0, 0, 0, -8.74228e-08, -2.671, 0, 2, -1.16753e-07, 4.04495, 0.647823, 5.33784)
 
 [node name="Left" type="CSGBox3D" parent="GreyBox/Green Room/Wall+Door"]
-transform = Transform3D(1, 0, 0, 0, 1, 3.55271e-15, 0, 0, 1, 0, 0.0545063, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 7.1054274e-15, 0, 0, 1.0000001, 0, 0.054506302, 0)
 use_collision = true
 size = Vector3(0.5, 1.41589, 0.864258)
 material = ExtResource("3_1bvp3")
@@ -1326,6 +1326,15 @@ transform = Transform3D(0.476769, 0.18295628, 0.46209577, 3.7437026e-08, 0.64034
 [node name="door" parent="GreenRoom" instance=ExtResource("9_kek77")]
 transform = Transform3D(-2.2052571e-08, 0, -0.4, 0, 0.566478, 0, 0.504504, 0, -1.7484556e-08, 4.035752, 0.82984877, 5.612889)
 
+[node name="Door" parent="GreenRoom/door" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1.0105594, 0, 3.5527137e-15, 0, 1, 0, 0, 0)
+
+[node name="Handle01" parent="GreenRoom/door/Door" index="0"]
+visible = false
+
+[node name="Handle02" parent="GreenRoom/door/Door" index="1"]
+visible = false
+
 [node name="AnimationPlayer" type="AnimationPlayer" parent="GreenRoom/door"]
 libraries = {
 &"": SubResource("AnimationLibrary_efxa6")
@@ -1383,6 +1392,20 @@ distance_fade_begin = 0.0
 distance_fade_length = 5.0
 omni_range = 1.852
 
+[node name="CornerLight" type="OmniLight3D" parent="GreenRoom/Lighting"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.4593115, 0.40795946, 4.137393)
+light_color = Color(0.30588236, 0, 1, 1)
+light_energy = 0.522
+omni_range = 0.48211405
+
+[node name="FloorHighlight" type="SpotLight3D" parent="GreenRoom/Lighting"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.1838675, 0, 5.6174974)
+spot_range = 1.6993285
+
+[node name="FloorHighlight2" type="SpotLight3D" parent="GreenRoom/Lighting"]
+transform = Transform3D(0.6512512, 0.13259679, 0.74718803, 5.7599108e-09, 0.9846163, -0.17473103, -0.75886226, 0.113793805, 0.6412325, 5.898359, 0.3371587, 5.0537744)
+spot_range = 1.6993285
+
 [node name="DoorArea" type="Area3D" parent="GreenRoom"]
 transform = Transform3D(0.06983503, 0, 0, 0, 1.2769378, 0, 0, 0, 0.6153409, 4.0508156, 0.8419842, 5.279171)
 
@@ -1397,6 +1420,7 @@ spot_angle = 28.51866
 
 [node name="SSM" type="MeshInstance3D" parent="GreenRoom"]
 transform = Transform3D(0.59814453, 0, 0, 0, 0.22410755, -0.5545743, 0, 0.55457425, 0.22410758, 5.1712217, 0.840603, 4.274323)
+visible = false
 mesh = SubResource("PlaneMesh_hrvbo")
 
 [node name="SSM_Animation" type="AnimationPlayer" parent="GreenRoom/SSM"]
@@ -3247,5 +3271,6 @@ shape = 1
 [connection signal="animation_finished" from="Stage/dj/AnimationPlayer" to="." method="_on_dj_animation_player_animation_finished"]
 [connection signal="timeout" from="MainMenu/GreenRoomDoorTimer" to="." method="_on_green_room_door_timer_timeout"]
 
+[editable path="GreenRoom/door"]
 [editable path="Player"]
 [editable path="Player/low poly man 2"]
