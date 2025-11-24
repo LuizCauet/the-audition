@@ -26,6 +26,7 @@ Transition="*res://Scenes/transition.tscn"
 
 window/size/viewport_width=1920
 window/size/viewport_height=1080
+window/stretch/mode="viewport"
 
 [input]
 

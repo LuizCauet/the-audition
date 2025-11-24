@@ -135,8 +135,8 @@ func _on_beat(_beat_count):
 		var random = randf()
 		if random < fail_rate:
 			playInvalidMove()
-			if Globals.points + 50 >= 9999:
-				Globals.points = 9999
+			if Globals.points + 50 >= 5000:
+				Globals.points = 5000
 			else:
 				Globals.points += 50
 		else:
