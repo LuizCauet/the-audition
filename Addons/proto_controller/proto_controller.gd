@@ -12,6 +12,10 @@ extends CharacterBody3D
 @onready var jumpscareSFX := get_node("/root/Main/Audio/jumpscare")
 @onready var audioNode : Node3D = get_node("/root/Main/Audio")
 
+# Guitar Buttons
+@onready var guitar_mesh := get_node("/root/Main/GuitarNeck/Cube")
+var blendshape_map := {}
+
 var player_alive := true
 
 # Key Playing Handling Setup
@@ -49,6 +53,13 @@ func _on_turn_switch():
 func _ready() -> void:
 	BeatManager.connect("beat", self._on_beat)
 	TurnHandler.connect("onTurnSwitch", self._on_turn_switch)
+	
+	var mesh = guitar_mesh.mesh
+	for i in mesh.get_blend_shape_count():
+		var button_name = mesh.get_blend_shape_name(i)
+		blendshape_map[button_name] = i
+	
+	# Musical Key To Player Bindings
 	
 	key_bindings_D_MINOR = [
 	{"key": KEY_Q, "player": audioNode.get_node("IndividualNotes/D4")} ,
@@ -119,10 +130,37 @@ func stop_all_players():
 		item["player"].stop()
 		key_playing[item["key"]] = false
 	
+# Pressing/Releasing Guitar Buttons	
+
+var key_to_shape := {
+	KEY_Q: "Q",
+	KEY_W: "W",
+	KEY_E: "E",
+	KEY_R: "R",
+
+	KEY_A: "A",
+	KEY_S: "S",
+	KEY_D: "D",
+	KEY_F: "F",
+
+	KEY_Z: "Z",
+	KEY_X: "X",
+	KEY_C: "C",
+	KEY_V: "V",}
+
+func press_button(shape_name: String):
+	var index = blendshape_map.get(shape_name, -1)
+	if index != -1:
+		guitar_mesh.set_blend_shape_value(index, 1.0)
+
+func release_button(shape_name: String):
+	var index = blendshape_map.get(shape_name, -1)
+	if index != -1:
+		guitar_mesh.set_blend_shape_value(index, 0.0)
 
 var recentKeys = []	
 
-func isValidMove(key_code, currentFret: int) -> bool:
+func isValidMove(key_code) -> bool:
 	var target_string = get_string_and_fret(key_code)["string"] # 3, 2, or 1
 	var target_fret = get_string_and_fret(key_code)["fret"] # 1, 2, 3, or 4
 	
@@ -175,9 +213,12 @@ func handle_key_input(binding: Dictionary):
 	
 	if Input.is_key_pressed(key_code):
 		if not key_playing.get(key_code, false):
-			if isValidMove(key_code, currentFret):
+			if isValidMove(key_code):
 				
 				currentString = get_string_and_fret(key_code)["string"]
+				
+				# Press Button
+				press_button(key_to_shape[key_code])
 				
 				# Diminishing returns on repetition
 				if previousString == currentString or previousKeyCode == key_code:
@@ -212,6 +253,8 @@ func handle_key_input(binding: Dictionary):
 		if key_playing.get(key_code, false):
 			player.stop()
 			key_playing[key_code] = false
+			# Release Physical Button
+			release_button(key_to_shape[key_code])
 
 # Only detects 4 key loops for now
 func isPlayerLooping() -> bool:
@@ -227,7 +270,7 @@ func isPlayerLooping() -> bool:
 	else:
 		return false
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	ScoreLabel.text = "%04d" % [Globals.points]
 	if Globals.points < -5000 and player_alive:
 		player_alive = false
