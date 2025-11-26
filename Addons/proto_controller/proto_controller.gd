@@ -12,7 +12,12 @@ extends CharacterBody3D
 @onready var jumpscareSFX := get_node("/root/Main/Audio/jumpscare")
 @onready var audioNode : Node3D = get_node("/root/Main/Audio")
 
+# Guitar Buttons
+@onready var guitar_mesh := get_node("/root/Main/GuitarNeck/Cube")
+var blendshape_map := {}
+
 var player_alive := true
+var practicing := false
 
 # Key Playing Handling Setup
 var key_playing := {}
@@ -49,6 +54,13 @@ func _on_turn_switch():
 func _ready() -> void:
 	BeatManager.connect("beat", self._on_beat)
 	TurnHandler.connect("onTurnSwitch", self._on_turn_switch)
+	
+	var mesh = guitar_mesh.mesh
+	for i in mesh.get_blend_shape_count():
+		var button_name = mesh.get_blend_shape_name(i)
+		blendshape_map[button_name] = i
+	
+	# Musical Key To Player Bindings
 	
 	key_bindings_D_MINOR = [
 	{"key": KEY_Q, "player": audioNode.get_node("IndividualNotes/D4")} ,
@@ -119,10 +131,36 @@ func stop_all_players():
 		item["player"].stop()
 		key_playing[item["key"]] = false
 	
+# Pressing/Releasing Guitar Buttons	
+var key_to_shape := {
+	KEY_Q: "Q",
+	KEY_W: "W",
+	KEY_E: "E",
+	KEY_R: "R",
+
+	KEY_A: "A",
+	KEY_S: "S",
+	KEY_D: "D",
+	KEY_F: "F",
+
+	KEY_Z: "Z",
+	KEY_X: "X",
+	KEY_C: "C",
+	KEY_V: "V",}
+
+func press_button(shape_name: String):
+	var index = blendshape_map.get(shape_name, -1)
+	if index != -1:
+		guitar_mesh.set_blend_shape_value(index, 1.0)
+
+func release_button(shape_name: String):
+	var index = blendshape_map.get(shape_name, -1)
+	if index != -1:
+		guitar_mesh.set_blend_shape_value(index, 0.0)
 
 var recentKeys = []	
 
-func isValidMove(key_code, currentFret: int) -> bool:
+func isValidMove(key_code) -> bool:
 	var target_string = get_string_and_fret(key_code)["string"] # 3, 2, or 1
 	var target_fret = get_string_and_fret(key_code)["fret"] # 1, 2, 3, or 4
 	
@@ -175,12 +213,17 @@ func handle_key_input(binding: Dictionary):
 	
 	if Input.is_key_pressed(key_code):
 		if not key_playing.get(key_code, false):
-			if isValidMove(key_code, currentFret):
+			if isValidMove(key_code):
 				
 				currentString = get_string_and_fret(key_code)["string"]
 				
+				# Press Button
+				press_button(key_to_shape[key_code])
+				
+				if practicing:
+					points_to_gain = 0
 				# Diminishing returns on repetition
-				if previousString == currentString or previousKeyCode == key_code:
+				elif previousString == currentString or previousKeyCode == key_code:
 					points_to_gain -= 10
 				else: # currentString != prevString or prevKey != key_code
 					points_to_gain = 100
@@ -205,13 +248,18 @@ func handle_key_input(binding: Dictionary):
 				var randomNumber = randi_range(1, 4)
 				var path = "../Audio/Fail Sounds/Fail%d" % randomNumber
 				var FailPlayer: AudioStreamPlayer = get_node(path)
+				key_playing[key_code] = true
+				press_button(key_to_shape[key_code])
 				FailPlayer.play() # Play shitty sound
-				Globals.points -= 50 # per frame held down
+				if not practicing:
+					Globals.points -= 350 # No longer per frame held down
 				
 	else:
 		if key_playing.get(key_code, false):
 			player.stop()
 			key_playing[key_code] = false
+			# Release Physical Button
+			release_button(key_to_shape[key_code])
 
 # Only detects 4 key loops for now
 func isPlayerLooping() -> bool:
@@ -227,16 +275,11 @@ func isPlayerLooping() -> bool:
 	else:
 		return false
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	ScoreLabel.text = "%04d" % [Globals.points]
 	if Globals.points < -5000 and player_alive:
 		player_alive = false
 		get_node("/root/Main").kill_and_reset()
-	
-	if Globals.points > 0:
-		pass # Change to Green
-	if Globals.points < 0:
-		pass #change to red
 		
 	if Globals.playingEnabled:
 		if Globals.currentScale == Globals.SCALES.D_MINOR:
