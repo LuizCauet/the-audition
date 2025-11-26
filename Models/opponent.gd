@@ -138,7 +138,7 @@ func _on_beat(_beat_count):
 			if Globals.points + 50 >= 5000:
 				Globals.points = 5000
 			else:
-				Globals.points += 50
+				Globals.points += 100
 		else:
 			playValidMove()
 			Globals.points -= 100
