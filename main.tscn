@@ -1546,6 +1546,15 @@ transform = Transform3D(-0.011238887, -0.02209453, -0.0027969615, 0.0060244254, 
 [node name="brokenbeerbottle5" parent="GreenRoom/Props/Hallway Props" instance=ExtResource("81_n5t1e")]
 transform = Transform3D(0.027591163, 6.258611e-16, 0.023341114, -3.3306685e-16, 0.036139727, -1.0658139e-14, -0.023341114, 5.222535e-17, 0.027591163, 2.9856257, 0.17223544, 4.8875294)
 
+[node name="brokenbeerbottle6" parent="GreenRoom/Props/Hallway Props" instance=ExtResource("81_n5t1e")]
+transform = Transform3D(-0.0083777625, -5.349372e-16, -0.035155267, -3.330671e-16, 0.036139723, -1.0658138e-14, 0.035155267, 3.2904596e-16, -0.0083777625, -2.1149406, 0.17223544, 5.773171)
+
+[node name="beercancrushed5" parent="GreenRoom/Props/Hallway Props" instance=ExtResource("87_sn1fb")]
+transform = Transform3D(-0.013388898, -0.017837986, 0.01024653, 1.062016e-10, 0.012225631, 0.02128337, -0.020571468, 0.011609819, -0.0066689337, -2.130295, 0.18126695, 5.5105677)
+
+[node name="Prescriptionbottle3" parent="GreenRoom/Props/Hallway Props" instance=ExtResource("84_lwnsi")]
+transform = Transform3D(-0.0025937161, -0.011725279, -0.010630183, -0.015580692, 6.8105377e-10, 0.0038016173, -0.0027793762, 0.010942036, -0.011391102, -1.9384158, 0.18430784, 5.615123)
+
 [node name="Stage" type="Node3D" parent="."]
 
 [node name="Stage Lighting" type="Node3D" parent="Stage"]
@@ -3269,13 +3278,13 @@ transform = Transform3D(0.76248515, 0, 0, 0, 2.361322, 0, 0, 0, 0.76248515, -1.1
 size = Vector3(3.7878675, 0.9135742, 5.810791)
 shape = 1
 
-[node name="OmniLight3D" type="OmniLight3D" parent="."]
+[node name="crowdLightRed" type="OmniLight3D" parent="."]
 transform = Transform3D(0.99117166, 0, -0.1325851, 0, 1, 0, 0.1325851, 0, 0.99117166, -0.40181124, 1.1894351, 2.273601)
 light_color = Color(0.4632935, 0, 0.050901026, 1)
-light_energy = 1.489
-omni_range = 2.585
+light_energy = 2.305
+omni_range = 1.216
 
-[node name="TV light" type="SpotLight3D" parent="OmniLight3D"]
+[node name="TV light" type="SpotLight3D" parent="crowdLightRed"]
 transform = Transform3D(-0.7623828, 0.2738517, 0.58632535, -0.44407254, -0.88044304, -0.16619174, 0.47071403, -0.38707268, 0.7928446, 6.2516522, -0.15566218, 2.6418514)
 light_color = Color(0.6373694, 0.3959155, 0.23030034, 1)
 light_energy = 5.16
