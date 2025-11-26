@@ -71,6 +71,7 @@ func _on_ssm_input_event(_camera: Node, event: InputEvent, _event_position: Vect
 			inspectedObject = SSM
 		elif not animating:
 			$GreenRoom/SSM/SSM_Animation.play("uninspect")
+			$Player.stop_all_players()
 			animating = true
 			inspecting = false
 			PlayerIdleAnim.play("idleAnimation")

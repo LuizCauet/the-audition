@@ -248,11 +248,11 @@ func handle_key_input(binding: Dictionary):
 				var randomNumber = randi_range(1, 4)
 				var path = "../Audio/Fail Sounds/Fail%d" % randomNumber
 				var FailPlayer: AudioStreamPlayer = get_node(path)
-				key_playing[key_code] = true
 				press_button(key_to_shape[key_code])
 				FailPlayer.play() # Play shitty sound
 				if not practicing:
-					Globals.points -= 350 # No longer per frame held down
+					key_playing[key_code] = true
+					Globals.points -= 50 # No longer per frame held down
 				
 	else:
 		if key_playing.get(key_code, false):
