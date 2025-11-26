@@ -250,9 +250,10 @@ func handle_key_input(binding: Dictionary):
 				var FailPlayer: AudioStreamPlayer = get_node(path)
 				press_button(key_to_shape[key_code])
 				FailPlayer.play() # Play shitty sound
-				if not practicing:
-					key_playing[key_code] = true
-					Globals.points -= 50 # No longer per frame held down
+				if practicing:
+					key_playing[key_code] = true # For pressing animation
+				else:
+					Globals.points -= 50 # per frame held down
 				
 	else:
 		if key_playing.get(key_code, false):
