@@ -13,6 +13,7 @@ extends CharacterBody3D
 @onready var audioNode : Node3D = get_node("/root/Main/Audio")
 
 # Guitar Buttons
+@onready var guitar_neck = get_node("/root/Main/GuitarNeck")
 @onready var guitar_mesh := get_node("/root/Main/GuitarNeck/Cube")
 var blendshape_map := {}
 
@@ -158,7 +159,54 @@ func release_button(shape_name: String):
 	if index != -1:
 		guitar_mesh.set_blend_shape_value(index, 0.0)
 
-var recentKeys = []	
+# Highlighting Next Moves
+var valid_move_map = {
+	"Q" : ["R", "D", "X"],
+	"W" : ["F", "Z", "C"],
+	"E" : ["A", "X", "V"],
+	"R" : ["Q", "S", "C"],
+	
+	"A" : ["R", "D", "X"],
+	"S" : ["F", "Z", "C"],
+	"D" : ["A", "X", "V"],
+	"F" : ["Q", "S", "C"],
+	
+	"Z" : ["R", "D", "X"],
+	"X" : ["F", "Z", "C"],
+	"C" : ["A", "X", "V"],
+	"V" : ["Q", "S", "C"],
+}
+
+var highlighted := ["Q"]
+
+func highlight_valid_moves(key_pressed: String):
+	clear_highlights()
+
+	if not valid_move_map.has(key_pressed):
+		return
+
+	var valid_moves = valid_move_map[key_pressed]
+
+	for key in valid_moves:
+		highlight_key(key)
+		highlighted.append(key)
+
+
+func clear_highlights():
+	for key in valid_move_map.keys():
+		var hl = guitar_neck.get_node_or_null("%s_HL" % key)
+		if hl:
+			hl.visible = false
+
+
+func highlight_key(key_name):
+	guitar_neck.get_node("%s_HL" % key_name).visible = true
+
+func clear_highlight(key_name):
+	guitar_neck.get_node("%s_HL" % key_name).visible = false
+
+
+var recentKeys = []	  # For Catching Repeated Sequences
 
 func isValidMove(key_code) -> bool:
 	var target_string = get_string_and_fret(key_code)["string"] # 3, 2, or 1
@@ -219,6 +267,7 @@ func handle_key_input(binding: Dictionary):
 				
 				# Press Button
 				press_button(key_to_shape[key_code])
+				highlight_valid_moves(key_to_shape[key_code])
 				
 				if practicing:
 					points_to_gain = 0

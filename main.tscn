@@ -1,4 +1,4 @@
-[gd_scene load_steps=143 format=3 uid="uid://cg5f3fbeltow3"]
+[gd_scene load_steps=148 format=3 uid="uid://cg5f3fbeltow3"]
 
 [ext_resource type="Texture2D" uid="uid://bm5fyg7t7kyxv" path="res://Textures/wood_planks_dirt_4k.gltf/textures/wood_planks_dirt_diff_4k.jpg" id="1_1bvp3"]
 [ext_resource type="Texture2D" uid="uid://buupsjpi3x1v4" path="res://Textures/painted_concrete_02_4k.gltf/textures/painted_concrete_02_diff_4k.jpg" id="1_h2yge"]
@@ -975,6 +975,26 @@ _data = {
 [sub_resource type="BoxShape3D" id="BoxShape3D_swlj1"]
 size = Vector3(4.435364, 0.022338867, 0.70092773)
 
+[sub_resource type="TorusMesh" id="TorusMesh_yysqy"]
+inner_radius = 0.9
+rings = 4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_n5t1e"]
+emission_enabled = true
+emission = Color(0.3785581, 0.3273689, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yysqy"]
+emission_enabled = true
+emission = Color(0.38039216, 0.3254902, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h6isl"]
+emission_enabled = true
+emission = Color(0.38039216, 0.3254902, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_53bls"]
+emission_enabled = true
+emission = Color(0.38039216, 0.3254902, 1, 1)
+
 [node name="Main" type="Node3D"]
 script = ExtResource("1_wnkbs")
 
@@ -1324,6 +1344,7 @@ size = Vector3(0.6278076, 3.0986328, 1)
 material = ExtResource("4_7mycd")
 
 [node name="DJ Table" type="CSGCombiner3D" parent="GreyBox/DJ Area"]
+transform = Transform3D(1, 0, 0, 0, 0.99999976, 0, 0, 0, 1, 0, 0.31067026, 0)
 
 [node name="DJ Table" type="CSGBox3D" parent="GreyBox/DJ Area/DJ Table"]
 transform = Transform3D(1, 0, 0, 0, 0.053350758, 0, 0, 0, 0.6398669, -0.30932617, 4.183194, 0)
@@ -2048,10 +2069,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.532651, 0.8465993, 2.76262
 shape = SubResource("BoxShape3D_d2t1y")
 debug_fill = false
 
-[node name="SpotLight3D" type="SpotLight3D" parent="Stage"]
+[node name="DJ SpotLight" type="SpotLight3D" parent="Stage"]
 transform = Transform3D(0.6868466, 0.097834036, -0.7201875, 0.72680235, -0.09245564, 0.6805956, -5.490283e-09, -0.99089885, -0.13460883, -0.037693143, 2.608393, 0.22529125)
 light_color = Color(1, 0, 0, 1)
-light_energy = 12.0
+light_energy = 3.29
 light_volumetric_fog_energy = 1.5
 spot_angle = 32.825687
 spot_angle_attenuation = 3.4822025
@@ -2067,13 +2088,13 @@ transform = Transform3D(-1.6653953e-08, 0, -0.31002048, 0, 0.38099805, 0, 0.3809
 script = ExtResource("34_1vm84")
 
 [node name="DJMainDesk" parent="Stage" instance=ExtResource("63_sm6fg")]
-transform = Transform3D(-8.167588e-09, 0, 0.18685263, 0, 0.18685263, 0, -0.18685263, 0, -8.167588e-09, 1.4285092, 1.0722325, 0.57011664)
+transform = Transform3D(-8.167588e-09, 0, 0.18685263, 0, 0.18685263, 0, -0.18685263, 0, -8.167588e-09, 1.4285092, 1.1283658, 0.57011664)
 
 [node name="DJSideDesk" parent="Stage" instance=ExtResource("64_b17eg")]
-transform = Transform3D(0.169, 0, 0, 0, 0.187, 0, 0, 0, 0.169, 2.1809442, 0.96022034, -0.14007643)
+transform = Transform3D(0.169, 0, 0, 0, 0.187, 0, 0, 0, 0.169, 2.1809442, 1.0163536, -0.14007643)
 
 [node name="DJSideDesk2" parent="Stage" instance=ExtResource("64_b17eg")]
-transform = Transform3D(-0.16899998, 0, -1.4774448e-08, 0, 0.187, 0, 1.4774448e-08, 0, -0.16899998, 2.1809442, 0.96022034, 1.2763822)
+transform = Transform3D(-0.16899998, 0, -1.4774448e-08, 0, 0.187, 0, 1.4774448e-08, 0, -0.16899998, 2.1809442, 1.0163536, 1.2763822)
 
 [node name="dj" parent="Stage" instance=ExtResource("65_ntx8l")]
 transform = Transform3D(-1.22934765e-08, -0.06636113, -0.28895995, -2.9007379e-09, 0.28895995, -0.06636113, 0.29648215, 7.551223e-11, -1.26308395e-08, 2.2818534, 0.13205093, 0.44105905)
@@ -3918,6 +3939,9 @@ bones/11/rotation = Quaternion(0.661, 0.001, 0.014, 0.993)
 bones/12/rotation = Quaternion(-0.034, 0.017, 0.665, 0.996)
 bones/13/rotation = Quaternion(0.386, -0.058, 0.994, 0.902)
 
+[node name="Opponent_Guitar_Placeholder" parent="Opponents/Opponent 1" instance=ExtResource("89_swlj1")]
+transform = Transform3D(0.06728114, 0.118368745, -0.01496001, -0.11146863, 0.06848669, 0.04057126, 0.0425406, -0.0077541173, 0.1299688, -0.29385394, 0.84154373, 0.20088434)
+
 [node name="Player" parent="." instance=ExtResource("1_ig7tw")]
 transform = Transform3D(0.44276586, 0, 0.2322897, 0, 0.49999997, 0, -0.23228973, 0, 0.4427658, 5.699549, 0.21104026, 5.833089)
 
@@ -4095,6 +4119,97 @@ transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.1
 modulate = Color(1, 0, 0, 1)
 text = "1"
 
+[node name="Q_HL" type="MeshInstance3D" parent="GuitarNeck"]
+transform = Transform3D(0.21922255, 0, 0, 0, 0.11369253, 0, 0, 0, 0.10658355, 0.14287567, 4.339888, -1.8489304)
+mesh = SubResource("TorusMesh_yysqy")
+surface_material_override/0 = SubResource("StandardMaterial3D_n5t1e")
+
+[node name="W_HL" type="MeshInstance3D" parent="GuitarNeck"]
+transform = Transform3D(0.21922255, 0, 0, 0, 0.11369253, 0, 0, 0, 0.10658355, 0.6255913, 4.339888, -1.8489304)
+visible = false
+mesh = SubResource("TorusMesh_yysqy")
+surface_material_override/0 = SubResource("StandardMaterial3D_yysqy")
+
+[node name="E_HL" type="MeshInstance3D" parent="GuitarNeck"]
+transform = Transform3D(0.21922255, 0, 0, 0, 0.11369253, 0, 0, 0, 0.10658355, 1.1123047, 4.339888, -1.8489304)
+visible = false
+mesh = SubResource("TorusMesh_yysqy")
+surface_material_override/0 = SubResource("StandardMaterial3D_h6isl")
+
+[node name="R_HL" type="MeshInstance3D" parent="GuitarNeck"]
+transform = Transform3D(0.21922255, 0, 0, 0, 0.11369253, 0, 0, 0, 0.10658355, 1.6346855, 4.339888, -1.8489304)
+visible = false
+mesh = SubResource("TorusMesh_yysqy")
+surface_material_override/0 = SubResource("StandardMaterial3D_53bls")
+
+[node name="A_HL" type="MeshInstance3D" parent="GuitarNeck"]
+transform = Transform3D(0.21922255, 0, 0, 0, 0.11369253, 0, 0, 0, 0.10658355, 0.14287567, 4.339888, -1.5933228)
+visible = false
+mesh = SubResource("TorusMesh_yysqy")
+surface_material_override/0 = SubResource("StandardMaterial3D_n5t1e")
+
+[node name="S_HL" type="MeshInstance3D" parent="GuitarNeck"]
+transform = Transform3D(0.21922255, 0, 0, 0, 0.11369253, 0, 0, 0, 0.10658355, 0.639431, 4.339888, -1.5933247)
+visible = false
+mesh = SubResource("TorusMesh_yysqy")
+surface_material_override/0 = SubResource("StandardMaterial3D_yysqy")
+
+[node name="D_HL" type="MeshInstance3D" parent="GuitarNeck"]
+transform = Transform3D(0.21922255, 0, 0, 0, 0.11369253, 0, 0, 0, 0.10658355, 1.1123047, 4.339888, -1.5933228)
+visible = false
+mesh = SubResource("TorusMesh_yysqy")
+surface_material_override/0 = SubResource("StandardMaterial3D_h6isl")
+
+[node name="F_HL" type="MeshInstance3D" parent="GuitarNeck"]
+transform = Transform3D(0.21922255, 0, 0, 0, 0.11369253, 0, 0, 0, 0.10658355, 1.6346855, 4.339888, -1.5933228)
+visible = false
+mesh = SubResource("TorusMesh_yysqy")
+surface_material_override/0 = SubResource("StandardMaterial3D_53bls")
+
+[node name="Z_HL" type="MeshInstance3D" parent="GuitarNeck"]
+transform = Transform3D(0.21922255, 0, 0, 0, 0.11369253, 0, 0, 0, 0.10658355, 0.14287567, 4.339888, -1.3470936)
+visible = false
+mesh = SubResource("TorusMesh_yysqy")
+surface_material_override/0 = SubResource("StandardMaterial3D_n5t1e")
+
+[node name="X_HL" type="MeshInstance3D" parent="GuitarNeck"]
+transform = Transform3D(0.21922255, 0, 0, 0, 0.11369253, 0, 0, 0, 0.10658355, 0.63755417, 4.339888, -1.3470936)
+visible = false
+mesh = SubResource("TorusMesh_yysqy")
+surface_material_override/0 = SubResource("StandardMaterial3D_yysqy")
+
+[node name="C_HL" type="MeshInstance3D" parent="GuitarNeck"]
+transform = Transform3D(0.21922255, 0, 0, 0, 0.11369253, 0, 0, 0, 0.10658355, 1.1123047, 4.339888, -1.3470936)
+visible = false
+mesh = SubResource("TorusMesh_yysqy")
+surface_material_override/0 = SubResource("StandardMaterial3D_h6isl")
+
+[node name="V_HL" type="MeshInstance3D" parent="GuitarNeck"]
+transform = Transform3D(0.21922255, 0, 0, 0, 0.11369253, 0, 0, 0, 0.10658355, 1.6346855, 4.339888, -1.3470936)
+visible = false
+mesh = SubResource("TorusMesh_yysqy")
+surface_material_override/0 = SubResource("StandardMaterial3D_53bls")
+
+[node name="Q" type="Label3D" parent="GuitarNeck"]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.14323044, 4.3490868, -1.8425713)
+modulate = Color(0.4335868, 0.0024329133, 0.81902874, 1)
+text = "Q"
+
+[node name="W" type="Label3D" parent="GuitarNeck"]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.6225319, 4.3490868, -1.8425713)
+modulate = Color(1, 0.003921569, 0, 1)
+text = "W"
+
+[node name="E" type="Label3D" parent="GuitarNeck"]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 1.1092873, 4.3490863, -1.8425713)
+modulate = Color(5.390644e-06, 0, 0.94646615, 1)
+text = "E"
+
+[node name="E2" type="Label3D" parent="GuitarNeck"]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 1.6332169, 4.3490863, -1.8425713)
+modulate = Color(1, 1, 0, 1)
+text = "R"
+
 [node name="TV light" type="SpotLight3D" parent="."]
 transform = Transform3D(-0.818062, 0.32275432, 0.47602966, -0.44407263, -0.880443, -0.16619176, 0.36547786, -0.34734693, 0.8635833, 5.4443793, 1.033773, 5.7210054)
 light_color = Color(0.6373694, 0.3959155, 0.23030034, 1)
@@ -4108,9 +4223,6 @@ transform = Transform3D(0.99117166, 0, -0.1325851, 0, 1, 0, 0.1325851, 0, 0.9911
 light_color = Color(0.4632935, 0, 0.050901026, 1)
 light_energy = 1.489
 omni_range = 1.095
-
-[node name="GuitarNeck2" parent="." instance=ExtResource("89_swlj1")]
-transform = Transform3D(0.04643701, 0.02726408, 0.081561305, -0.07953585, 0.04886708, 0.028948678, -0.032705076, -0.08012894, 0.04540595, -2.001132, 1.266682, -0.66290706)
 
 [connection signal="input_event" from="GreenRoom/TV + Stand/Television_01_4k/TV_Area" to="." method="_on_tv_area_input_event"]
 [connection signal="mouse_entered" from="GreenRoom/TV + Stand/Television_01_4k/TV_Area" to="." method="_on_tv_area_mouse_entered"]
