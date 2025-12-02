@@ -61,35 +61,32 @@ func _on_door_area_mouse_exited() -> void:
 		Input.set_default_cursor_shape(Input.CURSOR_ARROW)
 
 # SSM Clicking
+var inspecting_ssm = false
 func _on_ssm_input_event(_camera: Node, event: InputEvent, _event_position: Vector3, _normal: Vector3, _shape_idx: int) -> void:
+	if not inspecting:
+		return
+	
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-		if not inspecting and not animating:
-			PlayerIdleAnim.stop()
+		if not inspecting_ssm and not animating:
 			$GreenRoom/SSM/SSM_Animation.play("inspect_SSM")
 			animating = true
-			inspecting = true
+			inspecting_ssm = true
 			inspectedObject = SSM
 		elif not animating:
 			$GreenRoom/SSM/SSM_Animation.play("uninspect")
 			animating = true
-			inspecting = false
-			PlayerIdleAnim.play("idleAnimation")
+			inspecting_ssm = false
 
 func _on_ssm_animation_animation_finished(_anim_name: StringName) -> void:
 	animating = false
 
 func _on_ssm_mouse_entered() -> void:
-	Input.set_default_cursor_shape(Input.CURSOR_POINTING_HAND)
-	if not animating:
-		$GreenRoom/SSM/SSM_Animation.play("float_up")
-		animating = true
+	if inspecting:
+		Input.set_default_cursor_shape(Input.CURSOR_POINTING_HAND)
 
 func _on_ssm_mouse_exited() -> void:
-	Input.set_default_cursor_shape(Input.CURSOR_ARROW)
-	
-	if not inspecting and not animating:
-		$GreenRoom/SSM/SSM_Animation.play("float_down")
-		animating = true
+	if inspecting:
+		Input.set_default_cursor_shape(Input.CURSOR_ARROW)
 
 # TV Clicking
 func _on_tv_area_input_event(_camera: Node, event: InputEvent, _event_position: Vector3, _normal: Vector3, _shape_idx: int) -> void:	
@@ -124,8 +121,15 @@ func _on_green_room_door_timer_timeout() -> void:
 		if inspectedObject == TV:
 			$"GreenRoom/TV + Stand/Television_01_4k/TV_AnimationPlayer".play("break_inspect")
 		elif inspectedObject == SSM:
+			if inspecting_ssm:
+				inspecting_ssm = false
+				$GreenRoom/SSM/SSM_Animation.play("break_inspect")
+			
 			Input.set_default_cursor_shape(Input.CURSOR_ARROW)
 			$Player/AnimationPlayer.play("break_guitar_inspect")
+			Player.stop_all_players()
+			Player.clear_highlights()
+			Player.highlight_key("Q")
 			ResetPlayingComponents()
 
 func _on_door_knocking_finished() -> void:
@@ -159,6 +163,8 @@ func _on_guitar_area_input_event(_camera: Node, event: InputEvent, _event_positi
 			$Player/AnimationPlayer.play("UNINSPECT_GUITAR")
 			animating = true
 			inspecting = false
+			Player.clear_highlights()
+			Player.highlight_key("Q")
 			ResetPlayingComponents()
 
 func ResetPlayingComponents():
