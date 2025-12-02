@@ -12,3 +12,4 @@ func _on_body_entered(body):
 		print("Stop the BGM!")
 		PlayerIdleAnim.play("idleAnimation")
 		bgmPlayer.stop()
+		GlobalCrowdManager.emit_signal("start_crowd_idle")

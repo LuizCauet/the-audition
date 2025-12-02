@@ -21,6 +21,7 @@ Globals="*res://globals.gd"
 BeatManager="*res://Scripts/BeatManager.gd"
 TurnHandler="*res://Scripts/turnHandler.gd"
 Transition="*res://Scenes/transition.tscn"
+GlobalCrowdManager="*res://Scripts/GlobalCrowdManager.gd"
 
 [display]
 
