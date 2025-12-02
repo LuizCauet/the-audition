@@ -18,6 +18,16 @@ var door_clicked = false
 @onready var Opponent1 := $"Opponents/Opponent 1"
 @onready var PlayerIdleAnim := $Player/idleAnimation
 
+func _ready():
+	# Register BGMs with singleton, make sure paths are correct
+	BGMManager.register_bgms([
+		$Audio/"BGM 78",
+		$Audio/"BGM techno",
+		$Audio/"BGM club"
+	])
+
+	BGMManager.play_next_bgm()
+
 func kill_and_reset():
 	Globals.playingEnabled = false
 	Globals.points = 0
@@ -29,6 +39,7 @@ func kill_and_reset():
 	$"/root/BeatManager".reset()
 	DJAnimationPlayer.play("kill")
 	jumpscare.play()
+	BGMManager.play_next_bgm()
 
 # Stage Entrance
 func _on_stage_entrance_input_event(_camera: Node, event: InputEvent, _event_position: Vector3, _normal: Vector3, _shape_idx: int) -> void:

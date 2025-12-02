@@ -1,14 +1,14 @@
-[gd_scene load_steps=156 format=3 uid="uid://cg5f3fbeltow3"]
+[gd_scene load_steps=157 format=3 uid="uid://c00klomkb2a75"]
 
 [ext_resource type="Texture2D" uid="uid://bm5fyg7t7kyxv" path="res://Textures/wood_planks_dirt_4k.gltf/textures/wood_planks_dirt_diff_4k.jpg" id="1_1bvp3"]
 [ext_resource type="Texture2D" uid="uid://buupsjpi3x1v4" path="res://Textures/painted_concrete_02_4k.gltf/textures/painted_concrete_02_diff_4k.jpg" id="1_h2yge"]
 [ext_resource type="PackedScene" uid="uid://bs72ogkvdd7d6" path="res://Addons/proto_controller/proto_controller.tscn" id="1_ig7tw"]
 [ext_resource type="Script" uid="uid://d1qj0cm1s4vb3" path="res://main.gd" id="1_wnkbs"]
-[ext_resource type="Shader" uid="uid://c1nvjkq4mhrhe" path="res://Shader/buckshot.gdshader" id="2_jx0wj"]
+[ext_resource type="Shader" path="res://Shader/buckshot.gdshader" id="2_jx0wj"]
 [ext_resource type="Material" uid="uid://wbrl3efhb5i1" path="res://Materials/BrickWall.tres" id="3_1bvp3"]
 [ext_resource type="PackedScene" uid="uid://bthtgk7qfqq8" path="res://Models/lamp_21/scene.gltf" id="3_2cqfq"]
 [ext_resource type="Shader" uid="uid://ucg7xr2h1px6" path="res://Shader/Test Shaders/current+brutal.gdshader" id="3_gx4rg"]
-[ext_resource type="Shader" uid="uid://upq6ixv3tbs2" path="res://Shader/posterization.gdshader" id="3_wy5fy"]
+[ext_resource type="Shader" path="res://Shader/posterization.gdshader" id="3_wy5fy"]
 [ext_resource type="Material" uid="uid://du6haphlfafh" path="res://Materials/BigWall.tres" id="4_7mycd"]
 [ext_resource type="Material" uid="uid://d3gttutmgwt6g" path="res://Materials/Ceiling.tres" id="4_lquwl"]
 [ext_resource type="Environment" uid="uid://dxyivphinxpfj" path="res://AuditionWorldEnvironment.tres" id="4_wy5fy"]
@@ -28,11 +28,11 @@
 [ext_resource type="Texture2D" uid="uid://cyac87qjefukc" path="res://Textures/SSM.png" id="18_f6a44"]
 [ext_resource type="AudioStream" uid="uid://dutlnlrhwvlmt" path="res://Audio/SFX/metal-lever-1-106665_trimmed.ogg" id="18_hrvbo"]
 [ext_resource type="Script" uid="uid://bp3pc54bhc2wc" path="res://Scripts/LightPanel.gd" id="19_4k2k6"]
-[ext_resource type="Script" uid="uid://j0fbic62nquh" path="res://tv_manager.gd" id="19_41lik"]
+[ext_resource type="Script" path="res://tv_manager.gd" id="19_41lik"]
 [ext_resource type="Script" uid="uid://bmjetrb7wmm7y" path="res://Scripts/meter.gd" id="19_b1qrp"]
 [ext_resource type="ArrayMesh" uid="uid://bqy4dmv6ui11l" path="res://Models/StraightBar/SquareTrussStraightSegment_21_Obj.obj" id="19_cegan"]
 [ext_resource type="Script" uid="uid://d15ddlovomijk" path="res://Scripts/BGM.gd" id="19_jq2sk"]
-[ext_resource type="AudioStream" uid="uid://dudajilrpf2cb" path="res://Audio/78 G#min 110bpm.mp3" id="20_82xsv"]
+[ext_resource type="AudioStream" uid="uid://dudajilrpf2cb" path="res://Audio/BGM 78.mp3" id="20_82xsv"]
 [ext_resource type="Material" uid="uid://f3parxuebt8o" path="res://Materials/LightPanel.tres" id="20_facbu"]
 [ext_resource type="AudioStream" uid="uid://ca5xfbqiy71jy" path="res://Audio/SFX/knocking-door-2-397993 trimmed and distorted.ogg" id="20_uypp3"]
 [ext_resource type="Script" uid="uid://dormkrtf5h4wd" path="res://Scripts/lightPanelOffBeat.gd" id="21_0rl1p"]
@@ -41,7 +41,7 @@
 [ext_resource type="Texture2D" uid="uid://d3tq0hl7c4u4i" path="res://Models/Meter/METER.png" id="26_jx0wj"]
 [ext_resource type="Script" uid="uid://2frkxa4n34vb" path="res://Scripts/Timer.gd" id="27_4lmeg"]
 [ext_resource type="Script" uid="uid://bl622oaq0a241" path="res://Scripts/EnteredStage.gd" id="28_0cp0l"]
-[ext_resource type="Script" uid="uid://b15txbdmm80dx" path="res://meter_pointer.gd" id="28_34ol3"]
+[ext_resource type="Script" path="res://meter_pointer.gd" id="28_34ol3"]
 [ext_resource type="Texture2D" uid="uid://8d1ko80w7kky" path="res://Models/Meter/METER_POINTER.png" id="29_c2n8d"]
 [ext_resource type="AudioStream" uid="uid://cyv3q1pq3441h" path="res://Audio/Individual Notes/D4.ogg" id="30_seu75"]
 [ext_resource type="AudioStream" uid="uid://bubqb0e0aqp2g" path="res://Audio/Individual Notes/A4.ogg" id="31_htxhm"]
@@ -61,7 +61,7 @@
 [ext_resource type="AudioStream" uid="uid://s1hppfygvutf" path="res://Audio/Fail Sounds/Fail #2.ogg" id="41_qnost"]
 [ext_resource type="AudioStream" uid="uid://bgqicjjc2w5bj" path="res://Audio/Fail Sounds/Fail #3.ogg" id="42_wnkbs"]
 [ext_resource type="AudioStream" uid="uid://jfu3sqres3el" path="res://Audio/Fail Sounds/Fail #4.ogg" id="43_f6a44"]
-[ext_resource type="AudioStream" uid="uid://bh0m4u0q6uqr5" path="res://Audio/Machine.ogg" id="44_0dhbp"]
+[ext_resource type="AudioStream" uid="uid://bh0m4u0q6uqr5" path="res://Audio/BGM techno.ogg" id="44_0dhbp"]
 [ext_resource type="PackedScene" uid="uid://bhbmhyssrpft1" path="res://Scenes/MainMenu.tscn" id="46_qnost"]
 [ext_resource type="AudioStream" uid="uid://ddpmjsp4v2l8w" path="res://Audio/Individual Notes/A#3.ogg" id="49_rm4vd"]
 [ext_resource type="AudioStream" uid="uid://cs3uesmkicuin" path="res://Audio/Individual Notes/B3.ogg" id="50_pjyto"]
@@ -79,6 +79,7 @@
 [ext_resource type="PackedScene" uid="uid://c1ivyasb52mw5" path="res://Models/3DStuffChart-main/Modified/DJSideDesk.glb" id="64_b17eg"]
 [ext_resource type="PackedScene" uid="uid://cgavfhxk2cvt5" path="res://Models/dj.glb" id="65_ntx8l"]
 [ext_resource type="AudioStream" uid="uid://c6s1h7isjn3p3" path="res://Audio/fuzzy-jumpscare-80560.mp3" id="67_1vm84"]
+[ext_resource type="AudioStream" uid="uid://hot28u3xmcj3" path="res://Audio/BGM club.ogg" id="69_jbvwl"]
 [ext_resource type="PackedScene" uid="uid://kxv3xw17rwjf" path="res://Models/BeerBottle4Pack.glb" id="78_23xmf"]
 [ext_resource type="PackedScene" uid="uid://cggfk6j5kf884" path="res://Models/boiler.glb" id="79_swlj1"]
 [ext_resource type="PackedScene" uid="uid://cmcelgoq3pbv1" path="res://Models/beercan.glb" id="80_yysqy"]
@@ -3915,11 +3916,15 @@ libraries = {
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3000001, 1.7, 0.5)
 stream = ExtResource("20_82xsv")
 volume_db = -7.0
-autoplay = true
 
 [node name="BGM techno" type="AudioStreamPlayer3D" parent="Audio"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3000001, 1.7, 0.5)
 stream = ExtResource("44_0dhbp")
+volume_db = -7.0
+
+[node name="BGM club" type="AudioStreamPlayer3D" parent="Audio"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6000001, 3.4, 1)
+stream = ExtResource("69_jbvwl")
 volume_db = -7.0
 
 [node name="Song1" type="AudioStreamPlayer3D" parent="Audio"]

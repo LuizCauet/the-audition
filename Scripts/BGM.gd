@@ -11,4 +11,4 @@ func _on_body_entered(body):
 	if body.name == "Player":
 		print("Stop the BGM!")
 		PlayerIdleAnim.play("idleAnimation")
-		bgmPlayer.stop()
+		BGMManager.stop_all_bgm()
