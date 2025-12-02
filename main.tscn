@@ -1,4 +1,4 @@
-[gd_scene load_steps=148 format=3 uid="uid://cg5f3fbeltow3"]
+[gd_scene load_steps=147 format=3 uid="uid://cg5f3fbeltow3"]
 
 [ext_resource type="Texture2D" uid="uid://bm5fyg7t7kyxv" path="res://Textures/wood_planks_dirt_4k.gltf/textures/wood_planks_dirt_diff_4k.jpg" id="1_1bvp3"]
 [ext_resource type="Texture2D" uid="uid://buupsjpi3x1v4" path="res://Textures/painted_concrete_02_4k.gltf/textures/painted_concrete_02_diff_4k.jpg" id="1_h2yge"]
@@ -72,6 +72,7 @@
 [ext_resource type="AudioStream" uid="uid://b53igmx8odu58" path="res://Audio/Individual Notes/D#5.ogg" id="56_1vm84"]
 [ext_resource type="AudioStream" uid="uid://btjvuo8rlbcw3" path="res://Audio/Individual Notes/F#5.ogg" id="57_wu3dr"]
 [ext_resource type="AudioStream" uid="uid://db0ne22p858gx" path="res://Audio/Individual Notes/C#6.ogg" id="58_cyx1q"]
+[ext_resource type="PackedScene" uid="uid://5kueuktcvo7b" path="res://Models/2x3pillplate.glb" id="62_n5t1e"]
 [ext_resource type="PackedScene" uid="uid://diqva5d06quve" path="res://Models/3DStuffChart-main/Modified/DJMainDesk.glb" id="63_sm6fg"]
 [ext_resource type="PackedScene" uid="uid://c1ivyasb52mw5" path="res://Models/3DStuffChart-main/Modified/DJSideDesk.glb" id="64_b17eg"]
 [ext_resource type="PackedScene" uid="uid://cgavfhxk2cvt5" path="res://Models/dj.glb" id="65_ntx8l"]
@@ -351,42 +352,6 @@ tracks/0/keys = {
 "update": 0,
 "values": [Vector3(5.1712217, 0.840603, 4.274323)]
 }
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath(".:rotation")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector3(1.1867541, 0, 0)]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath(".:scale")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector3(0.59814453, 0.5981445, 0.59814453)]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("../../Player:position")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector3(5.699549, 0.21104026, 5.833089)]
-}
 
 [sub_resource type="Animation" id="Animation_e71vb"]
 resource_name = "break_inspect"
@@ -401,47 +366,11 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.25),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector3(5.430056, 1.0822033, 5.2857842), Vector3(5.1712217, 0.840603, 4.274323)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath(".:rotation")
-tracks/1/interp = 2
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.25),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector3(1.3368348, 0.5358162, 2.6864532e-08), Vector3(1.1867541, 0, 0)]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath(".:scale")
-tracks/2/interp = 2
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.25),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector3(1.3120142, 1.3120141, 1.3120143), Vector3(0.59814453, 0.5981445, 0.59814453)]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("../../Player:position")
-tracks/3/interp = 2
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(0, 0.23333335),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector3(5.535301, 0.21104026, 5.5200167), Vector3(5.699549, 0.21104026, 5.833089)]
+"values": [Vector3(5.1712217, 0.91571033, 4.481017), Vector3(5.1712217, 0.840603, 4.274323)]
 }
 
-[sub_resource type="Animation" id="Animation_0dhbp"]
-resource_name = "float_down"
+[sub_resource type="Animation" id="Animation_0cbny"]
+resource_name = "inspect_SSM"
 length = 0.5
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -453,102 +382,12 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.5),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector3(5.1712217, 0.91169065, 4.4035845), Vector3(5.1712217, 0.840603, 4.274323)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath(".:scale")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.5),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector3(0.59814453, 0.5981445, 0.59814453), Vector3(0.59814453, 0.5981445, 0.59814453)]
-}
-
-[sub_resource type="Animation" id="Animation_cyx1q"]
-resource_name = "float_up"
-length = 0.3
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:position")
-tracks/0/interp = 2
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.3),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector3(5.1712217, 0.840603, 4.274323), Vector3(5.1712217, 0.91169065, 4.4035845)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath(".:rotation")
-tracks/1/interp = 2
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.3),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector3(1.1867541, 0, 0), Vector3(1.1867541, 0, 0)]
-}
-
-[sub_resource type="Animation" id="Animation_0cbny"]
-resource_name = "inspect_SSM"
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:position")
-tracks/0/interp = 2
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 1),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector3(5.1712217, 0.91169065, 4.4035845), Vector3(5.430056, 1.0822033, 5.2857842)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath(".:rotation")
-tracks/1/interp = 2
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 1),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector3(1.1867541, 0, 0), Vector3(1.3368348, 0.5358162, 2.6864532e-08)]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("../../Player:position")
-tracks/2/interp = 2
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0, 1),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector3(5.699549, 0.21104026, 5.833089), Vector3(5.535301, 0.21104026, 5.5200167)]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath(".:scale")
-tracks/3/interp = 2
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(0, 1),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector3(0.59814453, 0.5981445, 0.59814453), Vector3(1.3120142, 1.3120141, 1.3120143)]
+"values": [Vector3(5.1712217, 0.840603, 4.274323), Vector3(5.1712217, 0.91571033, 4.481017)]
 }
 
 [sub_resource type="Animation" id="Animation_uypp3"]
 resource_name = "uninspect"
+length = 0.5
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -556,60 +395,22 @@ tracks/0/path = NodePath(".:position")
 tracks/0/interp = 2
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 1),
+"times": PackedFloat32Array(0, 0.5),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector3(5.430056, 1.0822033, 5.2857842), Vector3(5.1712217, 0.840603, 4.274323)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath(".:rotation")
-tracks/1/interp = 2
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 1),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector3(1.3368348, 0.5358162, 2.6864532e-08), Vector3(1.1867541, 0, 0)]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath(".:scale")
-tracks/2/interp = 2
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0, 1),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector3(1.3120142, 1.3120141, 1.3120143), Vector3(0.59814453, 0.5981445, 0.59814453)]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("../../Player:position")
-tracks/3/interp = 2
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(0, 1),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector3(5.535301, 0.21104026, 5.5200167), Vector3(5.699549, 0.21104026, 5.833089)]
+"values": [Vector3(5.1712217, 0.91571033, 4.481017), Vector3(5.1712217, 0.840603, 4.274323)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_uypp3"]
 _data = {
 &"RESET": SubResource("Animation_hrvbo"),
 &"break_inspect": SubResource("Animation_e71vb"),
-&"float_down": SubResource("Animation_0dhbp"),
-&"float_up": SubResource("Animation_cyx1q"),
 &"inspect_SSM": SubResource("Animation_0cbny"),
 &"uninspect": SubResource("Animation_uypp3")
 }
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_f6a44"]
-size = Vector3(1.7131348, 1, 1.4946289)
+size = Vector3(1.0064087, 0.049804688, 1.3553467)
 
 [sub_resource type="FogMaterial" id="FogMaterial_cegan"]
 density = 0.05
@@ -1570,10 +1371,9 @@ libraries = {
 }
 
 [node name="SSM" type="Area3D" parent="GreenRoom/SSM"]
-visible = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="GreenRoom/SSM/SSM"]
-transform = Transform3D(0.23392735, 0, 0, 0, 0.23392737, 7.450581e-09, 0, -2.2351742e-08, 0.23392756, 0.0076465607, 0.042369366, -0.03581834)
+transform = Transform3D(0.204, 0, 0, 0, 0.204, 2.2351742e-08, 0, -2.9802322e-08, 0.204, 0.0024137497, -0.0037856102, -0.004387021)
 shape = SubResource("BoxShape3D_f6a44")
 
 [node name="DoorKnocking" type="AudioStreamPlayer3D" parent="GreenRoom"]
@@ -4223,6 +4023,12 @@ transform = Transform3D(0.99117166, 0, -0.1325851, 0, 1, 0, 0.1325851, 0, 0.9911
 light_color = Color(0.4632935, 0, 0.050901026, 1)
 light_energy = 1.489
 omni_range = 1.095
+
+[node name="Opponent_Guitar_Placeholder2" parent="." instance=ExtResource("89_swlj1")]
+transform = Transform3D(0.0040088966, -0.044858776, 0.086738646, -0.07953584, 0.04886708, 0.02894868, -0.056656398, -0.07177512, -0.03450152, -1.7443382, 1.0779588, 1.9795305)
+
+[node name="2x3pillplate" parent="." instance=ExtResource("62_n5t1e")]
+transform = Transform3D(0.01989594, 0, -0.04067013, 0, 0.045275897, 0, 0.040670138, 0, 0.019895956, 5.4781594, 0.77150685, 4.3204)
 
 [connection signal="input_event" from="GreenRoom/TV + Stand/Television_01_4k/TV_Area" to="." method="_on_tv_area_input_event"]
 [connection signal="mouse_entered" from="GreenRoom/TV + Stand/Television_01_4k/TV_Area" to="." method="_on_tv_area_mouse_entered"]
