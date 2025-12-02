@@ -178,3 +178,34 @@ func ResetPlayingComponents():
 
 func _on_player_animation_finished(_anim_name: StringName) -> void:
 	animating = false
+
+
+# CCTV Cycling
+
+@onready var TvManager : Node = $GreenRoom/TvManager
+
+func _on_next_camera_area_mouse_entered() -> void:
+	if inspecting:
+		Input.set_default_cursor_shape(Input.CURSOR_POINTING_HAND)
+
+func _on_next_camera_area_mouse_exited() -> void:
+	if inspecting:
+		Input.set_default_cursor_shape(Input.CURSOR_ARROW)
+
+func _on_next_camera_area_input_event(_camera: Node, event: InputEvent, _event_position: Vector3, _normal: Vector3, _shape_idx: int) -> void:
+	if inspecting:
+		if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+			TvManager.next_camera()
+
+func _on_prev_camera_area_mouse_entered() -> void:
+	if inspecting:
+		Input.set_default_cursor_shape(Input.CURSOR_POINTING_HAND)
+
+func _on_prev_camera_area_mouse_exited() -> void:
+	if inspecting:
+		Input.set_default_cursor_shape(Input.CURSOR_ARROW)
+
+func _on_prev_camera_area_input_event(_camera: Node, event: InputEvent, _event_position: Vector3, _normal: Vector3, _shape_idx: int) -> void:
+	if inspecting:
+		if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+			TvManager.prev_camera()

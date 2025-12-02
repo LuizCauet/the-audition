@@ -1,4 +1,4 @@
-[gd_scene load_steps=147 format=3 uid="uid://cg5f3fbeltow3"]
+[gd_scene load_steps=156 format=3 uid="uid://cg5f3fbeltow3"]
 
 [ext_resource type="Texture2D" uid="uid://bm5fyg7t7kyxv" path="res://Textures/wood_planks_dirt_4k.gltf/textures/wood_planks_dirt_diff_4k.jpg" id="1_1bvp3"]
 [ext_resource type="Texture2D" uid="uid://buupsjpi3x1v4" path="res://Textures/painted_concrete_02_4k.gltf/textures/painted_concrete_02_diff_4k.jpg" id="1_h2yge"]
@@ -19,6 +19,7 @@
 [ext_resource type="PackedScene" uid="uid://bvxxktrqofeec" path="res://Models/security_camera_01_4k.gltf/security_camera_01_4k.gltf" id="11_efxa6"]
 [ext_resource type="PackedScene" uid="uid://uk2cug51oyqb" path="res://Models/cardboard_box_01_4k.gltf/cardboard_box_01_4k.gltf" id="12_dg77c"]
 [ext_resource type="Shader" uid="uid://bq2tlpvlo2avy" path="res://Shader/tv.gdshader" id="12_yaehf"]
+[ext_resource type="PackedScene" uid="uid://1tew71xxd5kh" path="res://Models/Floors/floor_hella_flipped.glb" id="13_h6isl"]
 [ext_resource type="PackedScene" uid="uid://20umd4xgmrhx" path="res://Models/Television_01_4k.gltf/Television_01_4k.gltf" id="13_ycdy4"]
 [ext_resource type="ArrayMesh" uid="uid://dvj6v8h751nex" path="res://Models/modular_pipes_4k.gltf/Singled Out Pipes/200cm thin metal pipe.res" id="14_w48qg"]
 [ext_resource type="PackedScene" uid="uid://c1ok8k208owvb" path="res://Models/old_couch/scene.gltf" id="15_vivmo"]
@@ -27,6 +28,7 @@
 [ext_resource type="Texture2D" uid="uid://cyac87qjefukc" path="res://Textures/SSM.png" id="18_f6a44"]
 [ext_resource type="AudioStream" uid="uid://dutlnlrhwvlmt" path="res://Audio/SFX/metal-lever-1-106665_trimmed.ogg" id="18_hrvbo"]
 [ext_resource type="Script" uid="uid://bp3pc54bhc2wc" path="res://Scripts/LightPanel.gd" id="19_4k2k6"]
+[ext_resource type="Script" uid="uid://j0fbic62nquh" path="res://tv_manager.gd" id="19_41lik"]
 [ext_resource type="Script" uid="uid://bmjetrb7wmm7y" path="res://Scripts/meter.gd" id="19_b1qrp"]
 [ext_resource type="ArrayMesh" uid="uid://bqy4dmv6ui11l" path="res://Models/StraightBar/SquareTrussStraightSegment_21_Obj.obj" id="19_cegan"]
 [ext_resource type="Script" uid="uid://d15ddlovomijk" path="res://Scripts/BGM.gd" id="19_jq2sk"]
@@ -82,7 +84,7 @@
 [ext_resource type="PackedScene" uid="uid://cmcelgoq3pbv1" path="res://Models/beercan.glb" id="80_yysqy"]
 [ext_resource type="PackedScene" uid="uid://brj2oxrd8oslq" path="res://Models/brokenbeerbottle.glb" id="81_n5t1e"]
 [ext_resource type="PackedScene" uid="uid://tttxyio11ino" path="res://Models/cigarettebox.glb" id="82_h6isl"]
-[ext_resource type="PackedScene" uid="uid://d3xx2nj2ylx4i" path="res://Models/Floorfan.glb" id="83_53bls"]
+[ext_resource type="PackedScene" uid="uid://cv37xodpco0ih" path="res://Models/Floorfan.glb" id="83_53bls"]
 [ext_resource type="PackedScene" uid="uid://ddaw6uba3a688" path="res://Models/Prescriptionbottle.glb" id="84_lwnsi"]
 [ext_resource type="PackedScene" uid="uid://1e4v6hdhcdvj" path="res://Models/syringeanddrugs.glb" id="85_41lik"]
 [ext_resource type="PackedScene" uid="uid://8cq80dhajds0" path="res://Models/beercancrushedv2.glb" id="86_jbvwl"]
@@ -91,6 +93,8 @@
 [ext_resource type="PackedScene" uid="uid://b0y8ugdoong36" path="res://Models/GuitarNeck/GuitarNeck.glb" id="89_swlj1"]
 [ext_resource type="PackedScene" uid="uid://couufjuw5gdxt" path="res://Models/Crowd/masc_animated.tscn" id="89_yysqy"]
 [ext_resource type="PackedScene" uid="uid://c00dj0xt6cx1c" path="res://Models/Crowd/fem_animated.tscn" id="90_n5t1e"]
+[ext_resource type="PackedScene" uid="uid://fxq1dgx54jxw" path="res://Models/audio_receiver.glb" id="93_lwnsi"]
+[ext_resource type="PackedScene" uid="uid://de8kcybvald7f" path="res://Models/LeftSideSpeaker/LeftSideSpeaker.glb" id="94_41lik"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_5dllo"]
 shader = ExtResource("3_gx4rg")
@@ -155,10 +159,13 @@ albedo_color = Color(0.753984, 0.753984, 0.753984, 1)
 albedo_texture = ExtResource("1_h2yge")
 uv1_scale = Vector3(4, 4, 4)
 
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_41lik"]
+height = 0.36914063
+
 [sub_resource type="PlaneMesh" id="PlaneMesh_2cqfq"]
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_074og"]
-viewport_path = NodePath("GreenRoom/TVViewport")
+viewport_path = NodePath("GreenRoom/TvManager/TVViewport")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_cegan"]
 resource_local_to_scene = true
@@ -171,7 +178,7 @@ shader_parameter/vignette_strength = 0.4
 shader_parameter/glow_strength = 0.1
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_0cbny"]
-size = Vector3(1.0595703, 0.68878174, 0.9003296)
+size = Vector3(0.83239746, 0.68878174, 0.04496765)
 
 [sub_resource type="Animation" id="Animation_6iyjs"]
 length = 0.001
@@ -412,6 +419,9 @@ _data = {
 [sub_resource type="BoxShape3D" id="BoxShape3D_f6a44"]
 size = Vector3(1.0064087, 0.049804688, 1.3553467)
 
+[sub_resource type="SystemFont" id="SystemFont_lwnsi"]
+font_names = PackedStringArray("Monospace")
+
 [sub_resource type="FogMaterial" id="FogMaterial_cegan"]
 density = 0.05
 
@@ -539,6 +549,15 @@ _data = {
 &"kill": SubResource("Animation_rqtf5"),
 &"wobblebabywobblebabywobble": SubResource("Animation_ntx8l")
 }
+
+[sub_resource type="BoxMesh" id="BoxMesh_lwnsi"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lwnsi"]
+albedo_color = Color(0.07082722, 0.07082721, 0.07082722, 1)
+metallic = 1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_41lik"]
+albedo_color = Color(0.07058824, 0.07058824, 0.07058824, 1)
 
 [sub_resource type="Animation" id="Animation_yysqy"]
 resource_name = "INSPECT_GUITAR"
@@ -847,6 +866,7 @@ use_collision = true
 
 [node name="Backstage Floor" type="CSGBox3D" parent="GreyBox"]
 transform = Transform3D(19.9075, 0, 0, 0, 0.3444, 0, 0, 0, 17.3743, 2.46778, 0, 5.48382)
+visible = false
 use_collision = true
 size = Vector3(0.521362, 1, 0.160309)
 material = SubResource("StandardMaterial3D_ig7tw")
@@ -968,7 +988,7 @@ size = Vector3(0.791382, 1.70898, 1)
 material = ExtResource("3_1bvp3")
 
 [node name="Stairs" type="CSGBox3D" parent="GreyBox/Hallway 2"]
-transform = Transform3D(-0.0116087, 0, 1.50514, 0, 0.577566, 0, -1.54246, 0, -0.011328, -1.52333, 0.410032, -2.60738)
+transform = Transform3D(-0.011608699, 0, 1.50514, 0, 0.57756597, 0, -1.5424598, 0, -0.011327999, -1.52333, 0.410032, -2.60738)
 use_collision = true
 size = Vector3(1.19083, 0.888733, 1.07317)
 material = ExtResource("4_lquwl")
@@ -1172,6 +1192,15 @@ transform = Transform3D(1, 0, 0, 0, -4.3711353e-08, -1.0257922, 0, 1, -4.4839126
 size = Vector3(0.8832092, 0.18765259, 0.021118164)
 material = ExtResource("4_7mycd")
 
+[node name="floor_hella_flipped" parent="GreyBox" instance=ExtResource("13_h6isl")]
+transform = Transform3D(0.329, 0, 5.752419e-08, 0, 0.329, 0, -5.752419e-08, 0, 0.329, 4.808, 0.15, 5.795)
+
+[node name="floor_hella_flipped2" parent="GreyBox" instance=ExtResource("13_h6isl")]
+transform = Transform3D(1.4381047e-08, 2.8762091e-08, 0.329, 0, -0.329, 2.8762093e-08, 0.329, 0, -1.4381047e-08, 1.847, 0.1651558, 5.796)
+
+[node name="floor_hella_flipped3" parent="GreyBox" instance=ExtResource("13_h6isl")]
+transform = Transform3D(-1.4381047e-08, 0, -0.329, 0, 0.329, 0, 0.329, 0, -1.4381047e-08, -0.38184333, 0.15409216, 5.796)
+
 [node name="GreenRoom" type="Node3D" parent="."]
 
 [node name="Couch" parent="GreenRoom" instance=ExtResource("15_vivmo")]
@@ -1220,6 +1249,42 @@ visible = false
 transform = Transform3D(0.351182, 0, 0.306237, 0, 0.465951, 0, -0.306237, 0, 0.351182, -0.484, 0.311399, -0.0772099)
 visible = false
 
+[node name="TvManager" type="Node" parent="GreenRoom"]
+script = ExtResource("19_41lik")
+
+[node name="TVViewport" type="SubViewport" parent="GreenRoom/TvManager"]
+size = Vector2i(1920, 1080)
+
+[node name="CCTV" type="Camera3D" parent="GreenRoom/TvManager/TVViewport"]
+transform = Transform3D(0.728144, 0.3418, -0.594121, 1.49012e-08, 0.866792, 0.498669, 0.685425, -0.363103, 0.631149, -0.358184, 2.7591, 3.26813)
+
+[node name="CCTV2" type="Camera3D" parent="GreenRoom/TvManager/TVViewport"]
+transform = Transform3D(-0.5410478, -0.4435148, 0.7145362, 2.8871002e-08, 0.84963506, 0.5273711, -0.8409919, 0.28533298, -0.45969313, 5.736452, 1.5788676, -2.3906083)
+
+[node name="CCTV3" type="Camera3D" parent="GreenRoom/TvManager/TVViewport"]
+transform = Transform3D(0.49140248, -0.2093893, 0.84538734, 0.009105201, 0.9718512, 0.23541977, -0.8708851, -0.10798844, 0.47947654, 4.807511, 1.6461115, 2.2143908)
+
+[node name="CCTV4" type="Camera3D" parent="GreenRoom/TvManager/TVViewport"]
+transform = Transform3D(-0.7271541, -0.3588791, 0.58519465, 0.009105202, 0.8473469, 0.53096175, -0.68641394, 0.3914193, -0.6128841, 0.91898847, 2.270985, -1.8684101)
+fov = 83.87027
+
+[node name="CCTV5" type="Camera3D" parent="GreenRoom/TvManager/TVViewport"]
+transform = Transform3D(0.8720343, -0.26658154, 0.41047588, 0.009105238, 0.847347, 0.5309618, -0.48936003, -0.45927936, 0.7413429, 5.9942594, 1.5541353, 7.097236)
+fov = 83.87027
+
+[node name="NextCameraArea" type="Area3D" parent="GreenRoom/TvManager"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GreenRoom/TvManager/NextCameraArea"]
+transform = Transform3D(0.024598788, 0.03240771, -1.416586e-09, 0, -1.7784465e-09, -0.040686116, -0.03240771, 0.024598788, -1.0752472e-09, 4.7634983, 1.0172758, 4.731554)
+shape = SubResource("CylinderShape3D_41lik")
+
+[node name="PrevCameraArea" type="Area3D" parent="GreenRoom/TvManager"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.049, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GreenRoom/TvManager/PrevCameraArea"]
+transform = Transform3D(0.024598788, 0.03240771, -1.416586e-09, 0, -1.7784465e-09, -0.040686116, -0.03240771, 0.024598788, -1.0752472e-09, 4.7634983, 1.0172758, 4.731554)
+shape = SubResource("CylinderShape3D_41lik")
+
 [node name="TV + Stand" type="Node3D" parent="GreenRoom"]
 transform = Transform3D(0.349392, 0, 0.46014, 0, 0.577758, 0, -0.46014, 0, 0.349392, 4.59776, 0.815081, 4.75982)
 
@@ -1233,7 +1298,7 @@ surface_material_override/0 = SubResource("ShaderMaterial_cegan")
 [node name="TV_Area" type="Area3D" parent="GreenRoom/TV + Stand/Television_01_4k"]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="GreenRoom/TV + Stand/Television_01_4k/TV_Area"]
-transform = Transform3D(0.52024984, 0, 0, 0, 0.52027375, 0, 0, 0, 0.52024984, -0.015492916, 0.26895833, -0.023420334)
+transform = Transform3D(0.52024984, 0, 0, 0, 0.52028793, 0, 0, 0, 0.52024984, -0.074584484, 0.26895833, 0.19908047)
 shape = SubResource("BoxShape3D_0cbny")
 
 [node name="TV_AnimationPlayer" type="AnimationPlayer" parent="GreenRoom/TV + Stand/Television_01_4k"]
@@ -1248,12 +1313,6 @@ visible = false
 [node name="cardboard_box_01_4k2" parent="GreenRoom/TV + Stand" instance=ExtResource("12_dg77c")]
 transform = Transform3D(0.0510553, 0, -1.45475, 0, 1.45565, 0, 1.45475, 0, 0.0510553, 0.0683618, -0.477146, -0.0845299)
 visible = false
-
-[node name="TVViewport" type="SubViewport" parent="GreenRoom"]
-size = Vector2i(1920, 1080)
-
-[node name="CCTV" type="Camera3D" parent="GreenRoom/TVViewport"]
-transform = Transform3D(0.728144, 0.3418, -0.594121, 1.49012e-08, 0.866792, 0.498669, 0.685425, -0.363103, 0.631149, -0.358184, 2.7591, 3.26813)
 
 [node name="security_camera_01_4k" parent="GreenRoom" instance=ExtResource("11_efxa6")]
 transform = Transform3D(0.476769, 0.18295628, 0.46209577, 3.7437026e-08, 0.6403409, -0.25352898, -0.4969967, 0.17551053, 0.4432886, 4.20221, 1.50888, 4.28009)
@@ -1296,7 +1355,7 @@ omni_range = 1.29143
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.606749, 1.00377, 4.782622)
 light_color = Color(0, 0.27, 0.004499996, 1)
 light_energy = 5.542
-omni_range = 0.98
+omni_range = 0.852
 
 [node name="Hallway Green" type="OmniLight3D" parent="GreenRoom/Lighting"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1330085, 1.53946, 5.2293477)
@@ -1314,7 +1373,7 @@ light_color = Color(0.60979325, 0.5663244, 0.27424562, 1)
 distance_fade_enabled = true
 distance_fade_begin = 0.0
 distance_fade_length = 5.0
-omni_range = 15.283
+omni_range = 2.0
 
 [node name="Hallway Yellow2" type="OmniLight3D" parent="GreenRoom/Lighting"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.19729996, 1.53946, 5.5708504)
@@ -1322,16 +1381,15 @@ light_color = Color(0.60979325, 0.5663244, 0.27424562, 1)
 distance_fade_enabled = true
 distance_fade_begin = 0.0
 distance_fade_length = 5.0
-omni_range = 15.283
+omni_range = 2.0
 
 [node name="Hallway Green2" type="OmniLight3D" parent="GreenRoom/Lighting"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8835692, 1.4756765, 5.2032046)
 light_color = Color(0, 0.8235172, 0.17040506, 1)
-light_energy = 1.471
 distance_fade_enabled = true
 distance_fade_begin = 0.0
 distance_fade_length = 5.0
-omni_range = 2.04
+omni_range = 2.0
 
 [node name="CornerLight" type="OmniLight3D" parent="GreenRoom/Lighting"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.4593115, 0.40795946, 4.137393)
@@ -1341,7 +1399,8 @@ light_energy = 0.522
 omni_range = 0.48211405
 
 [node name="FloorHighlight" type="SpotLight3D" parent="GreenRoom/Lighting"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.1838675, 0, 5.6174974)
+transform = Transform3D(0.92688566, 0.030730288, 0.3740838, -0.2641751, 0.76140255, 0.5920116, -0.2666357, -0.64755064, 0.7138513, 5.1838675, 0.56510925, 5.6174974)
+light_energy = 0.25
 spot_range = 1.6993285
 
 [node name="FloorHighlight2" type="SpotLight3D" parent="GreenRoom/Lighting"]
@@ -1355,11 +1414,10 @@ transform = Transform3D(0.06983503, 0, 0, 0, 1.2769378, 0, 0, 0, 0.6153409, 4.05
 [node name="CollisionShape3D" type="CollisionShape3D" parent="GreenRoom/DoorArea"]
 shape = SubResource("BoxShape3D_qnost")
 
-[node name="SSMLight" type="SpotLight3D" parent="GreenRoom"]
-transform = Transform3D(0.8132194, 0.5819542, 0.0018767671, -0.449111, 0.6255277, 0.6379768, 0.3700993, -0.519658, 0.7700533, 5.4332347, 1.3394818, 5.5386815)
-light_energy = 0.42
-spot_range = 0.581
-spot_angle = 28.51866
+[node name="SSM_Reading_Light" type="SpotLight3D" parent="GreenRoom"]
+transform = Transform3D(0.8132193, 0.5819541, 0.0018768669, -0.27600688, 0.38284707, 0.881617, 0.5123421, -0.717466, 0.47196198, 5.1774774, 1.0415021, 4.5940676)
+light_energy = 0.181
+spot_range = 0.20787539
 
 [node name="SSM" type="MeshInstance3D" parent="GreenRoom"]
 transform = Transform3D(0.59814453, 0, 0, 0, 0.22410755, -0.5545743, 0, 0.55457425, 0.22410758, 5.1712217, 0.840603, 4.274323)
@@ -1379,6 +1437,14 @@ shape = SubResource("BoxShape3D_f6a44")
 [node name="DoorKnocking" type="AudioStreamPlayer3D" parent="GreenRoom"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.7278142, 1.1067152, 5.2624674)
 stream = ExtResource("20_uypp3")
+
+[node name="TV light" type="SpotLight3D" parent="GreenRoom"]
+transform = Transform3D(-0.818062, 0.3227543, 0.47602966, -0.44407263, -0.880443, -0.16619179, 0.36547786, -0.34734693, 0.8635833, 5.4443793, 1.033773, 5.7210054)
+light_color = Color(0.6373694, 0.3959155, 0.23030034, 1)
+light_energy = 5.16
+spot_range = 1.268
+spot_attenuation = -2.48
+spot_angle = 23.91
 
 [node name="Props" type="Node3D" parent="GreenRoom"]
 
@@ -1404,7 +1470,7 @@ transform = Transform3D(0.03613973, 4.440892e-16, 2.842171e-14, -3.330669e-16, 0
 transform = Transform3D(0.019602632, 4.440892e-16, 0.03036144, 2.4322784e-16, 0.03613973, -1.0828016e-14, -0.03036144, 4.4408926e-16, 0.019602632, 5.674526, 0.17315516, 4.3865705)
 
 [node name="brokenbeerbottle3" parent="GreenRoom/Props" instance=ExtResource("81_n5t1e")]
-transform = Transform3D(0.032406874, -3.9030135e-16, -0.015996072, 2.4322781e-16, 0.036139727, -1.0828015e-14, 0.015996072, 4.920318e-16, 0.032406874, 4.723465, 0.17169765, 4.597287)
+transform = Transform3D(0.032406874, -3.9030135e-16, -0.015996072, 2.4322781e-16, 0.036139727, -1.0828015e-14, 0.015996072, 4.920318e-16, 0.032406874, 4.812066, 0.17169765, 4.597287)
 
 [node name="brokenbeerbottle4" parent="GreenRoom/Props" instance=ExtResource("81_n5t1e")]
 transform = Transform3D(-0.0024385406, -3.9030135e-16, 0.03605736, 5.75597e-16, 0.036139727, -9.791439e-15, -0.03605736, 4.920318e-16, -0.0024385406, 4.1382713, 0.17169765, 4.7383738)
@@ -1414,12 +1480,6 @@ transform = Transform3D(0.024902022, -0.02100388, 0.0072227865, 0, 0.010850986, 
 
 [node name="cigarettebox2" parent="GreenRoom/Props" instance=ExtResource("82_h6isl")]
 transform = Transform3D(-0.008013919, -0.032371737, 0.001135902, 0.0014726673, 0.0008048173, 0.033326052, -0.03235816, 0.008053905, 0.0012353971, 4.649687, 0.18199739, 4.284059)
-
-[node name="Floorfan" parent="GreenRoom/Props" instance=ExtResource("83_53bls")]
-transform = Transform3D(0.05843563, -2.1284598e-23, 0.006282109, 0, 0.058772337, 2.9858451e-15, -0.0062821046, 1.1408106e-24, 0.058435664, 5.3052077, 0.33831802, 4.503865)
-
-[node name="Floorfan2" parent="GreenRoom/Props" instance=ExtResource("83_53bls")]
-transform = Transform3D(-0.017878465, 0, -0.07338206, 0, 0.05, 0, 0.04669433, 0, -0.028096743, 4.398038, 0.672329, 4.614365)
 
 [node name="Prescriptionbottle" parent="GreenRoom/Props" instance=ExtResource("84_lwnsi")]
 transform = Transform3D(-7.0103356e-10, -0.016037779, 0, -0.015580694, 6.8105377e-10, 0.0038016178, -0.0038016178, 1.6617396e-10, -0.015580694, 5.605639, 0.7877307, 4.27068)
@@ -1469,8 +1529,11 @@ transform = Transform3D(-1.464541e-09, -0.03350479, 0.024025131, 0.041228373, -1
 [node name="beerbottlenocap6" parent="GreenRoom/Props" instance=ExtResource("88_yvsr8")]
 transform = Transform3D(-0.021671062, 0, 0.03507338, 0, 0.041228358, 0, -0.03507338, 0, -0.021671062, 4.960221, 0.766376, 4.2797604)
 
-[node name="Floorfan3" parent="GreenRoom/Props" instance=ExtResource("83_53bls")]
-transform = Transform3D(0.03732165, 0, 0.04467266, 0, 0.05821125, 0, -0.04467263, 0, 0.037321676, 4.5742807, 0.35710993, 4.7651634)
+[node name="2x3pillplate" parent="GreenRoom/Props" instance=ExtResource("62_n5t1e")]
+transform = Transform3D(0.01989594, 0, -0.04067013, 0, 0.045275897, 0, 0.040670138, 0, 0.019895956, 5.4781594, 0.77150685, 4.3204)
+
+[node name="Floorfan" parent="GreenRoom/Props" instance=ExtResource("83_53bls")]
+transform = Transform3D(0.05866199, 0, 0.0063064457, 0, -0.059000008, 0, -0.0063064457, 0, 0.05866199, 5.3052077, 0.33831802, 4.503865)
 
 [node name="Hallway Props" type="Node3D" parent="GreenRoom/Props"]
 
@@ -1485,6 +1548,30 @@ transform = Transform3D(-0.011238887, -0.02209453, -0.0027969615, 0.0060244254, 
 
 [node name="brokenbeerbottle5" parent="GreenRoom/Props/Hallway Props" instance=ExtResource("81_n5t1e")]
 transform = Transform3D(0.027591163, 6.258611e-16, 0.023341114, -3.3306685e-16, 0.036139727, -1.0658139e-14, -0.023341114, 5.222535e-17, 0.027591163, 2.9856257, 0.17223544, 4.8875294)
+
+[node name="audio_receiver" parent="GreenRoom/Props" instance=ExtResource("93_lwnsi")]
+transform = Transform3D(0.02766972, 0, 0.03770775, 0, 0.046770584, 0, -0.03770775, 0, 0.02766972, 4.555568, 0.698186, 4.723832)
+
+[node name="Label3D" type="Label3D" parent="GreenRoom/Props/audio_receiver"]
+transform = Transform3D(4.451509, 0, -4.7683716e-07, 0, 4.4515085, 0, 4.7683716e-07, 0, 4.451509, -0.07644272, 1.8341446, 3.5934906)
+transparency = 0.8
+modulate = Color(0, 1, 0, 1)
+text = "multi in aud 13"
+font = SubResource("SystemFont_lwnsi")
+font_size = 16
+uppercase = true
+
+[node name="LeftSideSpeaker" parent="GreenRoom/Props" instance=ExtResource("94_41lik")]
+transform = Transform3D(0.16036955, 0, 0, 0, 0.13493037, 0, 0, 0, 0.16945644, 4.550745, 0.16533878, 4.6365347)
+
+[node name="door2" parent="GreenRoom" instance=ExtResource("9_kek77")]
+transform = Transform3D(-2.2052571e-08, 0, -0.4, 0, 0.566478, 0, 0.504504, 0, -1.7484556e-08, -2.2208645, 0.82984877, 5.612889)
+
+[node name="Door" parent="GreenRoom/door2" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1.0105594, 0, 7.1054274e-15, 0, 1, -0.22085324, 0.0032464266, -0.04607904)
+
+[node name="Handle01" parent="GreenRoom/door2/Door" index="0"]
+visible = false
 
 [node name="Stage" type="Node3D" parent="."]
 
@@ -1886,6 +1973,45 @@ script = ExtResource("34_1vm84")
 [node name="DJDeskSpeaker2" parent="Stage/Speakers" instance=ExtResource("33_rqtf5")]
 transform = Transform3D(-1.6653953e-08, 0, -0.31002048, 0, 0.38099805, 0, 0.38099805, 0, -1.3551426e-08, 1.52139, 0.17187048, 1.5892997)
 script = ExtResource("34_1vm84")
+
+[node name="StageSpeaker" parent="Stage/Speakers" instance=ExtResource("33_rqtf5")]
+transform = Transform3D(-1.6653953e-08, 0, 0.31002048, 0, 0.38099805, 0, -0.38099805, 0, -1.3551426e-08, -2.956241, 0.71618795, 2.1348422)
+script = ExtResource("34_1vm84")
+
+[node name="StageSpeaker2" parent="Stage/Speakers" instance=ExtResource("33_rqtf5")]
+transform = Transform3D(-1.6653953e-08, 0, 0.31002048, 0, 0.38099805, 0, -0.38099805, 0, -1.3551426e-08, -3.0263164, 0.71618795, -1.3165269)
+script = ExtResource("34_1vm84")
+
+[node name="LeftSpeaker_Stage" parent="Stage/Speakers" instance=ExtResource("94_41lik")]
+transform = Transform3D(-1.8102552e-08, 0, 0.41413814, 0, 0.41413814, 0, -0.41413814, 0, -1.8102552e-08, -3.1404955, 0.71, 1.313)
+script = ExtResource("34_1vm84")
+
+[node name="LeftSpeaker_Stage2" parent="Stage/Speakers" instance=ExtResource("94_41lik")]
+transform = Transform3D(-1.8102552e-08, 0, 0.41413814, 0, 0.41413814, 0, -0.41413814, 0, -1.8102552e-08, -3.1404955, 0.71, -0.40386844)
+script = ExtResource("34_1vm84")
+
+[node name="LeftSpeaker_Stage3" parent="Stage/Speakers" instance=ExtResource("94_41lik")]
+transform = Transform3D(-1.8102552e-08, 0, 0.41413814, 0, 0.41413814, 0, -0.41413814, 0, -1.8102552e-08, -3.1404955, 0.71, 0.44462216)
+script = ExtResource("34_1vm84")
+
+[node name="TEMP_NewSpeaker" parent="Stage/Speakers" instance=ExtResource("94_41lik")]
+transform = Transform3D(5.248918e-08, 0, -0.40027082, 0, 0.40027082, 0, 0.40027082, 0, 5.248918e-08, 1.7883382, 0.1008836, 1.5799708)
+visible = false
+script = ExtResource("34_1vm84")
+
+[node name="TEMP_NewSpeaker2" parent="Stage/Speakers" instance=ExtResource("94_41lik")]
+transform = Transform3D(5.248918e-08, 0, -0.40027082, 0, 0.40027082, 0, 0.40027082, 0, 5.248918e-08, 1.7883382, 0.1008836, -0.45923316)
+visible = false
+script = ExtResource("34_1vm84")
+
+[node name="LeftSpeaker_Stage4" parent="Stage/Speakers" instance=ExtResource("94_41lik")]
+transform = Transform3D(-1.4811149e-08, 0, 0.3388396, 0.3388396, -1.481115e-08, 1.4811149e-08, 1.481115e-08, 0.3388396, 6.4741587e-16, -3.2249079, 2.7068207, -0.21017522)
+
+[node name="StageSpeaker3" parent="Stage/Speakers" instance=ExtResource("33_rqtf5")]
+transform = Transform3D(-7.0946102e-09, 0, 0.13206922, 0, 0.16230576, 0, -0.16230576, 0, -5.7729284e-09, -2.956241, 2.3642454, 1.3193947)
+
+[node name="StageSpeaker4" parent="Stage/Speakers" instance=ExtResource("33_rqtf5")]
+transform = Transform3D(-7.0946102e-09, 0, 0.13206922, 0, 0.16230576, 0, -0.16230576, 0, -5.7729284e-09, -2.980286, 2.3591943, -0.38428247)
 
 [node name="DJMainDesk" parent="Stage" instance=ExtResource("63_sm6fg")]
 transform = Transform3D(-8.167588e-09, 0, 0.18685263, 0, 0.18685263, 0, -0.18685263, 0, -8.167588e-09, 1.4285092, 1.1283658, 0.57011664)
@@ -3723,8 +3849,32 @@ transform = Transform3D(-0.023355227, 0, -0.16939758, 0, 0.17099999, 0, 0.169397
 [node name="mascAnimated11" parent="Stage/Crowd/VIP Row7" instance=ExtResource("89_yysqy")]
 transform = Transform3D(0.007455919, 0, -0.1708374, 0, 0.17099997, 0, 0.1708374, 0, 0.007455919, -0.6567426, 0.17463183, -2.6968555)
 
+[node name="CrowdLightRed" type="OmniLight3D" parent="Stage"]
+transform = Transform3D(0.99117166, 0, -0.1325851, 0, 1, 0, 0.1325851, 0, 0.99117166, -0.40181124, 1.1894351, 2.273601)
+light_color = Color(0.4632935, 0, 0.050901026, 1)
+light_energy = 1.489
+omni_range = 1.095
+
+[node name="PlayerGuitar" parent="." instance=ExtResource("89_swlj1")]
+transform = Transform3D(0.0040088966, -0.044858776, 0.086738646, -0.07953585, 0.048867084, 0.028948681, -0.056656398, -0.07177512, -0.034501515, -1.7443382, 1.0779588, 1.9795305)
+
+[node name="Support" type="MeshInstance3D" parent="PlayerGuitar"]
+transform = Transform3D(0.010387315, -4.460858, -0.12929054, -0.11623193, 2.7407658, -0.16379167, 0.22474529, 1.6236191, -0.07873286, 2.1142673, 1.5701771, -0.862978)
+mesh = SubResource("BoxMesh_lwnsi")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_lwnsi")
+
 [node name="Opponents" type="Node3D" parent="."]
 transform = Transform3D(0.27350348, 0, 0.6590268, 0, 0.7135268, 0, -0.6590268, 0, 0.27350348, -2.0531502, 0.66621816, -0.91150725)
+
+[node name="Opponent_Guitar_Placeholder" parent="Opponents" instance=ExtResource("89_swlj1")]
+transform = Transform3D(0.067281134, 0.11836873, -0.014960002, -0.11146863, 0.06848669, 0.04057126, 0.04254059, -0.0077541247, 0.12996879, -0.29385382, 0.84154373, 0.20088434)
+
+[node name="Support" type="MeshInstance3D" parent="Opponents/Opponent_Guitar_Placeholder"]
+transform = Transform3D(0.15969938, -6.168109, -0.17104939, 0.093762636, 3.7897053, -0.41907892, 0.2804936, 2.2450068, 0.2374757, 3.218481, 0.73119926, -1.4289017)
+mesh = SubResource("BoxMesh_lwnsi")
+skeleton = NodePath("../../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_41lik")
 
 [node name="Opponent 1" parent="Opponents" instance=ExtResource("38_uatky")]
 transform = Transform3D(0.99999994, 0, 2.9802322e-08, 0, 1, 0, -2.9802322e-08, 0, 0.99999994, 0, 0, 0)
@@ -3738,9 +3888,6 @@ bones/8/rotation = Quaternion(5.643, 0.055, -0.178, 0.898)
 bones/11/rotation = Quaternion(0.661, 0.001, 0.014, 0.993)
 bones/12/rotation = Quaternion(-0.034, 0.017, 0.665, 0.996)
 bones/13/rotation = Quaternion(0.386, -0.058, 0.994, 0.902)
-
-[node name="Opponent_Guitar_Placeholder" parent="Opponents/Opponent 1" instance=ExtResource("89_swlj1")]
-transform = Transform3D(0.06728114, 0.118368745, -0.01496001, -0.11146863, 0.06848669, 0.04057126, 0.0425406, -0.0077541173, 0.1299688, -0.29385394, 0.84154373, 0.20088434)
 
 [node name="Player" parent="." instance=ExtResource("1_ig7tw")]
 transform = Transform3D(0.44276586, 0, 0.2322897, 0, 0.49999997, 0, -0.23228973, 0, 0.4427658, 5.699549, 0.21104026, 5.833089)
@@ -4010,26 +4157,26 @@ transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 1.63
 modulate = Color(1, 1, 0, 1)
 text = "R"
 
-[node name="TV light" type="SpotLight3D" parent="."]
-transform = Transform3D(-0.818062, 0.32275432, 0.47602966, -0.44407263, -0.880443, -0.16619176, 0.36547786, -0.34734693, 0.8635833, 5.4443793, 1.033773, 5.7210054)
-light_color = Color(0.6373694, 0.3959155, 0.23030034, 1)
-light_energy = 5.16
-spot_range = 1.268
-spot_attenuation = -2.48
-spot_angle = 23.91
+[node name="SpotLight3D" type="SpotLight3D" parent="."]
+transform = Transform3D(0.5060639, -0.3437124, 0.7910507, -1.1896683e-08, 0.9171645, 0.398509, -0.862496, -0.201671, 0.46414387, -1.4012973, 2.7801645, 2.5216682)
+light_color = Color(1, 0.6431373, 0.6509804, 1)
+light_energy = 1.12
+light_volumetric_fog_energy = 0.0
+spot_angle = 36.602367
 
-[node name="CrowdLightRed" type="OmniLight3D" parent="."]
-transform = Transform3D(0.99117166, 0, -0.1325851, 0, 1, 0, 0.1325851, 0, 0.99117166, -0.40181124, 1.1894351, 2.273601)
-light_color = Color(0.4632935, 0, 0.050901026, 1)
-light_energy = 1.489
-omni_range = 1.095
+[node name="SpotLight3D2" type="SpotLight3D" parent="."]
+transform = Transform3D(-0.48782927, -0.34787405, 0.8006288, 7.644578e-09, 0.9171645, 0.39850903, -0.87293917, 0.1944043, -0.44741935, -1.4012973, 2.7801645, -1.0009773)
+light_color = Color(0.9999997, 0.64492476, 0.6494485, 1)
+light_energy = 1.12
+light_volumetric_fog_energy = 0.0
+spot_angle = 36.602367
 
-[node name="Opponent_Guitar_Placeholder2" parent="." instance=ExtResource("89_swlj1")]
-transform = Transform3D(0.0040088966, -0.044858776, 0.086738646, -0.07953584, 0.04886708, 0.02894868, -0.056656398, -0.07177512, -0.03450152, -1.7443382, 1.0779588, 1.9795305)
-
-[node name="2x3pillplate" parent="." instance=ExtResource("62_n5t1e")]
-transform = Transform3D(0.01989594, 0, -0.04067013, 0, 0.045275897, 0, 0.040670138, 0, 0.019895956, 5.4781594, 0.77150685, 4.3204)
-
+[connection signal="input_event" from="GreenRoom/TvManager/NextCameraArea" to="." method="_on_next_camera_area_input_event"]
+[connection signal="mouse_entered" from="GreenRoom/TvManager/NextCameraArea" to="." method="_on_next_camera_area_mouse_entered"]
+[connection signal="mouse_exited" from="GreenRoom/TvManager/NextCameraArea" to="." method="_on_next_camera_area_mouse_exited"]
+[connection signal="input_event" from="GreenRoom/TvManager/PrevCameraArea" to="." method="_on_prev_camera_area_input_event"]
+[connection signal="mouse_entered" from="GreenRoom/TvManager/PrevCameraArea" to="." method="_on_prev_camera_area_mouse_entered"]
+[connection signal="mouse_exited" from="GreenRoom/TvManager/PrevCameraArea" to="." method="_on_prev_camera_area_mouse_exited"]
 [connection signal="input_event" from="GreenRoom/TV + Stand/Television_01_4k/TV_Area" to="." method="_on_tv_area_input_event"]
 [connection signal="mouse_entered" from="GreenRoom/TV + Stand/Television_01_4k/TV_Area" to="." method="_on_tv_area_mouse_entered"]
 [connection signal="mouse_exited" from="GreenRoom/TV + Stand/Television_01_4k/TV_Area" to="." method="_on_tv_area_mouse_exited"]
@@ -4053,6 +4200,7 @@ transform = Transform3D(0.01989594, 0, -0.04067013, 0, 0.045275897, 0, 0.0406701
 [connection signal="mouse_exited" from="GuitarNeck/Guitar_Area" to="." method="_on_guitar_area_mouse_exited"]
 
 [editable path="GreenRoom/door"]
+[editable path="GreenRoom/door2"]
 [editable path="Stage/Crowd/Row/mascAnimated"]
 [editable path="Stage/Crowd/Row/femAnimated"]
 [editable path="Stage/Crowd/Row/mascAnimated2"]
