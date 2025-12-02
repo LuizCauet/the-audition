@@ -2,15 +2,12 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dmy8r2yhqykx5"
+uid="uid://bb6f2xvq6ffed"
 path.s3tc="res://.godot/imported/Floorfan_FloorFanTexture.png-c3e41e40d13106ccd33f70eedcca10e9.s3tc.ctex"
 path.etc2="res://.godot/imported/Floorfan_FloorFanTexture.png-c3e41e40d13106ccd33f70eedcca10e9.etc2.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
-}
-generator_parameters={
-"md5": "ded6ca1b9133e6dd10987868d0c4951a"
 }
 
 [deps]
