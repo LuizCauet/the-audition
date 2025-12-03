@@ -1584,6 +1584,14 @@ transform = Transform3D(0.16036955, 0, 0, 0, 0.13493037, 0, 0, 0, 0.16945644, 4.
 
 [node name="ExitDoorTex" parent="GreenRoom" instance=ExtResource("42_yvsr8")]
 transform = Transform3D(0.14225914, 0, 0, 0, 0.14225914, 0, 0, 0, 0.14225914, -2.2302167, 0.21281216, 5.1660786)
+[node name="brokenbeerbottle6" parent="GreenRoom/Props/Hallway Props" instance=ExtResource("81_n5t1e")]
+transform = Transform3D(-0.0083777625, -5.349372e-16, -0.035155267, -3.330671e-16, 0.036139723, -1.0658138e-14, 0.035155267, 3.2904596e-16, -0.0083777625, -2.1149406, 0.17223544, 5.773171)
+
+[node name="beercancrushed5" parent="GreenRoom/Props/Hallway Props" instance=ExtResource("87_sn1fb")]
+transform = Transform3D(-0.013388898, -0.017837986, 0.01024653, 1.062016e-10, 0.012225631, 0.02128337, -0.020571468, 0.011609819, -0.0066689337, -2.130295, 0.18126695, 5.5105677)
+
+[node name="Prescriptionbottle3" parent="GreenRoom/Props/Hallway Props" instance=ExtResource("84_lwnsi")]
+transform = Transform3D(-0.0025937161, -0.011725279, -0.010630183, -0.015580692, 6.8105377e-10, 0.0038016173, -0.0027793762, 0.010942036, -0.011391102, -1.9384158, 0.18430784, 5.615123)
 
 [node name="Stage" type="Node3D" parent="."]
 
