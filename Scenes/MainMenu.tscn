@@ -1,6 +1,7 @@
-[gd_scene load_steps=2 format=3 uid="uid://bhbmhyssrpft1"]
+[gd_scene load_steps=3 format=3 uid="uid://bhbmhyssrpft1"]
 
 [ext_resource type="Script" uid="uid://d4go3e2kq37rr" path="res://Scenes/main_menu.gd" id="1_tt5f1"]
+[ext_resource type="FontFile" uid="uid://ds0hc4hdb3wq5" path="res://Fonts/Magnolia MVB Std Regular/Magnolia MVB Std Regular.otf" id="2_853f1"]
 
 [node name="MainMenu" type="Control"]
 layout_mode = 3
@@ -13,23 +14,26 @@ script = ExtResource("1_tt5f1")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
-[node name="Start" type="Button" parent="CanvasLayer"]
+[node name="Start Button" type="Button" parent="CanvasLayer"]
 anchors_preset = 4
 anchor_top = 0.5
 anchor_bottom = 0.5
-offset_top = 23.0
-offset_right = 106.0
-offset_bottom = 73.0
+offset_left = 923.0
+offset_top = 6.0
+offset_right = 1029.0
+offset_bottom = 56.0
 grow_vertical = 2
 theme_override_font_sizes/font_size = 30
-text = "Start"
+text = "start"
 
-[node name="Title2" type="Label" parent="CanvasLayer"]
-offset_top = 112.0
-offset_right = 283.0
-offset_bottom = 179.0
-theme_override_font_sizes/font_size = 60
+[node name="Main Title" type="Label" parent="CanvasLayer"]
+offset_left = 597.0
+offset_top = 270.0
+offset_right = 1364.0
+offset_bottom = 471.0
+theme_override_fonts/font = ExtResource("2_853f1")
+theme_override_font_sizes/font_size = 200
 text = "the audition"
 horizontal_alignment = 1
 
-[connection signal="pressed" from="CanvasLayer/Start" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="CanvasLayer/Start Button" to="." method="_on_start_pressed"]
