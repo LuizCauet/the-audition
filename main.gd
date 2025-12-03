@@ -18,6 +18,15 @@ var door_clicked = false
 @onready var Opponent1 := $"Opponents/Opponent 1"
 @onready var PlayerIdleAnim := $Player/idleAnimation
 
+func _ready():
+	# Register BGMs with singleton, make sure paths are correct
+	BGMManager.register_bgms([
+		$Audio/"BGM 78",
+		$Audio/"BGM techno",
+	])
+
+	BGMManager.play_next_bgm()
+
 func kill_and_reset():
 	Globals.playingEnabled = false
 	Globals.points = 0

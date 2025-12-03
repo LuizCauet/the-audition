@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="The Audition"
-run/main_scene="uid://cg5f3fbeltow3"
+run/main_scene="uid://c00klomkb2a75"
 config/features=PackedStringArray("4.5", "Forward Plus")
 config/icon="res://icon.svg"
 
@@ -22,6 +22,7 @@ BeatManager="*res://Scripts/BeatManager.gd"
 TurnHandler="*res://Scripts/turnHandler.gd"
 Transition="*res://Scenes/transition.tscn"
 GlobalCrowdManager="*res://Scripts/GlobalCrowdManager.gd"
+BGMManager="*res://Scripts/BGMManager.gd"
 
 [display]
 

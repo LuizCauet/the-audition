@@ -1,4 +1,4 @@
-[gd_scene load_steps=157 format=3 uid="uid://cg5f3fbeltow3"]
+[gd_scene load_steps=156 format=3 uid="uid://c00klomkb2a75"]
 
 [ext_resource type="Texture2D" uid="uid://bm5fyg7t7kyxv" path="res://Textures/wood_planks_dirt_4k.gltf/textures/wood_planks_dirt_diff_4k.jpg" id="1_1bvp3"]
 [ext_resource type="Texture2D" uid="uid://buupsjpi3x1v4" path="res://Textures/painted_concrete_02_4k.gltf/textures/painted_concrete_02_diff_4k.jpg" id="1_h2yge"]
@@ -32,7 +32,7 @@
 [ext_resource type="Script" uid="uid://bmjetrb7wmm7y" path="res://Scripts/meter.gd" id="19_b1qrp"]
 [ext_resource type="ArrayMesh" uid="uid://bqy4dmv6ui11l" path="res://Models/StraightBar/SquareTrussStraightSegment_21_Obj.obj" id="19_cegan"]
 [ext_resource type="Script" uid="uid://d15ddlovomijk" path="res://Scripts/BGM.gd" id="19_jq2sk"]
-[ext_resource type="AudioStream" uid="uid://dudajilrpf2cb" path="res://Audio/78 G#min 110bpm.mp3" id="20_82xsv"]
+[ext_resource type="AudioStream" uid="uid://dudajilrpf2cb" path="res://Audio/BGM 78.mp3" id="20_82xsv"]
 [ext_resource type="Material" uid="uid://f3parxuebt8o" path="res://Materials/LightPanel.tres" id="20_facbu"]
 [ext_resource type="PackedScene" uid="uid://bs3ahw5ju22p3" path="res://Models/TV_TEXTURED_FINALMAYBE.glb" id="20_jbvwl"]
 [ext_resource type="AudioStream" uid="uid://ca5xfbqiy71jy" path="res://Audio/SFX/knocking-door-2-397993 trimmed and distorted.ogg" id="20_uypp3"]
@@ -62,7 +62,7 @@
 [ext_resource type="AudioStream" uid="uid://s1hppfygvutf" path="res://Audio/Fail Sounds/Fail #2.ogg" id="41_qnost"]
 [ext_resource type="AudioStream" uid="uid://bgqicjjc2w5bj" path="res://Audio/Fail Sounds/Fail #3.ogg" id="42_wnkbs"]
 [ext_resource type="AudioStream" uid="uid://jfu3sqres3el" path="res://Audio/Fail Sounds/Fail #4.ogg" id="43_f6a44"]
-[ext_resource type="AudioStream" uid="uid://bh0m4u0q6uqr5" path="res://Audio/Machine.ogg" id="44_0dhbp"]
+[ext_resource type="AudioStream" uid="uid://bh0m4u0q6uqr5" path="res://Audio/BGM techno.ogg" id="44_0dhbp"]
 [ext_resource type="PackedScene" uid="uid://bhbmhyssrpft1" path="res://Scenes/MainMenu.tscn" id="46_qnost"]
 [ext_resource type="AudioStream" uid="uid://ddpmjsp4v2l8w" path="res://Audio/Individual Notes/A#3.ogg" id="49_rm4vd"]
 [ext_resource type="AudioStream" uid="uid://cs3uesmkicuin" path="res://Audio/Individual Notes/B3.ogg" id="50_pjyto"]
@@ -3922,7 +3922,6 @@ libraries = {
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3000001, 1.7, 0.5)
 stream = ExtResource("20_82xsv")
 volume_db = -7.0
-autoplay = true
 
 [node name="BGM techno" type="AudioStreamPlayer3D" parent="Audio"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3000001, 1.7, 0.5)
