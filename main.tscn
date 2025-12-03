@@ -1606,16 +1606,16 @@ transform = Transform3D(0.2012027, 0, 0, 0, 0.2012027, 0, 0, 0, 0.2012027, 4.045
 [node name="Lighting" type="Node3D" parent="GreenRoom"]
 
 [node name="Red" type="OmniLight3D" parent="GreenRoom/Lighting"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.70998, 1.27278, 5.146)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.184149, 1.5748049, 4.2384415)
 light_color = Color(0.833681, 0, 0.0996185, 1)
 light_energy = 0.0
-omni_range = 1.29143
+omni_range = 0.852
 
 [node name="Green" type="OmniLight3D" parent="GreenRoom/Lighting"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.606749, 1.00377, 4.782622)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5705814, 0.95186746, 4.476033)
 light_color = Color(0, 0.27, 0.004499996, 1)
-light_energy = 5.542
-omni_range = 0.852
+light_energy = 5.313
+omni_range = 0.8
 
 [node name="Hallway Green" type="OmniLight3D" parent="GreenRoom/Lighting"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1330085, 1.53946, 5.2293477)
@@ -1659,14 +1659,26 @@ light_energy = 0.522
 omni_range = 0.48211405
 
 [node name="FloorHighlight" type="SpotLight3D" parent="GreenRoom/Lighting"]
-transform = Transform3D(0.92688566, 0.030730288, 0.3740838, -0.2641751, 0.76140255, 0.5920116, -0.2666357, -0.64755064, 0.7138513, 5.1838675, 0.56510925, 5.6174974)
-light_energy = 0.25
-spot_range = 1.6993285
+transform = Transform3D(0.86140484, -0.10319777, 0.49732468, -0.20399499, 0.82640815, 0.5248196, -0.46515337, -0.5535339, 0.69082016, 5.1838675, 0.56510925, 5.6174974)
+light_energy = 0.114
+spot_range = 1.9
 
 [node name="FloorHighlight2" type="SpotLight3D" parent="GreenRoom/Lighting"]
-transform = Transform3D(0.93027675, 0.06410154, 0.36121482, 1.706784e-08, 0.9846163, -0.17473103, -0.36685845, 0.16254823, 0.9159656, 5.898359, 0.3371587, 5.5928836)
-light_energy = 0.12
+transform = Transform3D(0.97565067, 0.026729327, 0.21769542, 0.027806666, 0.96946317, -0.2436555, -0.21756047, 0.24377604, 0.94511414, 5.898359, 0.3371587, 5.5928836)
+light_energy = 0.07
+spot_range = 1.6
+
+[node name="2FloorHighlight3" type="SpotLight3D" parent="GreenRoom/Lighting"]
+transform = Transform3D(0.57259077, 0.123954415, 0.81041664, 0.4703561, 0.75997114, -0.44856355, -0.6714946, 0.63802767, 0.37684965, 4.987079, 0.58233416, 5.6605463)
+light_energy = 0.155
 spot_range = 1.6993285
+spot_angle = 33.13
+
+[node name="2FloorHighlight4" type="SpotLight3D" parent="GreenRoom/Lighting"]
+transform = Transform3D(0.6060477, 0.12944354, 0.78482527, -0.2270133, 0.9737808, 0.014692787, -0.7623459, -0.18707031, 0.6195429, 6.1068826, 1.6092906, 5.1422477)
+light_color = Color(0.7607843, 0.69803923, 0.6, 1)
+light_energy = 0.3
+spot_range = 1.707
 
 [node name="DoorArea" type="Area3D" parent="GreenRoom"]
 transform = Transform3D(0.06983503, 0, 0, 0, 1.2769378, 0, 0, 0, 0.6153409, 4.0508156, 0.8419842, 5.279171)
@@ -1699,9 +1711,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.7278142, 1.1067152, 5.26246
 stream = ExtResource("20_uypp3")
 
 [node name="TV light" type="SpotLight3D" parent="GreenRoom"]
-transform = Transform3D(-0.818062, 0.3227543, 0.47602966, -0.44407263, -0.880443, -0.16619179, 0.36547786, -0.34734693, 0.8635833, 5.4443793, 1.033773, 5.7210054)
-light_color = Color(0.6373694, 0.3959155, 0.23030034, 1)
-light_energy = 2.0
+transform = Transform3D(-0.83353895, 0.33414346, 0.43995568, -0.41759312, -0.9024583, -0.10575977, 0.36170268, -0.27187732, 0.89177006, 5.4443793, 1.033773, 5.7210054)
+light_color = Color(0.6392157, 0.57254905, 0.5254902, 1)
+light_energy = 1.907
 spot_range = 1.268
 spot_attenuation = -2.48
 spot_angle = 23.91
@@ -4494,7 +4506,7 @@ transform = Transform3D(-0.020164885, 0, -0.04151687, 0, 0.04615489, 0, 0.041516
 transform = Transform3D(-0.015677566, 0.014701629, 6.426287e-10, -8.938997e-18, -9.394633e-10, 0.021492418, 0.014701629, 0.015677566, 6.8528805e-10, 4.811094, 0.7740039, 4.5088983)
 
 [node name="Radio2" parent="." instance=ExtResource("103_jcxqu")]
-transform = Transform3D(0.12981758, 0, 0.05393419, 0, 0.14057559, 0, -0.05393419, 0, 0.12981758, 5.338946, 0.6150895, 4.4719353)
+transform = Transform3D(0.10932955, 0, 0.088366, 0, 0.1405756, 0, -0.088366, 0, 0.10932955, 5.338946, 0.6150895, 4.437974)
 
 [connection signal="input_event" from="GreenRoom/TvManager/NextCameraArea" to="." method="_on_next_camera_area_input_event"]
 [connection signal="mouse_entered" from="GreenRoom/TvManager/NextCameraArea" to="." method="_on_next_camera_area_mouse_entered"]
