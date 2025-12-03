@@ -2,9 +2,25 @@ extends Control
 
 @onready var base_size = Vector2(1920, 1080)
 @onready var doorAnimationPlayer = get_node("/root/Main/GreenRoom/door/AnimationPlayer")
+@onready var eyelid = $EyelidOverlay/ColorRect
+@onready var start_button = $"CanvasLayer/Start Button"
+@onready var main_title = $"CanvasLayer/Main Title"
 
 func _ready():
 	_scale_ui()
+	eyelid.eyes_opened.connect(_on_eyes_opened)
+	
+	# Start with menu hidden
+	start_button.modulate.a = 0.0
+	main_title.modulate.a = 0.0
+	
+	# After 1.5 seconds, fade in menu and start eye idle
+	await get_tree().create_timer(1.5).timeout
+	eyelid.start_idle()
+	
+	var tween = create_tween().set_parallel(true)
+	tween.tween_property(start_button, "modulate:a", 1.0, 1.0)
+	tween.tween_property(main_title, "modulate:a", 1.0, 1.0)
 
 func _scale_ui():
 	var viewport_size = get_viewport_rect().size
@@ -12,7 +28,16 @@ func _scale_ui():
 	scale = Vector2(min(scale_factor.x, scale_factor.y), min(scale_factor.x, scale_factor.y))
 
 func _on_start_pressed() -> void:
-	$CanvasLayer.hide()
+	start_button.disabled = true
+	
+	# Hide menu immediately
+	start_button.hide()
+	main_title.hide()
+	
+	# Trigger wake up animation
+	eyelid.wake_up()
+
+func _on_eyes_opened():
 	hide()
 	$GreenRoomDoorTimer.wait_time = _randomizeWaitTime()
 	$GreenRoomDoorTimer.start()
