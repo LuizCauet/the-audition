@@ -1,14 +1,44 @@
 extends ColorRect
 
+signal eyes_opened
+signal idle_started
+
+var is_idling := false
+var idle_time := 0.0
+var idle_center := 0.4
+var idle_range := 0.1
+var idle_speed := 0.8
+
 func _ready():
 	material.set_shader_parameter("openness", 0.0)
-	await get_tree().create_timer(2).timeout
-	open_eyes()
 
-func open_eyes():
+func _process(delta):
+	if is_idling:
+		idle_time += delta
+		var openness = idle_center + sin(idle_time * idle_speed) * idle_range
+		material.set_shader_parameter("openness", openness)
+
+func start_idle():
+	var tween = create_tween()
+	tween.tween_property(
+		material,
+		"shader_parameter/openness",
+		idle_center,
+		1.0
+	).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
+	tween.tween_callback(func():
+		is_idling = true
+		idle_started.emit()
+	)
+
+func wake_up():
+	is_idling = false
+	
+	# Get current openness value to start from
+	var current = material.get_shader_parameter("openness")
+	
 	var tween = create_tween()
 	
-	# First flutter open to 50%
 	tween.tween_property(
 		material,
 		"shader_parameter/openness",
@@ -16,18 +46,18 @@ func open_eyes():
 		0.8
 	).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
 	
-	# Struggle, close back to 35%
 	tween.tween_property(
 		material,
 		"shader_parameter/openness",
 		0.35,
-		0.9
+		0.4
 	).set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_SINE)
 	
-	# Finally open fully
 	tween.tween_property(
 		material,
 		"shader_parameter/openness",
 		1.0,
 		1.2
 	).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
+	
+	tween.tween_callback(func(): eyes_opened.emit())
