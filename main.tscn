@@ -1,14 +1,14 @@
-[gd_scene load_steps=147 format=3 uid="uid://cg5f3fbeltow3"]
+[gd_scene load_steps=146 format=3 uid="uid://cg5f3fbeltow3"]
 
 [ext_resource type="Texture2D" uid="uid://bm5fyg7t7kyxv" path="res://Textures/wood_planks_dirt_4k.gltf/textures/wood_planks_dirt_diff_4k.jpg" id="1_1bvp3"]
 [ext_resource type="Texture2D" uid="uid://buupsjpi3x1v4" path="res://Textures/painted_concrete_02_4k.gltf/textures/painted_concrete_02_diff_4k.jpg" id="1_h2yge"]
 [ext_resource type="PackedScene" uid="uid://bs72ogkvdd7d6" path="res://Addons/proto_controller/proto_controller.tscn" id="1_ig7tw"]
 [ext_resource type="Script" uid="uid://d1qj0cm1s4vb3" path="res://main.gd" id="1_wnkbs"]
-[ext_resource type="Shader" uid="uid://c1nvjkq4mhrhe" path="res://Shader/buckshot.gdshader" id="2_jx0wj"]
+[ext_resource type="Shader" uid="uid://byn1mpbrmtmwl" path="res://main.gdshader" id="2_h6isl"]
 [ext_resource type="Material" uid="uid://wbrl3efhb5i1" path="res://Materials/BrickWall.tres" id="3_1bvp3"]
 [ext_resource type="PackedScene" uid="uid://bthtgk7qfqq8" path="res://Models/lamp_21/scene.gltf" id="3_2cqfq"]
+[ext_resource type="Script" uid="uid://cfvsdl4k4udde" path="res://color_rect.gd" id="3_53bls"]
 [ext_resource type="Shader" uid="uid://ucg7xr2h1px6" path="res://Shader/Test Shaders/current+brutal.gdshader" id="3_gx4rg"]
-[ext_resource type="Shader" uid="uid://upq6ixv3tbs2" path="res://Shader/posterization.gdshader" id="3_wy5fy"]
 [ext_resource type="Material" uid="uid://du6haphlfafh" path="res://Materials/BigWall.tres" id="4_7mycd"]
 [ext_resource type="Material" uid="uid://d3gttutmgwt6g" path="res://Materials/Ceiling.tres" id="4_lquwl"]
 [ext_resource type="Environment" uid="uid://dxyivphinxpfj" path="res://AuditionWorldEnvironment.tres" id="4_wy5fy"]
@@ -92,6 +92,12 @@
 [ext_resource type="PackedScene" uid="uid://couufjuw5gdxt" path="res://Models/Crowd/masc_animated.tscn" id="89_yysqy"]
 [ext_resource type="PackedScene" uid="uid://c00dj0xt6cx1c" path="res://Models/Crowd/fem_animated.tscn" id="90_n5t1e"]
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_53bls"]
+shader = ExtResource("2_h6isl")
+shader_parameter/openness = 0.0
+shader_parameter/softness = 0.15
+shader_parameter/curve_amount = 0.15
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_5dllo"]
 shader = ExtResource("3_gx4rg")
 shader_parameter/exposure = 1.606000052535
@@ -116,30 +122,6 @@ shader_parameter/microcontrast_amount = 0.0
 shader_parameter/black_crush = 0.0
 shader_parameter/white_clip = 1.0
 shader_parameter/shadow_noise_strength = 0.0
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_0dhbp"]
-shader = ExtResource("2_jx0wj")
-shader_parameter/exposure = 1.0
-shader_parameter/contrast = 0.950000021375
-shader_parameter/saturation = 0.9
-shader_parameter/enable_pixelate = true
-shader_parameter/pixel_factor = 2.67600010336
-shader_parameter/enable_posterize = true
-shader_parameter/color_levels = 8.0
-shader_parameter/dither_strength = 0.0
-shader_parameter/chrom_aberration = 0.050000002375
-shader_parameter/vignette_strength = 1.0
-shader_parameter/grain_strength = 0.2
-shader_parameter/tint_color = Vector3(0.95, 1.03, 0.9)
-shader_parameter/tint_strength = 0.15
-shader_parameter/viewport_size_override = Vector2(0, 0)
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_gx4rg"]
-shader = ExtResource("3_wy5fy")
-shader_parameter/SCREEN_WIDTH = 320.0000151525
-shader_parameter/RED_COMPONENT = 7.000000285
-shader_parameter/GREEN_COMPONENT = 7.000000285
-shader_parameter/BLUE_COMPONENT = 7.000000285
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ig7tw"]
 albedo_texture = ExtResource("1_1bvp3")
@@ -799,34 +781,22 @@ emission = Color(0.38039216, 0.3254902, 1, 1)
 [node name="Main" type="Node3D"]
 script = ExtResource("1_wnkbs")
 
+[node name="Eyelid Test" type="CanvasLayer" parent="."]
+
+[node name="ColorRect" type="ColorRect" parent="Eyelid Test"]
+material = SubResource("ShaderMaterial_53bls")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("3_53bls")
+
 [node name="New Current Shader" type="CanvasLayer" parent="."]
 
 [node name="ColorRect" type="ColorRect" parent="New Current Shader"]
 material = SubResource("ShaderMaterial_5dllo")
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-
-[node name="Previous Shader" type="CanvasLayer" parent="."]
-visible = false
-
-[node name="ColorRect" type="ColorRect" parent="Previous Shader"]
-material = SubResource("ShaderMaterial_0dhbp")
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-
-[node name="Posterization from BR" type="CanvasLayer" parent="."]
-visible = false
-
-[node name="ColorRect" type="ColorRect" parent="Posterization from BR"]
-material = SubResource("ShaderMaterial_gx4rg")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
