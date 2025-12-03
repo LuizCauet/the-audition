@@ -1,4 +1,4 @@
-[gd_scene load_steps=156 format=3 uid="uid://cg5f3fbeltow3"]
+[gd_scene load_steps=161 format=3 uid="uid://c00klomkb2a75"]
 
 [ext_resource type="Texture2D" uid="uid://bm5fyg7t7kyxv" path="res://Textures/wood_planks_dirt_4k.gltf/textures/wood_planks_dirt_diff_4k.jpg" id="1_1bvp3"]
 [ext_resource type="Texture2D" uid="uid://buupsjpi3x1v4" path="res://Textures/painted_concrete_02_4k.gltf/textures/painted_concrete_02_diff_4k.jpg" id="1_h2yge"]
@@ -32,13 +32,15 @@
 [ext_resource type="Script" uid="uid://bmjetrb7wmm7y" path="res://Scripts/meter.gd" id="19_b1qrp"]
 [ext_resource type="ArrayMesh" uid="uid://bqy4dmv6ui11l" path="res://Models/StraightBar/SquareTrussStraightSegment_21_Obj.obj" id="19_cegan"]
 [ext_resource type="Script" uid="uid://d15ddlovomijk" path="res://Scripts/BGM.gd" id="19_jq2sk"]
-[ext_resource type="AudioStream" uid="uid://dudajilrpf2cb" path="res://Audio/78 G#min 110bpm.mp3" id="20_82xsv"]
+[ext_resource type="AudioStream" uid="uid://dudajilrpf2cb" path="res://Audio/BGM 78.mp3" id="20_82xsv"]
 [ext_resource type="Material" uid="uid://f3parxuebt8o" path="res://Materials/LightPanel.tres" id="20_facbu"]
+[ext_resource type="PackedScene" uid="uid://bs3ahw5ju22p3" path="res://Models/TV_TEXTURED_FINALMAYBE.glb" id="20_jbvwl"]
 [ext_resource type="AudioStream" uid="uid://ca5xfbqiy71jy" path="res://Audio/SFX/knocking-door-2-397993 trimmed and distorted.ogg" id="20_uypp3"]
 [ext_resource type="Script" uid="uid://dormkrtf5h4wd" path="res://Scripts/lightPanelOffBeat.gd" id="21_0rl1p"]
 [ext_resource type="Material" uid="uid://d1bsbm1jjcjcl" path="res://Materials/LightPanelOffBeat.tres" id="22_b1qrp"]
 [ext_resource type="Script" uid="uid://bit6c4f8pvoa8" path="res://Scripts/RightPanel.gd" id="26_h8e4i"]
 [ext_resource type="Texture2D" uid="uid://d3tq0hl7c4u4i" path="res://Models/Meter/METER.png" id="26_jx0wj"]
+[ext_resource type="PackedScene" uid="uid://bkci6mo0n8ii1" path="res://Models/GreenRoomDoor/GreenRoomDoor.glb" id="26_vieuh"]
 [ext_resource type="Script" uid="uid://2frkxa4n34vb" path="res://Scripts/Timer.gd" id="27_4lmeg"]
 [ext_resource type="Script" uid="uid://bl622oaq0a241" path="res://Scripts/EnteredStage.gd" id="28_0cp0l"]
 [ext_resource type="Script" uid="uid://b15txbdmm80dx" path="res://meter_pointer.gd" id="28_34ol3"]
@@ -60,8 +62,10 @@
 [ext_resource type="Script" uid="uid://dy4c7yy8yryoo" path="res://Models/opponent.gd" id="40_wu3dr"]
 [ext_resource type="AudioStream" uid="uid://s1hppfygvutf" path="res://Audio/Fail Sounds/Fail #2.ogg" id="41_qnost"]
 [ext_resource type="AudioStream" uid="uid://bgqicjjc2w5bj" path="res://Audio/Fail Sounds/Fail #3.ogg" id="42_wnkbs"]
+[ext_resource type="PackedScene" uid="uid://bcwpmrdnn82u7" path="res://Models/Exit Door/ExitDoorTex.glb" id="42_yvsr8"]
 [ext_resource type="AudioStream" uid="uid://jfu3sqres3el" path="res://Audio/Fail Sounds/Fail #4.ogg" id="43_f6a44"]
-[ext_resource type="AudioStream" uid="uid://bh0m4u0q6uqr5" path="res://Audio/Machine.ogg" id="44_0dhbp"]
+[ext_resource type="AudioStream" uid="uid://bh0m4u0q6uqr5" path="res://Audio/BGM techno.ogg" id="44_0dhbp"]
+[ext_resource type="PackedScene" uid="uid://dbmj04quyox80" path="res://Models/Stage Light/Stage_Light.glb" id="44_sn1fb"]
 [ext_resource type="PackedScene" uid="uid://bhbmhyssrpft1" path="res://Scenes/MainMenu.tscn" id="46_qnost"]
 [ext_resource type="AudioStream" uid="uid://ddpmjsp4v2l8w" path="res://Audio/Individual Notes/A#3.ogg" id="49_rm4vd"]
 [ext_resource type="AudioStream" uid="uid://cs3uesmkicuin" path="res://Audio/Individual Notes/B3.ogg" id="50_pjyto"]
@@ -175,10 +179,11 @@ shader_parameter/tv_texture = SubResource("ViewportTexture_074og")
 shader_parameter/curvature = 1.0
 shader_parameter/scanline_strength = 0.3
 shader_parameter/vignette_strength = 0.4
-shader_parameter/glow_strength = 0.1
+shader_parameter/glow_strength = 0.05
+shader_parameter/pixel_size = 11.000000475
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_0cbny"]
-size = Vector3(0.83239746, 0.68878174, 0.04496765)
+size = Vector3(0.8786011, 0.68878174, 0.04496765)
 
 [sub_resource type="Animation" id="Animation_6iyjs"]
 length = 0.001
@@ -220,7 +225,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.23333335),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector3(4.9432282, 0.21104026, 5.0532274), Vector3(5.699549, 0.21104026, 5.833089)]
+"values": [Vector3(5.09004, 0.2485143, 5.189549), Vector3(5.699549, 0.21104026, 5.833089)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -232,7 +237,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0, 0.23333335),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector3(-0.13562955, 0.89294547, 3.7598173e-09), Vector3(0, 0.48315957, 0)]
+"values": [Vector3(-0.35967755, 0.89294547, 9.949914e-09), Vector3(0, 0.48315957, 0)]
 }
 
 [sub_resource type="Animation" id="Animation_blkrb"]
@@ -247,7 +252,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 1),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector3(5.699549, 0.21104026, 5.833089), Vector3(4.9432282, 0.21104026, 5.0532274)]
+"values": [Vector3(5.699549, 0.21104026, 5.833089), Vector3(5.09004, 0.2485143, 5.189549)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -259,7 +264,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0, 1),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector3(0, 0.48315957, 0), Vector3(-0.13562955, 0.89294547, 3.7598173e-09)]
+"values": [Vector3(0, 0.48315957, 0), Vector3(-0.35967755, 0.89294547, 9.949914e-09)]
 }
 
 [sub_resource type="Animation" id="Animation_abqjc"]
@@ -274,7 +279,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 1),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector3(4.9432282, 0.21104026, 5.0532274), Vector3(5.699549, 0.21104026, 5.833089)]
+"values": [Vector3(5.09004, 0.2485143, 5.189549), Vector3(5.699549, 0.21104026, 5.833089)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -286,7 +291,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0, 1),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector3(-0.13562955, 0.89294547, 3.7598173e-09), Vector3(0, 0.48315957, 0)]
+"values": [Vector3(-0.35967755, 0.89294547, 9.949914e-09), Vector3(0, 0.48315957, 0)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_4w656"]
@@ -302,29 +307,30 @@ length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath(".:position")
+tracks/0/path = NodePath("../GreenRoomDoor:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(4.035752, 0.82984877, 5.612889)]
+"values": [Vector3(4.045607, 0.19547999, 5.278546)]
 }
 
 [sub_resource type="Animation" id="Animation_kek77"]
 resource_name = "door open"
+length = 0.25
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath(".:position")
+tracks/0/path = NodePath("../GreenRoomDoor:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.23333333, 0.26),
-"transitions": PackedFloat32Array(1, 1, 1),
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector3(4.035752, 0.82984877, 5.612889), Vector3(4.035752, 0.82984877, 6.277774), Vector3(4.0348186, 0.82984877, 6.277774)]
+"values": [Vector3(4.045607, 0.19547999, 5.278546), Vector3(4.045607, 0.19547999, 5.980921)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_efxa6"]
@@ -815,6 +821,8 @@ emission = Color(0.38039216, 0.3254902, 1, 1)
 emission_enabled = true
 emission = Color(0.38039216, 0.3254902, 1, 1)
 
+[sub_resource type="BoxMesh" id="BoxMesh_yvsr8"]
+
 [node name="Main" type="Node3D"]
 script = ExtResource("1_wnkbs")
 
@@ -900,9 +908,9 @@ size = Vector3(0.5, 1.41589, 0.864258)
 material = ExtResource("3_1bvp3")
 
 [node name="CSGBox3D" type="CSGBox3D" parent="GreyBox/Green Room/Wall+Door"]
-transform = Transform3D(1.26737, 0, 0, 0, -3.0598e-08, 0.344335, 0, -0.524148, -1.12705e-08, -0.28978, -0.0305231, -0.0604811)
+transform = Transform3D(1.26737, 0, 0, 0, -3.0598e-08, 0.344335, 0, -0.52414805, -1.1270556e-08, -0.28977966, -0.043256283, -0.060481116)
 operation = 2
-size = Vector3(1, 0.971802, 0.926331)
+size = Vector3(1, 0.971802, 0.98854077)
 material = ExtResource("3_1bvp3")
 
 [node name="Ceiling Light" parent="GreyBox/Green Room" instance=ExtResource("3_2cqfq")]
@@ -1265,41 +1273,47 @@ transform = Transform3D(-0.5410478, -0.4435148, 0.7145362, 2.8871002e-08, 0.8496
 transform = Transform3D(0.49140248, -0.2093893, 0.84538734, 0.009105201, 0.9718512, 0.23541977, -0.8708851, -0.10798844, 0.47947654, 4.807511, 1.6461115, 2.2143908)
 
 [node name="CCTV4" type="Camera3D" parent="GreenRoom/TvManager/TVViewport"]
-transform = Transform3D(-0.7271541, -0.3588791, 0.58519465, 0.009105202, 0.8473469, 0.53096175, -0.68641394, 0.3914193, -0.6128841, 0.91898847, 2.270985, -1.8684101)
+transform = Transform3D(0.8720343, -0.2665815, 0.41047585, 0.009105238, 0.8473469, 0.53096163, -0.48936003, -0.4592793, 0.7413429, 5.9942594, 1.5541353, 7.097236)
 fov = 83.87027
 
 [node name="CCTV5" type="Camera3D" parent="GreenRoom/TvManager/TVViewport"]
-transform = Transform3D(0.8720343, -0.26658154, 0.41047588, 0.009105238, 0.847347, 0.5309618, -0.48936003, -0.45927936, 0.7413429, 5.9942594, 1.5541353, 7.097236)
+transform = Transform3D(-0.7271541, -0.3588791, 0.58519465, 0.009105202, 0.8473469, 0.53096175, -0.68641394, 0.3914193, -0.6128841, 0.91898847, 2.270985, -1.8684101)
 fov = 83.87027
 
 [node name="NextCameraArea" type="Area3D" parent="GreenRoom/TvManager"]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="GreenRoom/TvManager/NextCameraArea"]
-transform = Transform3D(0.024598788, 0.03240771, -1.416586e-09, 0, -1.7784465e-09, -0.040686116, -0.03240771, 0.024598788, -1.0752472e-09, 4.7634983, 1.0172758, 4.731554)
+transform = Transform3D(0.013580467, 0.017891604, -7.8206686e-10, 0, -9.818424e-10, -0.022461936, -0.017891604, 0.013580467, -5.9362104e-10, 4.789262, 0.9147973, 4.687491)
 shape = SubResource("CylinderShape3D_41lik")
 
 [node name="PrevCameraArea" type="Area3D" parent="GreenRoom/TvManager"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.049, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="GreenRoom/TvManager/PrevCameraArea"]
-transform = Transform3D(0.024598788, 0.03240771, -1.416586e-09, 0, -1.7784465e-09, -0.040686116, -0.03240771, 0.024598788, -1.0752472e-09, 4.7634983, 1.0172758, 4.731554)
+transform = Transform3D(0.014422336, 0.019000728, -8.305482e-10, 0, -1.042708e-09, -0.023854379, -0.019000728, 0.014422336, -6.304203e-10, 4.772355, 0.9612444, 4.7085495)
 shape = SubResource("CylinderShape3D_41lik")
+
+[node name="TV_TEXTURED_FINALMAYBE" parent="GreenRoom" instance=ExtResource("20_jbvwl")]
+transform = Transform3D(0.032659877, 0, 0.043027796, 0, 0.054019064, 0, -0.043027796, 0, 0.032659877, 4.744586, 0.9610597, 4.6964335)
+
+[node name="TvScreen" type="MeshInstance3D" parent="GreenRoom/TV_TEXTURED_FINALMAYBE"]
+transform = Transform3D(1.801872, -0.00121665, 2.0268232e-11, -4.6791345e-15, -3.0403152e-07, -1.4948525, 0.00031507015, 6.9554243, -1.1593127e-07, -3.2401106, -0.12331581, 0.5221948)
+mesh = SubResource("PlaneMesh_2cqfq")
+skeleton = NodePath("../../TV + Stand/Television_01_4k")
+surface_material_override/0 = SubResource("ShaderMaterial_cegan")
+
+[node name="TV_Area" type="Area3D" parent="GreenRoom/TV_TEXTURED_FINALMAYBE"]
+transform = Transform3D(8.582964, 0, -0.0014996529, 0, 8.582974, 0, 0.0014996529, 0, 8.582964, -2.664016, -2.3543644, -1.1578295)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GreenRoom/TV_TEXTURED_FINALMAYBE/TV_Area"]
+transform = Transform3D(0.48746496, 0, -5.9604645e-08, 0, 0.4875006, 0, 5.9604645e-08, 0, 0.48746496, -0.067706026, 0.25649023, 0.18766785)
+shape = SubResource("BoxShape3D_0cbny")
 
 [node name="TV + Stand" type="Node3D" parent="GreenRoom"]
 transform = Transform3D(0.349392, 0, 0.46014, 0, 0.577758, 0, -0.46014, 0, 0.349392, 4.59776, 0.815081, 4.75982)
 
 [node name="Television_01_4k" parent="GreenRoom/TV + Stand" instance=ExtResource("13_ycdy4")]
-
-[node name="TvScreen" type="MeshInstance3D" parent="GreenRoom/TV + Stand/Television_01_4k"]
-transform = Transform3D(0.207248, 8.9407e-08, -9.07752e-16, -5.38185e-16, -3.49691e-08, -0.171935, -2.31617e-08, 0.8, -1.33342e-08, -0.0670648, 0.259939, 0.192465)
-mesh = SubResource("PlaneMesh_2cqfq")
-surface_material_override/0 = SubResource("ShaderMaterial_cegan")
-
-[node name="TV_Area" type="Area3D" parent="GreenRoom/TV + Stand/Television_01_4k"]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="GreenRoom/TV + Stand/Television_01_4k/TV_Area"]
-transform = Transform3D(0.52024984, 0, 0, 0, 0.52028793, 0, 0, 0, 0.52024984, -0.074584484, 0.26895833, 0.19908047)
-shape = SubResource("BoxShape3D_0cbny")
+visible = false
 
 [node name="TV_AnimationPlayer" type="AnimationPlayer" parent="GreenRoom/TV + Stand/Television_01_4k"]
 libraries = {
@@ -1319,6 +1333,7 @@ transform = Transform3D(0.476769, 0.18295628, 0.46209577, 3.7437026e-08, 0.64034
 
 [node name="door" parent="GreenRoom" instance=ExtResource("9_kek77")]
 transform = Transform3D(-2.2052571e-08, 0, -0.4, 0, 0.566478, 0, 0.504504, 0, -1.7484556e-08, 4.035752, 0.82984877, 5.612889)
+visible = false
 
 [node name="Door" parent="GreenRoom/door" index="0"]
 transform = Transform3D(1, 0, 0, 0, 1.0105594, 0, 7.1054274e-15, 0, 1, -0.001958847, 0.0032464266, 0.0027770996)
@@ -1342,6 +1357,9 @@ libraries = {
 
 [node name="DoorOpenSFX" type="AudioStreamPlayer3D" parent="GreenRoom/door"]
 stream = ExtResource("18_hrvbo")
+
+[node name="GreenRoomDoor" parent="GreenRoom" instance=ExtResource("26_vieuh")]
+transform = Transform3D(0.2012027, 0, 0, 0, 0.2012027, 0, 0, 0, 0.2012027, 4.045607, 0.19547999, 5.278546)
 
 [node name="Lighting" type="Node3D" parent="GreenRoom"]
 
@@ -1388,8 +1406,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8835692, 1.4756765, 5.2032
 light_color = Color(0, 0.8235172, 0.17040506, 1)
 distance_fade_enabled = true
 distance_fade_begin = 0.0
-distance_fade_length = 5.0
-omni_range = 2.0
+distance_fade_length = 4.0
+omni_range = 1.7824309
 
 [node name="CornerLight" type="OmniLight3D" parent="GreenRoom/Lighting"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.4593115, 0.40795946, 4.137393)
@@ -1441,7 +1459,7 @@ stream = ExtResource("20_uypp3")
 [node name="TV light" type="SpotLight3D" parent="GreenRoom"]
 transform = Transform3D(-0.818062, 0.3227543, 0.47602966, -0.44407263, -0.880443, -0.16619179, 0.36547786, -0.34734693, 0.8635833, 5.4443793, 1.033773, 5.7210054)
 light_color = Color(0.6373694, 0.3959155, 0.23030034, 1)
-light_energy = 5.16
+light_energy = 2.0
 spot_range = 1.268
 spot_attenuation = -2.48
 spot_angle = 23.91
@@ -1553,10 +1571,11 @@ transform = Transform3D(0.027591163, 6.258611e-16, 0.023341114, -3.3306685e-16, 
 transform = Transform3D(-0.0083777625, -5.349372e-16, -0.035155267, -3.330671e-16, 0.036139723, -1.0658138e-14, 0.035155267, 3.2904596e-16, -0.0083777625, -2.1149406, 0.17223544, 5.773171)
 
 [node name="beercancrushed5" parent="GreenRoom/Props/Hallway Props" instance=ExtResource("87_sn1fb")]
-transform = Transform3D(-0.013388898, -0.017837986, 0.01024653, 1.062016e-10, 0.012225631, 0.02128337, -0.020571468, 0.011609819, -0.0066689337, -2.130295, 0.18126695, 5.5105677)
+transform = Transform3D(-0.013388898, -0.017837986, 0.01024653, 1.062016e-10, 0.012225631, 0.02128337, -0.020571468, 0.011609819, -0.0066689337, -2.1082525, 0.18126695, 5.5105677)
 
 [node name="Prescriptionbottle3" parent="GreenRoom/Props/Hallway Props" instance=ExtResource("84_lwnsi")]
 transform = Transform3D(-0.0025937161, -0.011725279, -0.010630183, -0.015580692, 6.8105377e-10, 0.0038016173, -0.0027793762, 0.010942036, -0.011391102, -1.9384158, 0.18430784, 5.615123)
+
 [node name="audio_receiver" parent="GreenRoom/Props" instance=ExtResource("93_lwnsi")]
 transform = Transform3D(0.02766972, 0, 0.03770775, 0, 0.046770584, 0, -0.03770775, 0, 0.02766972, 4.555568, 0.698186, 4.723832)
 
@@ -1572,18 +1591,17 @@ uppercase = true
 [node name="LeftSideSpeaker" parent="GreenRoom/Props" instance=ExtResource("94_41lik")]
 transform = Transform3D(0.16036955, 0, 0, 0, 0.13493037, 0, 0, 0, 0.16945644, 4.550745, 0.16533878, 4.6365347)
 
-[node name="door2" parent="GreenRoom" instance=ExtResource("9_kek77")]
-transform = Transform3D(-2.2052571e-08, 0, -0.4, 0, 0.566478, 0, 0.504504, 0, -1.7484556e-08, -2.2208645, 0.82984877, 5.612889)
-
-[node name="Door" parent="GreenRoom/door2" index="0"]
-transform = Transform3D(1, 0, 0, 0, 1.0105594, 0, 7.1054274e-15, 0, 1, -0.22085324, 0.0032464266, -0.04607904)
-
-[node name="Handle01" parent="GreenRoom/door2/Door" index="0"]
-visible = false
+[node name="ExitDoorTex" parent="GreenRoom" instance=ExtResource("42_yvsr8")]
+transform = Transform3D(0.14225914, 0, 0, 0, 0.14225914, 0, 0, 0, 0.14225914, -2.2302167, 0.21281216, 5.1660786)
 
 [node name="Stage" type="Node3D" parent="."]
 
 [node name="Stage Lighting" type="Node3D" parent="Stage"]
+
+[node name="FogVolume" type="FogVolume" parent="Stage/Stage Lighting"]
+transform = Transform3D(2.527996, -5.9604645e-08, -5.9604645e-08, 2.8014183e-06, 2.5279965, -1.7285347e-06, -4.172325e-07, 0, 2.5279942, 2.0223916, 1.2110405, -1.859404)
+size = Vector3(4.2000003, 1.61316, 3.6998048)
+material = SubResource("FogMaterial_cegan")
 
 [node name="PlayerSpotLight" parent="Stage/Stage Lighting" instance=ExtResource("18_074og")]
 transform = Transform3D(-0.07453702, -0.1568772, -0.13163567, 3.3015963e-16, 0.1400837, -0.16694532, 0.20478877, -0.05709864, -0.04791147, -0.597577, 2.9258418, 2.1784422)
@@ -1610,51 +1628,71 @@ spot_angle = 15.91
 transform = Transform3D(0.225347, -0.138768, -0.240354, -3.48192e-09, 0.309606, -0.178751, 0.277537, 0.112673, 0.195156, -0.450012, 2.33564, -0.197818)
 script = ExtResource("18_come4")
 
-[node name="Purple" parent="Stage/Stage Lighting/Color Lights" instance=ExtResource("18_074og")]
-transform = Transform3D(0.946408, -0.16363, -0.283416, 0.16363, 0.987646, -0.023809, 0.283416, -0.023809, 0.960154, 0.0998044, -0.393398, -0.950808)
+[node name="Purple" parent="Stage/Stage Lighting/Color Lights" instance=ExtResource("44_sn1fb")]
+transform = Transform3D(0.23380622, 0.017815389, 0.035469756, -0.019846208, 0.23600048, 0.012284722, -0.03437469, -0.015079528, 0.23416215, -0.6953065, 0.5236086, -0.9500822)
 
 [node name="Spotlight" type="SpotLight3D" parent="Stage/Stage Lighting/Color Lights/Purple"]
-transform = Transform3D(-2.7553668, 0.44645882, 0.10544315, 0.45630416, 2.6012957, 0.90970564, 0.047202528, 0.91457903, -2.6389036, 0.31099278, 1.4595151, 0.91485333)
+transform = Transform3D(-0.9599369, 0.11469137, 0.25566968, 0.18217637, 0.9486996, 0.25842002, -0.21291517, 0.29464388, -0.93158585, 1.7583818, 3.5696754, 1.7301111)
 visible = false
 light_color = Color(0.245316, 0.0389577, 0.388951, 1)
-light_energy = 4.0
+light_energy = 3.0
 light_specular = 16.0
+spot_angle = 34.74
 
-[node name="Red" parent="Stage/Stage Lighting/Color Lights" instance=ExtResource("18_074og")]
-transform = Transform3D(0.946408, -0.16363, -0.283416, 0.16363, 0.987646, -0.023809, 0.283416, -0.023809, 0.960154, 1.40271, 0.135553, -0.0346375)
+[node name="OmniLight3D" type="OmniLight3D" parent="Stage/Stage Lighting/Color Lights/Purple"]
+transform = Transform3D(1, 6.0641e-08, 1.0581888e-15, -6.0641e-08, 1, 2.0213664e-08, 1.675879e-16, -2.0213664e-08, 1, 0.048675973, 0.08270773, 2.4633832)
+light_color = Color(0.24705882, 0.039215688, 0.3882353, 1)
+light_energy = 16.0
+omni_range = 0.103
+
+[node name="Red" parent="Stage/Stage Lighting/Color Lights" instance=ExtResource("44_sn1fb")]
+transform = Transform3D(0.22858277, -0.028354, -0.056451745, 0.03158625, 0.23482822, 0.009950841, 0.05470898, -0.017109923, 0.23011975, 1.1827699, 1.4630084, -0.002263546)
+
+[node name="OmniLight3D2" type="OmniLight3D" parent="Stage/Stage Lighting/Color Lights/Red"]
+transform = Transform3D(0.9056873, 0.19028236, 0.37884456, -0.1902823, 0.98100036, -0.037827678, -0.3788446, -0.037827373, 0.92468685, 0.14764225, -0.009988785, 2.5418258)
+light_color = Color(1, 0, 0, 1)
+light_energy = 16.0
+omni_range = 0.103
 
 [node name="Spotlight" type="SpotLight3D" parent="Stage/Stage Lighting/Color Lights/Red"]
-transform = Transform3D(-0.986229, 0.0103745, 0.165059, 0.0660649, 0.939658, 0.335677, -0.151617, 0.341959, -0.927403, -0.19292, 1.37274, 0.760733)
+transform = Transform3D(-0.9780397, -0.038088948, 0.2049087, 0.04685626, 0.9178072, 0.39425167, -0.2030833, 0.39519504, -0.8958672, 4.6033573, 1.0474033, 6.5178776)
 visible = false
 light_color = Color(1, 0, 0, 1)
 light_energy = 3.0
 light_specular = 16.0
 
-[node name="Blue" parent="Stage/Stage Lighting/Color Lights" instance=ExtResource("18_074og")]
-transform = Transform3D(0.875202, -0.243315, -0.421435, 0.243315, 0.969844, -0.0546422, 0.421434, -0.0546423, 0.906749, 2.70562, 0.664504, 0.881533)
+[node name="Blue" parent="Stage/Stage Lighting/Color Lights" instance=ExtResource("44_sn1fb")]
+transform = Transform3D(0.20201656, -0.055753477, -0.111003056, 0.062109116, 0.22886628, -0.0019191429, 0.10757616, -0.027436305, 0.20956033, 2.515936, 2.004243, 0.93518245)
+
+[node name="OmniLight3D3" type="OmniLight3D" parent="Stage/Stage Lighting/Color Lights/Blue"]
+transform = Transform3D(0.752162, 0.2957731, 0.5888724, -0.29577297, 0.95007217, -0.09940452, -0.58887243, -0.099404246, 0.8020898, -0.058021545, -0.117464066, 2.327848)
+light_color = Color(0, 0, 1, 1)
+light_energy = 16.0
+omni_range = 0.103
 
 [node name="Spotlight" type="SpotLight3D" parent="Stage/Stage Lighting/Color Lights/Blue"]
-transform = Transform3D(-0.986831, 0.156574, 0.040597, 0.161214, 0.931607, 0.32576, 0.0131852, 0.328015, -0.944581, -0.0411408, 1.3718, 0.759106)
+transform = Transform3D(-0.9818497, 0.18929064, 0.011843168, 0.17954877, 0.90757006, 0.37957722, 0.061101902, 0.3748142, -0.92508423, 0.5181389, 0.06297684, 3.1677532)
 visible = false
 light_color = Color(0, 0, 1, 1)
 light_energy = 3.0
 light_specular = 16.0
 
-[node name="Yellow" parent="Stage/Stage Lighting/Color Lights" instance=ExtResource("18_074og")]
-transform = Transform3D(0.655983, -0.37831, -0.655252, 0.37831, 0.91504, -0.149567, 0.655252, -0.149567, 0.742335, 4.00853, 1.19346, 1.7977)
+[node name="Yellow" parent="Stage/Stage Lighting/Color Lights" instance=ExtResource("44_sn1fb")]
+transform = Transform3D(0.12982441, -0.08907596, -0.17734689, 0.099230215, 0.21266505, -0.034175172, 0.17187183, -0.055497676, 0.1536912, 3.7927876, 2.522615, 1.83303)
+
+[node name="OmniLight3D4" type="OmniLight3D" parent="Stage/Stage Lighting/Color Lights/Yellow"]
+transform = Transform3D(0.39964497, 0.41143432, 0.8191493, -0.41143408, 0.87905633, -0.2407942, -0.81914943, -0.2407938, 0.5205886, -0.013031006, -0.0747776, 2.4128342)
+light_color = Color(0.7764706, 0.6862745, 0, 1)
+light_energy = 16.0
+omni_range = 0.103
 
 [node name="Spotlight" type="SpotLight3D" parent="Stage/Stage Lighting/Color Lights/Yellow"]
-transform = Transform3D(-0.989229, 0.133022, 0.0610872, 0.145744, 0.933874, 0.326556, -0.0136087, 0.331941, -0.943202, -0.0441287, 1.37932, 0.772127)
+transform = Transform3D(-0.9720096, 0.23333544, -0.027420798, 0.20578992, 0.90189403, 0.3797863, 0.11334826, 0.36351302, -0.9246677, 0.6212368, -0.0054454803, 3.0314445)
 visible = false
 light_color = Color(0.775685, 0.687773, 0, 1)
 light_energy = 3.0
 light_volumetric_fog_energy = 1.338
 light_specular = 16.0
-
-[node name="FogVolume" type="FogVolume" parent="Stage/Stage Lighting/Color Lights"]
-transform = Transform3D(4.457277, -2.0376092e-09, 5.489577, -2.744786, 6.12391, 2.2286367, -4.754127, -3.5356295, 3.8601236, 0.7511009, -6.873532, -5.613882)
-size = Vector3(4.2000003, 1.61316, 3.6998048)
-material = SubResource("FogMaterial_cegan")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="Stage/Stage Lighting"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12159675, 2.9202633, -1.563773)
@@ -2020,6 +2058,20 @@ transform = Transform3D(-7.0946102e-09, 0, 0.13206922, 0, 0.16230576, 0, -0.1623
 
 [node name="StageSpeaker4" parent="Stage/Speakers" instance=ExtResource("33_rqtf5")]
 transform = Transform3D(-7.0946102e-09, 0, 0.13206922, 0, 0.16230576, 0, -0.16230576, 0, -5.7729284e-09, -2.980286, 2.3591943, -0.38428247)
+
+[node name="StageHighlight" type="SpotLight3D" parent="Stage/Speakers"]
+transform = Transform3D(0.5060639, -0.3437124, 0.7910506, -1.1896683e-08, 0.9171645, 0.3985089, -0.862496, -0.201671, 0.46414375, -1.4012973, 2.7801645, 2.5216682)
+light_color = Color(1, 0.6431373, 0.6509804, 1)
+light_energy = 1.12
+light_volumetric_fog_energy = 0.0
+spot_angle = 36.602367
+
+[node name="StageHighlight2" type="SpotLight3D" parent="Stage/Speakers"]
+transform = Transform3D(-0.4878292, -0.34787405, 0.8006287, 7.644577e-09, 0.9171645, 0.3985089, -0.87293905, 0.19440432, -0.44741964, -1.4012973, 2.7801645, -1.0009773)
+light_color = Color(0.9999997, 0.64492476, 0.6494485, 1)
+light_energy = 1.12
+light_volumetric_fog_energy = 0.0
+spot_angle = 36.602367
 
 [node name="DJMainDesk" parent="Stage" instance=ExtResource("63_sm6fg")]
 transform = Transform3D(-8.167588e-09, 0, 0.18685263, 0, 0.18685263, 0, -0.18685263, 0, -8.167588e-09, 1.4285092, 1.1283658, 0.57011664)
@@ -3898,7 +3950,7 @@ bones/12/rotation = Quaternion(-0.034, 0.017, 0.665, 0.996)
 bones/13/rotation = Quaternion(0.386, -0.058, 0.994, 0.902)
 
 [node name="Player" parent="." instance=ExtResource("1_ig7tw")]
-transform = Transform3D(0.44276586, 0, 0.2322897, 0, 0.49999997, 0, -0.23228973, 0, 0.4427658, 5.699549, 0.21104026, 5.833089)
+transform = Transform3D(0.44276586, 0, 0.23228967, 0, 0.4999999, 0, -0.23228973, 0, 0.44276574, 5.699549, 0.21104026, 5.833089)
 
 [node name="Mesh" parent="Player" index="0"]
 visible = false
@@ -3923,7 +3975,6 @@ libraries = {
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3000001, 1.7, 0.5)
 stream = ExtResource("20_82xsv")
 volume_db = -7.0
-autoplay = true
 
 [node name="BGM techno" type="AudioStreamPlayer3D" parent="Audio"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3000001, 1.7, 0.5)
@@ -4165,19 +4216,16 @@ transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 1.63
 modulate = Color(1, 1, 0, 1)
 text = "R"
 
-[node name="SpotLight3D" type="SpotLight3D" parent="."]
-transform = Transform3D(0.5060639, -0.3437124, 0.7910507, -1.1896683e-08, 0.9171645, 0.398509, -0.862496, -0.201671, 0.46414387, -1.4012973, 2.7801645, 2.5216682)
-light_color = Color(1, 0.6431373, 0.6509804, 1)
-light_energy = 1.12
-light_volumetric_fog_energy = 0.0
-spot_angle = 36.602367
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.012682287, 0, 0, 0, 0.12834182, 0, 0, 0, 0.26871365, -2.19563, 1.5366795, 5.164208)
+mesh = SubResource("BoxMesh_yvsr8")
 
-[node name="SpotLight3D2" type="SpotLight3D" parent="."]
-transform = Transform3D(-0.48782927, -0.34787405, 0.8006288, 7.644578e-09, 0.9171645, 0.39850903, -0.87293917, 0.1944043, -0.44741935, -1.4012973, 2.7801645, -1.0009773)
-light_color = Color(0.9999997, 0.64492476, 0.6494485, 1)
-light_energy = 1.12
-light_volumetric_fog_energy = 0.0
-spot_angle = 36.602367
+[node name="EXIT" type="Label3D" parent="MeshInstance3D"]
+transform = Transform3D(-5.5447043e-08, 0, 2.0112112, 0, 3.1238682, 0, -1.2684813, 0, -8.7912866e-08, 0.61079407, -0.006184578, -0.009963989)
+modulate = Color(0, 1, 0, 1)
+text = "EXIT"
+font_size = 48
+outline_size = 3
 
 [connection signal="input_event" from="GreenRoom/TvManager/NextCameraArea" to="." method="_on_next_camera_area_input_event"]
 [connection signal="mouse_entered" from="GreenRoom/TvManager/NextCameraArea" to="." method="_on_next_camera_area_mouse_entered"]
@@ -4185,9 +4233,9 @@ spot_angle = 36.602367
 [connection signal="input_event" from="GreenRoom/TvManager/PrevCameraArea" to="." method="_on_prev_camera_area_input_event"]
 [connection signal="mouse_entered" from="GreenRoom/TvManager/PrevCameraArea" to="." method="_on_prev_camera_area_mouse_entered"]
 [connection signal="mouse_exited" from="GreenRoom/TvManager/PrevCameraArea" to="." method="_on_prev_camera_area_mouse_exited"]
-[connection signal="input_event" from="GreenRoom/TV + Stand/Television_01_4k/TV_Area" to="." method="_on_tv_area_input_event"]
-[connection signal="mouse_entered" from="GreenRoom/TV + Stand/Television_01_4k/TV_Area" to="." method="_on_tv_area_mouse_entered"]
-[connection signal="mouse_exited" from="GreenRoom/TV + Stand/Television_01_4k/TV_Area" to="." method="_on_tv_area_mouse_exited"]
+[connection signal="input_event" from="GreenRoom/TV_TEXTURED_FINALMAYBE/TV_Area" to="." method="_on_tv_area_input_event"]
+[connection signal="mouse_entered" from="GreenRoom/TV_TEXTURED_FINALMAYBE/TV_Area" to="." method="_on_tv_area_mouse_entered"]
+[connection signal="mouse_exited" from="GreenRoom/TV_TEXTURED_FINALMAYBE/TV_Area" to="." method="_on_tv_area_mouse_exited"]
 [connection signal="animation_finished" from="GreenRoom/TV + Stand/Television_01_4k/TV_AnimationPlayer" to="." method="_on_tv_animation_player_animation_finished"]
 [connection signal="input_event" from="GreenRoom/DoorArea" to="." method="_on_door_area_input_event"]
 [connection signal="mouse_entered" from="GreenRoom/DoorArea" to="." method="_on_door_area_mouse_entered"]
@@ -4208,324 +4256,640 @@ spot_angle = 36.602367
 [connection signal="mouse_exited" from="GuitarNeck/Guitar_Area" to="." method="_on_guitar_area_mouse_exited"]
 
 [editable path="GreenRoom/door"]
-[editable path="GreenRoom/door2"]
 [editable path="Stage/Crowd/Row/mascAnimated"]
+[editable path="Stage/Crowd/Row/mascAnimated/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row/femAnimated"]
+[editable path="Stage/Crowd/Row/femAnimated/femAnimated_v2"]
 [editable path="Stage/Crowd/Row/mascAnimated2"]
+[editable path="Stage/Crowd/Row/mascAnimated2/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row/mascAnimated3"]
+[editable path="Stage/Crowd/Row/mascAnimated3/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row/femAnimated2"]
+[editable path="Stage/Crowd/Row/femAnimated2/femAnimated_v2"]
 [editable path="Stage/Crowd/Row/mascAnimated4"]
+[editable path="Stage/Crowd/Row/mascAnimated4/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row/mascAnimated5"]
+[editable path="Stage/Crowd/Row/mascAnimated5/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row/mascAnimated6"]
+[editable path="Stage/Crowd/Row/mascAnimated6/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row/femAnimated3"]
+[editable path="Stage/Crowd/Row/femAnimated3/femAnimated_v2"]
 [editable path="Stage/Crowd/Row/mascAnimated7"]
+[editable path="Stage/Crowd/Row/mascAnimated7/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row/mascAnimated8"]
+[editable path="Stage/Crowd/Row/mascAnimated8/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row/femAnimated4"]
+[editable path="Stage/Crowd/Row/femAnimated4/femAnimated_v2"]
 [editable path="Stage/Crowd/Row2/mascAnimated"]
+[editable path="Stage/Crowd/Row2/mascAnimated/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row2/femAnimated"]
+[editable path="Stage/Crowd/Row2/femAnimated/femAnimated_v2"]
 [editable path="Stage/Crowd/Row2/mascAnimated2"]
+[editable path="Stage/Crowd/Row2/mascAnimated2/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row2/mascAnimated3"]
+[editable path="Stage/Crowd/Row2/mascAnimated3/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row2/femAnimated2"]
+[editable path="Stage/Crowd/Row2/femAnimated2/femAnimated_v2"]
 [editable path="Stage/Crowd/Row2/mascAnimated4"]
+[editable path="Stage/Crowd/Row2/mascAnimated4/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row2/mascAnimated5"]
+[editable path="Stage/Crowd/Row2/mascAnimated5/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row2/mascAnimated6"]
+[editable path="Stage/Crowd/Row2/mascAnimated6/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row2/femAnimated3"]
+[editable path="Stage/Crowd/Row2/femAnimated3/femAnimated_v2"]
 [editable path="Stage/Crowd/Row2/mascAnimated7"]
+[editable path="Stage/Crowd/Row2/mascAnimated7/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row2/mascAnimated8"]
+[editable path="Stage/Crowd/Row2/mascAnimated8/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row2/femAnimated4"]
+[editable path="Stage/Crowd/Row2/femAnimated4/femAnimated_v2"]
 [editable path="Stage/Crowd/Row3/mascAnimated"]
+[editable path="Stage/Crowd/Row3/mascAnimated/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row3/femAnimated"]
+[editable path="Stage/Crowd/Row3/femAnimated/femAnimated_v2"]
 [editable path="Stage/Crowd/Row3/mascAnimated2"]
+[editable path="Stage/Crowd/Row3/mascAnimated2/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row3/mascAnimated3"]
+[editable path="Stage/Crowd/Row3/mascAnimated3/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row3/femAnimated2"]
+[editable path="Stage/Crowd/Row3/femAnimated2/femAnimated_v2"]
 [editable path="Stage/Crowd/Row3/mascAnimated4"]
+[editable path="Stage/Crowd/Row3/mascAnimated4/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row3/mascAnimated5"]
+[editable path="Stage/Crowd/Row3/mascAnimated5/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row3/mascAnimated6"]
+[editable path="Stage/Crowd/Row3/mascAnimated6/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row3/femAnimated3"]
+[editable path="Stage/Crowd/Row3/femAnimated3/femAnimated_v2"]
 [editable path="Stage/Crowd/Row3/mascAnimated7"]
+[editable path="Stage/Crowd/Row3/mascAnimated7/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row3/mascAnimated8"]
+[editable path="Stage/Crowd/Row3/mascAnimated8/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row3/femAnimated4"]
+[editable path="Stage/Crowd/Row3/femAnimated4/femAnimated_v2"]
 [editable path="Stage/Crowd/Small Row/femAnimated"]
+[editable path="Stage/Crowd/Small Row/femAnimated/femAnimated_v2"]
 [editable path="Stage/Crowd/Small Row/mascAnimated2"]
+[editable path="Stage/Crowd/Small Row/mascAnimated2/mascAnimated_v2"]
 [editable path="Stage/Crowd/Small Row/mascAnimated3"]
+[editable path="Stage/Crowd/Small Row/mascAnimated3/mascAnimated_v2"]
 [editable path="Stage/Crowd/Small Row/femAnimated2"]
+[editable path="Stage/Crowd/Small Row/femAnimated2/femAnimated_v2"]
 [editable path="Stage/Crowd/Row4/mascAnimated"]
+[editable path="Stage/Crowd/Row4/mascAnimated/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row4/femAnimated"]
+[editable path="Stage/Crowd/Row4/femAnimated/femAnimated_v2"]
 [editable path="Stage/Crowd/Row4/mascAnimated2"]
+[editable path="Stage/Crowd/Row4/mascAnimated2/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row4/mascAnimated3"]
+[editable path="Stage/Crowd/Row4/mascAnimated3/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row4/femAnimated2"]
+[editable path="Stage/Crowd/Row4/femAnimated2/femAnimated_v2"]
 [editable path="Stage/Crowd/Row4/mascAnimated4"]
+[editable path="Stage/Crowd/Row4/mascAnimated4/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row4/mascAnimated5"]
+[editable path="Stage/Crowd/Row4/mascAnimated5/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row4/mascAnimated6"]
+[editable path="Stage/Crowd/Row4/mascAnimated6/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row4/femAnimated3"]
+[editable path="Stage/Crowd/Row4/femAnimated3/femAnimated_v2"]
 [editable path="Stage/Crowd/Row4/mascAnimated7"]
+[editable path="Stage/Crowd/Row4/mascAnimated7/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row4/mascAnimated8"]
+[editable path="Stage/Crowd/Row4/mascAnimated8/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row4/femAnimated4"]
+[editable path="Stage/Crowd/Row4/femAnimated4/femAnimated_v2"]
 [editable path="Stage/Crowd/Row5/mascAnimated"]
+[editable path="Stage/Crowd/Row5/mascAnimated/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row5/femAnimated"]
+[editable path="Stage/Crowd/Row5/femAnimated/femAnimated_v2"]
 [editable path="Stage/Crowd/Row5/mascAnimated2"]
+[editable path="Stage/Crowd/Row5/mascAnimated2/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row5/mascAnimated3"]
+[editable path="Stage/Crowd/Row5/mascAnimated3/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row5/femAnimated2"]
+[editable path="Stage/Crowd/Row5/femAnimated2/femAnimated_v2"]
 [editable path="Stage/Crowd/Row5/mascAnimated4"]
+[editable path="Stage/Crowd/Row5/mascAnimated4/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row5/mascAnimated5"]
+[editable path="Stage/Crowd/Row5/mascAnimated5/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row5/mascAnimated6"]
+[editable path="Stage/Crowd/Row5/mascAnimated6/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row5/femAnimated3"]
+[editable path="Stage/Crowd/Row5/femAnimated3/femAnimated_v2"]
 [editable path="Stage/Crowd/Row5/mascAnimated7"]
+[editable path="Stage/Crowd/Row5/mascAnimated7/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row5/mascAnimated8"]
+[editable path="Stage/Crowd/Row5/mascAnimated8/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row5/femAnimated4"]
+[editable path="Stage/Crowd/Row5/femAnimated4/femAnimated_v2"]
 [editable path="Stage/Crowd/Row6/mascAnimated"]
+[editable path="Stage/Crowd/Row6/mascAnimated/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row6/femAnimated"]
+[editable path="Stage/Crowd/Row6/femAnimated/femAnimated_v2"]
 [editable path="Stage/Crowd/Row6/mascAnimated2"]
+[editable path="Stage/Crowd/Row6/mascAnimated2/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row6/mascAnimated3"]
+[editable path="Stage/Crowd/Row6/mascAnimated3/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row6/femAnimated2"]
+[editable path="Stage/Crowd/Row6/femAnimated2/femAnimated_v2"]
 [editable path="Stage/Crowd/Row6/mascAnimated4"]
+[editable path="Stage/Crowd/Row6/mascAnimated4/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row6/mascAnimated5"]
+[editable path="Stage/Crowd/Row6/mascAnimated5/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row6/mascAnimated6"]
+[editable path="Stage/Crowd/Row6/mascAnimated6/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row6/femAnimated3"]
+[editable path="Stage/Crowd/Row6/femAnimated3/femAnimated_v2"]
 [editable path="Stage/Crowd/Row6/mascAnimated7"]
+[editable path="Stage/Crowd/Row6/mascAnimated7/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row6/mascAnimated8"]
+[editable path="Stage/Crowd/Row6/mascAnimated8/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row6/femAnimated4"]
+[editable path="Stage/Crowd/Row6/femAnimated4/femAnimated_v2"]
 [editable path="Stage/Crowd/Row6/mascAnimated9"]
+[editable path="Stage/Crowd/Row6/mascAnimated9/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row6/mascAnimated10"]
+[editable path="Stage/Crowd/Row6/mascAnimated10/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row7/mascAnimated"]
+[editable path="Stage/Crowd/Row7/mascAnimated/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row7/femAnimated"]
+[editable path="Stage/Crowd/Row7/femAnimated/femAnimated_v2"]
 [editable path="Stage/Crowd/Row7/mascAnimated2"]
+[editable path="Stage/Crowd/Row7/mascAnimated2/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row7/mascAnimated3"]
+[editable path="Stage/Crowd/Row7/mascAnimated3/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row7/femAnimated2"]
+[editable path="Stage/Crowd/Row7/femAnimated2/femAnimated_v2"]
 [editable path="Stage/Crowd/Row7/mascAnimated4"]
+[editable path="Stage/Crowd/Row7/mascAnimated4/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row7/mascAnimated5"]
+[editable path="Stage/Crowd/Row7/mascAnimated5/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row7/mascAnimated6"]
+[editable path="Stage/Crowd/Row7/mascAnimated6/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row7/femAnimated3"]
+[editable path="Stage/Crowd/Row7/femAnimated3/femAnimated_v2"]
 [editable path="Stage/Crowd/Row7/mascAnimated7"]
+[editable path="Stage/Crowd/Row7/mascAnimated7/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row7/mascAnimated8"]
+[editable path="Stage/Crowd/Row7/mascAnimated8/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row7/femAnimated4"]
+[editable path="Stage/Crowd/Row7/femAnimated4/femAnimated_v2"]
 [editable path="Stage/Crowd/Row7/mascAnimated9"]
+[editable path="Stage/Crowd/Row7/mascAnimated9/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row7/mascAnimated10"]
+[editable path="Stage/Crowd/Row7/mascAnimated10/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row7/mascAnimated11"]
+[editable path="Stage/Crowd/Row7/mascAnimated11/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row8/mascAnimated"]
+[editable path="Stage/Crowd/Row8/mascAnimated/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row8/femAnimated"]
+[editable path="Stage/Crowd/Row8/femAnimated/femAnimated_v2"]
 [editable path="Stage/Crowd/Row8/mascAnimated2"]
+[editable path="Stage/Crowd/Row8/mascAnimated2/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row8/mascAnimated3"]
+[editable path="Stage/Crowd/Row8/mascAnimated3/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row8/femAnimated2"]
+[editable path="Stage/Crowd/Row8/femAnimated2/femAnimated_v2"]
 [editable path="Stage/Crowd/Row8/mascAnimated4"]
+[editable path="Stage/Crowd/Row8/mascAnimated4/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row8/mascAnimated5"]
+[editable path="Stage/Crowd/Row8/mascAnimated5/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row8/mascAnimated6"]
+[editable path="Stage/Crowd/Row8/mascAnimated6/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row8/femAnimated3"]
+[editable path="Stage/Crowd/Row8/femAnimated3/femAnimated_v2"]
 [editable path="Stage/Crowd/Row8/mascAnimated7"]
+[editable path="Stage/Crowd/Row8/mascAnimated7/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row8/mascAnimated8"]
+[editable path="Stage/Crowd/Row8/mascAnimated8/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row8/femAnimated4"]
+[editable path="Stage/Crowd/Row8/femAnimated4/femAnimated_v2"]
 [editable path="Stage/Crowd/Row8/mascAnimated9"]
+[editable path="Stage/Crowd/Row8/mascAnimated9/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row8/mascAnimated10"]
+[editable path="Stage/Crowd/Row8/mascAnimated10/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row8/mascAnimated11"]
+[editable path="Stage/Crowd/Row8/mascAnimated11/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row9/mascAnimated"]
+[editable path="Stage/Crowd/Row9/mascAnimated/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row9/femAnimated"]
+[editable path="Stage/Crowd/Row9/femAnimated/femAnimated_v2"]
 [editable path="Stage/Crowd/Row9/mascAnimated2"]
+[editable path="Stage/Crowd/Row9/mascAnimated2/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row9/mascAnimated3"]
+[editable path="Stage/Crowd/Row9/mascAnimated3/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row9/femAnimated2"]
+[editable path="Stage/Crowd/Row9/femAnimated2/femAnimated_v2"]
 [editable path="Stage/Crowd/Row9/mascAnimated4"]
+[editable path="Stage/Crowd/Row9/mascAnimated4/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row9/mascAnimated5"]
+[editable path="Stage/Crowd/Row9/mascAnimated5/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row9/mascAnimated6"]
+[editable path="Stage/Crowd/Row9/mascAnimated6/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row9/femAnimated3"]
+[editable path="Stage/Crowd/Row9/femAnimated3/femAnimated_v2"]
 [editable path="Stage/Crowd/Row9/mascAnimated7"]
+[editable path="Stage/Crowd/Row9/mascAnimated7/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row9/mascAnimated8"]
+[editable path="Stage/Crowd/Row9/mascAnimated8/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row9/femAnimated4"]
+[editable path="Stage/Crowd/Row9/femAnimated4/femAnimated_v2"]
 [editable path="Stage/Crowd/Row9/mascAnimated9"]
+[editable path="Stage/Crowd/Row9/mascAnimated9/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row9/mascAnimated10"]
+[editable path="Stage/Crowd/Row9/mascAnimated10/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row9/mascAnimated11"]
+[editable path="Stage/Crowd/Row9/mascAnimated11/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row10/mascAnimated"]
+[editable path="Stage/Crowd/Row10/mascAnimated/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row10/femAnimated"]
+[editable path="Stage/Crowd/Row10/femAnimated/femAnimated_v2"]
 [editable path="Stage/Crowd/Row10/mascAnimated2"]
+[editable path="Stage/Crowd/Row10/mascAnimated2/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row10/mascAnimated3"]
+[editable path="Stage/Crowd/Row10/mascAnimated3/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row10/femAnimated2"]
+[editable path="Stage/Crowd/Row10/femAnimated2/femAnimated_v2"]
 [editable path="Stage/Crowd/Row10/mascAnimated4"]
+[editable path="Stage/Crowd/Row10/mascAnimated4/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row10/mascAnimated5"]
+[editable path="Stage/Crowd/Row10/mascAnimated5/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row10/mascAnimated6"]
+[editable path="Stage/Crowd/Row10/mascAnimated6/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row10/femAnimated3"]
+[editable path="Stage/Crowd/Row10/femAnimated3/femAnimated_v2"]
 [editable path="Stage/Crowd/Row10/mascAnimated7"]
+[editable path="Stage/Crowd/Row10/mascAnimated7/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row10/mascAnimated8"]
+[editable path="Stage/Crowd/Row10/mascAnimated8/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row10/femAnimated4"]
+[editable path="Stage/Crowd/Row10/femAnimated4/femAnimated_v2"]
 [editable path="Stage/Crowd/Row10/mascAnimated9"]
+[editable path="Stage/Crowd/Row10/mascAnimated9/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row10/mascAnimated10"]
+[editable path="Stage/Crowd/Row10/mascAnimated10/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row10/mascAnimated11"]
+[editable path="Stage/Crowd/Row10/mascAnimated11/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row11/mascAnimated"]
+[editable path="Stage/Crowd/Row11/mascAnimated/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row11/femAnimated"]
+[editable path="Stage/Crowd/Row11/femAnimated/femAnimated_v2"]
 [editable path="Stage/Crowd/Row11/mascAnimated2"]
+[editable path="Stage/Crowd/Row11/mascAnimated2/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row11/mascAnimated3"]
+[editable path="Stage/Crowd/Row11/mascAnimated3/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row11/femAnimated2"]
+[editable path="Stage/Crowd/Row11/femAnimated2/femAnimated_v2"]
 [editable path="Stage/Crowd/Row11/mascAnimated4"]
+[editable path="Stage/Crowd/Row11/mascAnimated4/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row11/mascAnimated5"]
+[editable path="Stage/Crowd/Row11/mascAnimated5/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row11/mascAnimated6"]
+[editable path="Stage/Crowd/Row11/mascAnimated6/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row11/femAnimated3"]
+[editable path="Stage/Crowd/Row11/femAnimated3/femAnimated_v2"]
 [editable path="Stage/Crowd/Row11/mascAnimated7"]
+[editable path="Stage/Crowd/Row11/mascAnimated7/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row11/mascAnimated8"]
+[editable path="Stage/Crowd/Row11/mascAnimated8/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row11/femAnimated4"]
+[editable path="Stage/Crowd/Row11/femAnimated4/femAnimated_v2"]
 [editable path="Stage/Crowd/Row11/mascAnimated9"]
+[editable path="Stage/Crowd/Row11/mascAnimated9/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row11/mascAnimated10"]
+[editable path="Stage/Crowd/Row11/mascAnimated10/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row11/mascAnimated11"]
+[editable path="Stage/Crowd/Row11/mascAnimated11/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row12/mascAnimated"]
+[editable path="Stage/Crowd/Row12/mascAnimated/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row12/femAnimated"]
+[editable path="Stage/Crowd/Row12/femAnimated/femAnimated_v2"]
 [editable path="Stage/Crowd/Row12/mascAnimated2"]
+[editable path="Stage/Crowd/Row12/mascAnimated2/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row12/mascAnimated3"]
+[editable path="Stage/Crowd/Row12/mascAnimated3/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row12/femAnimated2"]
+[editable path="Stage/Crowd/Row12/femAnimated2/femAnimated_v2"]
 [editable path="Stage/Crowd/Row12/mascAnimated4"]
+[editable path="Stage/Crowd/Row12/mascAnimated4/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row12/mascAnimated5"]
+[editable path="Stage/Crowd/Row12/mascAnimated5/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row12/mascAnimated6"]
+[editable path="Stage/Crowd/Row12/mascAnimated6/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row12/femAnimated3"]
+[editable path="Stage/Crowd/Row12/femAnimated3/femAnimated_v2"]
 [editable path="Stage/Crowd/Row12/mascAnimated7"]
+[editable path="Stage/Crowd/Row12/mascAnimated7/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row12/mascAnimated8"]
+[editable path="Stage/Crowd/Row12/mascAnimated8/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row12/femAnimated4"]
+[editable path="Stage/Crowd/Row12/femAnimated4/femAnimated_v2"]
 [editable path="Stage/Crowd/Row12/mascAnimated9"]
+[editable path="Stage/Crowd/Row12/mascAnimated9/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row12/mascAnimated10"]
+[editable path="Stage/Crowd/Row12/mascAnimated10/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row12/mascAnimated11"]
+[editable path="Stage/Crowd/Row12/mascAnimated11/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row13/mascAnimated"]
+[editable path="Stage/Crowd/Row13/mascAnimated/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row13/femAnimated"]
+[editable path="Stage/Crowd/Row13/femAnimated/femAnimated_v2"]
 [editable path="Stage/Crowd/Row13/mascAnimated2"]
+[editable path="Stage/Crowd/Row13/mascAnimated2/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row13/mascAnimated3"]
+[editable path="Stage/Crowd/Row13/mascAnimated3/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row13/femAnimated2"]
+[editable path="Stage/Crowd/Row13/femAnimated2/femAnimated_v2"]
 [editable path="Stage/Crowd/Row13/mascAnimated4"]
+[editable path="Stage/Crowd/Row13/mascAnimated4/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row13/mascAnimated5"]
+[editable path="Stage/Crowd/Row13/mascAnimated5/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row13/mascAnimated6"]
+[editable path="Stage/Crowd/Row13/mascAnimated6/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row13/femAnimated3"]
+[editable path="Stage/Crowd/Row13/femAnimated3/femAnimated_v2"]
 [editable path="Stage/Crowd/Row13/mascAnimated7"]
+[editable path="Stage/Crowd/Row13/mascAnimated7/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row13/mascAnimated8"]
+[editable path="Stage/Crowd/Row13/mascAnimated8/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row13/femAnimated4"]
+[editable path="Stage/Crowd/Row13/femAnimated4/femAnimated_v2"]
 [editable path="Stage/Crowd/Row13/mascAnimated9"]
+[editable path="Stage/Crowd/Row13/mascAnimated9/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row13/mascAnimated10"]
+[editable path="Stage/Crowd/Row13/mascAnimated10/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row13/mascAnimated11"]
+[editable path="Stage/Crowd/Row13/mascAnimated11/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row14/mascAnimated"]
+[editable path="Stage/Crowd/Row14/mascAnimated/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row14/femAnimated"]
+[editable path="Stage/Crowd/Row14/femAnimated/femAnimated_v2"]
 [editable path="Stage/Crowd/Row14/mascAnimated2"]
+[editable path="Stage/Crowd/Row14/mascAnimated2/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row14/mascAnimated3"]
+[editable path="Stage/Crowd/Row14/mascAnimated3/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row14/femAnimated2"]
+[editable path="Stage/Crowd/Row14/femAnimated2/femAnimated_v2"]
 [editable path="Stage/Crowd/Row14/mascAnimated4"]
+[editable path="Stage/Crowd/Row14/mascAnimated4/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row14/mascAnimated5"]
+[editable path="Stage/Crowd/Row14/mascAnimated5/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row14/mascAnimated6"]
+[editable path="Stage/Crowd/Row14/mascAnimated6/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row14/femAnimated3"]
+[editable path="Stage/Crowd/Row14/femAnimated3/femAnimated_v2"]
 [editable path="Stage/Crowd/Row14/mascAnimated7"]
+[editable path="Stage/Crowd/Row14/mascAnimated7/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row14/mascAnimated8"]
+[editable path="Stage/Crowd/Row14/mascAnimated8/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row14/femAnimated4"]
+[editable path="Stage/Crowd/Row14/femAnimated4/femAnimated_v2"]
 [editable path="Stage/Crowd/Row14/mascAnimated9"]
+[editable path="Stage/Crowd/Row14/mascAnimated9/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row14/mascAnimated10"]
+[editable path="Stage/Crowd/Row14/mascAnimated10/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row14/mascAnimated11"]
+[editable path="Stage/Crowd/Row14/mascAnimated11/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row15/mascAnimated"]
+[editable path="Stage/Crowd/Row15/mascAnimated/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row15/femAnimated"]
+[editable path="Stage/Crowd/Row15/femAnimated/femAnimated_v2"]
 [editable path="Stage/Crowd/Row15/mascAnimated2"]
+[editable path="Stage/Crowd/Row15/mascAnimated2/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row15/mascAnimated3"]
+[editable path="Stage/Crowd/Row15/mascAnimated3/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row15/femAnimated2"]
+[editable path="Stage/Crowd/Row15/femAnimated2/femAnimated_v2"]
 [editable path="Stage/Crowd/Row15/mascAnimated4"]
+[editable path="Stage/Crowd/Row15/mascAnimated4/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row15/mascAnimated5"]
+[editable path="Stage/Crowd/Row15/mascAnimated5/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row15/mascAnimated6"]
+[editable path="Stage/Crowd/Row15/mascAnimated6/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row15/femAnimated3"]
+[editable path="Stage/Crowd/Row15/femAnimated3/femAnimated_v2"]
 [editable path="Stage/Crowd/Row15/mascAnimated7"]
+[editable path="Stage/Crowd/Row15/mascAnimated7/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row15/mascAnimated8"]
+[editable path="Stage/Crowd/Row15/mascAnimated8/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row15/femAnimated4"]
+[editable path="Stage/Crowd/Row15/femAnimated4/femAnimated_v2"]
 [editable path="Stage/Crowd/Row15/mascAnimated9"]
+[editable path="Stage/Crowd/Row15/mascAnimated9/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row15/mascAnimated10"]
+[editable path="Stage/Crowd/Row15/mascAnimated10/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row15/mascAnimated11"]
+[editable path="Stage/Crowd/Row15/mascAnimated11/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row16/mascAnimated"]
+[editable path="Stage/Crowd/Row16/mascAnimated/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row16/femAnimated"]
+[editable path="Stage/Crowd/Row16/femAnimated/femAnimated_v2"]
 [editable path="Stage/Crowd/Row16/mascAnimated2"]
+[editable path="Stage/Crowd/Row16/mascAnimated2/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row16/mascAnimated3"]
+[editable path="Stage/Crowd/Row16/mascAnimated3/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row16/femAnimated2"]
+[editable path="Stage/Crowd/Row16/femAnimated2/femAnimated_v2"]
 [editable path="Stage/Crowd/Row16/mascAnimated4"]
+[editable path="Stage/Crowd/Row16/mascAnimated4/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row16/mascAnimated5"]
+[editable path="Stage/Crowd/Row16/mascAnimated5/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row16/mascAnimated6"]
+[editable path="Stage/Crowd/Row16/mascAnimated6/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row16/femAnimated3"]
+[editable path="Stage/Crowd/Row16/femAnimated3/femAnimated_v2"]
 [editable path="Stage/Crowd/Row16/mascAnimated7"]
+[editable path="Stage/Crowd/Row16/mascAnimated7/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row16/mascAnimated8"]
+[editable path="Stage/Crowd/Row16/mascAnimated8/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row16/femAnimated4"]
+[editable path="Stage/Crowd/Row16/femAnimated4/femAnimated_v2"]
 [editable path="Stage/Crowd/Row16/mascAnimated9"]
+[editable path="Stage/Crowd/Row16/mascAnimated9/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row16/mascAnimated10"]
+[editable path="Stage/Crowd/Row16/mascAnimated10/mascAnimated_v2"]
 [editable path="Stage/Crowd/Row16/mascAnimated11"]
+[editable path="Stage/Crowd/Row16/mascAnimated11/mascAnimated_v2"]
 [editable path="Stage/Crowd/Small Row2/mascAnimated"]
+[editable path="Stage/Crowd/Small Row2/mascAnimated/mascAnimated_v2"]
 [editable path="Stage/Crowd/Small Row2/femAnimated"]
+[editable path="Stage/Crowd/Small Row2/femAnimated/femAnimated_v2"]
 [editable path="Stage/Crowd/Small Row2/mascAnimated2"]
+[editable path="Stage/Crowd/Small Row2/mascAnimated2/mascAnimated_v2"]
 [editable path="Stage/Crowd/Small Row3/femAnimated"]
+[editable path="Stage/Crowd/Small Row3/femAnimated/femAnimated_v2"]
 [editable path="Stage/Crowd/Small Row3/mascAnimated2"]
+[editable path="Stage/Crowd/Small Row3/mascAnimated2/mascAnimated_v2"]
 [editable path="Stage/Crowd/Small Row3/mascAnimated3"]
+[editable path="Stage/Crowd/Small Row3/mascAnimated3/mascAnimated_v2"]
 [editable path="Stage/Crowd/Small Row4/femAnimated"]
+[editable path="Stage/Crowd/Small Row4/femAnimated/femAnimated_v2"]
 [editable path="Stage/Crowd/Small Row4/mascAnimated2"]
+[editable path="Stage/Crowd/Small Row4/mascAnimated2/mascAnimated_v2"]
 [editable path="Stage/Crowd/Small Row4/mascAnimated3"]
+[editable path="Stage/Crowd/Small Row4/mascAnimated3/mascAnimated_v2"]
 [editable path="Stage/Crowd/Small Row5/femAnimated"]
+[editable path="Stage/Crowd/Small Row5/femAnimated/femAnimated_v2"]
 [editable path="Stage/Crowd/Small Row5/mascAnimated2"]
+[editable path="Stage/Crowd/Small Row5/mascAnimated2/mascAnimated_v2"]
 [editable path="Stage/Crowd/Small Row5/mascAnimated3"]
+[editable path="Stage/Crowd/Small Row5/mascAnimated3/mascAnimated_v2"]
 [editable path="Stage/Crowd/Small Row6/femAnimated"]
+[editable path="Stage/Crowd/Small Row6/femAnimated/femAnimated_v2"]
 [editable path="Stage/Crowd/Small Row6/mascAnimated2"]
+[editable path="Stage/Crowd/Small Row6/mascAnimated2/mascAnimated_v2"]
 [editable path="Stage/Crowd/Small Row6/mascAnimated3"]
+[editable path="Stage/Crowd/Small Row6/mascAnimated3/mascAnimated_v2"]
 [editable path="Stage/Crowd/Small Row7/femAnimated"]
+[editable path="Stage/Crowd/Small Row7/femAnimated/femAnimated_v2"]
 [editable path="Stage/Crowd/Small Row7/mascAnimated2"]
+[editable path="Stage/Crowd/Small Row7/mascAnimated2/mascAnimated_v2"]
 [editable path="Stage/Crowd/Small Row7/mascAnimated3"]
+[editable path="Stage/Crowd/Small Row7/mascAnimated3/mascAnimated_v2"]
 [editable path="Stage/Crowd/VIP Row/mascAnimated"]
+[editable path="Stage/Crowd/VIP Row/mascAnimated/mascAnimated_v2"]
 [editable path="Stage/Crowd/VIP Row/femAnimated"]
+[editable path="Stage/Crowd/VIP Row/femAnimated/femAnimated_v2"]
 [editable path="Stage/Crowd/VIP Row/mascAnimated3"]
+[editable path="Stage/Crowd/VIP Row/mascAnimated3/mascAnimated_v2"]
 [editable path="Stage/Crowd/VIP Row/femAnimated2"]
+[editable path="Stage/Crowd/VIP Row/femAnimated2/femAnimated_v2"]
 [editable path="Stage/Crowd/VIP Row/mascAnimated4"]
+[editable path="Stage/Crowd/VIP Row/mascAnimated4/mascAnimated_v2"]
 [editable path="Stage/Crowd/VIP Row/mascAnimated6"]
+[editable path="Stage/Crowd/VIP Row/mascAnimated6/mascAnimated_v2"]
 [editable path="Stage/Crowd/VIP Row/femAnimated3"]
+[editable path="Stage/Crowd/VIP Row/femAnimated3/femAnimated_v2"]
 [editable path="Stage/Crowd/VIP Row/mascAnimated8"]
+[editable path="Stage/Crowd/VIP Row/mascAnimated8/mascAnimated_v2"]
 [editable path="Stage/Crowd/VIP Row/femAnimated4"]
+[editable path="Stage/Crowd/VIP Row/femAnimated4/femAnimated_v2"]
 [editable path="Stage/Crowd/VIP Row/mascAnimated10"]
+[editable path="Stage/Crowd/VIP Row/mascAnimated10/mascAnimated_v2"]
 [editable path="Stage/Crowd/VIP Row/mascAnimated11"]
+[editable path="Stage/Crowd/VIP Row/mascAnimated11/mascAnimated_v2"]
 [editable path="Stage/Crowd/VIP Row2/mascAnimated"]
+[editable path="Stage/Crowd/VIP Row2/mascAnimated/mascAnimated_v2"]
 [editable path="Stage/Crowd/VIP Row2/femAnimated"]
+[editable path="Stage/Crowd/VIP Row2/femAnimated/femAnimated_v2"]
 [editable path="Stage/Crowd/VIP Row2/mascAnimated3"]
+[editable path="Stage/Crowd/VIP Row2/mascAnimated3/mascAnimated_v2"]
 [editable path="Stage/Crowd/VIP Row2/femAnimated2"]
+[editable path="Stage/Crowd/VIP Row2/femAnimated2/femAnimated_v2"]
 [editable path="Stage/Crowd/VIP Row2/mascAnimated4"]
+[editable path="Stage/Crowd/VIP Row2/mascAnimated4/mascAnimated_v2"]
 [editable path="Stage/Crowd/VIP Row2/mascAnimated6"]
+[editable path="Stage/Crowd/VIP Row2/mascAnimated6/mascAnimated_v2"]
 [editable path="Stage/Crowd/VIP Row2/femAnimated3"]
+[editable path="Stage/Crowd/VIP Row2/femAnimated3/femAnimated_v2"]
 [editable path="Stage/Crowd/VIP Row2/mascAnimated8"]
+[editable path="Stage/Crowd/VIP Row2/mascAnimated8/mascAnimated_v2"]
 [editable path="Stage/Crowd/VIP Row2/femAnimated4"]
+[editable path="Stage/Crowd/VIP Row2/femAnimated4/femAnimated_v2"]
 [editable path="Stage/Crowd/VIP Row2/mascAnimated10"]
+[editable path="Stage/Crowd/VIP Row2/mascAnimated10/mascAnimated_v2"]
 [editable path="Stage/Crowd/VIP Row2/mascAnimated11"]
+[editable path="Stage/Crowd/VIP Row2/mascAnimated11/mascAnimated_v2"]
 [editable path="Stage/Crowd/VIP Row3/mascAnimated"]
+[editable path="Stage/Crowd/VIP Row3/mascAnimated/mascAnimated_v2"]
 [editable path="Stage/Crowd/VIP Row3/femAnimated"]
+[editable path="Stage/Crowd/VIP Row3/femAnimated/femAnimated_v2"]
 [editable path="Stage/Crowd/VIP Row3/mascAnimated3"]
+[editable path="Stage/Crowd/VIP Row3/mascAnimated3/mascAnimated_v2"]
 [editable path="Stage/Crowd/VIP Row3/femAnimated2"]
+[editable path="Stage/Crowd/VIP Row3/femAnimated2/femAnimated_v2"]
 [editable path="Stage/Crowd/VIP Row3/mascAnimated4"]
+[editable path="Stage/Crowd/VIP Row3/mascAnimated4/mascAnimated_v2"]
 [editable path="Stage/Crowd/VIP Row3/mascAnimated6"]
+[editable path="Stage/Crowd/VIP Row3/mascAnimated6/mascAnimated_v2"]
 [editable path="Stage/Crowd/VIP Row3/femAnimated3"]
+[editable path="Stage/Crowd/VIP Row3/femAnimated3/femAnimated_v2"]
 [editable path="Stage/Crowd/VIP Row3/mascAnimated8"]
+[editable path="Stage/Crowd/VIP Row3/mascAnimated8/mascAnimated_v2"]
 [editable path="Stage/Crowd/VIP Row3/femAnimated4"]
+[editable path="Stage/Crowd/VIP Row3/femAnimated4/femAnimated_v2"]
 [editable path="Stage/Crowd/VIP Row3/mascAnimated10"]
+[editable path="Stage/Crowd/VIP Row3/mascAnimated10/mascAnimated_v2"]
 [editable path="Stage/Crowd/VIP Row3/mascAnimated11"]
+[editable path="Stage/Crowd/VIP Row3/mascAnimated11/mascAnimated_v2"]
 [editable path="Stage/Crowd/VIP Row4/mascAnimated3"]
+[editable path="Stage/Crowd/VIP Row4/mascAnimated3/mascAnimated_v2"]
 [editable path="Stage/Crowd/VIP Row4/femAnimated2"]
+[editable path="Stage/Crowd/VIP Row4/femAnimated2/femAnimated_v2"]
 [editable path="Stage/Crowd/VIP Row4/mascAnimated4"]
+[editable path="Stage/Crowd/VIP Row4/mascAnimated4/mascAnimated_v2"]
 [editable path="Stage/Crowd/VIP Row4/mascAnimated6"]
+[editable path="Stage/Crowd/VIP Row4/mascAnimated6/mascAnimated_v2"]
 [editable path="Stage/Crowd/VIP Row4/femAnimated3"]
+[editable path="Stage/Crowd/VIP Row4/femAnimated3/femAnimated_v2"]
 [editable path="Stage/Crowd/VIP Row4/mascAnimated8"]
+[editable path="Stage/Crowd/VIP Row4/mascAnimated8/mascAnimated_v2"]
 [editable path="Stage/Crowd/VIP Row4/femAnimated4"]
+[editable path="Stage/Crowd/VIP Row4/femAnimated4/femAnimated_v2"]
 [editable path="Stage/Crowd/VIP Row4/mascAnimated10"]
+[editable path="Stage/Crowd/VIP Row4/mascAnimated10/mascAnimated_v2"]
 [editable path="Stage/Crowd/VIP Row4/mascAnimated11"]
+[editable path="Stage/Crowd/VIP Row4/mascAnimated11/mascAnimated_v2"]
 [editable path="Stage/Crowd/VIP Row5/mascAnimated"]
+[editable path="Stage/Crowd/VIP Row5/mascAnimated/mascAnimated_v2"]
 [editable path="Stage/Crowd/VIP Row5/femAnimated"]
+[editable path="Stage/Crowd/VIP Row5/femAnimated/femAnimated_v2"]
 [editable path="Stage/Crowd/VIP Row5/mascAnimated3"]
+[editable path="Stage/Crowd/VIP Row5/mascAnimated3/mascAnimated_v2"]
 [editable path="Stage/Crowd/VIP Row5/femAnimated2"]
+[editable path="Stage/Crowd/VIP Row5/femAnimated2/femAnimated_v2"]
 [editable path="Stage/Crowd/VIP Row5/mascAnimated4"]
+[editable path="Stage/Crowd/VIP Row5/mascAnimated4/mascAnimated_v2"]
 [editable path="Stage/Crowd/VIP Row5/mascAnimated6"]
+[editable path="Stage/Crowd/VIP Row5/mascAnimated6/mascAnimated_v2"]
 [editable path="Stage/Crowd/VIP Row5/femAnimated3"]
+[editable path="Stage/Crowd/VIP Row5/femAnimated3/femAnimated_v2"]
 [editable path="Stage/Crowd/VIP Row5/mascAnimated8"]
+[editable path="Stage/Crowd/VIP Row5/mascAnimated8/mascAnimated_v2"]
 [editable path="Stage/Crowd/VIP Row5/femAnimated4"]
+[editable path="Stage/Crowd/VIP Row5/femAnimated4/femAnimated_v2"]
 [editable path="Stage/Crowd/VIP Row5/mascAnimated10"]
+[editable path="Stage/Crowd/VIP Row5/mascAnimated10/mascAnimated_v2"]
 [editable path="Stage/Crowd/VIP Row5/mascAnimated11"]
+[editable path="Stage/Crowd/VIP Row5/mascAnimated11/mascAnimated_v2"]
 [editable path="Stage/Crowd/VIP Row6/mascAnimated"]
+[editable path="Stage/Crowd/VIP Row6/mascAnimated/mascAnimated_v2"]
 [editable path="Stage/Crowd/VIP Row6/femAnimated"]
+[editable path="Stage/Crowd/VIP Row6/femAnimated/femAnimated_v2"]
 [editable path="Stage/Crowd/VIP Row6/mascAnimated3"]
+[editable path="Stage/Crowd/VIP Row6/mascAnimated3/mascAnimated_v2"]
 [editable path="Stage/Crowd/VIP Row6/femAnimated2"]
+[editable path="Stage/Crowd/VIP Row6/femAnimated2/femAnimated_v2"]
 [editable path="Stage/Crowd/VIP Row6/mascAnimated4"]
+[editable path="Stage/Crowd/VIP Row6/mascAnimated4/mascAnimated_v2"]
 [editable path="Stage/Crowd/VIP Row6/mascAnimated6"]
+[editable path="Stage/Crowd/VIP Row6/mascAnimated6/mascAnimated_v2"]
 [editable path="Stage/Crowd/VIP Row6/femAnimated3"]
+[editable path="Stage/Crowd/VIP Row6/femAnimated3/femAnimated_v2"]
 [editable path="Stage/Crowd/VIP Row6/mascAnimated10"]
+[editable path="Stage/Crowd/VIP Row6/mascAnimated10/mascAnimated_v2"]
 [editable path="Stage/Crowd/VIP Row6/mascAnimated11"]
+[editable path="Stage/Crowd/VIP Row6/mascAnimated11/mascAnimated_v2"]
 [editable path="Stage/Crowd/VIP Row7/mascAnimated3"]
+[editable path="Stage/Crowd/VIP Row7/mascAnimated3/mascAnimated_v2"]
 [editable path="Stage/Crowd/VIP Row7/femAnimated2"]
+[editable path="Stage/Crowd/VIP Row7/femAnimated2/femAnimated_v2"]
 [editable path="Stage/Crowd/VIP Row7/mascAnimated4"]
+[editable path="Stage/Crowd/VIP Row7/mascAnimated4/mascAnimated_v2"]
 [editable path="Stage/Crowd/VIP Row7/mascAnimated6"]
+[editable path="Stage/Crowd/VIP Row7/mascAnimated6/mascAnimated_v2"]
 [editable path="Stage/Crowd/VIP Row7/femAnimated3"]
+[editable path="Stage/Crowd/VIP Row7/femAnimated3/femAnimated_v2"]
 [editable path="Stage/Crowd/VIP Row7/mascAnimated8"]
+[editable path="Stage/Crowd/VIP Row7/mascAnimated8/mascAnimated_v2"]
 [editable path="Stage/Crowd/VIP Row7/femAnimated4"]
+[editable path="Stage/Crowd/VIP Row7/femAnimated4/femAnimated_v2"]
 [editable path="Stage/Crowd/VIP Row7/mascAnimated10"]
+[editable path="Stage/Crowd/VIP Row7/mascAnimated10/mascAnimated_v2"]
 [editable path="Stage/Crowd/VIP Row7/mascAnimated11"]
+[editable path="Stage/Crowd/VIP Row7/mascAnimated11/mascAnimated_v2"]
 [editable path="Opponents/Opponent 1"]
 [editable path="Player"]
 [editable path="Player/low poly man 2"]
