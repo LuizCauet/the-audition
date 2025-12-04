@@ -25,7 +25,7 @@ func play_next_bgm():
 func stop_all_bgm(fade_time := 5):
 	for bgm in bgms:
 		if bgm != null and bgm.playing:
-			var original_db = bgm.volume_db
+			var original_db = -30	# Starting Volume dB
 			var tween := create_tween()
 			tween.tween_property(bgm, "volume_db", -80.0, fade_time)
 
