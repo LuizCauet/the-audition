@@ -69,6 +69,8 @@ func _on_door_area_mouse_exited() -> void:
 	if door_open:
 		Input.set_default_cursor_shape(Input.CURSOR_ARROW)
 
+@onready var PaperPickUp : AudioStreamPlayer3D = $Audio/SFX/PaperPickUp
+
 # SSM Clicking
 var inspecting_ssm = false
 func _on_ssm_input_event(_camera: Node, event: InputEvent, _event_position: Vector3, _normal: Vector3, _shape_idx: int) -> void:
@@ -78,10 +80,12 @@ func _on_ssm_input_event(_camera: Node, event: InputEvent, _event_position: Vect
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		if not inspecting_ssm and not animating:
 			$GreenRoom/SSM/SSM_Animation.play("inspect_SSM")
+			PaperPickUp.play()
 			animating = true
 			inspecting_ssm = true
 			inspectedObject = SSM
 		elif not animating:
+			PaperPickUp.play()
 			$GreenRoom/SSM/SSM_Animation.play("uninspect")
 			animating = true
 			inspecting_ssm = false
