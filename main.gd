@@ -45,6 +45,9 @@ func _on_stage_entrance_input_event(_camera: Node, event: InputEvent, _event_pos
 		Input.set_default_cursor_shape(Input.CURSOR_ARROW)
 		# Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 		$Player/AnimationPlayer.play("hallwayToStage")
+		#WalkOnLightNoise.stop()
+		#StageWalkOn.stop()
+		#FlickeringLight.stop()
 		PlayerIdleAnim.stop()
 
 func _on_stage_entrance_mouse_entered() -> void:
@@ -53,6 +56,10 @@ func _on_stage_entrance_mouse_entered() -> void:
 func _on_stage_entrance_mouse_exited() -> void:
 	Input.set_default_cursor_shape(Input.CURSOR_ARROW)
 
+@onready var WalkOnLightNoise : AudioStreamPlayer3D = $Audio/SFX/WalkOnLightNoise
+@onready var StageWalkOn : AudioStreamPlayer3D = $Audio/SFX/StageWalkOn
+@onready var FlickeringLight : AudioStreamPlayer3D = $Audio/SFX/FlickeringLight
+
 # Door Area
 func _on_door_area_input_event(_camera: Node, event: InputEvent, _event_position: Vector3, _normal: Vector3, _shape_idx: int) -> void: # Eliminated Extra Parameters
 	if not inspecting and door_open and event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
@@ -60,6 +67,10 @@ func _on_door_area_input_event(_camera: Node, event: InputEvent, _event_position
 		door_clicked = true
 		PlayerIdleAnim.stop()
 		$Player/AnimationPlayer.play("LeaveGreenRoom")
+		WalkOnLightNoise.play()
+		StageWalkOn.play()
+		FlickeringLight.play()
+	
 
 func _on_door_area_mouse_entered() -> void:
 	if not inspecting and door_open and not door_clicked:
@@ -115,6 +126,7 @@ func _on_tv_area_input_event(_camera: Node, event: InputEvent, _event_position: 
 			$"GreenRoom/TV + Stand/Television_01_4k/TV_AnimationPlayer".play("uninspect")
 			animating = true
 			inspecting = false
+			inspectedObject = null
 			PlayerIdleAnim.play("idleAnimation")
 
 func _on_tv_area_mouse_entered() -> void:
@@ -133,13 +145,16 @@ func _on_green_room_door_timer_timeout() -> void:
 		inspecting = false
 		if inspectedObject == TV:
 			$"GreenRoom/TV + Stand/Television_01_4k/TV_AnimationPlayer".play("break_inspect")
+			inspectedObject = null
 		elif inspectedObject == SSM:
 			if inspecting_ssm:
 				inspecting_ssm = false
+				inspectedObject = null
 				$GreenRoom/SSM/SSM_Animation.play("break_inspect")
 			
 			Input.set_default_cursor_shape(Input.CURSOR_ARROW)
 			$Player/AnimationPlayer.play("break_guitar_inspect")
+			inspectedObject = null
 			Player.stop_all_players()
 			Player.clear_highlights()
 			Player.highlight_key("Q")
@@ -174,10 +189,14 @@ func _on_guitar_area_input_event(_camera: Node, event: InputEvent, _event_positi
 			animating = true
 			inspecting = true
 			inspectedObject = SSM
-		elif not animating and inspectedObject == SSM:
+		elif not animating and inspectedObject == SSM: # SPAGHETTI: SSM Actually means Guitar here
+			if inspecting_ssm:
+				$GreenRoom/SSM/SSM_Animation.play("uninspect")
+				inspecting_ssm = false
 			$Player/AnimationPlayer.play("UNINSPECT_GUITAR")
 			animating = true
 			inspecting = false
+			inspectedObject = null
 			Player.clear_highlights()
 			Player.highlight_key("Q")
 			ResetPlayingComponents()
