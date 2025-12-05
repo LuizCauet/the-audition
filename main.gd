@@ -69,6 +69,8 @@ func _on_door_area_mouse_exited() -> void:
 	if door_open:
 		Input.set_default_cursor_shape(Input.CURSOR_ARROW)
 
+@onready var PaperPickUp : AudioStreamPlayer3D = $Audio/SFX/PaperPickUp
+
 # SSM Clicking
 var inspecting_ssm = false
 func _on_ssm_input_event(_camera: Node, event: InputEvent, _event_position: Vector3, _normal: Vector3, _shape_idx: int) -> void:
@@ -78,10 +80,12 @@ func _on_ssm_input_event(_camera: Node, event: InputEvent, _event_position: Vect
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		if not inspecting_ssm and not animating:
 			$GreenRoom/SSM/SSM_Animation.play("inspect_SSM")
+			PaperPickUp.play()
 			animating = true
 			inspecting_ssm = true
 			inspectedObject = SSM
-		elif not animating:
+		elif not animating: # if already inspecting
+			#PaperPickUp.play()
 			$GreenRoom/SSM/SSM_Animation.play("uninspect")
 			animating = true
 			inspecting_ssm = false
@@ -154,6 +158,8 @@ func _on_dj_animation_player_animation_finished(anim_name: StringName) -> void:
 
 
 func _on_guitar_area_mouse_entered() -> void:
+	if inspectedObject == TV:
+		return
 	Input.set_default_cursor_shape(Input.CURSOR_POINTING_HAND)
 
 func _on_guitar_area_mouse_exited() -> void:
@@ -168,7 +174,7 @@ func _on_guitar_area_input_event(_camera: Node, event: InputEvent, _event_positi
 			animating = true
 			inspecting = true
 			inspectedObject = SSM
-		elif not animating:
+		elif not animating and inspectedObject == SSM:
 			$Player/AnimationPlayer.play("UNINSPECT_GUITAR")
 			animating = true
 			inspecting = false
@@ -192,6 +198,7 @@ func _on_player_animation_finished(_anim_name: StringName) -> void:
 # CCTV Cycling
 
 @onready var TvManager : Node = $GreenRoom/TvManager
+@onready var ClickSound : AudioStreamPlayer3D = $Audio/SFX/Click
 
 func _on_next_camera_area_mouse_entered() -> void:
 	if inspecting:
@@ -205,6 +212,7 @@ func _on_next_camera_area_input_event(_camera: Node, event: InputEvent, _event_p
 	if inspecting:
 		if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 			TvManager.next_camera()
+			ClickSound.play()
 
 func _on_prev_camera_area_mouse_entered() -> void:
 	if inspecting:
@@ -218,3 +226,4 @@ func _on_prev_camera_area_input_event(_camera: Node, event: InputEvent, _event_p
 	if inspecting:
 		if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 			TvManager.prev_camera()
+			ClickSound.play()

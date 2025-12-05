@@ -1,0 +1,5 @@
+[gd_scene load_steps=2 format=3 uid="uid://r321lpmhkqtt"]
+
+[ext_resource type="PackedScene" uid="uid://ea76g1eh7v85" path="res://Models/Truss Bars/TrussBar.glb" id="1_7f3ib"]
+
+[node name="TrussBar" instance=ExtResource("1_7f3ib")]

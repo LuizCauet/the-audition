@@ -22,7 +22,14 @@ func play_next_bgm():
 	# Move index to the next, loop back if needed
 	bgm_index = (bgm_index + 1) % bgms.size()
 
-func stop_all_bgm():
+func stop_all_bgm(fade_time := 5):
 	for bgm in bgms:
-		if bgm != null:
-			bgm.stop()
+		if bgm != null and bgm.playing:
+			var original_db = -30	# Starting Volume dB
+			var tween := create_tween()
+			tween.tween_property(bgm, "volume_db", -80.0, fade_time)
+
+			# After fading, stop the audio and restore the volume
+			tween.tween_callback(func():
+				bgm.stop()
+				bgm.volume_db = original_db)
