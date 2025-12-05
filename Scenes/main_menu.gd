@@ -6,21 +6,25 @@ extends Control
 @onready var start_button = $"CanvasLayer/Start Button"
 @onready var main_title = $"CanvasLayer/Main Title"
 
+var menu_tween: Tween
+
 func _ready():
 	_scale_ui()
 	eyelid.eyes_opened.connect(_on_eyes_opened)
+	eyelid.idle_started.connect(_on_idle_started)
 	
 	# Start with menu hidden
 	start_button.modulate.a = 0.0
 	main_title.modulate.a = 0.0
 	
-	# After 1.5 seconds, fade in menu and start eye idle
+	# After 1.5 seconds, start eye idle
 	await get_tree().create_timer(1.5).timeout
 	eyelid.start_idle()
-	
-	var tween = create_tween().set_parallel(true)
-	tween.tween_property(start_button, "modulate:a", 1.0, 1.0)
-	tween.tween_property(main_title, "modulate:a", 1.0, 1.0)
+
+func _on_idle_started():
+	menu_tween = create_tween().set_parallel(true)
+	menu_tween.tween_property(start_button, "modulate:a", 1.0, 3.0)
+	menu_tween.tween_property(main_title, "modulate:a", 1.0, 3.0)
 
 func _scale_ui():
 	var viewport_size = get_viewport_rect().size
@@ -28,6 +32,10 @@ func _scale_ui():
 	scale = Vector2(min(scale_factor.x, scale_factor.y), min(scale_factor.x, scale_factor.y))
 
 func _on_start_pressed() -> void:
+	# Kill menu fade if still running
+	if menu_tween and menu_tween.is_valid():
+		menu_tween.kill()
+	
 	start_button.disabled = true
 	
 	# Hide menu immediately
@@ -36,16 +44,6 @@ func _on_start_pressed() -> void:
 	
 	# Trigger wake up animation
 	eyelid.wake_up()
-	
-	var tween := create_tween()
-	var fade_time : int = 3
-	var target_volume : int = -7
-	
-	var bgms = BGMManager.bgms
-	for bgm_player in bgms:
-		if bgm_player.playing:
-			tween.tween_property(bgm_player, "volume_db", target_volume, fade_time) # target_vol, fade_time
-	
 
 func _on_eyes_opened():
 	hide()
