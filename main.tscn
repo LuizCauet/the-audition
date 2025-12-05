@@ -110,6 +110,9 @@
 [ext_resource type="AudioStream" uid="uid://1637qtxw7uil" path="res://Audio/SFX/Ventilation.ogg" id="102_k1udn"]
 [ext_resource type="PackedScene" uid="uid://b8ntgelsfh7n" path="res://Models/Radio/Radio.glb" id="103_jcxqu"]
 [ext_resource type="AudioStream" uid="uid://wjxhmsqwiltn" path="res://Audio/SFX/tv_static.ogg" id="103_wat4s"]
+[ext_resource type="AudioStream" uid="uid://bqnxc4e8c5tiv" path="res://Audio/SFX/WalkOnLightNoise.ogg" id="109_cpm2s"]
+[ext_resource type="AudioStream" uid="uid://c7sm87svhqc6m" path="res://Audio/SFX/StageWalkOn.ogg" id="109_f3y11"]
+[ext_resource type="AudioStream" uid="uid://dr47er2m37jk3" path="res://Audio/SFX/FlickeringLight.ogg" id="109_u81y6"]
 [ext_resource type="AudioStream" uid="uid://db2pvsjc5lncn" path="res://Audio/SFX/TutPagePickUp.ogg" id="111_smeu8"]
 [ext_resource type="PackedScene" uid="uid://cfjy3t27nynso" path="res://Models/stairs/stairs.blend" id="112_8dc3g"]
 [ext_resource type="PackedScene" uid="uid://cyesag3m0sqok" path="res://Models/Hallway Lamp/HallwayLights.glb" id="114_smeu8"]
@@ -1378,7 +1381,7 @@ transform = Transform3D(0.028369516, 0, -3.330669e-16, 0, 0.045740455, 0, -4.440
 transform = Transform3D(-8.39252e-09, 0, 0.19199854, 0, 0.19199854, 0, -0.19199854, 0, -8.39252e-09, 77.27857, 2.8823395, -88.656845)
 
 [node name="StraightPipe" parent="GreenRoom/Pipes/pipes_FORAUDITION5" index="1"]
-transform = Transform3D(-1.4227944e-08, 0, 0.1756836, 0, 0.1756836, 0, -0.32549748, 0, -7.6793745e-09, 77.13271, 1.7181625, -59.58846)
+transform = Transform3D(-1.4227944e-08, 0, 0.1756836, 0, 0.1756836, 0, -0.32549748, 0, -7.6793745e-09, 77.13272, 1.7181625, -59.588463)
 
 [node name="StraightPipe2" type="MeshInstance3D" parent="GreenRoom/Pipes/pipes_FORAUDITION5"]
 transform = Transform3D(-1.4227944e-08, 0, 0.1756836, 0, 0.1756836, 0, -0.32549748, 0, -7.6793745e-09, 77.13271, 1.7181625, -3.7595444)
@@ -4279,6 +4282,22 @@ stream = ExtResource("42_wnkbs")
 stream = ExtResource("43_f6a44")
 
 [node name="SFX" type="Node3D" parent="Audio"]
+
+[node name="FlickeringLight" type="AudioStreamPlayer3D" parent="Audio/SFX"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.19729996, 1.6350589, 5.211028)
+stream = ExtResource("109_u81y6")
+volume_db = -30.0
+
+[node name="WalkOnLightNoise" type="AudioStreamPlayer3D" parent="Audio/SFX"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.19729996, 1.7227827, 5.211028)
+stream = ExtResource("109_cpm2s")
+volume_db = -35.0
+
+[node name="StageWalkOn" type="AudioStreamPlayer3D" parent="Audio/SFX"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0887904, 0.9467952, 5.1660786)
+stream = ExtResource("109_f3y11")
+volume_db = -25.5
+autoplay = true
 
 [node name="Click" type="AudioStreamPlayer3D" parent="Audio/SFX"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.7824864, 0.9190228, 4.701779)

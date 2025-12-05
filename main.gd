@@ -45,6 +45,9 @@ func _on_stage_entrance_input_event(_camera: Node, event: InputEvent, _event_pos
 		Input.set_default_cursor_shape(Input.CURSOR_ARROW)
 		# Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 		$Player/AnimationPlayer.play("hallwayToStage")
+		WalkOnLightNoise.stop()
+		StageWalkOn.stop()
+		FlickeringLight.stop()
 		PlayerIdleAnim.stop()
 
 func _on_stage_entrance_mouse_entered() -> void:
@@ -53,6 +56,10 @@ func _on_stage_entrance_mouse_entered() -> void:
 func _on_stage_entrance_mouse_exited() -> void:
 	Input.set_default_cursor_shape(Input.CURSOR_ARROW)
 
+@onready var WalkOnLightNoise : AudioStreamPlayer3D = $Audio/SFX/WalkOnLightNoise
+@onready var StageWalkOn : AudioStreamPlayer3D = $Audio/SFX/StageWalkOn
+@onready var FlickeringLight : AudioStreamPlayer3D = $Audio/SFX/FlickeringLight
+
 # Door Area
 func _on_door_area_input_event(_camera: Node, event: InputEvent, _event_position: Vector3, _normal: Vector3, _shape_idx: int) -> void: # Eliminated Extra Parameters
 	if not inspecting and door_open and event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
@@ -60,6 +67,10 @@ func _on_door_area_input_event(_camera: Node, event: InputEvent, _event_position
 		door_clicked = true
 		PlayerIdleAnim.stop()
 		$Player/AnimationPlayer.play("LeaveGreenRoom")
+		WalkOnLightNoise.play()
+		StageWalkOn.play()
+		FlickeringLight.play()
+	
 
 func _on_door_area_mouse_entered() -> void:
 	if not inspecting and door_open and not door_clicked:
