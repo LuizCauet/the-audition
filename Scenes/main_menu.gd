@@ -5,6 +5,7 @@ extends Control
 @onready var eyelid = $EyelidOverlay/ColorRect
 @onready var start_button = $"CanvasLayer/Start Button"
 @onready var main_title = $"CanvasLayer/Main Title"
+@onready var Main = $/root/Main
 
 var menu_tween: Tween
 
@@ -32,6 +33,8 @@ func _scale_ui():
 	scale = Vector2(min(scale_factor.x, scale_factor.y), min(scale_factor.x, scale_factor.y))
 
 func _on_start_pressed() -> void:
+	Main.game_started = true
+	
 	# Kill menu fade if still running
 	if menu_tween and menu_tween.is_valid():
 		menu_tween.kill()

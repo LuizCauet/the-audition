@@ -1,6 +1,11 @@
 # Mostly Clicks & Animations
 extends Node3D
 
+# PLACEHOLDER
+var game_started = false
+# -----
+
+
 var animating = false
 var inspecting = false
 var inspectedObject
@@ -114,6 +119,9 @@ func _on_ssm_mouse_exited() -> void:
 
 # TV Clicking
 func _on_tv_area_input_event(_camera: Node, event: InputEvent, _event_position: Vector3, _normal: Vector3, _shape_idx: int) -> void:	
+	if not game_started:
+		return
+	
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		if not inspecting and not animating:
 			$"GreenRoom/TV + Stand/Television_01_4k"/TV_AnimationPlayer.play("inspect_TV")
@@ -130,6 +138,8 @@ func _on_tv_area_input_event(_camera: Node, event: InputEvent, _event_position: 
 			PlayerIdleAnim.play("idleAnimation")
 
 func _on_tv_area_mouse_entered() -> void:
+	if not game_started:
+		return
 	Input.set_default_cursor_shape(Input.CURSOR_POINTING_HAND)
 
 func _on_tv_area_mouse_exited() -> void:
@@ -173,6 +183,8 @@ func _on_dj_animation_player_animation_finished(anim_name: StringName) -> void:
 
 
 func _on_guitar_area_mouse_entered() -> void:
+	if not game_started:
+		return
 	if inspectedObject == TV:
 		return
 	Input.set_default_cursor_shape(Input.CURSOR_POINTING_HAND)
@@ -181,6 +193,9 @@ func _on_guitar_area_mouse_exited() -> void:
 	Input.set_default_cursor_shape(Input.CURSOR_ARROW)
 
 func _on_guitar_area_input_event(_camera: Node, event: InputEvent, _event_position: Vector3, _normal: Vector3, _shape_idx: int) -> void:
+	if not game_started:
+		return
+	
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		if not inspecting and not animating:
 			$Player/AnimationPlayer.play("INSPECT_GUITAR")
@@ -228,6 +243,8 @@ func _on_next_camera_area_mouse_exited() -> void:
 		Input.set_default_cursor_shape(Input.CURSOR_ARROW)
 
 func _on_next_camera_area_input_event(_camera: Node, event: InputEvent, _event_position: Vector3, _normal: Vector3, _shape_idx: int) -> void:
+	if not game_started:
+		return
 	if inspecting:
 		if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 			TvManager.next_camera()
@@ -242,6 +259,8 @@ func _on_prev_camera_area_mouse_exited() -> void:
 		Input.set_default_cursor_shape(Input.CURSOR_ARROW)
 
 func _on_prev_camera_area_input_event(_camera: Node, event: InputEvent, _event_position: Vector3, _normal: Vector3, _shape_idx: int) -> void:
+	if not game_started:
+		return
 	if inspecting:
 		if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 			TvManager.prev_camera()
