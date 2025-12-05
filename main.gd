@@ -45,9 +45,9 @@ func _on_stage_entrance_input_event(_camera: Node, event: InputEvent, _event_pos
 		Input.set_default_cursor_shape(Input.CURSOR_ARROW)
 		# Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 		$Player/AnimationPlayer.play("hallwayToStage")
-		WalkOnLightNoise.stop()
-		StageWalkOn.stop()
-		FlickeringLight.stop()
+		#WalkOnLightNoise.stop()
+		#StageWalkOn.stop()
+		#FlickeringLight.stop()
 		PlayerIdleAnim.stop()
 
 func _on_stage_entrance_mouse_entered() -> void:
