@@ -45,6 +45,14 @@ func _on_start_pressed() -> void:
 	# Trigger wake up animation
 	eyelid.wake_up()
 
+	var tween := create_tween()
+	var fade_time : int = 3
+	var target_volume : int = -7
+	var bgms = BGMManager.bgms
+	for bgm_player in bgms:
+		if bgm_player.playing:
+			tween.tween_property(bgm_player, "volume_db", target_volume, fade_time) # target_vol, fade_time
+
 func _on_eyes_opened():
 	hide()
 	$GreenRoomDoorTimer.wait_time = _randomizeWaitTime()
