@@ -1,4 +1,4 @@
-[gd_scene load_steps=187 format=4 uid="uid://c00klomkb2a75"]
+[gd_scene load_steps=188 format=4 uid="uid://c00klomkb2a75"]
 
 [ext_resource type="Texture2D" uid="uid://bm5fyg7t7kyxv" path="res://Textures/wood_planks_dirt_4k.gltf/textures/wood_planks_dirt_diff_4k.jpg" id="1_1bvp3"]
 [ext_resource type="Texture2D" uid="uid://buupsjpi3x1v4" path="res://Textures/painted_concrete_02_4k.gltf/textures/painted_concrete_02_diff_4k.jpg" id="1_h2yge"]
@@ -117,6 +117,7 @@
 [ext_resource type="PackedScene" uid="uid://ea76g1eh7v85" path="res://Models/Truss Bars/TrussBar.glb" id="115_f3y11"]
 [ext_resource type="PackedScene" uid="uid://bfhvshgv0ugtg" path="res://Models/FumeHood/FumeHoodObject.glb" id="116_cpm2s"]
 [ext_resource type="PackedScene" uid="uid://coshnuga6b4wu" path="res://Models/Ceiling/Ceiling.glb" id="116_u81y6"]
+[ext_resource type="PackedScene" uid="uid://b5sbw4ua07iaw" path="res://Models/ashtray/AshtrayObject.glb" id="118_rt5wr"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_53bls"]
 shader = ExtResource("2_h6isl")
@@ -4451,6 +4452,9 @@ transform = Transform3D(0.06978684, 0, 0, 0, 0.06978684, 0, 0, 0, 0.06978684, -0
 
 [node name="Ceiling5" parent="." instance=ExtResource("116_u81y6")]
 transform = Transform3D(0.033038676, 0, 0, 0, 0.02453708, -0.033472553, 0, 0.022124324, 0.037122887, -1.5016742, 2.5251524, 3.2715828)
+
+[node name="AshtrayObject" parent="." instance=ExtResource("118_rt5wr")]
+transform = Transform3D(0.026358815, 0, 0.02646761, 0, 0.037354004, 0, -0.02646761, 0, 0.026358815, 4.8498106, 0.7722311, 4.3640947)
 
 [connection signal="input_event" from="GreenRoom/TvManager/NextCameraArea" to="." method="_on_next_camera_area_input_event"]
 [connection signal="mouse_entered" from="GreenRoom/TvManager/NextCameraArea" to="." method="_on_next_camera_area_mouse_entered"]
