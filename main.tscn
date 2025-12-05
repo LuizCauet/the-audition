@@ -4493,6 +4493,7 @@ text = "R"
 [connection signal="mouse_entered" from="GreenRoom/SSM/SSM" to="." method="_on_ssm_mouse_entered"]
 [connection signal="mouse_exited" from="GreenRoom/SSM/SSM" to="." method="_on_ssm_mouse_exited"]
 [connection signal="finished" from="GreenRoom/DoorKnocking" to="." method="_on_door_knocking_finished"]
+[connection signal="timeout" from="Stage/Timer/Timer" to="." method="_on_song_timer_timeout"]
 [connection signal="input_event" from="Stage/StageEntrance" to="." method="_on_stage_entrance_input_event"]
 [connection signal="mouse_entered" from="Stage/StageEntrance" to="." method="_on_stage_entrance_mouse_entered"]
 [connection signal="mouse_exited" from="Stage/StageEntrance" to="." method="_on_stage_entrance_mouse_exited"]

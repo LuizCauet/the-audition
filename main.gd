@@ -19,6 +19,8 @@ var door_clicked = false
 @onready var PlayerIdleAnim := $Player/idleAnimation
 
 func _ready():
+	Globals.points = 0
+	
 	# Register BGMs with singleton, make sure paths are correct
 	BGMManager.register_bgms([
 		$Audio/"BGM 78",
@@ -29,7 +31,6 @@ func _ready():
 
 func kill_and_reset():
 	Globals.playingEnabled = false
-	Globals.points = 0
 	Globals.currentScale = Globals.SCALES.D_MINOR
 	Globals.currentLight = -1
 	Player.stop_all_players()
@@ -246,3 +247,22 @@ func _on_prev_camera_area_input_event(_camera: Node, event: InputEvent, _event_p
 		if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 			TvManager.prev_camera()
 			ClickSound.play()
+
+
+func _on_song_timer_timeout() -> void:
+	if Globals.points <= 0:
+		kill_and_reset()
+	else:
+		# You Win!
+		# Reset stuff
+		Globals.playingEnabled = false
+		Globals.currentScale = Globals.SCALES.D_MINOR
+		Globals.currentLight = -1
+		Player.stop_all_players()
+		Opponent1.stop_all_players()
+		song1.stop()
+		$"/root/BeatManager".reset()
+		
+		# Switch Scene
+		Transition.fade_to_scene("res://Scenes/you_win.tscn")
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
