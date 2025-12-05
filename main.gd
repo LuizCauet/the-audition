@@ -154,6 +154,8 @@ func _on_dj_animation_player_animation_finished(anim_name: StringName) -> void:
 
 
 func _on_guitar_area_mouse_entered() -> void:
+	if inspectedObject == TV:
+		return
 	Input.set_default_cursor_shape(Input.CURSOR_POINTING_HAND)
 
 func _on_guitar_area_mouse_exited() -> void:
@@ -168,7 +170,7 @@ func _on_guitar_area_input_event(_camera: Node, event: InputEvent, _event_positi
 			animating = true
 			inspecting = true
 			inspectedObject = SSM
-		elif not animating:
+		elif not animating and inspectedObject == SSM:
 			$Player/AnimationPlayer.play("UNINSPECT_GUITAR")
 			animating = true
 			inspecting = false
