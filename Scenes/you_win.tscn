@@ -1,0 +1,327 @@
+[gd_scene load_steps=19 format=3 uid="uid://ceps6tdef4u7d"]
+
+[ext_resource type="Script" uid="uid://sveixjnrteii" path="res://Scenes/you_win.gd" id="1_1dtmv"]
+[ext_resource type="Shader" uid="uid://ucg7xr2h1px6" path="res://Shader/Test Shaders/current+brutal.gdshader" id="1_vmhid"]
+[ext_resource type="Environment" uid="uid://dxyivphinxpfj" path="res://AuditionWorldEnvironment.tres" id="1_ynpw4"]
+[ext_resource type="FontFile" uid="uid://ds0hc4hdb3wq5" path="res://Fonts/Magnolia MVB Std Regular/Magnolia MVB Std Regular.otf" id="2_vmhid"]
+[ext_resource type="Texture2D" uid="uid://dar30bh70ggh8" path="res://CONTRACT.png" id="4_3dy3g"]
+[ext_resource type="PackedScene" uid="uid://bmc04ikaav0sy" path="res://Models/DJ/dj.glb" id="5_vmwke"]
+[ext_resource type="Texture2D" uid="uid://ds0bbixia2kwa" path="res://FINGERPRINT.png" id="6_xcfl7"]
+[ext_resource type="AudioStream" uid="uid://cnct60x76nwr7" path="res://Audio/SFX/Gunshot.wav" id="7_l7h07"]
+[ext_resource type="AudioStream" uid="uid://dikwu24yu1aa1" path="res://Audio/SFX/you_win.ogg" id="8_4kwdl"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3dy3g"]
+shader = ExtResource("1_vmhid")
+shader_parameter/exposure = 1.606000052535
+shader_parameter/contrast = 1.106000028785
+shader_parameter/saturation = 0.9330000443175
+shader_parameter/enable_pixelate = true
+shader_parameter/pixel_factor = 1.2000000095
+shader_parameter/enable_posterize = true
+shader_parameter/color_levels = 17.7090007461775
+shader_parameter/dither_strength = 0.0
+shader_parameter/chrom_aberration = 0.0
+shader_parameter/vignette_strength = 0.190000009025
+shader_parameter/grain_strength = 0.0
+shader_parameter/tint_color = Vector3(0.95, 1.03, 0.9)
+shader_parameter/tint_strength = 0.0
+shader_parameter/viewport_size_override = Vector2(0, 0)
+shader_parameter/enable_fried_sharpen = false
+shader_parameter/sharpen_strength = 0.0
+shader_parameter/halo_strength = 0.0
+shader_parameter/enable_microcontrast = false
+shader_parameter/microcontrast_amount = 0.0
+shader_parameter/black_crush = 0.0
+shader_parameter/white_clip = 1.0
+shader_parameter/shadow_noise_strength = 0.0
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_3dy3g"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vmwke"]
+transparency = 1
+albedo_texture = ExtResource("4_3dy3g")
+emission_enabled = true
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4kwdl"]
+size = Vector3(1, 1, 0.6582031)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_l7h07"]
+transparency = 1
+albedo_texture = ExtResource("6_xcfl7")
+
+[sub_resource type="Animation" id="Animation_vmhid"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CONTRACT:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-1.0625814e-08, 0.34308776, -0.5045905)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("YOU WIN:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("YOU WIN:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0.66884196, -0.52495563)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("CONTRACT:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(1.317828, 2.5076213e-07, 3.4930179e-07)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("CONTRACT/FingerprintArea:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("CONTRACT/FingerPrint_Overlay:visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Background:volume_db")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_3dy3g"]
+resource_name = "You_Win!"
+length = 5.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CONTRACT:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0.253, -1.01), Vector3(-1.0625814e-08, 0.34308776, -0.5045905)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("YOU WIN:modulate")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(-0.033333335, 3.2666667, 5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0.34901962), Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("YOU WIN:position")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0.669, -0.925), Vector3(0, 0.66884196, -0.52495563)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("CONTRACT:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(5),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(1.317828, 2.5076213e-07, 3.4930179e-07)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("CONTRACT/FingerprintArea:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+
+[sub_resource type="Animation" id="Animation_2im08"]
+resource_name = "fingerprint"
+length = 3.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CONTRACT/FingerPrint_Overlay:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.05),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Background:volume_db")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, -30.0]
+}
+tracks/2/type = "audio"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("SFX_Player")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("7_l7h07")
+}],
+"times": PackedFloat32Array(0.03333333)
+}
+tracks/2/use_blend = true
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_vmwke"]
+_data = {
+&"RESET": SubResource("Animation_vmhid"),
+&"You_Win!": SubResource("Animation_3dy3g"),
+&"fingerprint": SubResource("Animation_2im08")
+}
+
+[node name="You_Win" type="Node3D"]
+script = ExtResource("1_1dtmv")
+
+[node name="New Current Shader" type="CanvasLayer" parent="."]
+
+[node name="ColorRect" type="ColorRect" parent="New Current Shader"]
+material = SubResource("ShaderMaterial_3dy3g")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = ExtResource("1_ynpw4")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4567976, 0)
+
+[node name="YOU WIN" type="Label3D" parent="."]
+transform = Transform3D(0.76846886, 0, 0, 0, 0.76846886, 0, 0, 0, 0.76846886, 0, 0.66884196, -0.52495563)
+text = "YOU WIN"
+font = ExtResource("2_vmhid")
+font_size = 64
+outline_size = 4
+
+[node name="CONTRACT" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.16204076, -8.691249e-10, 1.3160855e-08, 1.4166066e-08, 0.0020420824, -0.20302585, 1.4166041e-08, 0.007899552, 0.052483425, -1.0625814e-08, 0.34308776, -0.5045905)
+mesh = SubResource("PlaneMesh_3dy3g")
+surface_material_override/0 = SubResource("StandardMaterial3D_vmwke")
+
+[node name="FingerprintArea" type="Area3D" parent="CONTRACT"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CONTRACT/FingerprintArea"]
+transform = Transform3D(0.32597834, 1.0325074e-14, -2.6645353e-15, -5.684342e-14, 0.3259808, 5.00679e-06, 5.3290705e-15, 2.3283064e-10, 0.3259797, 0.7217163, -1.1444092e-05, 0.8125105)
+shape = SubResource("BoxShape3D_4kwdl")
+
+[node name="FingerPrint_Overlay" type="MeshInstance3D" parent="CONTRACT"]
+transform = Transform3D(1, 4.440892e-16, 0, -1.1368684e-13, 1.0000001, 4.7683716e-07, 3.5527137e-15, 0, 1.0000001, 4.2632564e-14, 0.03779602, -2.3841858e-07)
+visible = false
+mesh = SubResource("PlaneMesh_3dy3g")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_l7h07")
+
+[node name="SpotLight3D" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.78409445, 0.6206416, 0, -0.6206416, 0.78409445, 0, 0.7798065, 0.047487527)
+light_color = Color(0.78824687, 0.61961013, 0.562218, 1)
+spot_range = 0.8912256
+spot_angle = 25.89463
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_vmwke")
+}
+autoplay = "You_Win!"
+
+[node name="dj" parent="." instance=ExtResource("5_vmwke")]
+transform = Transform3D(0.193, 0, 0, 0, 0.193, 0, 0, 0, 0.193, 0, -0.592, -1.147)
+
+[node name="MONSTER_HIGHLIGHT" type="SpotLight3D" parent="."]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0.5669873, -1.6500372)
+light_color = Color(1, 0, 0, 1)
+spot_range = 1.0611798
+
+[node name="Background" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("8_4kwdl")
+autoplay = true
+
+[node name="SFX_Player" type="AudioStreamPlayer" parent="."]
+
+[connection signal="input_event" from="CONTRACT/FingerprintArea" to="." method="_on_fingerprint_area_input_event"]
+[connection signal="mouse_entered" from="CONTRACT/FingerprintArea" to="." method="_on_fingerprint_area_mouse_entered"]
+[connection signal="mouse_exited" from="CONTRACT/FingerprintArea" to="." method="_on_fingerprint_area_mouse_exited"]
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
