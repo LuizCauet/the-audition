@@ -126,6 +126,7 @@ func _on_tv_area_input_event(_camera: Node, event: InputEvent, _event_position: 
 			$"GreenRoom/TV + Stand/Television_01_4k/TV_AnimationPlayer".play("uninspect")
 			animating = true
 			inspecting = false
+			inspectedObject = null
 			PlayerIdleAnim.play("idleAnimation")
 
 func _on_tv_area_mouse_entered() -> void:
@@ -144,13 +145,16 @@ func _on_green_room_door_timer_timeout() -> void:
 		inspecting = false
 		if inspectedObject == TV:
 			$"GreenRoom/TV + Stand/Television_01_4k/TV_AnimationPlayer".play("break_inspect")
+			inspectedObject = null
 		elif inspectedObject == SSM:
 			if inspecting_ssm:
 				inspecting_ssm = false
+				inspectedObject = null
 				$GreenRoom/SSM/SSM_Animation.play("break_inspect")
 			
 			Input.set_default_cursor_shape(Input.CURSOR_ARROW)
 			$Player/AnimationPlayer.play("break_guitar_inspect")
+			inspectedObject = null
 			Player.stop_all_players()
 			Player.clear_highlights()
 			Player.highlight_key("Q")
@@ -185,10 +189,14 @@ func _on_guitar_area_input_event(_camera: Node, event: InputEvent, _event_positi
 			animating = true
 			inspecting = true
 			inspectedObject = SSM
-		elif not animating and inspectedObject == SSM:
+		elif not animating and inspectedObject == SSM: # SPAGHETTI: SSM Actually means Guitar here
+			if inspecting_ssm:
+				$GreenRoom/SSM/SSM_Animation.play("uninspect")
+				inspecting_ssm = false
 			$Player/AnimationPlayer.play("UNINSPECT_GUITAR")
 			animating = true
 			inspecting = false
+			inspectedObject = null
 			Player.clear_highlights()
 			Player.highlight_key("Q")
 			ResetPlayingComponents()

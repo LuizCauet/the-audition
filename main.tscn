@@ -1323,6 +1323,15 @@ transform = Transform3D(-8.392522e-09, 0, 0.19199854, 0, 0.19199854, 0, -0.19199
 [node name="StraightPipe" parent="GreyBox/pipes_FORAUDITION2" index="1"]
 transform = Transform3D(-1.4227945e-08, 0, 0.1756836, 0, 0.1756836, 0, -0.32549748, 0, -7.679374e-09, 77.48648, 2.1896324, 12.6044235)
 
+[node name="Ceiling3" parent="GreyBox" instance=ExtResource("116_u81y6")]
+transform = Transform3D(0.074246, 0, 0, 0, 0.074246, 0, 0, 0, 0.074246, 2.4211218, 1.7514122, 5.636623)
+
+[node name="Ceiling4" parent="GreyBox" instance=ExtResource("116_u81y6")]
+transform = Transform3D(0.06978684, 0, 0, 0, 0.06978684, 0, 0, 0, 0.06978684, -0.752, 1.752, 5.637)
+
+[node name="Ceiling5" parent="GreyBox" instance=ExtResource("116_u81y6")]
+transform = Transform3D(0.033038676, 0, 0, 0, 0.02453708, -0.033472553, 0, 0.022124324, 0.037122887, -1.5016742, 2.5251524, 3.2715828)
+
 [node name="GreenRoom" type="Node3D" parent="."]
 
 [node name="HallwayLights" parent="GreenRoom" instance=ExtResource("114_smeu8")]
@@ -1818,6 +1827,9 @@ transform = Transform3D(-0.06171609, 0, -5.395392e-09, 0, 0.06171609, 0, 5.39539
 
 [node name="Ceiling2" parent="GreenRoom" instance=ExtResource("116_u81y6")]
 transform = Transform3D(0.06978684, 0, 0, 0, 0.06978684, 0, 0, 0, 0.06978684, 6.0302224, 1.7831919, 5.636623)
+
+[node name="AshtrayObject" parent="GreenRoom" instance=ExtResource("118_rt5wr")]
+transform = Transform3D(0.026358815, 0, 0.02646761, 0, 0.037354004, 0, -0.02646761, 0, 0.026358815, 4.8498106, 0.7722311, 4.3640947)
 
 [node name="Table2" parent="." instance=ExtResource("45_ywjan")]
 transform = Transform3D(0.13350302, 0, 0, 0, 0.13350302, 0, 0, 0, 0.13350302, 5.3085747, 0.64011216, 4.350502)
@@ -4462,18 +4474,6 @@ text = "E"
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 1.6332169, 4.3490863, -1.8425713)
 modulate = Color(1, 1, 0, 1)
 text = "R"
-
-[node name="Ceiling3" parent="." instance=ExtResource("116_u81y6")]
-transform = Transform3D(0.074246, 0, 0, 0, 0.074246, 0, 0, 0, 0.074246, 2.4211218, 1.7514122, 5.636623)
-
-[node name="Ceiling4" parent="." instance=ExtResource("116_u81y6")]
-transform = Transform3D(0.06978684, 0, 0, 0, 0.06978684, 0, 0, 0, 0.06978684, -0.752, 1.752, 5.637)
-
-[node name="Ceiling5" parent="." instance=ExtResource("116_u81y6")]
-transform = Transform3D(0.033038676, 0, 0, 0, 0.02453708, -0.033472553, 0, 0.022124324, 0.037122887, -1.5016742, 2.5251524, 3.2715828)
-
-[node name="AshtrayObject" parent="." instance=ExtResource("118_rt5wr")]
-transform = Transform3D(0.026358815, 0, 0.02646761, 0, 0.037354004, 0, -0.02646761, 0, 0.026358815, 4.8498106, 0.7722311, 4.3640947)
 
 [connection signal="input_event" from="GreenRoom/TvManager/NextCameraArea" to="." method="_on_next_camera_area_input_event"]
 [connection signal="mouse_entered" from="GreenRoom/TvManager/NextCameraArea" to="." method="_on_next_camera_area_mouse_entered"]

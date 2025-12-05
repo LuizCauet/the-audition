@@ -1,0 +1,35 @@
+[gd_scene load_steps=5 format=3 uid="uid://ceps6tdef4u7d"]
+
+[ext_resource type="Environment" uid="uid://dxyivphinxpfj" path="res://AuditionWorldEnvironment.tres" id="1_ynpw4"]
+[ext_resource type="FontFile" uid="uid://ds0hc4hdb3wq5" path="res://Fonts/Magnolia MVB Std Regular/Magnolia MVB Std Regular.otf" id="2_vmhid"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_3dy3g"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vmwke"]
+emission_enabled = true
+
+[node name="You_Win" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = ExtResource("1_ynpw4")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4567976, 0)
+
+[node name="YOU WIN" type="Label3D" parent="."]
+transform = Transform3D(0.76846886, 0, 0, 0, 0.76846886, 0, 0, 0, 0.76846886, 0, 0.66884196, -0.52495563)
+text = "YOU WIN"
+font = ExtResource("2_vmhid")
+font_size = 64
+outline_size = 4
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.16204077, 6.936084e-10, -4.27809e-09, 0, 0.0019040415, 0.20391005, 1.4166054e-08, 0.007933956, -0.048935644, -1.0625814e-08, 0.34308776, -0.5045905)
+mesh = SubResource("PlaneMesh_3dy3g")
+surface_material_override/0 = SubResource("StandardMaterial3D_vmwke")
+
+[node name="SpotLight3D" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.8768275, 0.48080516, 0, -0.48080516, 0.8768275, 0, 0.7798065, 0.047487527)
+light_color = Color(1, 0, 0, 1)
+spot_range = 1.1117553
+spot_angle = 25.89463
