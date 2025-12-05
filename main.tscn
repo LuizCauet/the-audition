@@ -1,4 +1,4 @@
-[gd_scene load_steps=191 format=4 uid="uid://c00klomkb2a75"]
+[gd_scene load_steps=193 format=4 uid="uid://c00klomkb2a75"]
 
 [ext_resource type="Texture2D" uid="uid://bm5fyg7t7kyxv" path="res://Textures/wood_planks_dirt_4k.gltf/textures/wood_planks_dirt_diff_4k.jpg" id="1_1bvp3"]
 [ext_resource type="Texture2D" uid="uid://buupsjpi3x1v4" path="res://Textures/painted_concrete_02_4k.gltf/textures/painted_concrete_02_diff_4k.jpg" id="1_h2yge"]
@@ -121,6 +121,8 @@
 [ext_resource type="PackedScene" uid="uid://bfhvshgv0ugtg" path="res://Models/FumeHood/FumeHoodObject.glb" id="116_cpm2s"]
 [ext_resource type="PackedScene" uid="uid://coshnuga6b4wu" path="res://Models/Ceiling/Ceiling.glb" id="116_u81y6"]
 [ext_resource type="PackedScene" uid="uid://b5sbw4ua07iaw" path="res://Models/ashtray/AshtrayObject.glb" id="118_rt5wr"]
+[ext_resource type="PackedScene" uid="uid://drdqayqmeji75" path="res://Models/Walls/wall.glb" id="122_asu84"]
+[ext_resource type="PackedScene" uid="uid://bguy5brj1u1a5" path="res://Models/Walls/cracked wall.glb" id="123_qwt6e"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_53bls"]
 shader = ExtResource("2_h6isl")
@@ -975,6 +977,7 @@ use_collision = true
 
 [node name="Front" type="CSGBox3D" parent="GreyBox/Green Room"]
 transform = Transform3D(1.14641e-15, -2, -1.75575e-07, -2.62268e-08, -8.74228e-08, 4.01669, -0.59992, 0, -1.75551e-07, 5.87057, 0.910745, 4.00628)
+visible = false
 size = Vector3(0.5, 1.91565, 0.452759)
 material = ExtResource("3_1bvp3")
 
@@ -994,12 +997,14 @@ transform = Transform3D(0.108377, 0, 0, 0, -8.74228e-08, -2.671, 0, 2, -1.16753e
 
 [node name="Left" type="CSGBox3D" parent="GreyBox/Green Room/Wall+Door"]
 transform = Transform3D(1, 0, 0, 0, 1, 7.1054274e-15, 0, 0, 1.0000001, 0, 0.054506302, 0)
+visible = false
 use_collision = true
 size = Vector3(0.5, 1.41589, 0.864258)
 material = ExtResource("3_1bvp3")
 
 [node name="CSGBox3D" type="CSGBox3D" parent="GreyBox/Green Room/Wall+Door"]
 transform = Transform3D(1.26737, 0, 0, 0, -3.0598e-08, 0.344335, 0, -0.52414805, -1.1270556e-08, -0.28977966, -0.043256283, -0.060481116)
+visible = false
 operation = 2
 size = Vector3(1, 0.971802, 0.98854077)
 material = ExtResource("3_1bvp3")
@@ -1031,6 +1036,7 @@ use_collision = true
 
 [node name="Hallway wall 1" type="CSGBox3D" parent="GreyBox/Hallway 1"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0129547, 0, 2.45707)
+visible = false
 use_collision = true
 size = Vector3(0.979279, 1, 1)
 material = ExtResource("3_1bvp3")
@@ -1042,13 +1048,14 @@ size = Vector3(1.06737, 1.72162, 1)
 material = ExtResource("4_lquwl")
 
 [node name="CSGBox3D3" type="CSGBox3D" parent="GreyBox/Hallway 1"]
-transform = Transform3D(-1.63978e-08, 0, -0.0236253, 0, 1, 0, 15.8786, 0, -4.37114e-08, -0.491371, 0.338867, -6.25549)
+transform = Transform3D(-1.6397799e-08, 0, -0.023625296, 0, 1, 0, 15.878598, 0, -4.3711363e-08, -0.49137098, 0.338867, -6.5959835)
 use_collision = true
-size = Vector3(1.15256, 1.67773, 1)
+size = Vector3(1.1096733, 1.67773, 1)
 material = ExtResource("4_lquwl")
 
 [node name="CSGBox3D2" type="CSGBox3D" parent="GreyBox/Hallway 1"]
 transform = Transform3D(1.29815, 0, 0, 0, 1, 0, 0, 0, 1, -0.167916, 0, 11.611)
+visible = false
 use_collision = true
 material = ExtResource("3_1bvp3")
 
@@ -1826,7 +1833,7 @@ outline_size = 3
 transform = Transform3D(-0.06171609, 0, -5.395392e-09, 0, 0.06171609, 0, 5.395392e-09, 0, -0.06171609, -1.5481138, 1.39464, 5.6043463)
 
 [node name="Ceiling2" parent="GreenRoom" instance=ExtResource("116_u81y6")]
-transform = Transform3D(0.06978684, 0, 0, 0, 0.06978684, 0, 0, 0, 0.06978684, 6.0302224, 1.7831919, 5.636623)
+transform = Transform3D(0.06978684, 0, 0, 0, 0.06978684, 0, 0, 0, 0.06978684, 6.0302224, 1.7610238, 5.636623)
 
 [node name="AshtrayObject" parent="GreenRoom" instance=ExtResource("118_rt5wr")]
 transform = Transform3D(0.026358815, 0, 0.02646761, 0, 0.037354004, 0, -0.02646761, 0, 0.026358815, 4.8498106, 0.7722311, 4.3640947)
@@ -4474,6 +4481,43 @@ text = "E"
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 1.6332169, 4.3490863, -1.8425713)
 modulate = Color(1, 1, 0, 1)
 text = "R"
+
+[node name="wall2" parent="." instance=ExtResource("122_asu84")]
+transform = Transform3D(3.4019326e-08, 0, -0.363983, 0, 0.25514463, 0, 0.25942382, 0, 4.773061e-08, 5.1542835, 0.174, 4.14)
+visible = false
+
+[node name="wall3" parent="." instance=ExtResource("122_asu84")]
+transform = Transform3D(0.5, 0, 6.364378e-08, 0, 0.255, 0, -8.742278e-08, 0, 0.364, 4.0574994, 0.174, 3.816687)
+
+[node name="wall4" parent="." instance=ExtResource("122_asu84")]
+transform = Transform3D(0.5, 0, 6.364378e-08, 0, 0.255, 0, -8.742278e-08, 0, 0.364, 4.0575, 0.174, 6.7415624)
+
+[node name="wall5" parent="." instance=ExtResource("122_asu84")]
+transform = Transform3D(0.5, 0, 6.364378e-08, 0, 0.255, 0, -8.742278e-08, 0, 0.364, 4.0575, 1.4971768, 5.688649)
+
+[node name="cracked wall2" parent="." instance=ExtResource("123_qwt6e")]
+transform = Transform3D(3.3963744e-08, 0, -0.25899994, 0, 0.25899994, 0, 0.25899994, 0, 3.3963744e-08, 3.2800105, 0.19024457, 4.705449)
+
+[node name="wall6" parent="." instance=ExtResource("122_asu84")]
+transform = Transform3D(-1.1321249e-08, 0, -0.25899997, 0, 0.25899997, 0, 0.25899997, 0, -1.1321249e-08, 1.7260748, 0.19024457, 4.705449)
+
+[node name="wall7" parent="." instance=ExtResource("122_asu84")]
+transform = Transform3D(-1.132125e-08, 0, -0.28795075, 0, 0.259, 0, 0.259, 0, -1.2586726e-08, 0.08772743, 0.18800803, 4.705449)
+
+[node name="cracked wall3" parent="." instance=ExtResource("123_qwt6e")]
+transform = Transform3D(-5.660624e-08, 0, 0.25899994, 0, 0.25899994, 0, -0.25899994, 0, -5.660624e-08, 1.7260747, 0.19024457, 5.73068)
+
+[node name="wall8" parent="." instance=ExtResource("122_asu84")]
+transform = Transform3D(-1.1321244e-08, 0, 0.25899994, 0, 0.25899994, 0, -0.25899994, 0, -1.1321244e-08, 3.2800107, 0.19024457, 5.73068)
+
+[node name="wall9" parent="." instance=ExtResource("122_asu84")]
+transform = Transform3D(-1.1321244e-08, 0, 0.25899994, 0, 0.25899994, 0, -0.25899994, 0, -1.1321244e-08, 0.17859876, 0.19024457, 5.73068)
+
+[node name="cracked wall5" parent="." instance=ExtResource("123_qwt6e")]
+transform = Transform3D(-1.1339775e-08, 2.3579839e-08, 0.363983, 0, -0.2697219, 3.1820406e-08, 0.25942382, 1.0307075e-15, 1.5910203e-08, 5.1542835, 1.7559187, 4.14)
+
+[node name="wall10" parent="." instance=ExtResource("122_asu84")]
+transform = Transform3D(-1.1321244e-08, -2.2642494e-08, -0.25899994, 0, -0.25899994, 2.2642494e-08, -0.25899994, 9.897346e-16, 1.1321244e-08, -1.3691682, 1.7442442, 5.73068)
 
 [connection signal="input_event" from="GreenRoom/TvManager/NextCameraArea" to="." method="_on_next_camera_area_input_event"]
 [connection signal="mouse_entered" from="GreenRoom/TvManager/NextCameraArea" to="." method="_on_next_camera_area_mouse_entered"]
