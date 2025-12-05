@@ -1,4 +1,4 @@
-[gd_scene load_steps=17 format=3 uid="uid://ceps6tdef4u7d"]
+[gd_scene load_steps=19 format=3 uid="uid://ceps6tdef4u7d"]
 
 [ext_resource type="Script" uid="uid://sveixjnrteii" path="res://Scenes/you_win.gd" id="1_1dtmv"]
 [ext_resource type="Shader" uid="uid://ucg7xr2h1px6" path="res://Shader/Test Shaders/current+brutal.gdshader" id="1_vmhid"]
@@ -7,6 +7,8 @@
 [ext_resource type="Texture2D" uid="uid://dar30bh70ggh8" path="res://CONTRACT.png" id="4_3dy3g"]
 [ext_resource type="PackedScene" uid="uid://bmc04ikaav0sy" path="res://Models/DJ/dj.glb" id="5_vmwke"]
 [ext_resource type="Texture2D" uid="uid://ds0bbixia2kwa" path="res://FINGERPRINT.png" id="6_xcfl7"]
+[ext_resource type="AudioStream" uid="uid://cnct60x76nwr7" path="res://Audio/SFX/Gunshot.wav" id="7_l7h07"]
+[ext_resource type="AudioStream" uid="uid://dikwu24yu1aa1" path="res://Audio/SFX/you_win.ogg" id="8_4kwdl"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_3dy3g"]
 shader = ExtResource("1_vmhid")
@@ -121,6 +123,18 @@ tracks/5/keys = {
 "update": 1,
 "values": [false]
 }
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Background:volume_db")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
 
 [sub_resource type="Animation" id="Animation_3dy3g"]
 resource_name = "You_Win!"
@@ -201,6 +215,33 @@ tracks/0/keys = {
 "update": 1,
 "values": [false, true]
 }
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Background:volume_db")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, -30.0]
+}
+tracks/2/type = "audio"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("SFX_Player")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("7_l7h07")
+}],
+"times": PackedFloat32Array(0.03333333)
+}
+tracks/2/use_blend = true
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_vmwke"]
 _data = {
@@ -273,6 +314,12 @@ transform = Transform3D(0.193, 0, 0, 0, 0.193, 0, 0, 0, 0.193, 0, -0.592, -1.147
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0.5669873, -1.6500372)
 light_color = Color(1, 0, 0, 1)
 spot_range = 1.0611798
+
+[node name="Background" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("8_4kwdl")
+autoplay = true
+
+[node name="SFX_Player" type="AudioStreamPlayer" parent="."]
 
 [connection signal="input_event" from="CONTRACT/FingerprintArea" to="." method="_on_fingerprint_area_input_event"]
 [connection signal="mouse_entered" from="CONTRACT/FingerprintArea" to="." method="_on_fingerprint_area_mouse_entered"]
