@@ -5,6 +5,7 @@ uniform float curvature = 0.2;  // how curved the screen is
 uniform float scanline_strength = 0.08;
 uniform float vignette_strength = 0.4;
 uniform float glow_strength = 1.5;
+uniform float pixel_size : hint_range(1.0, 64.0) = 1.0; // 1 = full res, higher = more pixelated
 
 void fragment() {
     vec2 uv = UV * 2.0 - 1.0; // map UV from [0,1] → [-1,1]
@@ -17,6 +18,14 @@ void fragment() {
     // If outside screen bounds, make black
     if (uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0) {
         ALBEDO = vec3(0.0);
+        EMISSION = vec3(0.0);
+    }
+
+    // --- Pixelation ---
+    if (pixel_size > 1.0) {
+        vec2 res = vec2(textureSize(tv_texture, 0));
+        vec2 px = 1.0 / res * pixel_size;        // size of one “block”
+        uv = floor(uv / px) * px + px * 0.5;    // snap UV to block center
     }
 
     // --- Sample feed ---
@@ -39,6 +48,5 @@ void fragment() {
 
     // --- Glow / emission ---
     EMISSION = col * glow_strength;
-
     ALBEDO = col;
 }

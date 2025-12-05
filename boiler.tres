@@ -1,0 +1,6 @@
+[gd_resource type="StandardMaterial3D" load_steps=2 format=3 uid="uid://dwbs1724f78lo"]
+
+[ext_resource type="Texture2D" uid="uid://wt8py5bg10vc" path="res://Boiler.png" id="1_tb3la"]
+
+[resource]
+albedo_texture = ExtResource("1_tb3la")
