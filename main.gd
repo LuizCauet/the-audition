@@ -84,8 +84,8 @@ func _on_ssm_input_event(_camera: Node, event: InputEvent, _event_position: Vect
 			animating = true
 			inspecting_ssm = true
 			inspectedObject = SSM
-		elif not animating:
-			PaperPickUp.play()
+		elif not animating: # if already inspecting
+			#PaperPickUp.play()
 			$GreenRoom/SSM/SSM_Animation.play("uninspect")
 			animating = true
 			inspecting_ssm = false
