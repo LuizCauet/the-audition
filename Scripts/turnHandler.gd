@@ -19,7 +19,7 @@ func _ready() -> void:
 	BeatManager.connect("beat", self._on_beat)
 	load_references()
 	
-func _on_scene_changed() -> void:	
+func _on_scene_changed() -> void:
 	print("scence changed")
 	Globals.playingEnabled = false
 	currentTurn = null
@@ -27,11 +27,31 @@ func _on_scene_changed() -> void:
 	load_references()
 	
 func load_references():
-	Player = get_node("/root/Main/Player")
-	opponent = get_node("/root/Main/Opponents/Opponent 1")
-	PlayerAnimationPlayer = get_node("/root/Main/Player/AnimationPlayer")
-	opponentSpotlight = get_node("/root/Main/Stage/Stage Lighting/OpponentSpotLight/Spotlight")
-	playerSpotLight = get_node("/root/Main/Stage/Stage Lighting/PlayerSpotLight/Spotlight")
+	# Avoid Errors when loading a scene without these resources
+	if has_node("/root/Main/Player"):
+		Player = get_node("/root/Main/Player")
+	else:
+		Player = null
+
+	if has_node("/root/Main/Opponents/Opponent 1"):
+		opponent = get_node("/root/Main/Opponents/Opponent 1")
+	else:
+		opponent = null
+
+	if has_node("/root/Main/Player/AnimationPlayer"):
+		PlayerAnimationPlayer = get_node("/root/Main/Player/AnimationPlayer")
+	else:
+		PlayerAnimationPlayer = null
+
+	if has_node("/root/Main/Stage/Stage Lighting/OpponentSpotLight/Spotlight"):
+		opponentSpotlight = get_node("/root/Main/Stage/Stage Lighting/OpponentSpotLight/Spotlight")
+	else:
+		opponentSpotlight = null
+
+	if has_node("/root/Main/Stage/Stage Lighting/PlayerSpotLight/Spotlight"):
+		playerSpotLight = get_node("/root/Main/Stage/Stage Lighting/PlayerSpotLight/Spotlight")
+	else:
+		playerSpotLight = null
 
 func _on_beat(_beat_count) -> void:
 	if _beat_count < 4 * 8: # Skip first 8 bars

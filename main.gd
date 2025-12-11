@@ -1,7 +1,7 @@
 # Mostly Clicks & Animations
 extends Node3D
 
-# PLACEHOLDER
+# PLACEHOLDER to prevent clicking through main menu
 var game_started = false
 # -----
 
@@ -16,11 +16,11 @@ var door_open = false
 var door_clicked = false
 
 @onready var jumpscare := $Audio/jumpscare
-@onready var song1 := $Audio/Song1
 @onready var DJAnimationPlayer := $Stage/dj/AnimationPlayer
 @onready var Player := $Player
 @onready var Opponent1 := $"Opponents/Opponent 1"
 @onready var PlayerIdleAnim := $Player/idleAnimation
+@onready var song_manager : SongManager = $Audio/SongManager
 
 func _ready():
 	Globals.points = 0
@@ -39,8 +39,7 @@ func kill_and_reset():
 	Globals.currentLight = -1
 	Player.stop_all_players()
 	Opponent1.stop_all_players()
-	song1.stop()
-	$"/root/BeatManager".reset()
+	song_manager.end_and_resolve()
 	DJAnimationPlayer.play("kill")
 	jumpscare.play()
 
@@ -151,6 +150,7 @@ func _on_tv_animation_player_animation_finished(_anim_name: StringName) -> void:
 # Door Knocking
 func _on_green_room_door_timer_timeout() -> void:
 	$GreenRoom/DoorKnocking.play()
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	if inspecting:
 		inspecting = false
 		if inspectedObject == TV:
@@ -162,7 +162,6 @@ func _on_green_room_door_timer_timeout() -> void:
 				inspectedObject = null
 				$GreenRoom/SSM/SSM_Animation.play("break_inspect")
 			
-			Input.set_default_cursor_shape(Input.CURSOR_ARROW)
 			$Player/AnimationPlayer.play("break_guitar_inspect")
 			inspectedObject = null
 			Player.stop_all_players()
@@ -174,10 +173,16 @@ func _on_door_knocking_finished() -> void:
 	$GreenRoom/door/AnimationPlayer.play("door open")
 	$GreenRoom/door/DoorOpenSFX.play()
 	door_open = true
-
+	
+func _on_door_open_animation_finished(_anim_name: StringName) -> void:
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 func _on_dj_animation_player_animation_finished(anim_name: StringName) -> void:
-	if anim_name == "kill":
+	if anim_name == "LoadSong":
+		print("LoadingSong Animation")
+		song_manager.start_song("Song1")
+		DJAnimationPlayer.play("wobblebabywobblebabywobble")
+	elif anim_name == "kill":
 		Transition.fade_to_scene("res://main.tscn")
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
@@ -227,6 +232,9 @@ func ResetPlayingComponents():
 
 func _on_player_animation_finished(_anim_name: StringName) -> void:
 	animating = false
+	print("finished animation: " + _anim_name)
+	if _anim_name == "hallwayToStage":
+		DJAnimationPlayer.play("LoadSong")
 
 
 # CCTV Cycling
@@ -283,9 +291,7 @@ func _on_song_timer_timeout() -> void:
 		Globals.currentLight = -1
 		Player.stop_all_players()
 		Opponent1.stop_all_players()
-		song1.stop()
-		$"/root/BeatManager".reset()
-		
+		song_manager.end_and_resolve()
 		# Switch Scene
 		Transition.fade_to_scene("res://Scenes/you_win.tscn")
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE

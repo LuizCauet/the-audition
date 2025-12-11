@@ -1,13 +1,33 @@
 extends Node3D
 
+@onready var song_manager : SongManager = get_node("/root/Main/Audio/SongManager")
+
+var currentKeyChangeIndex : int = 0
+
+func decode_light_from_scale(key_change_scale : Globals.SCALES):
+	match key_change_scale:
+		Globals.SCALES.D_MINOR:
+			return Globals.LIGHTS.PURPLE
+		Globals.SCALES.D_SHARP_PHRYGIAN:
+			return Globals.LIGHTS.RED
+	return null
+
 func _on_beat(_beat_count: int):
-	# (FL Beat Marker * 4) - 4 cause I think FL starts at 1 and Godot at 0
-	if _beat_count == 8 * 4:
-		_activate_light(Globals.LIGHTS.PURPLE)
-	if _beat_count == 128:
-		_activate_light(Globals.LIGHTS.RED)
-	if _beat_count == 192:
-		_activate_light(Globals.LIGHTS.PURPLE)
+	var song = song_manager.get_current_song()
+	if song == null:
+		return
+	
+	var key_changes = song.key_changes
+	
+	if currentKeyChangeIndex >= key_changes.size():
+		return
+	
+	var next_change : KeyChangeData = key_changes[currentKeyChangeIndex]
+	
+	if _beat_count == next_change.beat:
+		var light = decode_light_from_scale(next_change.scale)
+		_activate_light(light)
+		currentKeyChangeIndex += 1
 
 var lights: Array[Light3D] = []
 var current_index: int = 0
@@ -21,10 +41,6 @@ func _ready() -> void:
 		var spotlight := child.get_node_or_null("Spotlight")
 		if spotlight and spotlight is SpotLight3D:
 			lights.append(spotlight)
-
-func _process(_delta: float) -> void:
-	if lights.size() == 0:
-		return
 
 func _activate_light(LIGHT: int) -> void:
 	for i in range(lights.size()):
