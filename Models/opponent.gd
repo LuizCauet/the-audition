@@ -158,7 +158,7 @@ func playValidMove():
 		possible_moves = valid_move_map[currentKey]
 		next = possible_moves.pick_random()
 	
-	print("Playing Valid Move: " + next)
+	#print("Playing Valid Move: " + next)
 	
 	if currentPlayer:
 		currentPlayer.stop()
@@ -175,7 +175,7 @@ func playValidMove():
 func playInvalidMove():
 	currentPlayer.stop()
 	var chosenFailSound : AudioStreamPlayer = failPlayers.pick_random()
-	print("playing fail sound")
+	#print("Playing Invalid Move")
 	chosenFailSound.play()
 
 func stop_all_players():

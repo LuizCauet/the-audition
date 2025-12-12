@@ -138,6 +138,8 @@ func _on_beat(_beat_count):
 		
 		currentStartingString = new_string_and_fret["string"]
 		currentStartingFret = new_string_and_fret["fret"]
+		currentString = currentStartingString
+		currentFret = currentStartingFret
 		
 		print("new starting string = " + str(currentStartingString))
 		print("new starting fret = " + str(currentStartingFret))

@@ -4250,7 +4250,7 @@ libraries = {
 [node name="BGM 78" type="AudioStreamPlayer3D" parent="Audio"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3000001, 1.7, 0.5)
 stream = ExtResource("20_82xsv")
-volume_db = -30.0
+volume_db = -23.0
 
 [node name="BGM techno" type="AudioStreamPlayer3D" parent="Audio"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3000001, 1.7, 0.5)

@@ -13,6 +13,7 @@ var opponent = Node3D
 var PlayerAnimationPlayer : AnimationPlayer
 var opponentSpotlight : SpotLight3D
 var playerSpotLight : SpotLight3D
+var song_manager : SongManager
 
 func _ready() -> void:
 	get_tree().connect("scene_changed", Callable(self, "_on_scene_changed"))
@@ -52,15 +53,25 @@ func load_references():
 		playerSpotLight = get_node("/root/Main/Stage/Stage Lighting/PlayerSpotLight/Spotlight")
 	else:
 		playerSpotLight = null
+		
+	if has_node("/root/Main/Audio/SongManager"):
+		song_manager = 	get_node("/root/Main/Audio/SongManager")
+	else:
+		song_manager = null
 
 func _on_beat(_beat_count) -> void:
-	if _beat_count < 4 * 8: # Skip first 8 bars
-		if _beat_count == 4 * 8 - 4:
+	var current_song = song_manager.get_current_song()
+	print(_beat_count)
+	
+	var initial_change : KeyChangeData = current_song.key_changes[0]
+	
+	if _beat_count < initial_change.beat: # Skip first Intro bars
+		if _beat_count == initial_change.beat - 4:
 			opponentSpotlight.visible = false
 			playerSpotLight.visible = false
 			#PlayerAnimationPlayer.play("look_at_opponent")
 		return
-	elif _beat_count == 4 * 8:
+	elif _beat_count == initial_change.beat:
 		playerSpotLight.visible = true
 		return
 

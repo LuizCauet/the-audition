@@ -4,12 +4,16 @@ extends Node3D
 
 var currentKeyChangeIndex : int = 0
 
-func decode_light_from_scale(key_change_scale : Globals.SCALES):
-	match key_change_scale:
-		Globals.SCALES.D_MINOR:
+func decode_light_from_key(starting_key : KeyChangeData.starting_keys):
+	match starting_key:
+		KeyChangeData.starting_keys.Q:
 			return Globals.LIGHTS.PURPLE
-		Globals.SCALES.D_SHARP_PHRYGIAN:
+		KeyChangeData.starting_keys.W:
 			return Globals.LIGHTS.RED
+		KeyChangeData.starting_keys.E:
+			return Globals.LIGHTS.BLUE
+		KeyChangeData.starting_keys.R:
+			return Globals.LIGHTS.YELLOW
 	return null
 
 func _on_beat(_beat_count: int):
@@ -25,7 +29,7 @@ func _on_beat(_beat_count: int):
 	var next_change : KeyChangeData = key_changes[currentKeyChangeIndex]
 	
 	if _beat_count == next_change.beat:
-		var light = decode_light_from_scale(next_change.scale)
+		var light = decode_light_from_key(next_change.starting_key) # CHANGE TO DECODE LIGHT FROM KEY
 		_activate_light(light)
 		currentKeyChangeIndex += 1
 
