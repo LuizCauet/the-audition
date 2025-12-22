@@ -12,8 +12,8 @@ extends CharacterBody3D
 @onready var audioNode : Node3D = get_node("/root/Main/Audio")
 
 # Guitar Buttons
-@onready var guitar_neck = get_node("/root/Main/GuitarNeck")
-@onready var guitar_mesh := get_node("/root/Main/GuitarNeck/Cube")
+@onready var guitar_neck = $"../GreenRoom/GuitarNeck"
+@onready var guitar_mesh := $"../GreenRoom/GuitarNeck/Cube"
 var blendshape_map := {}
 
 var player_alive := true

@@ -1,0 +1,32 @@
+extends Node
+
+var variants: Array[VariantResource] = [
+	preload("res://Scenes/Venues/VariantsResources/BaseVenue.tres"),
+	preload("res://Scenes/Venues/VariantsResources/FutureVenue.tres"),
+]
+
+func apply_new_variant(PropsContainer: Node3D) -> VariantResource:
+	var variant = pick_variant()
+	var instance = variant.props_and_lighting_scene.instantiate()
+	PropsContainer.add_child(instance)
+	
+	return variant
+	
+# Weighted Random Selection
+func pick_variant() -> VariantResource:
+	var total_weight : int = 0
+	for variant in variants:
+		total_weight += max(variant.weight, 0)
+	
+	if total_weight <= 0:
+		push_error("No valid variant weights")
+		return null
+	
+	var roll := randi_range(1, total_weight)
+	
+	for variant in variants:
+		roll -= max(variant.weight, 0)
+		if roll <= 0:
+			return variant
+	
+	return variants.back() # Fallback

@@ -1,0 +1,12 @@
+[gd_scene load_steps=2 format=3 uid="uid://j87k8crb3f34"]
+
+[sub_resource type="TorusMesh" id="TorusMesh_53bls"]
+
+[node name="FutureProps" type="Node3D"]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.33978498, 0.2704105, 0.02913725, 0, 0.04662691, -0.43272465, -0.2719758, 0.3378295, 0.03640178, 4.788111, 1.1326406, 4.9783964)
+mesh = SubResource("TorusMesh_53bls")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2313976, 0.89164716, 5.124383)

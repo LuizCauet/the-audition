@@ -25,12 +25,12 @@ TurnHandler="*res://Scripts/turnHandler.gd"
 Transition="*res://Scenes/transition.tscn"
 GlobalCrowdManager="*res://Scripts/GlobalCrowdManager.gd"
 BGMManager="*res://Scripts/BGMManager.gd"
+VenueManager="*res://Scripts/VenueManager.gd"
 
 [display]
 
 window/size/viewport_width=1920
 window/size/viewport_height=1080
-window/size/mode=2
 window/stretch/mode="viewport"
 
 [input]

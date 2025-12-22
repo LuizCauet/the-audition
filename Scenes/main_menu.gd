@@ -1,7 +1,7 @@
 extends Control
 
 @onready var base_size = Vector2(1920, 1080)
-@onready var doorAnimationPlayer = get_node("/root/Main/GreenRoom/door/AnimationPlayer")
+@onready var doorAnimationPlayer = $"../GreenRoom/GreenRoomDoor/AnimationPlayer"
 @onready var eyelid = $EyelidOverlay/ColorRect
 @onready var start_button = $"CanvasLayer/Start Button"
 @onready var main_title = $"CanvasLayer/Main Title"
@@ -64,7 +64,6 @@ func _on_eyes_opened():
 func _randomizeWaitTime() -> float:
 	var random = randf()
 	var wait_time : float
-	
 	if random < 0.1:
 		wait_time = randf_range(10, 20)
 	elif random < 0.8:

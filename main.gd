@@ -21,6 +21,7 @@ var door_clicked = false
 @onready var Opponent1 := $"Opponents/Opponent 1"
 @onready var PlayerIdleAnim := $Player/idleAnimation
 @onready var song_manager : SongManager = $Audio/SongManager
+@onready var PropsContainer : Node3D = $GreenRoom/Props
 
 func _ready():
 	Globals.points = 0
@@ -32,6 +33,17 @@ func _ready():
 	])
 
 	BGMManager.play_next_bgm()
+	
+	# Load Venue Props
+	var chosenVariant : VariantResource = VenueManager.apply_new_variant(PropsContainer)
+	checkVariantFlags(chosenVariant)
+
+@onready var TV_Node = $GreenRoom/TV_TEXTURED_FINALMAYBE
+func checkVariantFlags(variant):
+	var flags = variant.flags
+	
+	if flags.get("HIDE_TV") == true:
+		TV_Node.visible = false
 
 func kill_and_reset():
 	Globals.playingEnabled = false
@@ -146,6 +158,7 @@ func _on_tv_area_mouse_exited() -> void:
 
 func _on_tv_animation_player_animation_finished(_anim_name: StringName) -> void:
 	animating = false
+	
 
 # Door Knocking
 func _on_green_room_door_timer_timeout() -> void:
@@ -170,8 +183,8 @@ func _on_green_room_door_timer_timeout() -> void:
 			ResetPlayingComponents()
 
 func _on_door_knocking_finished() -> void:
-	$GreenRoom/door/AnimationPlayer.play("door open")
-	$GreenRoom/door/DoorOpenSFX.play()
+	$GreenRoom/GreenRoomDoor/AnimationPlayer.play("door open")
+	$GreenRoom/GreenRoomDoor/DoorOpenSFX.play()
 	door_open = true
 	
 func _on_door_open_animation_finished(_anim_name: StringName) -> void:
