@@ -1,4 +1,4 @@
-[gd_scene load_steps=185 format=4 uid="uid://c00klomkb2a75"]
+[gd_scene load_steps=186 format=4 uid="uid://c00klomkb2a75"]
 
 [ext_resource type="Texture2D" uid="uid://buupsjpi3x1v4" path="res://Textures/painted_concrete_02_4k.gltf/textures/painted_concrete_02_diff_4k.jpg" id="1_h2yge"]
 [ext_resource type="PackedScene" uid="uid://bs72ogkvdd7d6" path="res://Addons/proto_controller/proto_controller.tscn" id="1_ig7tw"]
@@ -77,6 +77,7 @@
 [ext_resource type="AudioStream" uid="uid://btjvuo8rlbcw3" path="res://Audio/Individual Notes/F#5.ogg" id="57_wu3dr"]
 [ext_resource type="AudioStream" uid="uid://db0ne22p858gx" path="res://Audio/Individual Notes/C#6.ogg" id="58_cyx1q"]
 [ext_resource type="Script" uid="uid://csdcukyrfuqiq" path="res://Scripts/PanelLight.gd" id="60_dij0e"]
+[ext_resource type="AudioStream" uid="uid://bo74jma6vq2br" path="res://Audio/SFX/nameplates_moving.ogg" id="62_l0gw7"]
 [ext_resource type="PackedScene" uid="uid://diqva5d06quve" path="res://Models/3DStuffChart-main/Modified/DJMainDesk.glb" id="63_sm6fg"]
 [ext_resource type="PackedScene" uid="uid://c1ivyasb52mw5" path="res://Models/3DStuffChart-main/Modified/DJSideDesk.glb" id="64_b17eg"]
 [ext_resource type="PackedScene" uid="uid://cgavfhxk2cvt5" path="res://Models/dj.glb" id="65_ntx8l"]
@@ -1036,7 +1037,7 @@ tracks/0/keys = {
 
 [sub_resource type="Animation" id="Animation_1iygd"]
 resource_name = "setup"
-length = 3.0
+length = 4.0
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -1049,6 +1050,21 @@ tracks/0/keys = {
 "update": 0,
 "values": [Vector3(-8.742278e-08, -8.742274e-08, -1.5707964), Vector3(0, 0, 0)]
 }
+tracks/1/type = "audio"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Rotator/NamePlatesSFX")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("62_l0gw7")
+}],
+"times": PackedFloat32Array(0)
+}
+tracks/1/use_blend = true
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_s4o1y"]
 _data = {
@@ -1227,10 +1243,15 @@ transform = Transform3D(4.91, 0, 0, 0, 2, 0, 0, 0, 0.116, 1.701, 0.829, 4.43297)
 use_collision = true
 
 [node name="CSGBox3D4" type="CSGBox3D" parent="GreyBox/Hallway 1"]
-transform = Transform3D(-2.84512e-08, 0, -0.0236253, 0, 1, 0, 27.5505, 0, -4.37114e-08, -0.810936, 0.360809, -0.893909)
+transform = Transform3D(-2.8451199e-08, 0, -0.023625296, 0, 1, 0, 27.550488, 0, -4.3711363e-08, -0.810936, 0.36080897, -0.89390945)
 use_collision = true
 size = Vector3(1.06737, 1.72162, 1)
 material = ExtResource("4_lquwl")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="GreyBox/Hallway 1/CSGBox3D4"]
+transform = Transform3D(0.9999706, 0, -2.220446e-16, 0, 0.9999765, 0, -1.4892976e-11, 0, 0.99996626, 0.26228654, -0.38014123, -0.06224823)
+operation = 2
+size = Vector3(0.20124054, 0.61865234, 1.27594)
 
 [node name="CSGBox3D3" type="CSGBox3D" parent="GreyBox/Hallway 1"]
 transform = Transform3D(-1.6397799e-08, 0, -0.007575855, 0, 1, 0, 15.878598, 0, -1.4016789e-08, -0.50830024, 0.338867, -6.419321)
@@ -4169,7 +4190,7 @@ transform = Transform3D(0.007455919, 0, -0.1708374, 0, 0.17099997, 0, 0.1708374,
 [node name="CrowdLightRed" type="OmniLight3D" parent="Stage"]
 transform = Transform3D(0.99117166, 0, -0.1325851, 0, 1, 0, 0.1325851, 0, 0.99117166, -0.009691983, 0.7979052, 2.3260534)
 light_color = Color(0.4632935, 0, 0.050901026, 1)
-light_energy = 3.593
+light_energy = 1.252
 omni_range = 1.095
 
 [node name="Panel Light" type="SpotLight3D" parent="Stage"]
@@ -4205,6 +4226,9 @@ libraries = {
 
 [node name="Rotator" type="Node3D" parent="Stage/Nameplates"]
 transform = Transform3D(-1.6264003e-06, 37.207695, -3.2527987e-06, -37.207695, -1.6264e-06, 3.2528e-06, 3.2527998e-06, 3.252799e-06, 37.207695, 2.3467264, -1.2693868, 4.7683716e-07)
+
+[node name="NamePlatesSFX" type="AudioStreamPlayer3D" parent="Stage/Nameplates/Rotator"]
+transform = Transform3D(-4.3877804e-09, -0.10038069, 8.775558e-09, 0.10038069, -4.3877795e-09, 8.775555e-09, -8.775555e-09, 8.775558e-09, 0.10038069, -0.05956354, 0.012960581, -1.1872797e-08)
 
 [node name="RoundMarker" parent="Stage/Nameplates/Rotator" instance=ExtResource("3_2cqfq")]
 transform = Transform3D(0.026876166, 1.110223e-16, -5.872298e-23, -1.110223e-16, 0.026876166, -6.661338e-16, -8.4698355e-24, 6.661338e-16, 0.026876166, -0.068618745, 0.034116253, 0.020712115)
