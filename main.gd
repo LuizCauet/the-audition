@@ -5,11 +5,10 @@ extends Node3D
 var game_started = false
 # -----
 
-
 var animating = false
 var inspecting = false
 var inspectedObject
-enum {SSM, TV}
+enum {GUITAR, TV, NPC}
 
 # Door Clicking
 var door_open = false
@@ -76,7 +75,7 @@ func _on_stage_entrance_mouse_exited() -> void:
 @onready var StageWalkOn : AudioStreamPlayer3D = $Audio/SFX/StageWalkOn
 @onready var FlickeringLight : AudioStreamPlayer3D = $Audio/SFX/FlickeringLight
 
-# Door Area
+#region Door Area
 func _on_door_area_input_event(_camera: Node, event: InputEvent, _event_position: Vector3, _normal: Vector3, _shape_idx: int) -> void: # Eliminated Extra Parameters
 	if not inspecting and door_open and event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		Input.set_default_cursor_shape(Input.CURSOR_ARROW)
@@ -95,13 +94,13 @@ func _on_door_area_mouse_entered() -> void:
 func _on_door_area_mouse_exited() -> void:
 	if door_open:
 		Input.set_default_cursor_shape(Input.CURSOR_ARROW)
+#endregion
 
+#region SSM Clicking
 @onready var PaperPickUp : AudioStreamPlayer3D = $Audio/SFX/PaperPickUp
-
-# SSM Clicking
 var inspecting_ssm = false
 func _on_ssm_input_event(_camera: Node, event: InputEvent, _event_position: Vector3, _normal: Vector3, _shape_idx: int) -> void:
-	if not inspecting:
+	if inspectedObject != GUITAR:
 		return
 	
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
@@ -110,7 +109,7 @@ func _on_ssm_input_event(_camera: Node, event: InputEvent, _event_position: Vect
 			PaperPickUp.play()
 			animating = true
 			inspecting_ssm = true
-			inspectedObject = SSM
+			inspectedObject = GUITAR
 		elif not animating: # if already inspecting
 			#PaperPickUp.play()
 			$GreenRoom/SSM/SSM_Animation.play("uninspect")
@@ -121,14 +120,15 @@ func _on_ssm_animation_animation_finished(_anim_name: StringName) -> void:
 	animating = false
 
 func _on_ssm_mouse_entered() -> void:
-	if inspecting:
+	if inspectedObject == GUITAR:
 		Input.set_default_cursor_shape(Input.CURSOR_POINTING_HAND)
 
 func _on_ssm_mouse_exited() -> void:
 	if inspecting:
 		Input.set_default_cursor_shape(Input.CURSOR_ARROW)
+#endregion
 
-# TV Clicking
+#region TV Clicking
 func _on_tv_area_input_event(_camera: Node, event: InputEvent, _event_position: Vector3, _normal: Vector3, _shape_idx: int) -> void:	
 	if not game_started:
 		return
@@ -158,29 +158,32 @@ func _on_tv_area_mouse_exited() -> void:
 
 func _on_tv_animation_player_animation_finished(_anim_name: StringName) -> void:
 	animating = false
-	
+#endregion
 
-# Door Knocking
+#region Door Knocking
 func _on_green_room_door_timer_timeout() -> void:
 	$GreenRoom/DoorKnocking.play()
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	print("inspecting = " + str(inspecting))
 	if inspecting:
 		inspecting = false
 		if inspectedObject == TV:
 			$"GreenRoom/TV + Stand/Television_01_4k/TV_AnimationPlayer".play("break_inspect")
-			inspectedObject = null
-		elif inspectedObject == SSM:
+		elif inspectedObject == NPC:
+			print("Breaking NPC Anim")
+			$Player/AnimationPlayer.play("UNINSPECT NPC")
+		elif inspectedObject == GUITAR:
 			if inspecting_ssm:
 				inspecting_ssm = false
-				inspectedObject = null
 				$GreenRoom/SSM/SSM_Animation.play("break_inspect")
 			
 			$Player/AnimationPlayer.play("break_guitar_inspect")
-			inspectedObject = null
 			Player.stop_all_players()
 			Player.clear_highlights()
 			Player.highlight_key("Q")
 			ResetPlayingComponents()
+		
+		inspectedObject = null
 
 func _on_door_knocking_finished() -> void:
 	$GreenRoom/GreenRoomDoor/AnimationPlayer.play("door open")
@@ -189,6 +192,7 @@ func _on_door_knocking_finished() -> void:
 	
 func _on_door_open_animation_finished(_anim_name: StringName) -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+#endregion
 
 func _on_dj_animation_player_animation_finished(anim_name: StringName) -> void:
 	if anim_name == "LoadSong":
@@ -200,12 +204,12 @@ func _on_dj_animation_player_animation_finished(anim_name: StringName) -> void:
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 
+#region Guitar Interactions
 func _on_guitar_area_mouse_entered() -> void:
-	if not game_started:
+	if not game_started or inspectedObject == TV:
 		return
-	if inspectedObject == TV:
-		return
-	Input.set_default_cursor_shape(Input.CURSOR_POINTING_HAND)
+	if not inspecting or inspectedObject == GUITAR:
+		Input.set_default_cursor_shape(Input.CURSOR_POINTING_HAND)
 
 func _on_guitar_area_mouse_exited() -> void:
 	Input.set_default_cursor_shape(Input.CURSOR_ARROW)
@@ -221,8 +225,8 @@ func _on_guitar_area_input_event(_camera: Node, event: InputEvent, _event_positi
 			Globals.playingEnabled = true
 			animating = true
 			inspecting = true
-			inspectedObject = SSM
-		elif not animating and inspectedObject == SSM: # SPAGHETTI: SSM Actually means Guitar here
+			inspectedObject = GUITAR
+		elif not animating and inspectedObject == GUITAR:
 			if inspecting_ssm:
 				$GreenRoom/SSM/SSM_Animation.play("uninspect")
 				inspecting_ssm = false
@@ -233,6 +237,7 @@ func _on_guitar_area_input_event(_camera: Node, event: InputEvent, _event_positi
 			Player.clear_highlights()
 			Player.highlight_key("Q")
 			ResetPlayingComponents()
+#endregion
 
 func ResetPlayingComponents():
 	Globals.playingEnabled = false
@@ -250,7 +255,7 @@ func _on_player_animation_finished(_anim_name: StringName) -> void:
 		DJAnimationPlayer.play("LoadSong")
 
 
-# CCTV Cycling
+#region CCTV Cycling
 
 @onready var TvManager : Node = $GreenRoom/TvManager
 @onready var ClickSound : AudioStreamPlayer3D = $Audio/SFX/Click
@@ -286,7 +291,7 @@ func _on_prev_camera_area_input_event(_camera: Node, event: InputEvent, _event_p
 		if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 			TvManager.prev_camera()
 			ClickSound.play()
-
+#endregion
 
 
 @onready var ScoreLabel: Label3D = get_node("/root/Main/ScoreLabel")
@@ -308,3 +313,36 @@ func _on_song_timer_timeout() -> void:
 		# Switch Scene
 		Transition.fade_to_scene("res://Scenes/you_win.tscn")
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+
+#region NPC Interactions
+@onready var dialogueManager = $"Managers/Dialogue Manager"
+
+func _on_npc_area_mouse_entered() -> void:
+	if not game_started:
+		return
+	Input.set_default_cursor_shape(Input.CURSOR_POINTING_HAND)
+
+func _on_npc_area_mouse_exited() -> void:
+	Input.set_default_cursor_shape(Input.CURSOR_ARROW)
+
+func _on_npc_area_input_event(_camera: Node, event: InputEvent, _event_position: Vector3, _normal: Vector3, _shape_idx: int) -> void:
+	if not game_started:
+		return
+	
+	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		if not inspecting and not animating:
+			$Player/AnimationPlayer.play("INSPECT NPC")
+			animating = true
+			inspecting = true
+			print("inspecting = " + str(inspecting))
+			inspectedObject = NPC
+			print(inspectedObject)
+		elif not animating:
+			Input.set_default_cursor_shape(Input.CURSOR_ARROW)
+			$Player/AnimationPlayer.play("UNINSPECT NPC")
+			animating = true
+			inspecting = false
+			inspectedObject = null
+			PlayerIdleAnim.play("idleAnimation")
+			print(inspectedObject)
+#endregion

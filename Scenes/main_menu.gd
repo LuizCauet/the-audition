@@ -64,6 +64,7 @@ func _on_eyes_opened():
 func _randomizeWaitTime() -> float:
 	var random = randf()
 	var wait_time : float
+
 	if random < 0.1:
 		wait_time = randf_range(10, 20)
 	elif random < 0.8:

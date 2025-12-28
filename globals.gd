@@ -1,6 +1,7 @@
 extends Node
 
 var playingEnabled = false
+var IN_TUTORIAL = false
 
 enum SCALES {D_MINOR, D_SHARP_PHRYGIAN}
 var currentScale = SCALES.D_MINOR
