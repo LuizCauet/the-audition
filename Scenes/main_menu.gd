@@ -67,8 +67,6 @@ func _randomizeWaitTime() -> float:
 	var wait_time : float
 	print("randomized")
 
-	return 5
-
 	if random < 0.1:
 		wait_time = randf_range(10, 20)
 	elif random < 0.8:
