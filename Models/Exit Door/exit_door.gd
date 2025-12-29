@@ -2,8 +2,6 @@ extends Node3D
 
 @onready var animPlayer = $Rotator/AnimationPlayer
 
-
-
 func _on_handle_area_mouse_entered() -> void:
 	Input.set_default_cursor_shape(Input.CURSOR_POINTING_HAND)
 

@@ -21,7 +21,7 @@ func _ready() -> void:
 	load_references()
 	
 func _on_scene_changed() -> void:
-	print("scence changed")
+	print("scene changed")
 	Globals.playingEnabled = false
 	currentTurn = null
 	beat_counter = 0

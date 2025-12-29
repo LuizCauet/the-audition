@@ -17,3 +17,7 @@ func ShowText_ForDuration(text : String, showDuration : float):
 	await get_tree().create_timer(showDuration, false).timeout
 	dialogue_text.visible = false
 	backdrop.visible = false
+	
+func hide_dialogue():
+	dialogue_text.visible = false
+	backdrop.visible = false

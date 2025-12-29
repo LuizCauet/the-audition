@@ -99,7 +99,7 @@ func _on_door_area_mouse_exited() -> void:
 #region SSM Clicking
 @onready var PaperPickUp : AudioStreamPlayer3D = $Audio/SFX/PaperPickUp
 var inspecting_ssm = false
-func _on_ssm_input_event(_camera: Node, event: InputEvent, _event_position: Vector3, _normal: Vector3, _shape_idx: int) -> void:
+func _on_ssm_input_event(_camera: Node, event: InputEvent, _event_position: Vector3, _normal: Vector3, _shape_idx: int) -> void: #GUITAR
 	if inspectedObject != GUITAR:
 		return
 	
@@ -160,8 +160,14 @@ func _on_tv_animation_player_animation_finished(_anim_name: StringName) -> void:
 	animating = false
 #endregion
 
+signal RANDOMIZE_TIMER
+
 #region Door Knocking
 func _on_green_room_door_timer_timeout() -> void:
+	if Globals.IN_TUTORIAL:
+		emit_signal("RANDOMIZE_TIMER")
+		return
+	
 	$GreenRoom/DoorKnocking.play()
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	print("inspecting = " + str(inspecting))
@@ -171,6 +177,7 @@ func _on_green_room_door_timer_timeout() -> void:
 			$"GreenRoom/TV + Stand/Television_01_4k/TV_AnimationPlayer".play("break_inspect")
 		elif inspectedObject == NPC:
 			print("Breaking NPC Anim")
+			dialogueManager.hide_dialogue()
 			$Player/AnimationPlayer.play("UNINSPECT NPC")
 		elif inspectedObject == GUITAR:
 			if inspecting_ssm:
@@ -194,6 +201,7 @@ func _on_door_open_animation_finished(_anim_name: StringName) -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 #endregion
 
+@onready var NameplatesAnim = $Stage/Nameplates/AnimationPlayer
 func _on_dj_animation_player_animation_finished(anim_name: StringName) -> void:
 	if anim_name == "LoadSong":
 		print("LoadingSong Animation")
@@ -202,7 +210,6 @@ func _on_dj_animation_player_animation_finished(anim_name: StringName) -> void:
 	elif anim_name == "kill":
 		Transition.fade_to_scene("res://main.tscn")
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-
 
 #region Guitar Interactions
 func _on_guitar_area_mouse_entered() -> void:
@@ -215,13 +222,14 @@ func _on_guitar_area_mouse_exited() -> void:
 	Input.set_default_cursor_shape(Input.CURSOR_ARROW)
 
 func _on_guitar_area_input_event(_camera: Node, event: InputEvent, _event_position: Vector3, _normal: Vector3, _shape_idx: int) -> void:
-	if not game_started:
+	if not game_started or Globals.IN_TUTORIAL:
 		return
 	
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		if not inspecting and not animating:
 			$Player/AnimationPlayer.play("INSPECT_GUITAR")
 			Player.practicing = true
+			Player.practiceFails = 0
 			Globals.playingEnabled = true
 			animating = true
 			inspecting = true
@@ -253,6 +261,7 @@ func _on_player_animation_finished(_anim_name: StringName) -> void:
 	print("finished animation: " + _anim_name)
 	if _anim_name == "hallwayToStage":
 		DJAnimationPlayer.play("LoadSong")
+		NameplatesAnim.play("setup")
 
 
 #region CCTV Cycling
@@ -293,7 +302,6 @@ func _on_prev_camera_area_input_event(_camera: Node, event: InputEvent, _event_p
 			ClickSound.play()
 #endregion
 
-
 @onready var ScoreLabel: Label3D = get_node("/root/Main/ScoreLabel")
 
 func _on_song_timer_timeout() -> void:
@@ -318,15 +326,16 @@ func _on_song_timer_timeout() -> void:
 @onready var dialogueManager = $"Managers/Dialogue Manager"
 
 func _on_npc_area_mouse_entered() -> void:
-	if not game_started:
+	if not game_started or Globals.IN_TUTORIAL:
 		return
 	Input.set_default_cursor_shape(Input.CURSOR_POINTING_HAND)
 
 func _on_npc_area_mouse_exited() -> void:
-	Input.set_default_cursor_shape(Input.CURSOR_ARROW)
+	if not Globals.IN_TUTORIAL:
+		Input.set_default_cursor_shape(Input.CURSOR_ARROW)
 
 func _on_npc_area_input_event(_camera: Node, event: InputEvent, _event_position: Vector3, _normal: Vector3, _shape_idx: int) -> void:
-	if not game_started:
+	if not game_started or Globals.IN_TUTORIAL:
 		return
 	
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
@@ -340,6 +349,7 @@ func _on_npc_area_input_event(_camera: Node, event: InputEvent, _event_position:
 		elif not animating:
 			Input.set_default_cursor_shape(Input.CURSOR_ARROW)
 			$Player/AnimationPlayer.play("UNINSPECT NPC")
+			dialogueManager.hide_dialogue()
 			animating = true
 			inspecting = false
 			inspectedObject = null

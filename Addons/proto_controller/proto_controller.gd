@@ -276,7 +276,8 @@ func isValidMove(key_code) -> bool:
 var previousKeyCode;
 var previousString;
 var points_to_gain = 100
-
+var practiceFails = 0
+@onready var TutorialManager = $"../Managers/Tutorial Manager"
 
 func handle_key_input(binding: Dictionary):
 	var key_code = binding["key"]
@@ -316,14 +317,19 @@ func handle_key_input(binding: Dictionary):
 				currentFret = key_info["fret"]
 				currentString = key_info["string"]
 			else: # Invalid Move
-				# Reduce Points
+				# Feedback
 				var randomNumber = randi_range(1, 4)
 				var path = "../Audio/Fail Sounds/Fail%d" % randomNumber
 				var FailPlayer: AudioStreamPlayer = get_node(path)
 				press_button(key_to_shape[key_code])
 				FailPlayer.play() # Play shitty sound
+				# Punishment
 				if practicing:
 					key_playing[key_code] = true # For pressing animation
+					practiceFails += 1
+					if practiceFails >= 3:
+						practiceFails = 0
+						TutorialManager.start()
 				else:
 					Globals.points -= 50 # per frame held down
 				

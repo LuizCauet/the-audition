@@ -10,6 +10,7 @@ extends Control
 var menu_tween: Tween
 
 func _ready():
+	Main.connect("RANDOMIZE_TIMER", self._on_eyes_opened) # calls randomize time again and starts timer
 	_scale_ui()
 	eyelid.eyes_opened.connect(_on_eyes_opened)
 	eyelid.idle_started.connect(_on_idle_started)
@@ -64,6 +65,9 @@ func _on_eyes_opened():
 func _randomizeWaitTime() -> float:
 	var random = randf()
 	var wait_time : float
+	print("randomized")
+
+	return 5
 
 	if random < 0.1:
 		wait_time = randf_range(10, 20)
