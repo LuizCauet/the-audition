@@ -228,7 +228,6 @@ func highlight_key(key_name):
 func clear_highlight(key_name):
 	guitar_neck.get_node("%s_HL" % key_name).visible = false
 
-
 var recentKeys = []	  # For Catching Repeated Sequences
 
 func isValidMove(key_code) -> bool:

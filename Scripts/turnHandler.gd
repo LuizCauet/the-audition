@@ -59,6 +59,8 @@ func load_references():
 	else:
 		song_manager = null
 
+signal turn_switch_warning
+
 func _on_beat(_beat_count) -> void:
 	var current_song = song_manager.get_current_song()
 	print(_beat_count)
@@ -81,6 +83,8 @@ func _on_beat(_beat_count) -> void:
 	beat_counter += 1
 	if beat_counter >= beats_per_turn:
 		switchTurn()
+	elif beat_counter == beats_per_turn - 6:
+		turn_switch_warning.emit()
 	
 func switchTurn():
 	beat_counter = 0

@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://dmyl04v1f11rh"]
+
+[ext_resource type="PackedScene" uid="uid://dokot6vnav3yp" path="res://Models/Hand/hand.glb" id="1_aw8t8"]
+
+[node name="hand" instance=ExtResource("1_aw8t8")]
+
+[node name="Skeleton3D" parent="Armature" index="0"]
+bones/1/rotation = Quaternion(0.029, -0.569, 0.163, -0.006)

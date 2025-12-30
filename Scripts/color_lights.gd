@@ -39,6 +39,7 @@ var current_index: int = 0
 func _ready() -> void:
 	# Connect to BeatManager
 	BeatManager.connect("beat", self._on_beat)
+	TurnHandler.connect("turn_switch_warning", self._on_turn_switch_warning)
 	
 	# Find all Spotlight nodes inside the 4 child nodes
 	for child in get_children():
@@ -50,3 +51,19 @@ func _activate_light(LIGHT: int) -> void:
 	for i in range(lights.size()):
 		lights[i].visible = (i == LIGHT)
 	Globals.currentLight = LIGHT
+
+func _on_turn_switch_warning():
+	blink_current_light(3)
+
+func blink_current_light(times: int = 3) -> void:
+	var interval : float = 60.0 / BeatManager.BPM
+	if Globals.currentLight == null:
+		return
+
+	var spotlight = lights[Globals.currentLight]
+	if spotlight == null:
+		return
+
+	for i in range(times * 2): # off/on counts
+		spotlight.visible = i % 2 == 1
+		await get_tree().create_timer(interval).timeout
