@@ -109,9 +109,16 @@ func _on_ssm_input_event(_camera: Node, event: InputEvent, _event_position: Vect
 			PaperPickUp.play()
 			animating = true
 			inspecting_ssm = true
-			inspectedObject = GUITAR
 		elif not animating: # if already inspecting
-			#PaperPickUp.play()
+			# ------ RESET HIGLIGHTS ------
+			Player.stop_all_players()
+			Player.clear_highlights()
+			Player.highlight_key("Q")
+			Player.currentStartingString = 3
+			Player.currentStartingFret = 1
+			Player.currentString = 3
+			Player.currentFret = 1
+			# ------ RESET HIGLIGHTS ------
 			$GreenRoom/SSM/SSM_Animation.play("uninspect")
 			animating = true
 			inspecting_ssm = false
@@ -185,9 +192,6 @@ func _on_green_room_door_timer_timeout() -> void:
 				$GreenRoom/SSM/SSM_Animation.play("break_inspect")
 			
 			$Player/AnimationPlayer.play("break_guitar_inspect")
-			Player.stop_all_players()
-			Player.clear_highlights()
-			Player.highlight_key("Q")
 			ResetPlayingComponents()
 		
 		inspectedObject = null
@@ -242,12 +246,13 @@ func _on_guitar_area_input_event(_camera: Node, event: InputEvent, _event_positi
 			animating = true
 			inspecting = false
 			inspectedObject = null
-			Player.clear_highlights()
-			Player.highlight_key("Q")
 			ResetPlayingComponents()
 #endregion
 
 func ResetPlayingComponents():
+	Player.stop_all_players()
+	Player.clear_highlights()
+	Player.highlight_key("Q")
 	Globals.playingEnabled = false
 	Globals.points = 0
 	Player.practicing = false

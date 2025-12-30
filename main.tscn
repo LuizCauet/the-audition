@@ -1895,6 +1895,7 @@ outline_size = 6
 
 [node name="Q_HL" type="MeshInstance3D" parent="GreenRoom/GuitarNeck"]
 transform = Transform3D(0.21922255, 0, 0, 0, 0.11369253, 0, 0, 0, 0.10658355, 0.14287567, 4.339888, -1.8489304)
+visible = false
 mesh = SubResource("TorusMesh_yysqy")
 surface_material_override/0 = SubResource("StandardMaterial3D_n5t1e")
 
@@ -4458,13 +4459,13 @@ font = SubResource("SystemFont_s4o1y")
 font_size = 123
 outline_size = 0
 
-[node name="PlayerGuitar" parent="." instance=ExtResource("89_swlj1")]
+[node name="PlayerGuitar" parent="Stage" instance=ExtResource("89_swlj1")]
 transform = Transform3D(0.0040088966, -0.044858776, 0.086738646, -0.07953585, 0.048867084, 0.028948681, -0.056656398, -0.07177512, -0.034501515, -1.7443382, 1.0779588, 1.9795305)
 
-[node name="Support" type="MeshInstance3D" parent="PlayerGuitar"]
+[node name="Support" type="MeshInstance3D" parent="Stage/PlayerGuitar"]
 transform = Transform3D(0.010387315, -4.460858, -0.12929054, -0.11623193, 2.7407658, -0.16379167, 0.22474529, 1.6236191, -0.07873286, 2.1142673, 1.5701771, -0.862978)
 mesh = SubResource("BoxMesh_lwnsi")
-skeleton = NodePath("../..")
+skeleton = NodePath("../../..")
 surface_material_override/0 = SubResource("StandardMaterial3D_lwnsi")
 
 [node name="Opponents" type="Node3D" parent="."]

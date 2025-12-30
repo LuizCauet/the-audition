@@ -16,10 +16,12 @@ func start():
 	Globals.IN_TUTORIAL = true
 	Globals.playingEnabled = false
 	player_anim.play("Turn_To_NPC")
-	dialogueManager.ShowText_ForDuration("YOU SEEM TO BE STRUGGLING", showDuration)
+	dialogueManager.ShowText_ForDuration("YOU SEEM TO BE STRUGGLING.", showDuration)
 	await get_tree().create_timer(showDuration).timeout
-	dialogueManager.ShowText_ForDuration("LET ME GIVE YOU A HAND.", showDuration)
+	dialogueManager.ShowText_ForDuration("IF YOU CONTINUE PLAYING LIKE THAT,\nIT WILL ONLY GET YOU KILLED.", showDuration * 2)
+	await get_tree().create_timer(showDuration * 2).timeout
 	SSM.visible = true
+	dialogueManager.ShowText_ForDuration("LET ME GIVE YOU A HAND.", showDuration)
 	await get_tree().create_timer(showDuration).timeout
 	player_anim.play("turn_away_from_npc")
 	Globals.playingEnabled = true

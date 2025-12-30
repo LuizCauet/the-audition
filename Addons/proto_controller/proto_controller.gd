@@ -200,9 +200,11 @@ var valid_move_map = {
 	"V" : ["Q", "S", "C"],
 }
 
-var highlighted := ["Q"]
+var highlighted : Array[String] = []
 
 func highlight_valid_moves(key_pressed: String):
+	if not TutorialManager.started:
+		return
 	clear_highlights()
 
 	if not valid_move_map.has(key_pressed):
@@ -213,7 +215,6 @@ func highlight_valid_moves(key_pressed: String):
 	for key in valid_moves:
 		highlight_key(key)
 		highlighted.append(key)
-
 
 func clear_highlights():
 	for key in valid_move_map.keys():
@@ -290,9 +291,9 @@ func handle_key_input(binding: Dictionary):
 				
 				# Press Button
 				press_button(key_to_shape[key_code])
-				highlight_valid_moves(key_to_shape[key_code])
 				
 				if practicing:
+					highlight_valid_moves(key_to_shape[key_code])
 					points_to_gain = 0
 				# Diminishing returns on repetition
 				elif previousString == currentString or previousKeyCode == key_code:
