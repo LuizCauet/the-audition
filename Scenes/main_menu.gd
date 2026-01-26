@@ -18,10 +18,10 @@ func _ready():
 	# Start with menu hidden
 	start_button.modulate.a = 0.0
 	main_title.modulate.a = 0.0
-	
-	# After 1.5 seconds, start eye idle
+
+	# After 1.5 seconds, start initial wake-up sequence
 	await get_tree().create_timer(1.5).timeout
-	eyelid.start_idle()
+	eyelid.initial_wake_up()
 
 func _on_idle_started():
 	menu_tween = create_tween().set_parallel(true)
@@ -34,6 +34,10 @@ func _scale_ui():
 	scale = Vector2(min(scale_factor.x, scale_factor.y), min(scale_factor.x, scale_factor.y))
 
 func _on_start_pressed() -> void:
+	print("START BUTTON PRESSED")
+	print("Eyelid reference: ", eyelid)
+	print("Eyelid is valid: ", is_instance_valid(eyelid))
+	
 	Main.game_started = true
 	
 	# Kill menu fade if still running
@@ -47,15 +51,17 @@ func _on_start_pressed() -> void:
 	main_title.hide()
 	
 	# Trigger wake up animation
+	print("About to call wake_up()")
 	eyelid.wake_up()
-
+	print("wake_up() called")
+	
 	var tween := create_tween()
 	var fade_time : int = 3
 	var target_volume : int = -7
 	var bgms = BGMManager.bgms
 	for bgm_player in bgms:
 		if bgm_player.playing:
-			tween.tween_property(bgm_player, "volume_db", target_volume, fade_time) # target_vol, fade_time
+			tween.tween_property(bgm_player, "volume_db", target_volume, fade_time)
 
 func _on_eyes_opened():
 	hide()
