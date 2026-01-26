@@ -14,3 +14,9 @@ export_credentials.cfg
 .mono/
 data_*/
 mono_crash.*.json
+
+# Godot temporary files (prevents merge conflicts)
+*.tmp
+*.tscn.tmp
+*.tres.tmp
+*.godot.tmp
