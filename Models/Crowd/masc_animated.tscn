@@ -1,9 +1,10 @@
-[gd_scene load_steps=5 format=3 uid="uid://couufjuw5gdxt"]
+[gd_scene load_steps=6 format=3 uid="uid://couufjuw5gdxt"]
 
 [ext_resource type="PackedScene" uid="uid://drtrx2nye0uyj" path="res://Models/mascAnimated.glb" id="1_id037"]
 [ext_resource type="Material" uid="uid://bl7a27x6t83g" path="res://Models/Crowd/crowd_texture.tres" id="2_bkgjh"]
 [ext_resource type="PackedScene" uid="uid://djoq468kd8rdw" path="res://Models/mascAnimated_v2.glb" id="3_h1cf1"]
 [ext_resource type="Script" uid="uid://sd3iex0rw6s2" path="res://Models/Crowd/masc_animation_handler.gd" id="4_h1cf1"]
+[ext_resource type="Material" uid="uid://dd0cpgpie66x2" path="res://Materials/black.tres" id="4_w3iry"]
 
 [node name="mascAnimated" instance=ExtResource("1_id037")]
 transform = Transform3D(0.171, 0, 0, 0, 0.171, 0, 0, 0, 0.171, 0, 0, 0)
@@ -250,6 +251,9 @@ bones/62/rotation = Quaternion(0.61122185, 0.05822967, -0.012618512, 0.7892135)
 bones/63/position = Vector3(2.1174401e-07, 62.46794, -1.15429175e-05)
 bones/63/rotation = Quaternion(0.29617825, 0.097145356, -0.03029617, 0.9496965)
 bones/64/position = Vector3(3.680587e-05, 25.076576, -5.722041e-06)
+
+[node name="Model" parent="mascAnimated_v2/Armature/Skeleton3D" index="0"]
+surface_material_override/0 = ExtResource("4_w3iry")
 
 [node name="AnimationPlayer" parent="mascAnimated_v2" index="1"]
 autoplay = "mascCheer2"
