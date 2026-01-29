@@ -51,8 +51,8 @@ func kill_and_reset():
 	Player.stop_all_players()
 	Opponent1.stop_all_players()
 	song_manager.end_and_resolve()
-	DJAnimationPlayer.play("kill")
-	jumpscare.play()
+	$Player/AnimationPlayer.play("playerFall")
+	#jumpscare.play()
 
 # Stage Entrance
 func _on_stage_entrance_input_event(_camera: Node, event: InputEvent, _event_position: Vector3, _normal: Vector3, _shape_idx: int) -> void:
@@ -264,6 +264,10 @@ func ResetPlayingComponents():
 func _on_player_animation_finished(_anim_name: StringName) -> void:
 	animating = false
 	print("finished animation: " + _anim_name)
+	if _anim_name == "playerFall":
+		Transition.fade_to_scene("res://main.tscn")
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		
 	if _anim_name == "hallwayToStage":
 		DJAnimationPlayer.play("LoadSong")
 		NameplatesAnim.play("setup")
