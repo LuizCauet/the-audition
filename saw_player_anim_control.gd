@@ -9,6 +9,8 @@ func _ready():
 	current_animation = "approach"
 
 func _process(delta):
+	if Globals.points <= -5000:
+		return
 	# Convert points → 0..1
 	var target_ratio = clamp(
 		Globals.points / max_points,
