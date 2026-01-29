@@ -25,4 +25,8 @@ func start():
 	await get_tree().create_timer(showDuration).timeout
 	player_anim.play("turn_away_from_npc")
 	Globals.playingEnabled = true
-	Globals.IN_TUTORIAL = false
+
+
+func _on_animation_player_animation_finished(anim_name: StringName) -> void:
+	if anim_name == "turn_away_from_npc":
+		Globals.IN_TUTORIAL = false
