@@ -1,4 +1,4 @@
-[gd_scene load_steps=196 format=3 uid="uid://c00klomkb2a75"]
+[gd_scene load_steps=198 format=3 uid="uid://c00klomkb2a75"]
 
 [ext_resource type="Texture2D" uid="uid://buupsjpi3x1v4" path="res://Textures/painted_concrete_02_4k.gltf/textures/painted_concrete_02_diff_4k.jpg" id="1_h2yge"]
 [ext_resource type="PackedScene" uid="uid://bs72ogkvdd7d6" path="res://Addons/proto_controller/proto_controller.tscn" id="1_ig7tw"]
@@ -89,6 +89,8 @@
 [ext_resource type="PackedScene" uid="uid://de8kcybvald7f" path="res://Models/LeftSideSpeaker/LeftSideSpeaker.glb" id="94_41lik"]
 [ext_resource type="PackedScene" uid="uid://c84314gnwb674" path="res://Models/UpdatedModelTutorialGuy/newPlayerModelAnimated_fixed.glb" id="95_ywjan"]
 [ext_resource type="PackedScene" uid="uid://b1pf6mee0l33r" path="res://Models/TUTORIAL_NPC_old.glb" id="97_sn1fb"]
+[ext_resource type="AudioStream" uid="uid://bs65w87sii116" path="res://Audio/SFX/Chainsaw.ogg" id="98_m74q3"]
+[ext_resource type="AudioStream" uid="uid://dyckjsujupc5l" path="res://Audio/SFX/ChainsawHit.ogg" id="99_tko6h"]
 [ext_resource type="AudioStream" uid="uid://clt18446bh2lp" path="res://Audio/SFX/Click.ogg" id="101_dij0e"]
 [ext_resource type="AudioStream" uid="uid://1637qtxw7uil" path="res://Audio/SFX/Ventilation.ogg" id="102_k1udn"]
 [ext_resource type="Script" uid="uid://cgvmx7adod4cl" path="res://saw_player_anim_control.gd" id="103_0arob"]
@@ -74018,6 +74020,15 @@ transform = Transform3D(0.026070923, -0.0005605382, 0, 0.005541546, 0.002637125,
 
 [node name="sawblade_Blood" parent="Saws/Player_saw/Rotator" instance=ExtResource("103_ywjan")]
 transform = Transform3D(0.9999999, 0, 0, 0, 1, 0, 0, 0, 1, -10.178442, 1.92586, 1.6804205)
+
+[node name="Chainsaw" type="AudioStreamPlayer3D" parent="Saws/Player_saw/Rotator/sawblade_Blood"]
+transform = Transform3D(37.518723, -9.536743e-07, 0, 0, 370.9144, 0, 0, 0, 37.51872, 0, 6.1035156e-05, 0)
+stream = ExtResource("98_m74q3")
+volume_db = -10.0
+
+[node name="ChainsawHit" type="AudioStreamPlayer3D" parent="Saws/Player_saw/Rotator/sawblade_Blood"]
+transform = Transform3D(36.69885, 7.800581, 0, -77.11745, 362.80902, 0, 0, 0, 37.51872, -63.11469, -578.19824, -64.727646)
+stream = ExtResource("99_tko6h")
 
 [node name="Spin" type="AnimationPlayer" parent="Saws/Player_saw"]
 libraries = {
