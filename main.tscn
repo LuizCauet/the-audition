@@ -1685,6 +1685,7 @@ spot_angle = 23.91
 [node name="Props" type="Node3D" parent="GreenRoom"]
 
 [node name="VISUALIZE_BaseProps" parent="GreenRoom/Props" instance=ExtResource("22_53bls")]
+visible = false
 
 [node name="StraightPipe2" parent="GreenRoom/Props/VISUALIZE_BaseProps/Hallway Props/Pipes/pipes_FORAUDITION4" index="2"]
 mesh = SubResource("ArrayMesh_oqoyy")
