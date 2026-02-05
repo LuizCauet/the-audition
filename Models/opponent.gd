@@ -15,6 +15,9 @@ var audioNode : Node3D
 # 1 Z  X  C  V
 
 func _ready() -> void:
+	_pre_perform()
+	
+	GlobalCrowdManager.connect("start_crowd_idle", Callable(self, "_on_BGM_stop"))
 	BeatManager.connect("beat", Callable(self, "_on_beat"))
 	audioNode = get_node("/root/Main/Audio")
 	
@@ -92,8 +95,9 @@ var valid_move_map = {
 	"V" : ["Q", "S", "C"],
 }
 
+var pre_performing = true
 var performing := false
-var startingKey : String
+var startingKey : String = "Q"
 var currentKey : String
 
 var previousPlayer : AudioStreamPlayer
@@ -185,3 +189,45 @@ func stop_all_players():
 	for key in key_to_player_D_SHARP_PHRYGIAN.keys():
 		key_to_player_D_SHARP_PHRYGIAN[key].stop()
 	
+# Tutorial Pre_Performance
+@onready var OpponentAnim = $AnimationPlayer
+var lastKey = ""
+
+func _pre_perform():
+	while(true):
+		if not pre_performing:
+			print("no more pre performing")
+			return
+		press_random_valid_key()
+		await get_tree().create_timer(0.5).timeout
+
+func press_random_valid_key():
+	# First key: use startingKey
+	if currentKey == "" or currentKey == null:
+		currentKey = startingKey
+		lastKey = ""
+		return
+		
+	var possible_moves : Array = valid_move_map.get(currentKey, [])
+	if possible_moves.is_empty():
+		return
+		
+	var next_key : String = possible_moves.pick_random()
+	
+	# Build animation name
+	var anim_name = "%s_to_%s" % [currentKey, next_key]
+	
+	if not OpponentAnim.has_animation(anim_name):
+		push_warning("Missing animation: " + anim_name)
+		return
+		
+	lastKey = currentKey
+	currentKey = next_key
+	
+	#print("playing anim: " + anim_name)
+	OpponentAnim.play(anim_name)
+	
+	#await OpponentAnim.animation_finished
+	
+func _on_BGM_stop():
+	pre_performing = false
