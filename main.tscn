@@ -1,4 +1,4 @@
-[gd_scene load_steps=238 format=3 uid="uid://c00klomkb2a75"]
+[gd_scene load_steps=239 format=3 uid="uid://c00klomkb2a75"]
 
 [ext_resource type="Texture2D" uid="uid://buupsjpi3x1v4" path="res://Textures/painted_concrete_02_4k.gltf/textures/painted_concrete_02_diff_4k.jpg" id="1_h2yge"]
 [ext_resource type="PackedScene" uid="uid://bs72ogkvdd7d6" path="res://Addons/proto_controller/proto_controller.tscn" id="1_ig7tw"]
@@ -89,6 +89,7 @@
 [ext_resource type="PackedScene" uid="uid://de8kcybvald7f" path="res://Models/LeftSideSpeaker/LeftSideSpeaker.glb" id="94_41lik"]
 [ext_resource type="PackedScene" uid="uid://c84314gnwb674" path="res://Models/UpdatedModelTutorialGuy/newPlayerModelAnimated_fixed.glb" id="95_ywjan"]
 [ext_resource type="PackedScene" uid="uid://b1pf6mee0l33r" path="res://Models/TUTORIAL_NPC_old.glb" id="97_sn1fb"]
+[ext_resource type="PackedScene" uid="uid://rr8qgeul2j84" path="res://Models/RoboticArm/ImprovedArmSeperateJoint.glb" id="98_tko6h"]
 [ext_resource type="AudioStream" uid="uid://clt18446bh2lp" path="res://Audio/SFX/Click.ogg" id="101_dij0e"]
 [ext_resource type="AudioStream" uid="uid://1637qtxw7uil" path="res://Audio/SFX/Ventilation.ogg" id="102_k1udn"]
 [ext_resource type="PackedScene" uid="uid://nvjkwwaabrkx" path="res://Models/Tube/Tank_LowPolly(910~Quads).glb" id="102_m74q3"]
@@ -1199,80 +1200,80 @@ metallic = 1.0
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_41lik"]
 albedo_color = Color(0.07058824, 0.07058824, 0.07058824, 1)
 
-[sub_resource type="Animation" id="Animation_u81y6"]
-length = 0.001
-
-[sub_resource type="Animation" id="Animation_rt5wr"]
-
-[sub_resource type="Animation" id="Animation_mnw77"]
-
-[sub_resource type="Animation" id="Animation_vjgyh"]
-
-[sub_resource type="Animation" id="Animation_qwt6e"]
-
-[sub_resource type="Animation" id="Animation_off2o"]
-
-[sub_resource type="Animation" id="Animation_s4o1y"]
-
-[sub_resource type="Animation" id="Animation_7mmqq"]
-
-[sub_resource type="Animation" id="Animation_3exxq"]
-
-[sub_resource type="Animation" id="Animation_5aa3q"]
-
-[sub_resource type="Animation" id="Animation_bmvma"]
-
-[sub_resource type="Animation" id="Animation_shlp4"]
-
-[sub_resource type="Animation" id="Animation_2n44k"]
+[sub_resource type="Animation" id="Animation_ldnlw"]
 
 [sub_resource type="Animation" id="Animation_86lig"]
 
-[sub_resource type="Animation" id="Animation_ldnlw"]
-
 [sub_resource type="Animation" id="Animation_qe8ju"]
 
-[sub_resource type="Animation" id="Animation_bnk2o"]
+[sub_resource type="Animation" id="Animation_wm5rm"]
 
-[sub_resource type="Animation" id="Animation_oosfy"]
+[sub_resource type="Animation" id="Animation_fdpg8"]
 
-[sub_resource type="Animation" id="Animation_nf4f2"]
+[sub_resource type="Animation" id="Animation_ekl5k"]
 
 [sub_resource type="Animation" id="Animation_xkvoa"]
 
+[sub_resource type="Animation" id="Animation_pw0td"]
+
 [sub_resource type="Animation" id="Animation_t5kpo"]
 
-[sub_resource type="Animation" id="Animation_pw0td"]
+[sub_resource type="Animation" id="Animation_7mmqq"]
+
+[sub_resource type="Animation" id="Animation_5aa3q"]
+
+[sub_resource type="Animation" id="Animation_3exxq"]
+
+[sub_resource type="Animation" id="Animation_ve5sr"]
 
 [sub_resource type="Animation" id="Animation_37eu1"]
 
 [sub_resource type="Animation" id="Animation_0wkqm"]
 
-[sub_resource type="Animation" id="Animation_ve5sr"]
+[sub_resource type="Animation" id="Animation_mnw77"]
 
-[sub_resource type="Animation" id="Animation_5s44m"]
+[sub_resource type="Animation" id="Animation_rt5wr"]
 
-[sub_resource type="Animation" id="Animation_ibca3"]
+[sub_resource type="Animation" id="Animation_vjgyh"]
 
-[sub_resource type="Animation" id="Animation_g3y5b"]
+[sub_resource type="Animation" id="Animation_u81y6"]
+length = 0.001
+
+[sub_resource type="Animation" id="Animation_2n44k"]
+
+[sub_resource type="Animation" id="Animation_bmvma"]
+
+[sub_resource type="Animation" id="Animation_shlp4"]
+
+[sub_resource type="Animation" id="Animation_nf4f2"]
+
+[sub_resource type="Animation" id="Animation_bnk2o"]
+
+[sub_resource type="Animation" id="Animation_oosfy"]
+
+[sub_resource type="Animation" id="Animation_6gr3f"]
+
+[sub_resource type="Animation" id="Animation_rpys8"]
+
+[sub_resource type="Animation" id="Animation_6seew"]
+
+[sub_resource type="Animation" id="Animation_s4o1y"]
+
+[sub_resource type="Animation" id="Animation_qwt6e"]
+
+[sub_resource type="Animation" id="Animation_off2o"]
+
+[sub_resource type="Animation" id="Animation_y0aao"]
 
 [sub_resource type="Animation" id="Animation_1slqb"]
 
 [sub_resource type="Animation" id="Animation_uo83y"]
 
-[sub_resource type="Animation" id="Animation_y0aao"]
+[sub_resource type="Animation" id="Animation_ibca3"]
 
-[sub_resource type="Animation" id="Animation_wm5rm"]
+[sub_resource type="Animation" id="Animation_5s44m"]
 
-[sub_resource type="Animation" id="Animation_ekl5k"]
-
-[sub_resource type="Animation" id="Animation_fdpg8"]
-
-[sub_resource type="Animation" id="Animation_rpys8"]
-
-[sub_resource type="Animation" id="Animation_6gr3f"]
-
-[sub_resource type="Animation" id="Animation_6seew"]
+[sub_resource type="Animation" id="Animation_g3y5b"]
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_3ox4t"]
 _data = {
@@ -74329,6 +74330,9 @@ transform = Transform3D(0.026070923, -0.0005605382, 0, 0.005541546, 0.002637125,
 [node name="sawblade_Blood" parent="Saws/Player_saw/Rotator" instance=ExtResource("103_ywjan")]
 transform = Transform3D(0.9999999, 0, 0, 0, 1, 0, 0, 0, 1, -10.178442, 1.92586, 1.6804205)
 
+[node name="ImprovedArmSeperateJoint" parent="Saws/Player_saw/Rotator" instance=ExtResource("98_tko6h")]
+transform = Transform3D(1.3036531e-07, -0.01655437, -0.99413705, 2.1461204e-08, 9.828155, -0.1636585, 0.99427485, 2.105459e-22, 1.3038338e-07, -11.410225, 10.080444, 1.4848022)
+
 [node name="Spin" type="AnimationPlayer" parent="Saws/Player_saw"]
 libraries = {
 &"": SubResource("AnimationLibrary_htgcl")
@@ -74349,6 +74353,9 @@ transform = Transform3D(0.026070932, -0.00056053826, 0, 0.0055415477, 0.00263712
 
 [node name="sawblade_Blood" parent="Saws/Opponent_Saw/Rotator2" instance=ExtResource("103_ywjan")]
 transform = Transform3D(1, 0, 0, 0, 1.0000001, 0, 0, 0, 1, -1.992, 1.926, 1.68)
+
+[node name="ImprovedArmSeperateJoint2" parent="Saws/Opponent_Saw/Rotator2" instance=ExtResource("98_tko6h")]
+transform = Transform3D(1.3036527e-07, -0.016554385, -0.9941367, 2.1461261e-08, 9.828154, -0.16365874, 0.99427485, 2.1054589e-22, 1.3038338e-07, -2.5401747, 10.878954, 1.7275952)
 
 [node name="Spin" type="AnimationPlayer" parent="Saws/Opponent_Saw"]
 libraries = {
@@ -75513,6 +75520,8 @@ transform = Transform3D(0.033038676, 0, 0, 0, 0.02453708, -0.033472553, 0, 0.022
 [editable path="MainMenu"]
 [editable path="TUTORIAL_NPC_OLD"]
 [editable path="TUTORIAL_NPC_OLD/newPlayerModelAnimated_fixed"]
+[editable path="Saws/Player_saw/Rotator/ImprovedArmSeperateJoint"]
+[editable path="Saws/Opponent_Saw/Rotator2/ImprovedArmSeperateJoint2"]
 [editable path="LabRoom/ExitDoorTex"]
 [editable path="LabRoom/JesusTubes/A_Tube6"]
 [editable path="LabRoom/PrevTubes/AnimatedTube"]
