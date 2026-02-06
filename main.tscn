@@ -1664,7 +1664,7 @@ label_settings = SubResource("LabelSettings_vieuh")
 vertical_alignment = 1
 
 [node name="low poly man 2" parent="Player" instance=ExtResource("38_uatky")]
-transform = Transform3D(-1.1210704, 0, -0.068980016, 0, 1.1231905, 0, 0.06898001, 0, -1.1210705, 0.009911874, 0, 0.16108856)
+transform = Transform3D(-1.1210705, 0, -0.068980016, 0, 1.1231905, 0, 0.068980016, 0, -1.1210705, 0.009911874, 0, 0.16108856)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Player"]
 libraries = {
@@ -1682,10 +1682,6 @@ size = Vector2i(1920, 1080)
 [node name="CCTV" type="Camera3D" parent="GreenRoom/TvManager/TVViewport"]
 transform = Transform3D(0.728144, 0.3418, -0.594121, 1.49012e-08, 0.866792, 0.498669, 0.685425, -0.363103, 0.631149, -0.358184, 2.7591, 3.26813)
 
-[node name="CCTV6" type="Camera3D" parent="GreenRoom/TvManager/TVViewport"]
-transform = Transform3D(-0.33988702, -0.4689816, 0.815189, 8.151829e-08, 0.8667923, 0.49866927, -0.94046634, 0.16949128, -0.29461142, -1.7609886, 1.55131, -0.9848313)
-fov = 42.8
-
 [node name="CCTV2" type="Camera3D" parent="GreenRoom/TvManager/TVViewport"]
 transform = Transform3D(-0.5410478, -0.4435148, 0.7145362, 2.8871002e-08, 0.84963506, 0.5273711, -0.8409919, 0.28533298, -0.45969313, 5.736452, 1.5788676, -2.3906083)
 
@@ -1699,6 +1695,10 @@ fov = 83.87027
 [node name="CCTV5" type="Camera3D" parent="GreenRoom/TvManager/TVViewport"]
 transform = Transform3D(-0.7271541, -0.3588791, 0.58519465, 0.009105202, 0.8473469, 0.53096175, -0.68641394, 0.3914193, -0.6128841, 0.91898847, 2.270985, -1.8684101)
 fov = 83.87027
+
+[node name="CCTV6" type="Camera3D" parent="GreenRoom/TvManager/TVViewport"]
+transform = Transform3D(-0.33988702, -0.4689816, 0.815189, 8.151829e-08, 0.8667923, 0.49866927, -0.94046634, 0.16949128, -0.29461142, -1.7609886, 1.55131, -0.9848313)
+fov = 42.8
 
 [node name="NextCameraArea" type="Area3D" parent="GreenRoom/TvManager"]
 
