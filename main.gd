@@ -211,6 +211,7 @@ func _on_dj_animation_player_animation_finished(anim_name: StringName) -> void:
 		print("LoadingSong Animation")
 		song_manager.start_song("Song1")
 		DJAnimationPlayer.play("wobblebabywobblebabywobble")
+		$Player/AnimationPlayer.play("talk_to_opponent")
 	elif anim_name == "kill":
 		Transition.fade_to_scene("res://main.tscn")
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
