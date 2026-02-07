@@ -1,4 +1,4 @@
-[gd_scene load_steps=242 format=3 uid="uid://c00klomkb2a75"]
+[gd_scene load_steps=244 format=3 uid="uid://c00klomkb2a75"]
 
 [ext_resource type="Texture2D" uid="uid://buupsjpi3x1v4" path="res://Textures/painted_concrete_02_4k.gltf/textures/painted_concrete_02_diff_4k.jpg" id="1_h2yge"]
 [ext_resource type="PackedScene" uid="uid://bs72ogkvdd7d6" path="res://Addons/proto_controller/proto_controller.tscn" id="1_ig7tw"]
@@ -89,8 +89,8 @@
 [ext_resource type="PackedScene" uid="uid://de8kcybvald7f" path="res://Models/LeftSideSpeaker/LeftSideSpeaker.glb" id="94_41lik"]
 [ext_resource type="PackedScene" uid="uid://c84314gnwb674" path="res://Models/UpdatedModelTutorialGuy/newPlayerModelAnimated_fixed.glb" id="95_ywjan"]
 [ext_resource type="PackedScene" uid="uid://b1pf6mee0l33r" path="res://Models/TUTORIAL_NPC_old.glb" id="97_sn1fb"]
-[ext_resource type="PackedScene" uid="uid://rr8qgeul2j84" path="res://Models/RoboticArm/ImprovedArmSeperateJoint.glb" id="98_tko6h"]
 [ext_resource type="AudioStream" uid="uid://bs65w87sii116" path="res://Audio/SFX/Chainsaw.ogg" id="98_m74q3"]
+[ext_resource type="PackedScene" uid="uid://rr8qgeul2j84" path="res://Models/RoboticArm/ImprovedArmSeperateJoint.glb" id="98_tko6h"]
 [ext_resource type="AudioStream" uid="uid://dyckjsujupc5l" path="res://Audio/SFX/ChainsawHit.ogg" id="99_tko6h"]
 [ext_resource type="AudioStream" uid="uid://clt18446bh2lp" path="res://Audio/SFX/Click.ogg" id="101_dij0e"]
 [ext_resource type="AudioStream" uid="uid://1637qtxw7uil" path="res://Audio/SFX/Ventilation.ogg" id="102_k1udn"]
@@ -639,6 +639,42 @@ tracks/1/keys = {
 "values": [Vector3(-2.1495767, 0.67293876, 1.9533195)]
 }
 
+[sub_resource type="Animation" id="Animation_4fmho"]
+resource_name = "talk_to_opponent"
+length = 9.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3, 6.7, 7.3999996),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, -1.0119069, 0), Vector3(0, -0.32637656, 0), Vector3(0, -0.32637656, 0), Vector3(0, -1.0119069, 0)]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../Managers/Dialogue Manager")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.13333334, 2.15, 6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"values": [{
+"args": ["WE MEET AGAIN!", 2.0],
+"method": &"ShowText_ForDuration"
+}, {
+"args": ["I WON'T GO EASY ON YOU.", 3.5],
+"method": &"ShowText_ForDuration"
+}, {
+"args": ["GOOD LUCK.", 1.0],
+"method": &"ShowText_ForDuration"
+}]
+}
+
 [sub_resource type="Animation" id="Animation_inymm"]
 resource_name = "turn_away_from_npc"
 tracks/0/type = "value"
@@ -688,42 +724,6 @@ tracks/3/keys = {
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Vector3(0.061307907, 2.3841858e-07, 0.001991272), Vector3(0, 0, 0)]
-}
-
-[sub_resource type="Animation" id="Animation_4fmho"]
-resource_name = "talk_to_opponent"
-length = 9.0
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:rotation")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.3, 6.7, 7.3999996),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
-"update": 0,
-"values": [Vector3(0, -1.0119069, 0), Vector3(0, -0.32637656, 0), Vector3(0, -0.32637656, 0), Vector3(0, -1.0119069, 0)]
-}
-tracks/1/type = "method"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("../Managers/Dialogue Manager")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0.13333334, 2.15, 6),
-"transitions": PackedFloat32Array(1, 1, 1),
-"values": [{
-"args": ["WE MEET AGAIN!", 2.0],
-"method": &"ShowText_ForDuration"
-}, {
-"args": ["I WON'T GO EASY ON YOU.", 3.5],
-"method": &"ShowText_ForDuration"
-}, {
-"args": ["GOOD LUCK.", 1.0],
-"method": &"ShowText_ForDuration"
-}]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_f6a44"]
@@ -74593,18 +74593,19 @@ transform = Transform3D(0.026070923, -0.0005605382, 0, 0.005541546, 0.002637125,
 [node name="sawblade_Blood" parent="Saws/Player_saw/Rotator" instance=ExtResource("103_ywjan")]
 transform = Transform3D(0.9999999, 0, 0, 0, 1, 0, 0, 0, 1, -10.178442, 1.92586, 1.6804205)
 
-[node name="ImprovedArmSeperateJoint" parent="Saws/Player_saw/Rotator" instance=ExtResource("98_tko6h")]
-transform = Transform3D(1.3036531e-07, -0.01655437, -0.99413705, 2.146129e-08, 9.828156, -0.16365898, 0.99427503, 2.1054593e-22, 1.3038341e-07, -11.410225, 10.080444, 1.7872086)
 [node name="Chainsaw" type="AudioStreamPlayer3D" parent="Saws/Player_saw/Rotator/sawblade_Blood"]
 transform = Transform3D(37.518723, -9.536743e-07, 0, 0, 370.9144, 0, 0, 0, 37.51872, 0, 6.1035156e-05, 0)
 stream = ExtResource("98_m74q3")
 volume_db = -33.449
-max_distance = 2.5
+max_distance = 4.0
 
 [node name="ChainsawHit" type="AudioStreamPlayer3D" parent="Saws/Player_saw/Rotator/sawblade_Blood"]
 transform = Transform3D(36.69885, 7.800581, 0, -77.11745, 362.80902, 0, 0, 0, 37.51872, -63.11469, -578.19824, -64.727646)
 stream = ExtResource("99_tko6h")
 volume_db = -10.0
+
+[node name="ImprovedArmSeperateJoint" parent="Saws/Player_saw/Rotator" instance=ExtResource("98_tko6h")]
+transform = Transform3D(1.3036531e-07, -0.01655437, -0.99413705, 2.146129e-08, 9.828156, -0.16365898, 0.99427503, 2.1054593e-22, 1.3038341e-07, -11.410225, 10.080444, 1.7872086)
 
 [node name="Spin" type="AnimationPlayer" parent="Saws/Player_saw"]
 libraries = {
