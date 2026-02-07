@@ -51,10 +51,8 @@ func kill_and_reset():
 	Player.stop_all_players()
 	Opponent1.stop_all_players()
 	song_manager.end_and_resolve()
-	Chainsaw.stop()
 	$Player/AnimationPlayer.play("playerFall")
 	ChainsawHit.play()
-	#jumpscare.play()
 
 # Stage Entrance
 func _on_stage_entrance_input_event(_camera: Node, event: InputEvent, _event_position: Vector3, _normal: Vector3, _shape_idx: int) -> void:
@@ -214,7 +212,6 @@ func _on_dj_animation_player_animation_finished(anim_name: StringName) -> void:
 	if anim_name == "LoadSong":
 		print("LoadingSong Animation")
 		song_manager.start_song("Song1")
-		Chainsaw.play()
 		DJAnimationPlayer.play("wobblebabywobblebabywobble")
 	elif anim_name == "kill":
 		Transition.fade_to_scene("res://main.tscn")
@@ -276,6 +273,7 @@ func _on_player_animation_finished(_anim_name: StringName) -> void:
 	if _anim_name == "hallwayToStage":
 		DJAnimationPlayer.play("LoadSong")
 		NameplatesAnim.play("setup")
+		Chainsaw.play()
 
 
 #region CCTV Cycling
