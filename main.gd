@@ -51,6 +51,7 @@ func kill_and_reset():
 	Player.stop_all_players()
 	Opponent1.stop_all_players()
 	song_manager.end_and_resolve()
+	PlayerIdleAnim.stop()
 	$Player/AnimationPlayer.play("playerFall")
 	ChainsawHit.play()
 
