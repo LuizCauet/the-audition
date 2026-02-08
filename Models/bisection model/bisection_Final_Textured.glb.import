@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://pnuvqqo766oa"
-path="res://.godot/imported/bisection_Final_Textured.glb-67bed92d5cd4e5d47e32d8a7c24a2c79.scn"
+path="res://.godot/imported/bisection_Final_Textured.glb-1a5a8c0eb800e54b33f8a21a5fd5764d.scn"
 
 [deps]
 
-source_file="res://Models/bisection_Final_Textured.glb"
-dest_files=["res://.godot/imported/bisection_Final_Textured.glb-67bed92d5cd4e5d47e32d8a7c24a2c79.scn"]
+source_file="res://Models/bisection model/bisection_Final_Textured.glb"
+dest_files=["res://.godot/imported/bisection_Final_Textured.glb-1a5a8c0eb800e54b33f8a21a5fd5764d.scn"]
 
 [params]
 

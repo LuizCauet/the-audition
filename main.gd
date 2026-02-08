@@ -44,6 +44,9 @@ func checkVariantFlags(variant):
 	if flags.get("HIDE_TV") == true:
 		TV_Node.visible = false
 
+@onready var bisection_bottom = $Player/bisection_Final_Textured/Bottom
+@onready var bisection_top = $Player/bisection_Final_Textured/AnimationPlayer
+
 func kill_and_reset():
 	Globals.playingEnabled = false
 	Globals.currentScale = Globals.SCALES.D_MINOR
@@ -53,6 +56,9 @@ func kill_and_reset():
 	song_manager.end_and_resolve()
 	PlayerIdleAnim.stop()
 	$Player/AnimationPlayer.play("playerFall")
+	await get_tree().create_timer(2).timeout
+	bisection_top.play("t_Bisection")
+	bisection_bottom.play("BisectionAnimation/b_Bisection")
 	ChainsawHit.play()
 
 # Stage Entrance
