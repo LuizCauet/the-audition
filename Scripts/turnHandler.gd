@@ -63,7 +63,7 @@ signal turn_switch_warning
 
 func _on_beat(_beat_count) -> void:
 	var current_song = song_manager.get_current_song()
-	print(_beat_count)
+	#print(_beat_count)
 	
 	var initial_change : KeyChangeData = current_song.key_changes[0]
 	

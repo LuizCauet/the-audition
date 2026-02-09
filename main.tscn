@@ -1612,7 +1612,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 4),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector3(1.5798404, 1.9258596, 1.6804205), Vector3(-1.9923693, 1.3247973, 1.6804205)]
+"values": [Vector3(1.5798404, 1.9258596, 1.6804205), Vector3(-1.5688787, 1.414813, 1.6804205)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_m74q3"]
@@ -74672,6 +74672,13 @@ volume_db = -10.0
 [node name="ImprovedArmSeperateJoint" parent="Saws/Player_saw/Rotator" instance=ExtResource("98_tko6h")]
 transform = Transform3D(1.3036531e-07, -0.01655437, -0.99413705, 2.146129e-08, 9.828156, -0.16365898, 0.99427503, 2.1054593e-22, 1.3038341e-07, -11.410225, 10.080444, 1.7872086)
 
+[node name="Player_Saw_Highlight" type="SpotLight3D" parent="Saws/Player_saw/Rotator"]
+transform = Transform3D(35.89689, -7.63012, 7.80058, -75.432236, 16.0336, 362.80905, -7.8005805, -36.698845, -1.6399953e-06, -6.046803, 148.12856, 1.9193659)
+light_color = Color(0.47397572, 0.47397572, 0.47397572, 1)
+light_specular = 0.0
+spot_range = 0.696
+spot_angle = 55.08
+
 [node name="Spin" type="AnimationPlayer" parent="Saws/Player_saw"]
 libraries = {
 &"": SubResource("AnimationLibrary_htgcl")
@@ -74695,6 +74702,13 @@ transform = Transform3D(1, 0, 0, 0, 1.0000001, 0, 0, 0, 1, -1.992, 1.926, 1.68)
 
 [node name="ImprovedArmSeperateJoint2" parent="Saws/Opponent_Saw/Rotator2" instance=ExtResource("98_tko6h")]
 transform = Transform3D(1.3036527e-07, -0.016554385, -0.9941367, 2.1461261e-08, 9.828154, -0.16365874, 0.99427485, 2.1054589e-22, 1.3038338e-07, -2.5401747, 10.878954, 1.7275952)
+
+[node name="Player_Saw_Highlight" type="SpotLight3D" parent="Saws/Opponent_Saw/Rotator2"]
+transform = Transform3D(35.89689, -7.63012, 7.80058, -75.432236, 16.0336, 362.80905, -7.8005805, -36.698845, -1.6399953e-06, -6.046803, 148.12856, 1.9193659)
+light_color = Color(0.47397572, 0.47397572, 0.47397572, 1)
+light_specular = 0.0
+spot_range = 0.696
+spot_angle = 55.08
 
 [node name="Spin" type="AnimationPlayer" parent="Saws/Opponent_Saw"]
 libraries = {
@@ -74917,12 +74931,6 @@ material = SubResource("StandardMaterial3D_272bh")
 
 [node name="Hallway 2" type="CSGCombiner3D" parent="GreyBox"]
 use_collision = true
-
-[node name="CSGBox3D4" type="CSGBox3D" parent="GreyBox/Hallway 2"]
-transform = Transform3D(-0.0240521, 0, 0.115997, 0, 2, 0, -3.19582, 0, -0.000873022, -0.724252, 1.51992, -3.60976)
-use_collision = true
-size = Vector3(0.931881, 1.69092, 1)
-material = ExtResource("4_7mycd")
 
 [node name="CSGBox3D5" type="CSGBox3D" parent="GreyBox/Hallway 2"]
 transform = Transform3D(-0.0138623, 0, 0.115997, 0, 2, 0, -1.84189, 0, -0.000873018, -2.312, 1.52199, -2.61532)
@@ -75182,6 +75190,7 @@ transform = Transform3D(0.06978684, 0, 0, 0, 0.06978684, 0, 0, 0, 0.06978684, -0
 [node name="Ceiling5" parent="GreyBox" instance=ExtResource("116_u81y6")]
 transform = Transform3D(0.033038676, 0, 0, 0, 0.02453708, -0.033472553, 0, 0.022124324, 0.037122887, -1.5016742, 2.5251524, 3.2715828)
 
+[connection signal="kill_player" from="." to="Saws/Player_saw/Approach" method="_on_main_kill_player"]
 [connection signal="animation_finished" from="Player/AnimationPlayer" to="." method="_on_player_animation_finished"]
 [connection signal="animation_finished" from="Player/AnimationPlayer" to="Managers/Tutorial Manager" method="_on_animation_player_animation_finished"]
 [connection signal="input_event" from="GreenRoom/TvManager/NextCameraArea" to="." method="_on_next_camera_area_input_event"]
@@ -75215,6 +75224,7 @@ transform = Transform3D(0.033038676, 0, 0, 0, 0.02453708, -0.033472553, 0, 0.022
 [connection signal="input_event" from="TUTORIAL_NPC_OLD/NPC_AREA" to="." method="_on_npc_area_input_event"]
 [connection signal="mouse_entered" from="TUTORIAL_NPC_OLD/NPC_AREA" to="." method="_on_npc_area_mouse_entered"]
 [connection signal="mouse_exited" from="TUTORIAL_NPC_OLD/NPC_AREA" to="." method="_on_npc_area_mouse_exited"]
+[connection signal="animation_finished" from="Saws/Player_saw/Approach" to="." method="_on_saw_player_animation_finished"]
 
 [editable path="Player"]
 [editable path="Player/low poly man 2"]

@@ -44,7 +44,7 @@ func _process(delta):
 
 func initial_wake_up():
 	"""Initial wake-up sequence that transitions to idle state"""
-	print("Starting initial wake animation")
+	#print("Starting initial wake animation")
 
 	if current_tween and current_tween.is_valid():
 		current_tween.kill()
@@ -83,7 +83,7 @@ func initial_wake_up():
 	)
 
 func start_idle():
-	print("Starting idle animation")
+	#print("Starting idle animation")
 	# Reset idle_time to ensure smooth transition
 	idle_time = 0.0
 	is_idling = true
@@ -93,7 +93,7 @@ func start_idle():
 	idle_started.emit()
 
 func wake_up():
-	print("Starting full wakeup")
+	#print("Starting full wakeup")
 
 	if current_tween and current_tween.is_valid():
 		current_tween.kill()

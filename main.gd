@@ -48,6 +48,8 @@ func checkVariantFlags(variant):
 @onready var bisection_top = $Player/bisection_Final_Textured/AnimationPlayer
 
 func kill_and_reset():
+	set_process(false)
+	
 	Globals.playingEnabled = false
 	Globals.currentScale = Globals.SCALES.D_MINOR
 	Globals.currentLight = -1
@@ -273,7 +275,6 @@ func ResetPlayingComponents():
 
 func _on_player_animation_finished(_anim_name: StringName) -> void:
 	animating = false
-	print("finished animation: " + _anim_name)
 	if _anim_name == "playerFall":
 		Transition.fade_to_scene("res://main.tscn")
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
@@ -324,11 +325,13 @@ func _on_prev_camera_area_input_event(_camera: Node, event: InputEvent, _event_p
 
 @onready var ScoreLabel: Label3D = get_node("/root/Main/ScoreLabel")
 
+signal kill_player
+
 func _on_song_timer_timeout() -> void:
 	ScoreLabel.text = "00:00:00:00"
 	
 	if Globals.points <= 0:
-		kill_and_reset()
+		kill_player.emit()
 	else:
 		# You Win!
 		# Reset stuff
@@ -365,7 +368,6 @@ func _on_npc_area_input_event(_camera: Node, event: InputEvent, _event_position:
 			inspecting = true
 			print("inspecting = " + str(inspecting))
 			inspectedObject = NPC
-			print(inspectedObject)
 		elif not animating:
 			Input.set_default_cursor_shape(Input.CURSOR_ARROW)
 			$Player/AnimationPlayer.play("UNINSPECT NPC")
@@ -374,5 +376,7 @@ func _on_npc_area_input_event(_camera: Node, event: InputEvent, _event_position:
 			inspecting = false
 			inspectedObject = null
 			PlayerIdleAnim.play("idleAnimation")
-			print(inspectedObject)
 #endregion
+
+func _on_saw_player_animation_finished(_anim_name: StringName) -> void:
+	kill_and_reset()
