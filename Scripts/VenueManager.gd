@@ -3,6 +3,7 @@ extends Node
 var variants: Array[VariantResource] = [
 	preload("res://Scenes/Venues/VariantsResources/BaseVenue.tres"),
 	preload("res://Scenes/Venues/VariantsResources/FutureVenue.tres"),
+	preload("res://Scenes/Venues/VariantsResources/TheFirstVenue.tres"),
 ]
 
 func apply_new_variant(PropsContainer: Node3D) -> VariantResource:

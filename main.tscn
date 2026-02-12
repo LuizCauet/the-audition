@@ -1,4 +1,4 @@
-[gd_scene load_steps=251 format=3 uid="uid://c00klomkb2a75"]
+[gd_scene load_steps=253 format=3 uid="uid://c00klomkb2a75"]
 
 [ext_resource type="Texture2D" uid="uid://buupsjpi3x1v4" path="res://Textures/painted_concrete_02_4k.gltf/textures/painted_concrete_02_diff_4k.jpg" id="1_h2yge"]
 [ext_resource type="PackedScene" uid="uid://bs72ogkvdd7d6" path="res://Addons/proto_controller/proto_controller.tscn" id="1_ig7tw"]
@@ -38,6 +38,7 @@
 [ext_resource type="PackedScene" uid="uid://dcptthrdnv6as" path="res://Models/Cables/TVCables.glb" id="21_tko6h"]
 [ext_resource type="PackedScene" uid="uid://vduj652xd6gy" path="res://Scenes/Venues/Props/base_props_and_lighting.tscn" id="22_53bls"]
 [ext_resource type="Material" uid="uid://d1bsbm1jjcjcl" path="res://Materials/LightPanelOffBeat.tres" id="22_b1qrp"]
+[ext_resource type="PackedScene" uid="uid://7vgpfefsg0ur" path="res://Scenes/Venues/Props/the_first_props.tscn" id="22_s4o1y"]
 [ext_resource type="PackedScene" uid="uid://j87k8crb3f34" path="res://Scenes/Venues/Props/future_props.tscn" id="24_lwnsi"]
 [ext_resource type="Script" uid="uid://bit6c4f8pvoa8" path="res://Scripts/RightPanel.gd" id="26_h8e4i"]
 [ext_resource type="Texture2D" uid="uid://d3tq0hl7c4u4i" path="res://Models/Meter/METER.png" id="26_jx0wj"]
@@ -46,6 +47,7 @@
 [ext_resource type="Script" uid="uid://bl622oaq0a241" path="res://Scripts/EnteredStage.gd" id="28_0cp0l"]
 [ext_resource type="Script" uid="uid://b15txbdmm80dx" path="res://Scripts/meter_pointer.gd" id="28_34ol3"]
 [ext_resource type="Texture2D" uid="uid://8d1ko80w7kky" path="res://Models/Meter/METER_POINTER.png" id="29_c2n8d"]
+[ext_resource type="PackedScene" uid="uid://bvyivi62p6tid" path="res://Models/Lamp/lamprougher.glb" id="30_rt5wr"]
 [ext_resource type="AudioStream" uid="uid://cyv3q1pq3441h" path="res://Audio/Individual Notes/D4.ogg" id="30_seu75"]
 [ext_resource type="AudioStream" uid="uid://bubqb0e0aqp2g" path="res://Audio/Individual Notes/A4.ogg" id="31_htxhm"]
 [ext_resource type="AudioStream" uid="uid://dkhkyg0ivkcyg" path="res://Audio/Individual Notes/A#4.ogg" id="32_h8e4i"]
@@ -1981,6 +1983,9 @@ visible = false
 [node name="FutureProps" parent="GreenRoom/Props" instance=ExtResource("24_lwnsi")]
 visible = false
 
+[node name="The First Props" parent="GreenRoom/Props" instance=ExtResource("22_s4o1y")]
+visible = false
+
 [node name="Ceiling2" parent="GreenRoom" instance=ExtResource("116_u81y6")]
 transform = Transform3D(0.06978684, 0, 0, 0, 0.06978684, 0, 0, 0, 0.06978684, 6.0302224, 1.7610238, 5.636623)
 
@@ -2222,6 +2227,9 @@ outline_size = 0
 
 [node name="TVCables" parent="GreenRoom/TV_TEXTURED_FINALMAYBE" instance=ExtResource("21_tko6h")]
 transform = Transform3D(2.634405, 0, 0.4524212, 0, 2.318, 0, -0.90031487, 0, 1.3238264, 2.5520253, -14.708192, -1.4656274)
+
+[node name="Lamp" parent="GreenRoom" instance=ExtResource("30_rt5wr")]
+transform = Transform3D(0.091083035, 0, 0, 0, 0.091083035, 0, 0, 0, 0.091083035, 5.6952004, 1.4753879, 5.159147)
 
 [node name="Stage" type="Node3D" parent="."]
 
@@ -74784,6 +74792,7 @@ omni_range = 2.22
 
 [node name="Camera3D" type="Camera3D" parent="LabRoom"]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.3157208, 1.0768316, 5.1756215)
+visible = false
 far = 500.0
 
 [node name="Dialogue" type="Control" parent="LabRoom/Camera3D"]
@@ -74828,9 +74837,6 @@ transform = Transform3D(2.0877863e-08, 0, -0.15920995, 0, 0.15920995, 0, 0.15920
 
 [node name="A_Tube6" parent="LabRoom/JesusTubes" instance=ExtResource("102_m74q3")]
 transform = Transform3D(2.0877863e-08, 0, -0.15920995, 0, 0.15920995, 0, 0.15920995, 0, 2.0877863e-08, -2.922488, 0.23461866, 4.4206233)
-
-[node name="GlassTube_Low" parent="LabRoom/JesusTubes/A_Tube6" index="1"]
-visible = false
 
 [node name="A_Tube7" parent="LabRoom/JesusTubes" instance=ExtResource("102_m74q3")]
 transform = Transform3D(-3.479644e-08, 0, 0.15920995, 0, 0.15920995, 0, -0.15920995, 0, -3.479644e-08, -2.8842149, 0.23461866, 5.8924155)
@@ -74899,6 +74905,7 @@ material = ExtResource("3_1bvp3")
 
 [node name="Ceiling Light" parent="GreyBox/Green Room" instance=ExtResource("3_2cqfq")]
 transform = Transform3D(0.314089, 0, 0, 0, 0.314089, 0, 0, 0, 0.314089, 5.71185, 1.74696, 5.16148)
+visible = false
 
 [node name="Table Light" parent="GreyBox/Green Room" instance=ExtResource("3_2cqfq")]
 transform = Transform3D(0.07022111, 0, 0, 0, -0.07022111, 6.138924e-09, 0, -6.138924e-09, -0.07022111, 5.0717487, 0.6946366, 4.3547115)
