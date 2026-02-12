@@ -231,3 +231,9 @@ func press_random_valid_key():
 	
 func _on_BGM_stop():
 	pre_performing = false
+
+var opponent_alive = true
+func _process(_delta: float) -> void:
+	if Globals.points >= 5000 and opponent_alive:
+		opponent_alive = false
+		get_node("/root/Main").kill_opponent_and_reset()

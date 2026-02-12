@@ -46,9 +46,11 @@ func checkVariantFlags(variant):
 
 @onready var bisection_bottom = $Player/bisection_Final_Textured/Bottom
 @onready var bisection_top = $Player/bisection_Final_Textured/AnimationPlayer
+@onready var opponent_top = $Opponents/bisection_Final_Textured2/AnimationPlayer
+@onready var opponent_bottom = $Opponents/bisection_Final_Textured2/Bottom
 
 func kill_and_reset():
-	set_process(false)
+	set_process(false) # Don't think this actually helps but might as well keep
 	
 	Globals.playingEnabled = false
 	Globals.currentScale = Globals.SCALES.D_MINOR
@@ -58,10 +60,34 @@ func kill_and_reset():
 	song_manager.end_and_resolve()
 	PlayerIdleAnim.stop()
 	$Player/AnimationPlayer.play("playerFall")
+	ChainsawHit.play()
 	await get_tree().create_timer(2).timeout
 	bisection_top.play("t_Bisection")
 	bisection_bottom.play("BisectionAnimation/b_Bisection")
-	ChainsawHit.play()
+	
+func kill_opponent_and_reset():
+	set_process(false) # Don't think this actually helps but might as well keep
+	$"Stage/Stage Lighting/OpponentSpotLight/Spotlight".visible = true
+	
+	Globals.playingEnabled = false
+	Globals.currentScale = Globals.SCALES.D_MINOR
+	Globals.currentLight = -1
+	
+	Player.stop_all_players()
+	Opponent1.stop_all_players()
+	song_manager.end_and_resolve()
+	
+	$Player/AnimationPlayer.play("look_at_opponent")
+	$Saws/Opponent_Saw/Approach.play("kill_opponent")
+	opponent_top.play("t_Bisection")
+	opponent_bottom.play("BisectionAnimation/b_Bisection")
+	
+	OpponentSawHit.play()
+	
+	await get_tree().create_timer(6).timeout
+	
+	Transition.fade_to_scene("res://Scenes/you_win.tscn")
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 # Stage Entrance
 func _on_stage_entrance_input_event(_camera: Node, event: InputEvent, _event_position: Vector3, _normal: Vector3, _shape_idx: int) -> void:
@@ -85,6 +111,7 @@ func _on_stage_entrance_mouse_exited() -> void:
 @onready var FlickeringLight : AudioStreamPlayer3D = $Audio/SFX/FlickeringLight
 @onready var Chainsaw : AudioStreamPlayer3D = $Saws/Player_saw/Rotator/sawblade_Blood/Chainsaw
 @onready var ChainsawHit : AudioStreamPlayer3D = $Saws/Player_saw/Rotator/sawblade_Blood/ChainsawHit
+@onready var OpponentSawHit: AudioStreamPlayer3D = $Saws/Opponent_Saw/Rotator2/ChainsawHit
 
 #region Door Area
 func _on_door_area_input_event(_camera: Node, event: InputEvent, _event_position: Vector3, _normal: Vector3, _shape_idx: int) -> void: # Eliminated Extra Parameters
@@ -283,8 +310,7 @@ func _on_player_animation_finished(_anim_name: StringName) -> void:
 		DJAnimationPlayer.play("LoadSong")
 		NameplatesAnim.play("setup")
 		Chainsaw.play()
-
-
+	
 #region CCTV Cycling
 
 @onready var TvManager : Node = $GreenRoom/TvManager
