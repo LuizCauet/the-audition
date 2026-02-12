@@ -1,4 +1,4 @@
-[gd_scene load_steps=199 format=3 uid="uid://c00klomkb2a75"]
+[gd_scene load_steps=202 format=3 uid="uid://c00klomkb2a75"]
 
 [ext_resource type="Texture2D" uid="uid://buupsjpi3x1v4" path="res://Textures/painted_concrete_02_4k.gltf/textures/painted_concrete_02_diff_4k.jpg" id="1_h2yge"]
 [ext_resource type="PackedScene" uid="uid://bs72ogkvdd7d6" path="res://Addons/proto_controller/proto_controller.tscn" id="1_ig7tw"]
@@ -108,6 +108,8 @@
 [ext_resource type="Script" uid="uid://caugwk3ankfhf" path="res://Scripts/SongManager.gd" id="120_tttfs"]
 [ext_resource type="PackedScene" uid="uid://drdqayqmeji75" path="res://Models/Walls/wall.glb" id="122_asu84"]
 [ext_resource type="PackedScene" uid="uid://bguy5brj1u1a5" path="res://Models/Walls/cracked wall.glb" id="123_qwt6e"]
+[ext_resource type="Shader" uid="uid://bhc0vrwaevlkw" path="res://Shader/blood_vignette.gdshader" id="124_bldvg"]
+[ext_resource type="Script" uid="uid://do6jf88x6wasd" path="res://Scripts/blood_vignette.gd" id="125_bldvg"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_53bls"]
 shader = ExtResource("2_h6isl")
@@ -139,6 +141,14 @@ shader_parameter/microcontrast_amount = 0.0
 shader_parameter/black_crush = 0.0
 shader_parameter/white_clip = 1.0
 shader_parameter/shadow_noise_strength = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bldvg"]
+shader = ExtResource("124_bldvg")
+shader_parameter/intensity = 0.0
+shader_parameter/blood_color = Color(0.6, 0, 0, 1)
+shader_parameter/softness = 0.4
+shader_parameter/pulse_speed = 3.0
+shader_parameter/pulse_amount = 0.05
 
 [sub_resource type="LabelSettings" id="LabelSettings_vieuh"]
 font = ExtResource("7_yvsr8")
@@ -1200,6 +1210,21 @@ albedo_color = Color(0.07058824, 0.07058824, 0.07058824, 1)
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_vieuh"]
 
+[sub_resource type="Animation" id="Animation_cpm2s"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:light_energy")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.005]
+}
+
 [sub_resource type="Animation" id="Animation_htgcl"]
 resource_name = "smoke_light"
 length = 9.3667
@@ -1215,21 +1240,6 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 0,
 "values": [0.002, 0.005, 0.005, 0.002]
-}
-
-[sub_resource type="Animation" id="Animation_cpm2s"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:light_energy")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [0.005]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_u81y6"]
@@ -1421,10 +1431,10 @@ script = ExtResource("2_vieuh")
 [node name="Tutorial Manager" type="Node" parent="Managers"]
 script = ExtResource("3_yjja3")
 
-[node name="Eyelid Test" type="CanvasLayer" parent="."]
+[node name="Eyelid Shader" type="CanvasLayer" parent="."]
 visible = false
 
-[node name="ColorRect" type="ColorRect" parent="Eyelid Test"]
+[node name="ColorRect" type="ColorRect" parent="Eyelid Shader"]
 material = SubResource("ShaderMaterial_53bls")
 anchors_preset = 15
 anchor_right = 1.0
@@ -1445,6 +1455,19 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+
+[node name="Death Blood Shader" type="CanvasLayer" parent="."]
+layer = 2
+
+[node name="ColorRect" type="ColorRect" parent="Death Blood Shader"]
+material = SubResource("ShaderMaterial_bldvg")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("125_bldvg")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = ExtResource("4_wy5fy")
