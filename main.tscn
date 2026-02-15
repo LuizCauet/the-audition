@@ -110,12 +110,20 @@
 [ext_resource type="PackedScene" uid="uid://bguy5brj1u1a5" path="res://Models/Walls/cracked wall.glb" id="123_qwt6e"]
 [ext_resource type="Shader" uid="uid://bhc0vrwaevlkw" path="res://Shader/blood_vignette.gdshader" id="124_bldvg"]
 [ext_resource type="Script" uid="uid://do6jf88x6wasd" path="res://Scripts/blood_vignette.gd" id="125_bldvg"]
+[ext_resource type="Texture2D" path="res://Textures/Blood Textures/Effect_3.png" id="126_bldvg"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_53bls"]
 shader = ExtResource("2_h6isl")
 shader_parameter/openness = 0.0
 shader_parameter/softness = 0.15
 shader_parameter/curve_amount = 0.15
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bldvg"]
+shader = ExtResource("124_bldvg")
+shader_parameter/intensity = 0.0
+shader_parameter/blood_texture = ExtResource("126_bldvg")
+shader_parameter/tint_color = Color(0.6, 0, 0, 1)
+shader_parameter/tint_strength = 0.2
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_5dllo"]
 shader = ExtResource("3_gx4rg")
@@ -141,14 +149,6 @@ shader_parameter/microcontrast_amount = 0.0
 shader_parameter/black_crush = 0.0
 shader_parameter/white_clip = 1.0
 shader_parameter/shadow_noise_strength = 0.0
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_bldvg"]
-shader = ExtResource("124_bldvg")
-shader_parameter/intensity = 0.0
-shader_parameter/blood_color = Color(0.6, 0, 0, 1)
-shader_parameter/softness = 0.4
-shader_parameter/pulse_speed = 3.0
-shader_parameter/pulse_amount = 0.05
 
 [sub_resource type="LabelSettings" id="LabelSettings_vieuh"]
 font = ExtResource("7_yvsr8")
@@ -531,7 +531,7 @@ tracks/1/keys = {
 
 [sub_resource type="Animation" id="Animation_tko6h"]
 resource_name = "playerFall"
-length = 10.0
+length = 8.0
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -1432,6 +1432,7 @@ script = ExtResource("2_vieuh")
 script = ExtResource("3_yjja3")
 
 [node name="Eyelid Shader" type="CanvasLayer" parent="."]
+layer = 3
 visible = false
 
 [node name="ColorRect" type="ColorRect" parent="Eyelid Shader"]
@@ -1445,17 +1446,6 @@ mouse_filter = 2
 script = ExtResource("3_53bls")
 metadata/_edit_use_anchors_ = true
 
-[node name="Main Shader" type="CanvasLayer" parent="."]
-
-[node name="ColorRect" type="ColorRect" parent="Main Shader"]
-material = SubResource("ShaderMaterial_5dllo")
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-
 [node name="Death Blood Shader" type="CanvasLayer" parent="."]
 layer = 2
 
@@ -1468,6 +1458,17 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("125_bldvg")
+
+[node name="Main Shader" type="CanvasLayer" parent="."]
+
+[node name="ColorRect" type="ColorRect" parent="Main Shader"]
+material = SubResource("ShaderMaterial_5dllo")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = ExtResource("4_wy5fy")
@@ -73917,6 +73918,7 @@ volume_db = -7.0
 
 [node name="Start Button" parent="MainMenu/CanvasLayer" index="0"]
 theme_override_fonts/font = ExtResource("7_yvsr8")
+text = "START"
 
 [node name="GreenRoomDoorTimer" type="Timer" parent="MainMenu"]
 wait_time = 30.0

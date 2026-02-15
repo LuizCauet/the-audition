@@ -2,6 +2,17 @@ extends ColorRect
 
 signal eyes_opened
 signal idle_started
+signal eyes_closed
+
+# Death close openness values (1 = fully open, 0 = fully closed)
+var close_stage1_openness := 0.3    # Eyelids sweep in
+var close_stage2_openness := 0.6    # Flutter back open (struggle)
+var close_stage3_openness := 0.0    # Fully shut
+
+# Death close timing
+var close_stage1_duration := 2    # Sweep in from open
+var close_stage2_duration := 0.3    # Flutter back open
+var close_stage3_duration := 2.0    # Close fully
 
 # Idle animation settings
 var is_idling := false
@@ -91,6 +102,46 @@ func start_idle():
 	var openness = idle_center + sin(idle_time * idle_speed + idle_start_phase) * idle_range
 	material.set_shader_parameter("openness", openness)
 	idle_started.emit()
+
+func close_eyes():
+	"""Reverse of initial_wake_up: eyes close from open state"""
+	if current_tween and current_tween.is_valid():
+		current_tween.kill()
+
+	is_idling = false
+
+	# Start fully offscreen (slightly past open so eyelids aren't visible)
+	material.set_shader_parameter("openness", 1.2)
+
+	current_tween = create_tween().set_parallel(false)
+
+	# Eyelids sweep in from top/bottom
+	current_tween.tween_property(
+		material,
+		"shader_parameter/openness",
+		close_stage1_openness,
+		close_stage1_duration
+	).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_CUBIC)
+
+	# Flutter back open briefly (struggle)
+	current_tween.tween_property(
+		material,
+		"shader_parameter/openness",
+		close_stage2_openness,
+		close_stage2_duration
+	).set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_SINE)
+
+	# Close fully
+	current_tween.tween_property(
+		material,
+		"shader_parameter/openness",
+		close_stage3_openness,
+		close_stage3_duration
+	).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_CUBIC)
+
+	current_tween.tween_callback(func():
+		eyes_closed.emit()
+	)
 
 func wake_up():
 	print("Starting full wakeup")

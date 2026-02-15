@@ -1,24 +1,22 @@
 shader_type canvas_item;
 
 uniform float intensity : hint_range(0.0, 1.0) = 0.0;
-uniform vec3 blood_color : source_color = vec3(0.6, 0.0, 0.0);
-uniform float softness : hint_range(0.05, 1.0) = 0.4;
-uniform float pulse_speed : hint_range(0.0, 10.0) = 3.0;
-uniform float pulse_amount : hint_range(0.0, 0.1) = 0.05;
+uniform sampler2D blood_texture;
+uniform vec3 tint_color : source_color = vec3(0.6, 0.0, 0.0);
+uniform float tint_strength : hint_range(0.0, 1.0) = 0.2;
 
 void fragment() {
-	// Distance from nearest edge (0 at edge, 0.5 at center)
-	vec2 edge_dist = min(UV, 1.0 - UV);
-	float d = min(edge_dist.x, edge_dist.y);
+	vec4 blood = texture(blood_texture, UV);
 
-	// Vignette mask: 0 at edges, 1 at center
-	// The threshold shrinks as intensity grows, making the red creep inward
-	float inner_edge = mix(0.0, 0.35, intensity);
-	float mask = smoothstep(0.0, inner_edge * softness, d - (inner_edge * (1.0 - softness)));
+	// Red tint across entire screen
+	float tint_alpha = tint_strength * intensity;
 
-	// Subtle heartbeat pulse
-	float pulse = 1.0 + sin(TIME * pulse_speed) * pulse_amount;
-	float alpha = (1.0 - mask) * intensity * pulse;
+	// Blood border texture
+	float blood_alpha = blood.a * intensity;
 
-	COLOR = vec4(blood_color, clamp(alpha, 0.0, 1.0));
+	// Composite: blood border on top of red tint
+	float final_alpha = clamp(tint_alpha + blood_alpha, 0.0, 1.0);
+	vec3 color = mix(tint_color, blood.rgb, blood.a);
+
+	COLOR = vec4(color, final_alpha);
 }
