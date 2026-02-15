@@ -1445,9 +1445,9 @@ mouse_filter = 2
 script = ExtResource("3_53bls")
 metadata/_edit_use_anchors_ = true
 
-[node name="New Current Shader" type="CanvasLayer" parent="."]
+[node name="Main Shader" type="CanvasLayer" parent="."]
 
-[node name="ColorRect" type="ColorRect" parent="New Current Shader"]
+[node name="ColorRect" type="ColorRect" parent="Main Shader"]
 material = SubResource("ShaderMaterial_5dllo")
 anchors_preset = 15
 anchor_right = 1.0
@@ -73914,6 +73914,9 @@ stream = ExtResource("50_uypp3")
 volume_db = -7.0
 
 [node name="MainMenu" parent="." instance=ExtResource("46_qnost")]
+
+[node name="Start Button" parent="MainMenu/CanvasLayer" index="0"]
+theme_override_fonts/font = ExtResource("7_yvsr8")
 
 [node name="GreenRoomDoorTimer" type="Timer" parent="MainMenu"]
 wait_time = 30.0

@@ -1,5 +1,8 @@
 extends ColorRect
 
+func _ready() -> void:
+	material.set_shader_parameter("intensity", 0.0)
+
 func trigger_blood_effect(duration: float) -> void:
 	var tween = create_tween()
 	tween.tween_property(

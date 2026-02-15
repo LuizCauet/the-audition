@@ -52,6 +52,7 @@ func kill_and_reset():
 	Opponent1.stop_all_players()
 	song_manager.end_and_resolve()
 	$Player/AnimationPlayer.play("playerFall")
+	$"Death Blood Shader/ColorRect".trigger_blood_effect(2.0)
 	#jumpscare.play()
 
 # Stage Entrance
