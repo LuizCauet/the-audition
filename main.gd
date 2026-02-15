@@ -46,6 +46,7 @@ func checkVariantFlags(variant):
 
 @onready var eyelid_shader = $"Eyelid Shader"
 @onready var eyelid_rect = $"Eyelid Shader/ColorRect"
+@onready var camera_shake = $Player/Head/Camera3D
 
 func kill_and_reset():
 	Globals.playingEnabled = false
@@ -56,6 +57,7 @@ func kill_and_reset():
 	song_manager.end_and_resolve()
 	$Player/AnimationPlayer.play("playerFall")
 	$"Death Blood Shader/ColorRect".trigger_blood_effect()
+	camera_shake.start_shake(4.0)
 	#jumpscare.play()
 
 func _on_death_eyes_closed():
@@ -273,6 +275,7 @@ func _on_player_animation_finished(_anim_name: StringName) -> void:
 	animating = false
 	print("finished animation: " + _anim_name)
 	if _anim_name == "playerFall":
+		camera_shake.stop_shake()
 		# Delay (in seconds) between playerFall landing and eyelids closing
 		await get_tree().create_timer(0.0).timeout
 		eyelid_shader.visible = true

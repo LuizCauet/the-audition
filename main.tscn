@@ -1,4 +1,4 @@
-[gd_scene load_steps=202 format=3 uid="uid://c00klomkb2a75"]
+[gd_scene load_steps=204 format=3 uid="uid://c00klomkb2a75"]
 
 [ext_resource type="Texture2D" uid="uid://buupsjpi3x1v4" path="res://Textures/painted_concrete_02_4k.gltf/textures/painted_concrete_02_diff_4k.jpg" id="1_h2yge"]
 [ext_resource type="PackedScene" uid="uid://bs72ogkvdd7d6" path="res://Addons/proto_controller/proto_controller.tscn" id="1_ig7tw"]
@@ -110,7 +110,8 @@
 [ext_resource type="PackedScene" uid="uid://bguy5brj1u1a5" path="res://Models/Walls/cracked wall.glb" id="123_qwt6e"]
 [ext_resource type="Shader" uid="uid://bhc0vrwaevlkw" path="res://Shader/blood_vignette.gdshader" id="124_bldvg"]
 [ext_resource type="Script" uid="uid://do6jf88x6wasd" path="res://Scripts/blood_vignette.gd" id="125_bldvg"]
-[ext_resource type="Texture2D" path="res://Textures/Blood Textures/Effect_3.png" id="126_bldvg"]
+[ext_resource type="Texture2D" uid="uid://b206doyiwyjqk" path="res://Textures/Blood Textures/Effect_3.png" id="126_bldvg"]
+[ext_resource type="Script" uid="uid://7rdpv56u77ko" path="res://Scripts/camera_shake.gd" id="127_shake"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_53bls"]
 shader = ExtResource("2_h6isl")
@@ -1491,6 +1492,7 @@ transform = Transform3D(1, -9.313226e-10, -2.9802322e-08, 0, 1, 0, 0, 0, 1, -0.0
 transform = Transform3D(1.9999998, 0, 0, 0, 2.0000002, 0, 0, 0, 1.9999995, 0, 0, 0)
 current = true
 far = 500.0
+script = ExtResource("127_shake")
 
 [node name="Dialogue" type="Control" parent="Player/Head/Camera3D" index="0"]
 layout_mode = 3
