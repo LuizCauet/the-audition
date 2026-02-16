@@ -7,6 +7,7 @@
 script = ExtResource("1_tvgyn")
 props_and_lighting_scene = ExtResource("1_5uwu7")
 flags = {
+"HIDE_NPC": true,
 "HIDE_TV": true
 }
 color_tint = Color(0.5526956, 0.34661952, 0, 1)

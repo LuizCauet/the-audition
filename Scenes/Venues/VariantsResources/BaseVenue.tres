@@ -7,5 +7,9 @@
 script = ExtResource("1_i8ivk")
 id = "Base"
 props_and_lighting_scene = ExtResource("1_1owc5")
+flags = {
+"HIDE_NPC": true,
+"HIDE_TV": false
+}
 weight = 3
 metadata/_custom_type_script = "uid://c862s1wryf0a"

@@ -1,4 +1,4 @@
-[gd_scene load_steps=253 format=3 uid="uid://c00klomkb2a75"]
+[gd_scene load_steps=257 format=3 uid="uid://c00klomkb2a75"]
 
 [ext_resource type="Texture2D" uid="uid://buupsjpi3x1v4" path="res://Textures/painted_concrete_02_4k.gltf/textures/painted_concrete_02_diff_4k.jpg" id="1_h2yge"]
 [ext_resource type="PackedScene" uid="uid://bs72ogkvdd7d6" path="res://Addons/proto_controller/proto_controller.tscn" id="1_ig7tw"]
@@ -15,13 +15,17 @@
 [ext_resource type="Environment" uid="uid://dxyivphinxpfj" path="res://AuditionWorldEnvironment.tres" id="4_wy5fy"]
 [ext_resource type="Material" uid="uid://d1sm8gymxu7sg" path="res://Materials/MainFloor.tres" id="5_272bh"]
 [ext_resource type="FontFile" uid="uid://dx8e5y26lcoj7" path="res://Fonts/CAT DyFa/CAT_DyFa.ttf" id="7_yvsr8"]
+[ext_resource type="AudioStream" uid="uid://uaailk8gac4a" path="res://Audio/SFX/Footsteps.ogg" id="11_mnw77"]
 [ext_resource type="PackedScene" uid="uid://pnuvqqo766oa" path="res://Models/bisection model/bisection_Final_Textured.glb" id="11_smeu8"]
+[ext_resource type="AudioStream" uid="uid://b82d3cmxxqiqp" path="res://Audio/SFX/Metal_Step_A.ogg" id="12_asu84"]
 [ext_resource type="PackedScene" uid="uid://uk2cug51oyqb" path="res://Models/cardboard_box_01_4k.gltf/cardboard_box_01_4k.gltf" id="12_dg77c"]
 [ext_resource type="AnimationLibrary" uid="uid://cc77mx5hkl643" path="res://Models/bisection model/BisectionAnimation.res" id="12_f3y11"]
 [ext_resource type="Shader" uid="uid://bq2tlpvlo2avy" path="res://Shader/tv.gdshader" id="12_yaehf"]
 [ext_resource type="PackedScene" uid="uid://1tew71xxd5kh" path="res://Models/Floors/floor_hella_flipped.glb" id="13_h6isl"]
+[ext_resource type="AudioStream" uid="uid://b320gt407a3j" path="res://Audio/SFX/Metal_Step_B.ogg" id="13_qwt6e"]
 [ext_resource type="PackedScene" uid="uid://20umd4xgmrhx" path="res://Models/Television_01_4k.gltf/Television_01_4k.gltf" id="13_ycdy4"]
 [ext_resource type="PackedScene" uid="uid://c1qnrslmfb41h" path="res://Models/Lighter/pipes_FORAUDITION.blend" id="14_inymm"]
+[ext_resource type="AudioStream" uid="uid://bg8rjqgwaj336" path="res://Audio/SFX/Metal_Step_C.ogg" id="14_off2o"]
 [ext_resource type="PackedScene" uid="uid://dq7ovkaf7viwa" path="res://Models/Box_Panel_Spot_Light_Texture/Box_Panel_Spot_Light_Texture/Box_Panel_Spot_Light.fbx" id="18_074og"]
 [ext_resource type="Script" uid="uid://u3rhmw02dw5q" path="res://Scripts/color_lights.gd" id="18_come4"]
 [ext_resource type="Texture2D" uid="uid://cyac87qjefukc" path="res://Textures/SSM.png" id="18_f6a44"]
@@ -250,6 +254,21 @@ tracks/1/keys = {
 "update": 0,
 "values": [Vector3(0, 0.4831595, 0), Vector3(0, 1.0611602, 0.05235988), Vector3(0, 1.5707964, -0.05235988), Vector3(0, 1.5707964, 0.05235988), Vector3(0, 1.5707964, -0.05235988), Vector3(0, 1.5707964, 0.05235988), Vector3(0, 1.5707964, 0.05235988), Vector3(0.034906585, 1.5707964, -0.05235988), Vector3(0.064577185, 1.5707964, -0.05235988), Vector3(0.0715585, 0.87266463, 0), Vector3(0.076205485, 0.51008916, 0.042558674)]
 }
+tracks/2/type = "audio"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Feet SFX")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.48000005,
+"stream": ExtResource("11_mnw77")
+}],
+"times": PackedFloat32Array(0.46666664)
+}
+tracks/2/use_blend = true
 
 [sub_resource type="Animation" id="Animation_wnkbs"]
 length = 0.001
@@ -512,6 +531,45 @@ tracks/1/keys = {
 "update": 0,
 "values": [Vector3(0.076205485, 0.51008916, 0.042558674), Vector3(0, 0, 0), Vector3(0, 0.045378562, -0.05235988), Vector3(0, 0.13962634, 0.05235988), Vector3(0, 0.16406095, -0.05235988), Vector3(0, 0.10995574, 0.05235988), Vector3(0, 0, -0.05235988), Vector3(0, -0.5235988, 0.05235988), Vector3(0, -0.7853982, -0.034906585), Vector3(0, -1.0119069, 0)]
 }
+tracks/2/type = "audio"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Feet SFX")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"clips": [{
+"end_offset": 5.47,
+"start_offset": 0.46000004,
+"stream": ExtResource("11_mnw77")
+}, {
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("12_asu84")
+}, {
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("13_qwt6e")
+}, {
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("14_off2o")
+}, {
+"end_offset": 5.47,
+"start_offset": 0.46000004,
+"stream": ExtResource("11_mnw77")
+}, {
+"end_offset": 5.47,
+"start_offset": 0.46000004,
+"stream": ExtResource("11_mnw77")
+}, {
+"end_offset": 5.47,
+"start_offset": 0.49255955,
+"stream": ExtResource("11_mnw77")
+}],
+"times": PackedFloat32Array(0.13333344, 1.4333333, 1.9, 2.4, 3.1, 3.7666667, 4.2341075)
+}
+tracks/2/use_blend = true
 
 [sub_resource type="Animation" id="Animation_1vm84"]
 resource_name = "look_at_opponent"
@@ -1847,6 +1905,9 @@ bones/9/rotation = Quaternion(0.29490623, 0.12063074, -0.03755979, 0.94713664)
 [node name="Sawblade" parent="Player/bisection_Final_Textured" index="2"]
 visible = false
 
+[node name="Plane" parent="Player/bisection_Final_Textured" index="3"]
+transform = Transform3D(-11.606003, 0, 0, 0, -11.606003, 0, 0, 0, -11.606003, -0.0003681183, -0.013707161, -0.0010070801)
+
 [node name="AnimationPlayer" parent="Player/bisection_Final_Textured" index="4"]
 libraries = {
 &"": ExtResource("12_f3y11")
@@ -1857,6 +1918,10 @@ libraries = {
 &"": SubResource("AnimationLibrary_bil4k"),
 &"BisectionAnimation": ExtResource("12_f3y11")
 }
+
+[node name="Feet SFX" type="AudioStreamPlayer3D" parent="Player"]
+transform = Transform3D(1.9999998, 0, 0, 0, 2.0000005, 0, 0, 0, 2, -0.035378456, 0.111807376, 0.06743431)
+volume_db = -24.0
 
 [node name="GreenRoom" type="Node3D" parent="."]
 
@@ -74775,7 +74840,7 @@ script = null
 transform = Transform3D(-0.25899994, 0, -2.2642492e-08, 0, 0.25899994, 0, 2.2642492e-08, 0, -0.25899994, -5.395894, 0.19024457, 4.0362577)
 
 [node name="BrickWall8" parent="LabRoom" instance=ExtResource("122_asu84")]
-transform = Transform3D(-0.25899994, 0, -2.2642492e-08, 0, 0.25899994, 0, 2.2642492e-08, 0, -0.25899994, -5.395894, 1.4084224, 5.090701)
+transform = Transform3D(-0.25899994, 0, -2.2642492e-08, 0, 0.25899994, 0, 2.2642492e-08, 0, -0.25899994, -5.395894, 1.4020984, 5.591307)
 
 [node name="Ceiling4" parent="LabRoom" instance=ExtResource("116_u81y6")]
 transform = Transform3D(0.06978684, 0, 0, 0, 0.06978684, 0, 0, 0, 0.06978684, -3.8722663, 1.752, 5.637)

@@ -38,11 +38,14 @@ func _ready():
 	checkVariantFlags(chosenVariant)
 
 @onready var TV_Node = $GreenRoom/TV_TEXTURED_FINALMAYBE
+@onready var NPC_Node = $TUTORIAL_NPC_OLD
 func checkVariantFlags(variant):
 	var flags = variant.flags
 	
 	if flags.get("HIDE_TV") == true:
 		TV_Node.visible = false
+	if flags.get("HIDE_NPC"):
+		NPC_Node.visible = false
 
 @onready var bisection_bottom = $Player/bisection_Final_Textured/Bottom
 @onready var bisection_top = $Player/bisection_Final_Textured/AnimationPlayer
