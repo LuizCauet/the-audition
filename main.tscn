@@ -1,4 +1,4 @@
-[gd_scene load_steps=257 format=3 uid="uid://c00klomkb2a75"]
+[gd_scene load_steps=258 format=3 uid="uid://c00klomkb2a75"]
 
 [ext_resource type="Texture2D" uid="uid://buupsjpi3x1v4" path="res://Textures/painted_concrete_02_4k.gltf/textures/painted_concrete_02_diff_4k.jpg" id="1_h2yge"]
 [ext_resource type="PackedScene" uid="uid://bs72ogkvdd7d6" path="res://Addons/proto_controller/proto_controller.tscn" id="1_ig7tw"]
@@ -84,6 +84,7 @@
 [ext_resource type="AudioStream" uid="uid://b53igmx8odu58" path="res://Audio/Individual Notes/D#5.ogg" id="56_1vm84"]
 [ext_resource type="AudioStream" uid="uid://btjvuo8rlbcw3" path="res://Audio/Individual Notes/F#5.ogg" id="57_wu3dr"]
 [ext_resource type="AudioStream" uid="uid://db0ne22p858gx" path="res://Audio/Individual Notes/C#6.ogg" id="58_cyx1q"]
+[ext_resource type="PackedScene" uid="uid://cmdqvp247nsl4" path="res://Models/DJ/dj_2.glb" id="58_qwt6e"]
 [ext_resource type="Script" uid="uid://csdcukyrfuqiq" path="res://Scripts/PanelLight.gd" id="60_dij0e"]
 [ext_resource type="AudioStream" uid="uid://bo74jma6vq2br" path="res://Audio/SFX/nameplates_moving.ogg" id="62_l0gw7"]
 [ext_resource type="PackedScene" uid="uid://diqva5d06quve" path="res://Models/3DStuffChart-main/Modified/DJMainDesk.glb" id="63_sm6fg"]
@@ -1126,7 +1127,7 @@ length = 3.0
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("dj:position")
+tracks/0/path = NodePath("dj_1:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -1138,7 +1139,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("dj:rotation")
+tracks/1/path = NodePath("dj_1:rotation")
 tracks/1/interp = 2
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -1177,7 +1178,7 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("dj:position")
+tracks/2/path = NodePath("dj_1:position")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
@@ -1189,7 +1190,7 @@ tracks/2/keys = {
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("dj:rotation")
+tracks/3/path = NodePath("dj_1:rotation")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
@@ -2753,8 +2754,12 @@ libraries = {
 }
 autoplay = "wobblebabywobblebabywobble"
 
-[node name="dj" parent="Stage/dj" instance=ExtResource("78_off2o")]
+[node name="dj_1" parent="Stage/dj" instance=ExtResource("78_off2o")]
 transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0.39745766, -1.4901161e-08, -1.0615109)
+visible = false
+
+[node name="dj_2" parent="Stage/dj" instance=ExtResource("58_qwt6e")]
+transform = Transform3D(1, -2.3869795e-15, -7.1054274e-15, -1.3877788e-16, 1.0000001, -8.940697e-08, 0, 8.940697e-08, 1.0000001, 0.36098063, -0.08417058, -1.0185351)
 
 [node name="Crowd" type="Node3D" parent="Stage"]
 

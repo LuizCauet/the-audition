@@ -10,5 +10,6 @@ flags = {
 "HIDE_NPC": true,
 "HIDE_TV": true
 }
+weight = 100
 color_tint = Color(0.5526956, 0.34661952, 0, 1)
 metadata/_custom_type_script = "uid://c862s1wryf0a"
