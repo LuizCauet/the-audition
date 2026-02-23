@@ -1,4 +1,4 @@
-extends OmniLight3D
+extends Light3D
 
 @export var min_intensity := 0.2        # lowest energy during flicker
 @export var max_intensity := 3.0        # normal brightness

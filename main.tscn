@@ -1,4 +1,4 @@
-[gd_scene load_steps=258 format=3 uid="uid://c00klomkb2a75"]
+[gd_scene load_steps=267 format=3 uid="uid://c00klomkb2a75"]
 
 [ext_resource type="Texture2D" uid="uid://buupsjpi3x1v4" path="res://Textures/painted_concrete_02_4k.gltf/textures/painted_concrete_02_diff_4k.jpg" id="1_h2yge"]
 [ext_resource type="PackedScene" uid="uid://bs72ogkvdd7d6" path="res://Addons/proto_controller/proto_controller.tscn" id="1_ig7tw"]
@@ -61,11 +61,16 @@
 [ext_resource type="Script" uid="uid://3osrep7nw2y7" path="res://Scripts/speaker.gd" id="34_1vm84"]
 [ext_resource type="AudioStream" uid="uid://cifkcwg7b7o5x" path="res://Audio/Individual Notes/G5.ogg" id="35_d2t1y"]
 [ext_resource type="AudioStream" uid="uid://8go2tkw4by2v" path="res://Audio/Individual Notes/A5.ogg" id="36_gngh3"]
+[ext_resource type="Script" uid="uid://8di55nd6f8cs" path="res://name_entering_device.gd" id="36_s4o1y"]
 [ext_resource type="AudioStream" uid="uid://cyvtniu15a1hp" path="res://Audio/Individual Notes/A#5.ogg" id="37_0n3wm"]
+[ext_resource type="Script" uid="uid://mdymw5cl6q62" path="res://Scripts/light_flicker.gd" id="37_1iygd"]
+[ext_resource type="FontFile" uid="uid://o5xl43rvae37" path="res://Fonts/Digit Tech/DigitTech16-Regular.ttf" id="37_tttfs"]
+[ext_resource type="PackedScene" uid="uid://d3m50626fevf3" path="res://Models/NameEnteringDevice/NameEnteringMech2_VERSIONNUMERTRES.glb" id="38_1iygd"]
 [ext_resource type="AudioStream" uid="uid://drpjsqlob34ld" path="res://Audio/Individual Notes/C6.ogg" id="38_qnost"]
 [ext_resource type="PackedScene" uid="uid://dtaenha2w8ld0" path="res://Models/low poly man 2.glb" id="38_uatky"]
 [ext_resource type="AudioStream" uid="uid://pgn4fiovdxce" path="res://Audio/Individual Notes/D6.ogg" id="39_wnkbs"]
 [ext_resource type="AudioStream" uid="uid://b2lsel1b18r3i" path="res://Audio/Fail Sounds/Fail #1.ogg" id="40_0n3wm"]
+[ext_resource type="Script" uid="uid://camkhv0ougs43" path="res://contestant_number_and_date.gd" id="40_7mmqq"]
 [ext_resource type="Script" uid="uid://dy4c7yy8yryoo" path="res://Models/opponent.gd" id="40_wu3dr"]
 [ext_resource type="AudioStream" uid="uid://s1hppfygvutf" path="res://Audio/Fail Sounds/Fail #2.ogg" id="41_qnost"]
 [ext_resource type="AudioStream" uid="uid://bgqicjjc2w5bj" path="res://Audio/Fail Sounds/Fail #3.ogg" id="42_wnkbs"]
@@ -1076,6 +1081,46 @@ shader_parameter/pixel_size = 11.000000475
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_0cbny"]
 size = Vector3(0.8786011, 0.68878174, 0.04496765)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_off2o"]
+size = Vector2(2.55, 3.3)
+
+[sub_resource type="Animation" id="Animation_hnquj"]
+resource_name = "EJECT"
+length = 3.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("..:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0.9048188, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_0h8y2"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("..:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_0h8y2"]
+_data = {
+&"EJECT": SubResource("Animation_hnquj"),
+&"RESET": SubResource("Animation_0h8y2")
+}
 
 [sub_resource type="FogMaterial" id="FogMaterial_cegan"]
 density = 0.05
@@ -2092,6 +2137,9 @@ transform = Transform3D(-1.1339775e-08, 2.3579839e-08, 0.363983, 0, -0.2697219, 
 [node name="wall10" parent="GreenRoom/Hallway_Walls" instance=ExtResource("122_asu84")]
 transform = Transform3D(-1.1321244e-08, -2.2642494e-08, -0.25899994, 0, -0.25899994, 2.2642494e-08, -0.25899994, 9.897346e-16, 1.1321244e-08, -1.3691682, 1.7442442, 5.73068)
 
+[node name="BloodyWall7" parent="GreenRoom/Hallway_Walls" instance=ExtResource("116_rt5wr")]
+transform = Transform3D(-1.132125e-08, 0, -0.28795075, 0, 0.259, 0, 0.259, 0, -1.2586727e-08, 0.08772743, 0.18800803, 4.705449)
+
 [node name="GuitarNeck" parent="GreenRoom" instance=ExtResource("89_swlj1")]
 transform = Transform3D(0.14121652, 0, 0, 0, 0.14121652, 0, 0, 0, 0.14121652, 5.056658, 0.17220068, 4.6643915)
 
@@ -2296,6 +2344,50 @@ transform = Transform3D(2.634405, 0, 0.4524212, 0, 2.318, 0, -0.90031487, 0, 1.3
 
 [node name="Lamp" parent="GreenRoom" instance=ExtResource("30_rt5wr")]
 transform = Transform3D(0.091083035, 0, 0, 0, 0.091083035, 0, 0, 0, 0.091083035, 5.6952004, 1.4753879, 5.159147)
+
+[node name="Name Entering Device" type="Node3D" parent="GreenRoom"]
+script = ExtResource("36_s4o1y")
+
+[node name="3D Model" parent="GreenRoom/Name Entering Device" instance=ExtResource("38_1iygd")]
+transform = Transform3D(0.08057082, 0.003268037, 0.03844323, 2.553616e-10, 0.082701705, -0.007030426, -0.042300623, 0.0062246947, 0.07322356, 5.540968, 0.881, 5.5777946)
+
+[node name="PAPER" type="MeshInstance3D" parent="GreenRoom/Name Entering Device"]
+transform = Transform3D(0.07346192, 0.03852219, 0.0018867443, 2.3283064e-10, 0.004058895, -0.082871586, -0.03856837, 0.07337395, 0.0035937172, 5.521142, 1.080359, 5.540031)
+mesh = SubResource("PlaneMesh_off2o")
+skeleton = NodePath("")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="GreenRoom/Name Entering Device"]
+root_node = NodePath("../3D Model")
+libraries = {
+&"": SubResource("AnimationLibrary_0h8y2")
+}
+
+[node name="Key Click" type="AudioStreamPlayer3D" parent="GreenRoom/Name Entering Device"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.558306, 0.9768311, 5.607474)
+
+[node name="KeyboardLight" type="SpotLight3D" parent="GreenRoom/Name Entering Device"]
+transform = Transform3D(0.8853937, -0.3273478, 0.33003265, -7.0526402e-09, 0.7099889, 0.704213, -0.46484205, -0.6235057, 0.6286196, 5.6424847, 1.1938311, 5.771157)
+visible = false
+light_color = Color(0.697, 0.85, 0.72505003, 1)
+light_energy = 0.7
+spot_range = 0.382
+script = ExtResource("37_1iygd")
+max_intensity = 0.7
+max_flicker_time = 0.1
+base_interval = 0.5
+
+[node name="Name" type="Label3D" parent="GreenRoom/Name Entering Device"]
+transform = Transform3D(0.07346193, 0.0032668945, 0.03842977, -2.8478025e-10, 0.08267276, -0.0070279646, -0.03856837, 0.006222518, 0.0731979, 5.590067, 1.0384977, 5.511061)
+modulate = Color(0, 0.59651214, 3.85046e-07, 1)
+text = "______"
+font = ExtResource("37_tttfs")
+
+[node name="Contestant Number and Date" type="Label3D" parent="GreenRoom/Name Entering Device"]
+transform = Transform3D(0.07346193, 0.0032668945, 0.03842977, -2.8478025e-10, 0.08267276, -0.0070279646, -0.03856837, 0.006222518, 0.0731979, 5.4978123, 1.0384977, 5.5594954)
+modulate = Color(0, 0.59651214, 3.85046e-07, 1)
+text = "08452 21-02-2012"
+font = ExtResource("37_tttfs")
+script = ExtResource("40_7mmqq")
 
 [node name="Stage" type="Node3D" parent="."]
 
@@ -75293,9 +75385,7 @@ transform = Transform3D(0.033038676, 0, 0, 0, 0.02453708, -0.033472553, 0, 0.022
 [node name="BloodyWall2" parent="GreyBox" instance=ExtResource("115_cpm2s")]
 transform = Transform3D(-1.1321247e-08, 0, -0.25899994, 0, 0.25899994, 0, 0.25899994, 0, -1.1321247e-08, 1.7260748, 0.20145054, 4.705449)
 
-[node name="BloodyWall7" parent="." instance=ExtResource("116_rt5wr")]
-transform = Transform3D(-1.132125e-08, 0, -0.28795075, 0, 0.259, 0, 0.259, 0, -1.2586727e-08, 0.08772743, 0.18800803, 4.705449)
-
+[connection signal="chosen_variant_signal" from="." to="GreenRoom/Name Entering Device/Contestant Number and Date" method="_on_main_chosen_variant_signal"]
 [connection signal="kill_player" from="." to="Saws/Player_saw/Approach" method="_on_main_kill_player"]
 [connection signal="animation_finished" from="Player/AnimationPlayer" to="." method="_on_player_animation_finished"]
 [connection signal="animation_finished" from="Player/AnimationPlayer" to="Managers/Tutorial Manager" method="_on_animation_player_animation_finished"]

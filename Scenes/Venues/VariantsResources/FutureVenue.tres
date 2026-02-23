@@ -5,7 +5,7 @@
 
 [resource]
 script = ExtResource("1_k4l4s")
-id = "Future"
+id = "Near-Future"
 props_and_lighting_scene = ExtResource("1_l54ol")
 weight = 3
 metadata/_custom_type_script = "uid://c862s1wryf0a"

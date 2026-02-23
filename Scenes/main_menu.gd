@@ -34,10 +34,6 @@ func _scale_ui():
 	scale = Vector2(min(scale_factor.x, scale_factor.y), min(scale_factor.x, scale_factor.y))
 
 func _on_start_pressed() -> void:
-	print("START BUTTON PRESSED")
-	print("Eyelid reference: ", eyelid)
-	print("Eyelid is valid: ", is_instance_valid(eyelid))
-	
 	Main.game_started = true
 	
 	# Kill menu fade if still running
@@ -51,8 +47,8 @@ func _on_start_pressed() -> void:
 	main_title.hide()
 	
 	# Trigger wake up animation
-	print("About to call wake_up()")
 	eyelid.wake_up()
+	flicker_and_turn_on_light($"../GreenRoom/Name Entering Device/KeyboardLight")
 	print("wake_up() called")
 	
 	var tween := create_tween()
@@ -67,6 +63,20 @@ func _on_eyes_opened():
 	hide()
 	$GreenRoomDoorTimer.wait_time = _randomizeWaitTime()
 	$GreenRoomDoorTimer.start()
+
+func flicker_and_turn_on_light(light : Light3D):
+	var starting_energy = light.light_energy
+	light.light_energy = 0.2
+	light.visible = true
+	await get_tree().create_timer(0.1).timeout
+	light.visible = false
+	await get_tree().create_timer(0.5).timeout
+	light.visible = true
+	light.light_energy = starting_energy
+	await get_tree().create_timer(0.25).timeout
+	light.visible = false
+	await get_tree().create_timer(0.1).timeout
+	light.visible = true
 
 func _randomizeWaitTime() -> float:
 	var random = randf()

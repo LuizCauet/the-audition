@@ -22,6 +22,8 @@ var door_clicked = false
 @onready var song_manager : SongManager = $Audio/SongManager
 @onready var PropsContainer : Node3D = $GreenRoom/Props
 
+signal chosen_variant_signal(VariantResource)
+
 func _ready():
 	Globals.points = 0
 	
@@ -35,6 +37,7 @@ func _ready():
 	
 	# Load Venue Props
 	var chosenVariant : VariantResource = VenueManager.apply_new_variant(PropsContainer)
+	chosen_variant_signal.emit(chosenVariant)
 	checkVariantFlags(chosenVariant)
 
 @onready var TV_Node = $GreenRoom/TV_TEXTURED_FINALMAYBE
