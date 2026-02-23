@@ -1,4 +1,4 @@
-[gd_scene load_steps=38 format=4 uid="uid://7vgpfefsg0ur"]
+[gd_scene load_steps=35 format=4 uid="uid://7vgpfefsg0ur"]
 
 [ext_resource type="PackedScene" uid="uid://c1qnrslmfb41h" path="res://Models/Lighter/pipes_FORAUDITION.blend" id="1_oogif"]
 [ext_resource type="PackedScene" uid="uid://bfhvshgv0ugtg" path="res://Models/FumeHood/FumeHoodObject.glb" id="2_w5a40"]
@@ -15,11 +15,14 @@
 [ext_resource type="PackedScene" uid="uid://dof4fqjwwk1cw" path="res://Models/Electric Box/ElectricBox.glb" id="14_q0enc"]
 [ext_resource type="PackedScene" uid="uid://cvx0yuqgdjau8" path="res://Models/StringLightBulb/stringlightbulb.glb" id="15_bd83t"]
 [ext_resource type="PackedScene" uid="uid://c0fw78a1nexf5" path="res://Models/Bucket/Bucket.glb" id="16_nsoly"]
-[ext_resource type="PackedScene" uid="uid://dqt45q8kl68le" path="res://Models/Pipes With Valves/Oxidized Pipe W Valve.glb" id="17_6v1r4"]
+[ext_resource type="PackedScene" uid="uid://cgkx2seps5p4p" path="res://Models/More Pipes/Curved Pipe Connector Rusty.glb" id="18_h45fq"]
 [ext_resource type="PackedScene" uid="uid://b60m1fbfiikyr" path="res://Models/Pipes With Valves/Metallic Pipe W Valve.glb" id="18_s4wmw"]
+[ext_resource type="PackedScene" uid="uid://bkadp6ava5jt8" path="res://Models/More Pipes/Medium Pipe  Rusty.glb" id="19_1c4j7"]
 [ext_resource type="PackedScene" uid="uid://dc7g3dryen41x" path="res://Models/Sink/Sink.glb" id="19_bd83t"]
-[ext_resource type="PackedScene" uid="uid://b0y8ugdoong36" path="res://Models/GuitarNeck/GuitarNeck.glb" id="20_6v1r4"]
 [ext_resource type="PackedScene" uid="uid://yyuqwfjdmcnp" path="res://Models/Wooden Crate/Long Wooden Crate.glb" id="20_nsoly"]
+[ext_resource type="PackedScene" uid="uid://pl6ms4gaooeb" path="res://Models/More Pipes/Pipe Connector Rusty.glb" id="20_wqbp2"]
+[ext_resource type="PackedScene" uid="uid://b8rro1dp2tnnt" path="res://Models/More Pipes/Small Pipe  Rusty.glb" id="21_jbbyf"]
+[ext_resource type="PackedScene" uid="uid://dy2bpxwsglh8r" path="res://Models/More Pipes/Long Pipe  Rusty.glb" id="22_q0enc"]
 
 [sub_resource type="Image" id="Image_nsoly"]
 data = {
@@ -124,29 +127,6 @@ blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_37eu1")
 
 [sub_resource type="BoxMesh" id="BoxMesh_6kr27"]
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_s4wmw"]
-size = Vector3(4.435364, 0.039367676, 0.61102295)
-
-[sub_resource type="TorusMesh" id="TorusMesh_h45fq"]
-inner_radius = 0.9
-rings = 4
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1c4j7"]
-emission_enabled = true
-emission = Color(0.3785581, 0.3273689, 1, 1)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wqbp2"]
-emission_enabled = true
-emission = Color(0.38039216, 0.3254902, 1, 1)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jbbyf"]
-emission_enabled = true
-emission = Color(0.38039216, 0.3254902, 1, 1)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_q0enc"]
-emission_enabled = true
-emission = Color(0.38039216, 0.3254902, 1, 1)
 
 [node name="The First Props" type="Node3D"]
 
@@ -317,7 +297,7 @@ light_energy = 0.07
 spot_range = 1.1
 
 [node name="ElectricBox" parent="." instance=ExtResource("14_q0enc")]
-transform = Transform3D(0.2073589, 0, 0, 0, 0.2073589, 0, 0, 0, 0.2073589, 5.225314, 1.1665728, 4.1318464)
+transform = Transform3D(0.2073589, 0, 0, 0, 0.2073589, 0, 0, 0, 0.2073589, 5.225314, 1.1665728, 4.208178)
 
 [node name="stringlightbulb" parent="." instance=ExtResource("15_bd83t")]
 transform = Transform3D(0.046525758, 0, 0, 0, 0.046525758, 0, 0, 0, 0.046525758, 5.6879067, 1.2973655, 4.328859)
@@ -329,17 +309,8 @@ light_energy = 0.125
 [node name="Bucket2" parent="." instance=ExtResource("16_nsoly")]
 transform = Transform3D(0.09911894, 0, 0, 0, 0.09911894, 0, 0, 0, 0.09911894, 5.688813, 0.16668165, 4.634872)
 
-[node name="Oxidized Pipe W Valve" parent="." instance=ExtResource("17_6v1r4")]
-transform = Transform3D(8.234081e-17, 1.883738e-09, 0.043094903, 0.043094903, -1.8837378e-09, 0, 1.8837378e-09, 0.043094903, -1.883738e-09, 4.3191214, 0.8951763, 4.5526514)
-
-[node name="Metallic Pipe W Valve" parent="." instance=ExtResource("18_s4wmw")]
-transform = Transform3D(8.23408e-17, 1.8837378e-09, 0.043094896, 0.043094896, -1.8837378e-09, -6.617445e-24, 1.8837378e-09, 0.043094896, -1.8837378e-09, 4.3191214, 0.8951763, 4.309316)
-
 [node name="Long Wooden Crate" parent="." instance=ExtResource("20_nsoly")]
 transform = Transform3D(0.16827907, 0, 0, 0, 0.16827907, 0, 0, 0, 0.16827907, 5.210213, 0.16146371, 4.4682302)
-
-[node name="Metallic Pipe W Valve2" parent="." instance=ExtResource("18_s4wmw")]
-transform = Transform3D(8.23408e-17, 1.8837378e-09, 0.043094896, 0.043094896, -1.8837378e-09, -6.617445e-24, 1.8837378e-09, 0.043094896, -1.8837378e-09, 4.3191214, 0.8951763, 4.795898)
 
 [node name="Sink2" parent="." instance=ExtResource("19_bd83t")]
 transform = Transform3D(0.14211902, 0, 0, 0, 0.14211902, 0, 0, 0, 0.14211902, 5.694059, 0.16420817, 4.3505316)
@@ -347,181 +318,110 @@ transform = Transform3D(0.14211902, 0, 0, 0, 0.14211902, 0, 0, 0, 0.14211902, 5.
 [node name="Long Wooden Crate2" parent="." instance=ExtResource("20_nsoly")]
 transform = Transform3D(0.12092142, 0, 0, 0, 0.12092142, 0, 0, 0, 0.12092142, 5.210213, 0.48921454, 4.424676)
 
-[node name="GuitarNeck" parent="." instance=ExtResource("20_6v1r4")]
-transform = Transform3D(0.14121652, 0, 0, 0, 0.14121652, 0, 0, 0, 0.14121652, 5.056658, 0.17220068, 4.6643915)
-visible = false
+[node name="Pipe" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.059684, 1.2909737, 4.8432508)
 
-[node name="Cube" parent="GuitarNeck" index="0"]
-transform = Transform3D(-8.742278e-08, -1, -4.3711385e-08, 4.371139e-08, -4.371139e-08, 1, -1, 8.742278e-08, 4.371139e-08, 3.7061386, 4.2246304, -1.6013889)
+[node name="Curved Pipe Connector Rusty" parent="Pipe" instance=ExtResource("18_h45fq")]
+transform = Transform3D(0.0006125206, 0.029586747, 1.2935552e-09, -2.6774125e-11, -1.2932778e-09, 0.029593088, 0.029586747, -0.0006125206, 1.728662e-17, 0.1205287, -1.0544932, -0.17169142)
 
-[node name="Guitar_Area" type="Area3D" parent="GuitarNeck"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.2079268, 0)
+[node name="Curved Pipe Connector Rusty2" parent="Pipe" instance=ExtResource("18_h45fq")]
+transform = Transform3D(-0.0006125206, 0.029586742, -1.3471029e-09, 2.613884e-09, -1.2932777e-09, -0.029593088, -0.029586745, -0.00061252055, -2.5865556e-09, 0.12304258, -0.9781518, -0.050273895)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="GuitarNeck/Guitar_Area"]
-transform = Transform3D(1, 0, 0, 0, 13.8219185, 0, 0, 0, 1.2933792, 1.0274963, -0.83252, -1.1854267)
-shape = SubResource("BoxShape3D_s4wmw")
+[node name="Medium Pipe  Rusty" parent="Pipe" instance=ExtResource("19_1c4j7")]
+transform = Transform3D(-1.3113416e-09, 0.03, 0, -0.03, -1.3113416e-09, 0, 0, 0, 0.03, 0.12261248, -0.61745703, -0.011335373)
 
-[node name="3" type="Label3D" parent="GuitarNeck"]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.17902756, 4.373944, -1.8748531)
-modulate = Color(1, 0, 0, 1)
-text = "..."
-outline_size = 6
+[node name="Pipe Connector Rusty" parent="Pipe" instance=ExtResource("20_wqbp2")]
+transform = Transform3D(-1.3113416e-09, 0.03, 0, -0.03, -1.3113416e-09, 0, 0, 0, 0.03, 0.1255641, -0.30560267, -0.009819508)
 
-[node name="2" type="Label3D" parent="GuitarNeck"]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.15514755, 4.373944, -1.6059227)
-modulate = Color(1, 0, 0, 1)
-text = ".."
-outline_size = 6
+[node name="Small Pipe  Rusty" parent="Pipe" instance=ExtResource("21_jbbyf")]
+transform = Transform3D(-1.3113416e-09, -0.03, 0, 0.03, -1.3113416e-09, 0, 0, 0, 0.03, 0.12357378, -0.20227468, -0.008550167)
 
-[node name="1" type="Label3D" parent="GuitarNeck"]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.14661407, 4.373944, -1.3603306)
-modulate = Color(1, 0, 0, 1)
-text = "."
-outline_size = 6
+[node name="Curved Pipe Connector Rusty3" parent="Pipe" instance=ExtResource("18_h45fq")]
+transform = Transform3D(-1.3387762e-09, -0.0006125217, 0.029586747, -0.029593082, 1.3518862e-09, -1.3113151e-09, -1.2933014e-09, -0.02958674, -0.0006125219, 0.08993912, -0.04534173, -0.008379936)
 
-[node name="Q_HL" type="MeshInstance3D" parent="GuitarNeck"]
-transform = Transform3D(0.21922255, 0, 0, 0, 0.11369253, 0, 0, 0, 0.10658355, 0.14287567, 4.339888, -1.8489304)
-visible = false
-mesh = SubResource("TorusMesh_h45fq")
-surface_material_override/0 = SubResource("StandardMaterial3D_1c4j7")
+[node name="Pipe2" type="Node3D" parent="."]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.190611, 1.2909737, 4.5090866)
 
-[node name="W_HL" type="MeshInstance3D" parent="GuitarNeck"]
-transform = Transform3D(0.21922255, 0, 0, 0, 0.11369253, 0, 0, 0, 0.10658355, 0.6255913, 4.339888, -1.8489304)
-visible = false
-mesh = SubResource("TorusMesh_h45fq")
-surface_material_override/0 = SubResource("StandardMaterial3D_wqbp2")
+[node name="Curved Pipe Connector Rusty" parent="Pipe2" instance=ExtResource("18_h45fq")]
+transform = Transform3D(0.0006125206, 0.029586747, 1.2935552e-09, -2.6774125e-11, -1.2932778e-09, 0.029593088, 0.029586747, -0.0006125206, 1.728662e-17, 0.1205287, -1.0544932, -0.17169142)
 
-[node name="E_HL" type="MeshInstance3D" parent="GuitarNeck"]
-transform = Transform3D(0.21922255, 0, 0, 0, 0.11369253, 0, 0, 0, 0.10658355, 1.1123047, 4.339888, -1.8489304)
-visible = false
-mesh = SubResource("TorusMesh_h45fq")
-surface_material_override/0 = SubResource("StandardMaterial3D_jbbyf")
+[node name="Curved Pipe Connector Rusty2" parent="Pipe2" instance=ExtResource("18_h45fq")]
+transform = Transform3D(-0.0006125206, 0.029586742, -1.3471029e-09, 2.613884e-09, -1.2932777e-09, -0.029593088, -0.029586745, -0.00061252055, -2.5865556e-09, 0.12304258, -0.9781518, -0.050273895)
 
-[node name="R_HL" type="MeshInstance3D" parent="GuitarNeck"]
-transform = Transform3D(0.21922255, 0, 0, 0, 0.11369253, 0, 0, 0, 0.10658355, 1.6346855, 4.339888, -1.8489304)
-visible = false
-mesh = SubResource("TorusMesh_h45fq")
-surface_material_override/0 = SubResource("StandardMaterial3D_q0enc")
+[node name="Medium Pipe  Rusty" parent="Pipe2" instance=ExtResource("19_1c4j7")]
+transform = Transform3D(-1.3113416e-09, 0.03, 0, -0.03, -1.3113416e-09, 0, 0, 0, 0.03, 0.12261248, -0.61745703, -0.011335373)
 
-[node name="A_HL" type="MeshInstance3D" parent="GuitarNeck"]
-transform = Transform3D(0.21922255, 0, 0, 0, 0.11369253, 0, 0, 0, 0.10658355, 0.14287567, 4.339888, -1.5933228)
-visible = false
-mesh = SubResource("TorusMesh_h45fq")
-surface_material_override/0 = SubResource("StandardMaterial3D_1c4j7")
+[node name="Pipe Connector Rusty" parent="Pipe2" instance=ExtResource("20_wqbp2")]
+transform = Transform3D(-1.3113416e-09, 0.03, 0, -0.03, -1.3113416e-09, 0, 0, 0, 0.03, 0.1255641, -0.30560267, -0.009819508)
 
-[node name="S_HL" type="MeshInstance3D" parent="GuitarNeck"]
-transform = Transform3D(0.21922255, 0, 0, 0, 0.11369253, 0, 0, 0, 0.10658355, 0.639431, 4.339888, -1.5933247)
-visible = false
-mesh = SubResource("TorusMesh_h45fq")
-surface_material_override/0 = SubResource("StandardMaterial3D_wqbp2")
+[node name="Medium Pipe  Rusty2" parent="Pipe2" instance=ExtResource("19_1c4j7")]
+transform = Transform3D(-1.3113416e-09, 0.03, 0, -0.03, -1.3113416e-09, 0, 0, 0, 0.03, 0.1226125, -0.09253967, -0.011335373)
 
-[node name="D_HL" type="MeshInstance3D" parent="GuitarNeck"]
-transform = Transform3D(0.21922255, 0, 0, 0, 0.11369253, 0, 0, 0, 0.10658355, 1.1123047, 4.339888, -1.5933228)
-visible = false
-mesh = SubResource("TorusMesh_h45fq")
-surface_material_override/0 = SubResource("StandardMaterial3D_jbbyf")
+[node name="Curved Pipe Connector Rusty3" parent="Pipe2" instance=ExtResource("18_h45fq")]
+transform = Transform3D(-1.3387762e-09, -0.0006125217, 0.029586747, -0.029593082, 1.3518862e-09, -1.3113151e-09, -1.2933014e-09, -0.02958674, -0.0006125219, 0.082894474, 0.25152382, -0.00823408)
 
-[node name="F_HL" type="MeshInstance3D" parent="GuitarNeck"]
-transform = Transform3D(0.21922255, 0, 0, 0, 0.11369253, 0, 0, 0, 0.10658355, 1.6346855, 4.339888, -1.5933228)
-visible = false
-mesh = SubResource("TorusMesh_h45fq")
-surface_material_override/0 = SubResource("StandardMaterial3D_q0enc")
+[node name="Long Pipe  Rusty" parent="Pipe2" instance=ExtResource("22_q0enc")]
+transform = Transform3D(0.03, 0, 1.4447365e-16, 0, 0.03, 0, -1.4447365e-16, 0, 0.03, -1.0031881, 0.28809154, -0.024131306)
 
-[node name="Z_HL" type="MeshInstance3D" parent="GuitarNeck"]
-transform = Transform3D(0.21922255, 0, 0, 0, 0.11369253, 0, 0, 0, 0.10658355, 0.14287567, 4.339888, -1.3470936)
-visible = false
-mesh = SubResource("TorusMesh_h45fq")
-surface_material_override/0 = SubResource("StandardMaterial3D_1c4j7")
+[node name="Pipe3" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.3724585, 1.2909737, 4.277146)
 
-[node name="X_HL" type="MeshInstance3D" parent="GuitarNeck"]
-transform = Transform3D(0.21922255, 0, 0, 0, 0.11369253, 0, 0, 0, 0.10658355, 0.63755417, 4.339888, -1.3470936)
-visible = false
-mesh = SubResource("TorusMesh_h45fq")
-surface_material_override/0 = SubResource("StandardMaterial3D_wqbp2")
+[node name="Curved Pipe Connector Rusty2" parent="Pipe3" instance=ExtResource("18_h45fq")]
+transform = Transform3D(-0.0006125206, 0.029586742, -1.3471029e-09, 2.613884e-09, -1.2932777e-09, -0.029593088, -0.029586745, -0.00061252055, -2.5865556e-09, 0.12304258, -0.9781518, -0.050273895)
 
-[node name="C_HL" type="MeshInstance3D" parent="GuitarNeck"]
-transform = Transform3D(0.21922255, 0, 0, 0, 0.11369253, 0, 0, 0, 0.10658355, 1.1123047, 4.339888, -1.3470936)
-visible = false
-mesh = SubResource("TorusMesh_h45fq")
-surface_material_override/0 = SubResource("StandardMaterial3D_jbbyf")
+[node name="Medium Pipe  Rusty" parent="Pipe3" instance=ExtResource("19_1c4j7")]
+transform = Transform3D(-1.3113416e-09, 0.03, 0, -0.03, -1.3113416e-09, 0, 0, 0, 0.03, 0.12261248, -0.61745703, -0.011335373)
 
-[node name="V_HL" type="MeshInstance3D" parent="GuitarNeck"]
-transform = Transform3D(0.21922255, 0, 0, 0, 0.11369253, 0, 0, 0, 0.10658355, 1.6346855, 4.339888, -1.3470936)
-visible = false
-mesh = SubResource("TorusMesh_h45fq")
-surface_material_override/0 = SubResource("StandardMaterial3D_q0enc")
+[node name="Pipe Connector Rusty" parent="Pipe3" instance=ExtResource("20_wqbp2")]
+transform = Transform3D(-1.3113416e-09, 0.03, 0, -0.03, -1.3113416e-09, 0, 0, 0, 0.03, 0.1255641, -0.30560267, -0.009819508)
 
-[node name="Q" type="Label3D" parent="GuitarNeck"]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.14323044, 4.3490868, -1.8425713)
-modulate = Color(0.4335868, 0.0024329133, 0.81902874, 1)
-text = "Q"
+[node name="Small Pipe  Rusty" parent="Pipe3" instance=ExtResource("21_jbbyf")]
+transform = Transform3D(-1.3113416e-09, -0.03, 0, 0.03, -1.3113416e-09, 0, 0, 0, 0.03, 0.12357378, -0.20227468, -0.008550167)
 
-[node name="W" type="Label3D" parent="GuitarNeck"]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.6225319, 4.3490868, -1.8425713)
-modulate = Color(1, 0.003921569, 0, 1)
-text = "W"
+[node name="Curved Pipe Connector Rusty3" parent="Pipe3" instance=ExtResource("18_h45fq")]
+transform = Transform3D(-1.3387763e-09, 0.02958674, 0.0006125206, -0.029593082, -1.2805685e-09, -1.320329e-09, -1.2933012e-09, -0.00061252044, 0.029586747, 0.119677976, -0.04534173, -0.051011316)
 
-[node name="E" type="Label3D" parent="GuitarNeck"]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 1.1092873, 4.3490863, -1.8425713)
-modulate = Color(5.390644e-06, 0, 0.94646615, 1)
-text = "E"
+[node name="Metallic Pipe W Valve3" parent="." instance=ExtResource("18_s4wmw")]
+transform = Transform3D(5.7320566e-17, 1.3113416e-09, 0.03, 0.03, -1.3113418e-09, 0, 1.3113418e-09, 0.03, -1.3113416e-09, 4.2480597, 1.0415357, 4.609306)
 
-[node name="R" type="Label3D" parent="GuitarNeck"]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 1.6332169, 4.3490863, -1.8425713)
-modulate = Color(1, 1, 0, 1)
-text = "R"
+[node name="Pipe4" type="Node3D" parent="."]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 4.231328, 1.3753681, 4.2676353)
 
-[node name="A" type="Label3D" parent="GuitarNeck"]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.14323044, 4.3490863, -1.5995388)
-modulate = Color(0, 0, 0, 1)
-text = "A"
-outline_size = 0
+[node name="Curved Pipe Connector Rusty2" parent="Pipe4" instance=ExtResource("18_h45fq")]
+transform = Transform3D(-0.0006125206, 0.029586742, -1.3471029e-09, 2.613884e-09, -1.2932777e-09, -0.029593088, -0.029586745, -0.00061252055, -2.5865556e-09, 0.12304261, -0.36939, -0.05027384)
 
-[node name="S" type="Label3D" parent="GuitarNeck"]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.6225319, 4.3490863, -1.5995388)
-modulate = Color(0, 0, 0, 1)
-text = "S"
-outline_size = 0
+[node name="Small Pipe  Rusty" parent="Pipe4" instance=ExtResource("21_jbbyf")]
+transform = Transform3D(-1.3113416e-09, -0.03, 0, 0.03, -1.3113416e-09, 0, 0, 0, 0.03, 0.12357378, -0.20227468, -0.008550167)
 
-[node name="D" type="Label3D" parent="GuitarNeck"]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 1.1092873, 4.3490863, -1.5995388)
-modulate = Color(0, 0, 0, 1)
-text = "D"
-outline_size = 0
+[node name="Curved Pipe Connector Rusty3" parent="Pipe4" instance=ExtResource("18_h45fq")]
+transform = Transform3D(-1.3387763e-09, 0.02958674, 0.0006125206, -0.029593082, -1.2805685e-09, -1.320329e-09, -1.2933012e-09, -0.00061252044, 0.029586747, 0.119677976, -0.04534173, -0.051011316)
 
-[node name="F" type="Label3D" parent="GuitarNeck"]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 1.6332169, 4.3490863, -1.5995388)
-modulate = Color(0, 0, 0, 1)
-text = "F"
-outline_size = 0
+[node name="Pipe5" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6140275, 1.249478, 4.277146)
 
-[node name="Z" type="Label3D" parent="GuitarNeck"]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.14323044, 4.3490863, -1.3299103)
-modulate = Color(0, 0, 0, 1)
-text = "Z"
-outline_size = 0
+[node name="Curved Pipe Connector Rusty2" parent="Pipe5" instance=ExtResource("18_h45fq")]
+transform = Transform3D(-0.0006125206, 0.029586742, -1.3471029e-09, 2.613884e-09, -1.2932777e-09, -0.029593088, -0.029586745, -0.00061252055, -2.5865556e-09, 0.12304258, -0.9781518, -0.050273895)
 
-[node name="X" type="Label3D" parent="GuitarNeck"]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.6225319, 4.3490863, -1.3299103)
-modulate = Color(0, 0, 0, 1)
-text = "X"
-outline_size = 0
+[node name="Medium Pipe  Rusty" parent="Pipe5" instance=ExtResource("19_1c4j7")]
+transform = Transform3D(-1.3113416e-09, 0.03, 0, -0.03, -1.3113416e-09, 0, 0, 0, 0.03, 0.12261248, -0.61745703, -0.011335373)
 
-[node name="C" type="Label3D" parent="GuitarNeck"]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 1.1092873, 4.3490863, -1.3299103)
-modulate = Color(0, 0, 0, 1)
-text = "C"
-outline_size = 0
+[node name="Curved Pipe Connector Rusty3" parent="Pipe5" instance=ExtResource("18_h45fq")]
+transform = Transform3D(-1.3387763e-09, 0.02958674, 0.0006125206, -0.029593082, -1.2805685e-09, -1.320329e-09, -1.2933012e-09, -0.00061252044, 0.029586747, 0.11967797, -0.26284337, -0.051011328)
 
-[node name="V" type="Label3D" parent="GuitarNeck"]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 1.6332169, 4.3490863, -1.3299103)
-modulate = Color(0, 0, 0, 1)
-text = "V"
-outline_size = 0
+[node name="Pipe6" type="Node3D" parent="."]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 5.6900263, 0.92836964, 4.2676353)
+
+[node name="Curved Pipe Connector Rusty2" parent="Pipe6" instance=ExtResource("18_h45fq")]
+transform = Transform3D(-0.0006125206, 0.029586742, -1.3471029e-09, 2.613884e-09, -1.2932777e-09, -0.029593088, -0.029586745, -0.00061252055, -2.5865556e-09, 0.12304261, -0.36939, -0.05027384)
+
+[node name="Small Pipe  Rusty" parent="Pipe6" instance=ExtResource("21_jbbyf")]
+transform = Transform3D(-1.3113416e-09, -0.03, 0, 0.03, -1.3113416e-09, 0, 0, 0, 0.03, 0.12357378, -0.20227468, -0.008550167)
+
+[node name="Curved Pipe Connector Rusty3" parent="Pipe6" instance=ExtResource("18_h45fq")]
+transform = Transform3D(-1.3387763e-09, 0.02958674, 0.0006125206, -0.029593082, -1.2805685e-09, -1.320329e-09, -1.2933012e-09, -0.00061252044, 0.029586747, 0.119677976, -0.04534173, -0.051011316)
 
 [editable path="Hallway Props/Pipes/pipes_FORAUDITION2"]
 [editable path="Hallway Props/Pipes/pipes_FORAUDITION3"]
 [editable path="Hallway Props/Pipes/pipes_FORAUDITION4"]
 [editable path="Hallway Props/Pipes/pipes_FORAUDITION5"]
 [editable path="Hallway Props/ExitDoorTex"]
-[editable path="GuitarNeck"]
