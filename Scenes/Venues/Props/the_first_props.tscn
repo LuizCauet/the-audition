@@ -287,16 +287,13 @@ script = ExtResource("13_jbbyf")
 
 [node name="FloorHighlight" type="SpotLight3D" parent="Lighting"]
 transform = Transform3D(0.86140484, -0.10319777, 0.49732468, -0.20399499, 0.82640815, 0.5248196, -0.46515337, -0.5535339, 0.69082016, 5.1838675, 0.56510925, 5.6174974)
+light_color = Color(1, 0.5019608, 0.24313726, 1)
 light_energy = 0.114
 spot_range = 1.9
 
-[node name="FloorHighlight2" type="SpotLight3D" parent="Lighting"]
-transform = Transform3D(-0.98146343, -0.16394943, 0.09924782, -0.06420978, 0.76923114, 0.6357363, -0.1805731, 0.6175792, -0.7654994, 5.782629, 1.1853372, 4.423718)
-light_energy = 0.07
-spot_range = 1.195
-
 [node name="2FloorHighlight3" type="SpotLight3D" parent="Lighting"]
 transform = Transform3D(0.57259077, 0.123954415, 0.81041664, 0.4703561, 0.75997114, -0.44856355, -0.6714946, 0.63802767, 0.37684965, 4.987079, 0.58233416, 5.6605463)
+light_color = Color(1, 0.5019608, 0.24313726, 1)
 light_energy = 0.155
 spot_range = 1.6993285
 spot_angle = 33.13
@@ -309,11 +306,13 @@ spot_range = 1.607
 
 [node name="FloorHighlight3" type="SpotLight3D" parent="Lighting"]
 transform = Transform3D(0.8788372, -0.111505896, -0.46390873, 0.09351351, 0.99370456, -0.061694868, 0.4678676, 0.010838019, 0.88373196, 6.087736, 0.4687457, 5.6984324)
+light_color = Color(1, 0.5019608, 0.24313726, 1)
 light_energy = 0.07
 spot_range = 1.55
 
 [node name="FloorHighlight4" type="SpotLight3D" parent="Lighting"]
 transform = Transform3D(0.96898794, 0.22020704, 0.112122074, -0.11696632, 0.8084168, -0.57687193, -0.21767253, 0.5458675, 0.8091028, 5.6333303, 0.39339316, 5.5008492)
+light_color = Color(1, 0.5019608, 0.24313726, 1)
 light_energy = 0.07
 spot_range = 1.1
 

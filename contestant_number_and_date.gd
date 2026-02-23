@@ -1,6 +1,7 @@
 extends Label3D
 
 # Updates label with generated CONTESTANT NUMBER and DATE based on chosen variant
+signal contestant_number_signal(int)
 
 var variant_id : String
 var variant_info := {
@@ -30,16 +31,19 @@ func _on_main_chosen_variant_signal(chosen_variant : VariantResource) -> void:
 			# Fixed canonical date
 			month = 7
 			day = 7
+			contestant_number_signal.emit(contestant_number + 1)
 		
 		"Near-Future":
 			# Only first 3 months of 2013
 			month = randi_range(1, 3)
 			day = _get_random_day_for_month(month, YEAR)
+			contestant_number_signal.emit(contestant_number - 1)
 		
 		_:
 			# Base and any future variants
 			month = randi_range(1, 12)
 			day = _get_random_day_for_month(month, YEAR)
+			contestant_number_signal.emit(contestant_number - 1)
 	
 	date = "%02d-%02d-%04d" % [day, month, YEAR]
 	text = str(contestant_number) + " " + date

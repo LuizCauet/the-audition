@@ -1,4 +1,4 @@
-[gd_scene load_steps=267 format=3 uid="uid://c00klomkb2a75"]
+[gd_scene load_steps=270 format=3 uid="uid://c00klomkb2a75"]
 
 [ext_resource type="Texture2D" uid="uid://buupsjpi3x1v4" path="res://Textures/painted_concrete_02_4k.gltf/textures/painted_concrete_02_diff_4k.jpg" id="1_h2yge"]
 [ext_resource type="PackedScene" uid="uid://bs72ogkvdd7d6" path="res://Addons/proto_controller/proto_controller.tscn" id="1_ig7tw"]
@@ -64,8 +64,8 @@
 [ext_resource type="Script" uid="uid://8di55nd6f8cs" path="res://name_entering_device.gd" id="36_s4o1y"]
 [ext_resource type="AudioStream" uid="uid://cyvtniu15a1hp" path="res://Audio/Individual Notes/A#5.ogg" id="37_0n3wm"]
 [ext_resource type="Script" uid="uid://mdymw5cl6q62" path="res://Scripts/light_flicker.gd" id="37_1iygd"]
+[ext_resource type="PackedScene" uid="uid://b3pkm8bbase8b" path="res://Models/NameEnteringDevice/NameEnteringDevice.glb" id="37_s4o1y"]
 [ext_resource type="FontFile" uid="uid://o5xl43rvae37" path="res://Fonts/Digit Tech/DigitTech16-Regular.ttf" id="37_tttfs"]
-[ext_resource type="PackedScene" uid="uid://d3m50626fevf3" path="res://Models/NameEnteringDevice/NameEnteringMech2_VERSIONNUMERTRES.glb" id="38_1iygd"]
 [ext_resource type="AudioStream" uid="uid://drpjsqlob34ld" path="res://Audio/Individual Notes/C6.ogg" id="38_qnost"]
 [ext_resource type="PackedScene" uid="uid://dtaenha2w8ld0" path="res://Models/low poly man 2.glb" id="38_uatky"]
 [ext_resource type="AudioStream" uid="uid://pgn4fiovdxce" path="res://Audio/Individual Notes/D6.ogg" id="39_wnkbs"]
@@ -96,6 +96,7 @@
 [ext_resource type="PackedScene" uid="uid://c1ivyasb52mw5" path="res://Models/3DStuffChart-main/Modified/DJSideDesk.glb" id="64_b17eg"]
 [ext_resource type="PackedScene" uid="uid://cgavfhxk2cvt5" path="res://Models/dj.glb" id="65_ntx8l"]
 [ext_resource type="AudioStream" uid="uid://c6s1h7isjn3p3" path="res://Audio/fuzzy-jumpscare-80560.mp3" id="67_1vm84"]
+[ext_resource type="Script" uid="uid://bilnpw3gt4i2w" path="res://name_label_opponent.gd" id="71_7mmqq"]
 [ext_resource type="PackedScene" uid="uid://bmc04ikaav0sy" path="res://Models/DJ/dj.glb" id="78_off2o"]
 [ext_resource type="PackedScene" uid="uid://b0y8ugdoong36" path="res://Models/GuitarNeck/GuitarNeck.glb" id="89_swlj1"]
 [ext_resource type="PackedScene" uid="uid://couufjuw5gdxt" path="res://Models/Crowd/masc_animated.tscn" id="89_yysqy"]
@@ -1088,39 +1089,26 @@ size = Vector2(2.55, 3.3)
 [sub_resource type="Animation" id="Animation_hnquj"]
 resource_name = "EJECT"
 length = 3.0
-tracks/0/type = "value"
+tracks/0/type = "position_3d"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("..:position")
+tracks/0/path = NodePath(".")
 tracks/0/interp = 2
 tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 3),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector3(0, 0, 0), Vector3(0, 0.9048188, 0)]
-}
+tracks/0/keys = PackedFloat32Array(0, 1, 0, 0, 0, 3, 1, 0, 0.9048188, 0)
 
 [sub_resource type="Animation" id="Animation_0h8y2"]
 length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("..:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector3(0, 0, 0)]
-}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_0h8y2"]
 _data = {
 &"EJECT": SubResource("Animation_hnquj"),
 &"RESET": SubResource("Animation_0h8y2")
 }
+
+[sub_resource type="BoxMesh" id="BoxMesh_7mmqq"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_3exxq"]
 
 [sub_resource type="FogMaterial" id="FogMaterial_cegan"]
 density = 0.05
@@ -2348,8 +2336,8 @@ transform = Transform3D(0.091083035, 0, 0, 0, 0.091083035, 0, 0, 0, 0.091083035,
 [node name="Name Entering Device" type="Node3D" parent="GreenRoom"]
 script = ExtResource("36_s4o1y")
 
-[node name="3D Model" parent="GreenRoom/Name Entering Device" instance=ExtResource("38_1iygd")]
-transform = Transform3D(0.08057082, 0.003268037, 0.03844323, 2.553616e-10, 0.082701705, -0.007030426, -0.042300623, 0.0062246947, 0.07322356, 5.540968, 0.881, 5.5777946)
+[node name="3D Model" parent="GreenRoom/Name Entering Device" instance=ExtResource("37_s4o1y")]
+transform = Transform3D(0.08057082, 0.0032680375, 0.038443226, 2.553616e-10, 0.0827017, -0.007030426, -0.042300627, 0.0062246937, 0.07322355, 5.540968, 0.881, 5.5777946)
 
 [node name="PAPER" type="MeshInstance3D" parent="GreenRoom/Name Entering Device"]
 transform = Transform3D(0.07346192, 0.03852219, 0.0018867443, 2.3283064e-10, 0.004058895, -0.082871586, -0.03856837, 0.07337395, 0.0035937172, 5.521142, 1.080359, 5.540031)
@@ -2357,7 +2345,6 @@ mesh = SubResource("PlaneMesh_off2o")
 skeleton = NodePath("")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="GreenRoom/Name Entering Device"]
-root_node = NodePath("../3D Model")
 libraries = {
 &"": SubResource("AnimationLibrary_0h8y2")
 }
@@ -2377,10 +2364,11 @@ max_flicker_time = 0.1
 base_interval = 0.5
 
 [node name="Name" type="Label3D" parent="GreenRoom/Name Entering Device"]
-transform = Transform3D(0.07346193, 0.0032668945, 0.03842977, -2.8478025e-10, 0.08267276, -0.0070279646, -0.03856837, 0.006222518, 0.0731979, 5.590067, 1.0384977, 5.511061)
+transform = Transform3D(0.07346193, 0.0032668945, 0.03842977, -2.8478025e-10, 0.08267276, -0.0070279646, -0.03856837, 0.006222518, 0.0731979, 5.566852, 1.0384977, 5.523249)
 modulate = Color(0, 0.59651214, 3.85046e-07, 1)
 text = "______"
 font = ExtResource("37_tttfs")
+horizontal_alignment = 0
 
 [node name="Contestant Number and Date" type="Label3D" parent="GreenRoom/Name Entering Device"]
 transform = Transform3D(0.07346193, 0.0032668945, 0.03842977, -2.8478025e-10, 0.08267276, -0.0070279646, -0.03856837, 0.006222518, 0.0731979, 5.4978123, 1.0384977, 5.5594954)
@@ -2388,6 +2376,16 @@ modulate = Color(0, 0.59651214, 3.85046e-07, 1)
 text = "08452 21-02-2012"
 font = ExtResource("37_tttfs")
 script = ExtResource("40_7mmqq")
+
+[node name="Suport Plate" type="MeshInstance3D" parent="GreenRoom/Name Entering Device"]
+transform = Transform3D(-0.11435117, 0, 0.34592855, 0, 0.018, 0, -0.21780682, 0, -0.1816166, 5.5410333, 0.87876016, 5.5783687)
+mesh = SubResource("BoxMesh_7mmqq")
+surface_material_override/0 = ExtResource("5_272bh")
+
+[node name="Support Beam" type="MeshInstance3D" parent="GreenRoom/Name Entering Device"]
+transform = Transform3D(0.038450964, 0, 0.0033128266, 0, 0.86925995, 0, -0.020187208, 0, 0.0063100047, 5.471147, 1.3050268, 5.4649634)
+mesh = SubResource("BoxMesh_3exxq")
+surface_material_override/0 = ExtResource("5_272bh")
 
 [node name="Stage" type="Node3D" parent="."]
 
@@ -74218,26 +74216,29 @@ skeleton = NodePath("../../../..")
 surface_material_override/0 = SubResource("StandardMaterial3D_s4o1y")
 
 [node name="$PLAYER" type="Label3D" parent="Stage/Nameplates/Rotator/NamePlate"]
-transform = Transform3D(-3.025047e-07, -5.3886877e-35, -27.227432, 0, 1, 1.4210853e-14, 0.25417382, 6.3108872e-30, -4.371138e-08, -0.6108246, 0.029779434, -0.001369834)
+transform = Transform3D(-3.025047e-07, -5.3886877e-35, -27.227432, 0, 1, 1.4210853e-14, 0.25417382, 6.3108872e-30, -4.371138e-08, -0.6108241, 0.029779434, -0.4228135)
 modulate = Color(0, 1, 0, 1)
 text = "$0x167346"
 font = SubResource("SystemFont_g5xqc")
 font_size = 123
 outline_size = 0
+horizontal_alignment = 0
 
-[node name="NamePlate2" type="MeshInstance3D" parent="Stage/Nameplates/Rotator"]
+[node name="OpponentPlate" type="MeshInstance3D" parent="Stage/Nameplates/Rotator"]
 transform = Transform3D(-1.9871475e-10, 0.029350767, 2.279347e-22, 0.004546064, 1.2829627e-09, -1.0820985e-08, -3.9742945e-10, -1.1216017e-16, -0.12377768, -0.048475534, 0.0050385892, 0.1104856)
 mesh = SubResource("BoxMesh_g5xqc")
 skeleton = NodePath("../../../..")
 surface_material_override/0 = SubResource("StandardMaterial3D_s4o1y")
 
-[node name="$OPPONENT" type="Label3D" parent="Stage/Nameplates/Rotator/NamePlate2"]
-transform = Transform3D(-3.025047e-07, 0, -27.227432, 0, 1, 0, 0.25417382, 0, -4.3711378e-08, -0.6108246, 0.029780388, 0.0037282705)
+[node name="$OPPONENT" type="Label3D" parent="Stage/Nameplates/Rotator/OpponentPlate"]
+transform = Transform3D(-3.025047e-07, 0, -27.227432, 0, 1, 0, 0.25417382, 0, -4.3711378e-08, -0.6108241, 0.029780388, -0.41881675)
 modulate = Color(1, 0, 0, 1)
 text = "$0x167345"
 font = SubResource("SystemFont_s4o1y")
 font_size = 123
 outline_size = 0
+horizontal_alignment = 0
+script = ExtResource("71_7mmqq")
 
 [node name="PlayerGuitar" parent="Stage" instance=ExtResource("89_swlj1")]
 transform = Transform3D(0.0040088966, -0.044858776, 0.086738646, -0.07953585, 0.048867084, 0.028948681, -0.056656398, -0.07177512, -0.034501515, -1.7443382, 1.0657225, 1.9795305)
@@ -75411,6 +75412,7 @@ transform = Transform3D(-1.1321247e-08, 0, -0.25899994, 0, 0.25899994, 0, 0.2589
 [connection signal="input_event" from="GreenRoom/TV_TEXTURED_FINALMAYBE/TV_Area" to="." method="_on_tv_area_input_event"]
 [connection signal="mouse_entered" from="GreenRoom/TV_TEXTURED_FINALMAYBE/TV_Area" to="." method="_on_tv_area_mouse_entered"]
 [connection signal="mouse_exited" from="GreenRoom/TV_TEXTURED_FINALMAYBE/TV_Area" to="." method="_on_tv_area_mouse_exited"]
+[connection signal="contestant_number_signal" from="GreenRoom/Name Entering Device/Contestant Number and Date" to="Stage/Nameplates/Rotator/OpponentPlate/$OPPONENT" method="_on_contestant_number_and_date_contestant_number_signal"]
 [connection signal="timeout" from="Stage/Timer/Timer" to="." method="_on_song_timer_timeout"]
 [connection signal="input_event" from="Stage/StageEntrance" to="." method="_on_stage_entrance_input_event"]
 [connection signal="mouse_entered" from="Stage/StageEntrance" to="." method="_on_stage_entrance_mouse_entered"]
@@ -75433,6 +75435,7 @@ transform = Transform3D(-1.1321247e-08, 0, -0.25899994, 0, 0.25899994, 0, 0.2589
 [editable path="GreenRoom/Props/FutureProps/Hallway Props/ExitDoorTex"]
 [editable path="GreenRoom/Props/FutureProps/audio_receiver/AudioReceiverCables"]
 [editable path="GreenRoom/GuitarNeck"]
+[editable path="GreenRoom/Name Entering Device/3D Model"]
 [editable path="Stage/dj"]
 [editable path="Stage/Crowd/Row/mascAnimated"]
 [editable path="Stage/Crowd/Row/mascAnimated/mascAnimated_v2"]
