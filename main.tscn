@@ -99,7 +99,9 @@
 [ext_resource type="Script" uid="uid://bilnpw3gt4i2w" path="res://name_label_opponent.gd" id="71_7mmqq"]
 [ext_resource type="PackedScene" uid="uid://bmc04ikaav0sy" path="res://Models/DJ/dj.glb" id="78_off2o"]
 [ext_resource type="PackedScene" uid="uid://b0y8ugdoong36" path="res://Models/GuitarNeck/GuitarNeck.glb" id="89_swlj1"]
+[ext_resource type="AudioStream" uid="uid://bbvm32p243ygf" path="res://Audio/Individual Notes/E4.ogg" id="89_tttfs"]
 [ext_resource type="PackedScene" uid="uid://couufjuw5gdxt" path="res://Models/Crowd/masc_animated.tscn" id="89_yysqy"]
+[ext_resource type="AudioStream" uid="uid://dpknew58uvwi0" path="res://Audio/Individual Notes/G4.ogg" id="90_1iygd"]
 [ext_resource type="PackedScene" uid="uid://c00dj0xt6cx1c" path="res://Models/Crowd/fem_animated.tscn" id="90_n5t1e"]
 [ext_resource type="PackedScene" uid="uid://de8kcybvald7f" path="res://Models/LeftSideSpeaker/LeftSideSpeaker.glb" id="94_41lik"]
 [ext_resource type="PackedScene" uid="uid://c84314gnwb674" path="res://Models/UpdatedModelTutorialGuy/newPlayerModelAnimated_fixed.glb" id="95_ywjan"]
@@ -74482,6 +74484,14 @@ volume_db = -10.0
 
 [node name="C#6" type="AudioStreamPlayer" parent="Audio/IndividualNotes"]
 stream = ExtResource("58_cyx1q")
+volume_db = -10.0
+
+[node name="E4" type="AudioStreamPlayer" parent="Audio/IndividualNotes"]
+stream = ExtResource("89_tttfs")
+volume_db = -10.0
+
+[node name="G4" type="AudioStreamPlayer" parent="Audio/IndividualNotes"]
+stream = ExtResource("90_1iygd")
 volume_db = -10.0
 
 [node name="Fail Sounds" type="Node3D" parent="Audio"]
