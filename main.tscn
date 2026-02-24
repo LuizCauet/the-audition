@@ -1,4 +1,4 @@
-[gd_scene load_steps=270 format=3 uid="uid://c00klomkb2a75"]
+[gd_scene load_steps=272 format=3 uid="uid://c00klomkb2a75"]
 
 [ext_resource type="Texture2D" uid="uid://buupsjpi3x1v4" path="res://Textures/painted_concrete_02_4k.gltf/textures/painted_concrete_02_diff_4k.jpg" id="1_h2yge"]
 [ext_resource type="PackedScene" uid="uid://bs72ogkvdd7d6" path="res://Addons/proto_controller/proto_controller.tscn" id="1_ig7tw"]
@@ -64,7 +64,6 @@
 [ext_resource type="Script" uid="uid://8di55nd6f8cs" path="res://name_entering_device.gd" id="36_s4o1y"]
 [ext_resource type="AudioStream" uid="uid://cyvtniu15a1hp" path="res://Audio/Individual Notes/A#5.ogg" id="37_0n3wm"]
 [ext_resource type="Script" uid="uid://mdymw5cl6q62" path="res://Scripts/light_flicker.gd" id="37_1iygd"]
-[ext_resource type="PackedScene" uid="uid://b3pkm8bbase8b" path="res://Models/NameEnteringDevice/NameEnteringDevice.glb" id="37_s4o1y"]
 [ext_resource type="FontFile" uid="uid://o5xl43rvae37" path="res://Fonts/Digit Tech/DigitTech16-Regular.ttf" id="37_tttfs"]
 [ext_resource type="AudioStream" uid="uid://drpjsqlob34ld" path="res://Audio/Individual Notes/C6.ogg" id="38_qnost"]
 [ext_resource type="PackedScene" uid="uid://dtaenha2w8ld0" path="res://Models/low poly man 2.glb" id="38_uatky"]
@@ -72,6 +71,7 @@
 [ext_resource type="AudioStream" uid="uid://b2lsel1b18r3i" path="res://Audio/Fail Sounds/Fail #1.ogg" id="40_0n3wm"]
 [ext_resource type="Script" uid="uid://camkhv0ougs43" path="res://contestant_number_and_date.gd" id="40_7mmqq"]
 [ext_resource type="Script" uid="uid://dy4c7yy8yryoo" path="res://Models/opponent.gd" id="40_wu3dr"]
+[ext_resource type="PackedScene" uid="uid://b8phx1wtdp6ea" path="res://Models/NameEnteringDevice/NameEnteringMechWithEnter.glb" id="41_5aa3q"]
 [ext_resource type="AudioStream" uid="uid://s1hppfygvutf" path="res://Audio/Fail Sounds/Fail #2.ogg" id="41_qnost"]
 [ext_resource type="AudioStream" uid="uid://bgqicjjc2w5bj" path="res://Audio/Fail Sounds/Fail #3.ogg" id="42_wnkbs"]
 [ext_resource type="AudioStream" uid="uid://jfu3sqres3el" path="res://Audio/Fail Sounds/Fail #4.ogg" id="43_f6a44"]
@@ -2338,9 +2338,6 @@ transform = Transform3D(0.091083035, 0, 0, 0, 0.091083035, 0, 0, 0, 0.091083035,
 [node name="Name Entering Device" type="Node3D" parent="GreenRoom"]
 script = ExtResource("36_s4o1y")
 
-[node name="3D Model" parent="GreenRoom/Name Entering Device" instance=ExtResource("37_s4o1y")]
-transform = Transform3D(0.08057082, 0.0032680375, 0.038443226, 2.553616e-10, 0.0827017, -0.007030426, -0.042300627, 0.0062246937, 0.07322355, 5.540968, 0.881, 5.5777946)
-
 [node name="PAPER" type="MeshInstance3D" parent="GreenRoom/Name Entering Device"]
 transform = Transform3D(0.07346192, 0.03852219, 0.0018867443, 2.3283064e-10, 0.004058895, -0.082871586, -0.03856837, 0.07337395, 0.0035937172, 5.521142, 1.080359, 5.540031)
 mesh = SubResource("PlaneMesh_off2o")
@@ -2388,6 +2385,9 @@ surface_material_override/0 = ExtResource("5_272bh")
 transform = Transform3D(0.038450964, 0, 0.0033128266, 0, 0.86925995, 0, -0.020187208, 0, 0.0063100047, 5.471147, 1.3050268, 5.4649634)
 mesh = SubResource("BoxMesh_3exxq")
 surface_material_override/0 = ExtResource("5_272bh")
+
+[node name="3D Model" parent="GreenRoom/Name Entering Device" instance=ExtResource("41_5aa3q")]
+transform = Transform3D(0.08057082, 0.003295546, 0.038440876, 0, 0.08269665, -0.0070896028, -0.042300627, 0.0062770895, 0.073219076, 5.540968, 0.881, 5.5777946)
 
 [node name="Stage" type="Node3D" parent="."]
 

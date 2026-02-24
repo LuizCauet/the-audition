@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://d3m50626fevf3"
-path="res://.godot/imported/NameEnteringMech2_VERSIONNUMERTRES.glb-acb85ee054b590098418bc2b8614a0ce.scn"
+uid="uid://b8phx1wtdp6ea"
+path="res://.godot/imported/NameEnteringMechWithEnter.glb-13a1bf8726ca9b3e6766c1d0778ecf99.scn"
 
 [deps]
 
-source_file="res://Models/NameEnteringDevice/NameEnteringMech2_VERSIONNUMERTRES.glb"
-dest_files=["res://.godot/imported/NameEnteringMech2_VERSIONNUMERTRES.glb-acb85ee054b590098418bc2b8614a0ce.scn"]
+source_file="res://Models/NameEnteringDevice/NameEnteringMechWithEnter.glb"
+dest_files=["res://.godot/imported/NameEnteringMechWithEnter.glb-13a1bf8726ca9b3e6766c1d0778ecf99.scn"]
 
 [params]
 

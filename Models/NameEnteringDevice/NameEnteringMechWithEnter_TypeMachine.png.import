@@ -2,9 +2,9 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bmmc1cg87a5mo"
-path.s3tc="res://.godot/imported/NameEnteringDevice_TypeMachine.png-2b7cb6dd764ab79e9962d0edd6192ce3.s3tc.ctex"
-path.etc2="res://.godot/imported/NameEnteringDevice_TypeMachine.png-2b7cb6dd764ab79e9962d0edd6192ce3.etc2.ctex"
+uid="uid://cuw32c3qft7ct"
+path.s3tc="res://.godot/imported/NameEnteringMechWithEnter_TypeMachine.png-8aae47a2158195bcd594f9457aedaa4c.s3tc.ctex"
+path.etc2="res://.godot/imported/NameEnteringMechWithEnter_TypeMachine.png-8aae47a2158195bcd594f9457aedaa4c.etc2.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
@@ -15,8 +15,8 @@ generator_parameters={
 
 [deps]
 
-source_file="res://Models/NameEnteringDevice/NameEnteringDevice_TypeMachine.png"
-dest_files=["res://.godot/imported/NameEnteringDevice_TypeMachine.png-2b7cb6dd764ab79e9962d0edd6192ce3.s3tc.ctex", "res://.godot/imported/NameEnteringDevice_TypeMachine.png-2b7cb6dd764ab79e9962d0edd6192ce3.etc2.ctex"]
+source_file="res://Models/NameEnteringDevice/NameEnteringMechWithEnter_TypeMachine.png"
+dest_files=["res://.godot/imported/NameEnteringMechWithEnter_TypeMachine.png-8aae47a2158195bcd594f9457aedaa4c.s3tc.ctex", "res://.godot/imported/NameEnteringMechWithEnter_TypeMachine.png-8aae47a2158195bcd594f9457aedaa4c.etc2.ctex"]
 
 [params]
 

@@ -2,21 +2,21 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ch0rogdb3xki8"
-path.s3tc="res://.godot/imported/NameEnteringMech2_VERSIONNUMERTRES_Keyboard_FULL.png-60ff52797972ec908cc7f18362b7a0bd.s3tc.ctex"
-path.etc2="res://.godot/imported/NameEnteringMech2_VERSIONNUMERTRES_Keyboard_FULL.png-60ff52797972ec908cc7f18362b7a0bd.etc2.ctex"
+uid="uid://bcxj4u3boiie4"
+path.s3tc="res://.godot/imported/NameEnteringMechWithEnter_Keyboard_Enter.png-5d39bbbd7b01ae57622ebc8b92647446.s3tc.ctex"
+path.etc2="res://.godot/imported/NameEnteringMechWithEnter_Keyboard_Enter.png-5d39bbbd7b01ae57622ebc8b92647446.etc2.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "9087ada4cd90f8cda43003f45241ae08"
+"md5": "f55e83e9aa8f60b444f37a5b1f26b4e0"
 }
 
 [deps]
 
-source_file="res://Models/NameEnteringDevice/NameEnteringMech2_VERSIONNUMERTRES_Keyboard_FULL.png"
-dest_files=["res://.godot/imported/NameEnteringMech2_VERSIONNUMERTRES_Keyboard_FULL.png-60ff52797972ec908cc7f18362b7a0bd.s3tc.ctex", "res://.godot/imported/NameEnteringMech2_VERSIONNUMERTRES_Keyboard_FULL.png-60ff52797972ec908cc7f18362b7a0bd.etc2.ctex"]
+source_file="res://Models/NameEnteringDevice/NameEnteringMechWithEnter_Keyboard_Enter.png"
+dest_files=["res://.godot/imported/NameEnteringMechWithEnter_Keyboard_Enter.png-5d39bbbd7b01ae57622ebc8b92647446.s3tc.ctex", "res://.godot/imported/NameEnteringMechWithEnter_Keyboard_Enter.png-5d39bbbd7b01ae57622ebc8b92647446.etc2.ctex"]
 
 [params]
 

@@ -2,21 +2,21 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://wrwid21vv2bq"
-path.s3tc="res://.godot/imported/NameEnteringMech2_VERSIONNUMERTRES_TypeMachine.png-ce2f1d3e97ff6878b1b8bce8e3dccdb4.s3tc.ctex"
-path.etc2="res://.godot/imported/NameEnteringMech2_VERSIONNUMERTRES_TypeMachine.png-ce2f1d3e97ff6878b1b8bce8e3dccdb4.etc2.ctex"
+uid="uid://bd5c25qhgp011"
+path.s3tc="res://.godot/imported/NameEnteringMechWithEnter_NoKeyCaps.png-5fae23491f5a7e21a9526d7756a551d9.s3tc.ctex"
+path.etc2="res://.godot/imported/NameEnteringMechWithEnter_NoKeyCaps.png-5fae23491f5a7e21a9526d7756a551d9.etc2.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "dabb2361ee3631211520c992a64720d1"
+"md5": "3f67ecdf6b059b3d1d265cc2e53512a5"
 }
 
 [deps]
 
-source_file="res://Models/NameEnteringDevice/NameEnteringMech2_VERSIONNUMERTRES_TypeMachine.png"
-dest_files=["res://.godot/imported/NameEnteringMech2_VERSIONNUMERTRES_TypeMachine.png-ce2f1d3e97ff6878b1b8bce8e3dccdb4.s3tc.ctex", "res://.godot/imported/NameEnteringMech2_VERSIONNUMERTRES_TypeMachine.png-ce2f1d3e97ff6878b1b8bce8e3dccdb4.etc2.ctex"]
+source_file="res://Models/NameEnteringDevice/NameEnteringMechWithEnter_NoKeyCaps.png"
+dest_files=["res://.godot/imported/NameEnteringMechWithEnter_NoKeyCaps.png-5fae23491f5a7e21a9526d7756a551d9.s3tc.ctex", "res://.godot/imported/NameEnteringMechWithEnter_NoKeyCaps.png-5fae23491f5a7e21a9526d7756a551d9.etc2.ctex"]
 
 [params]
 
