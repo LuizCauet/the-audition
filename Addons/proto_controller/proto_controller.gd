@@ -76,8 +76,8 @@ func _ready() -> void:
 	
 	key_bindings_D_MINOR = [
 	{"key": KEY_Q, "player": audioNode.get_node("IndividualNotes/D4")} ,
-	{"key": KEY_W, "player": audioNode.get_node("Fail Sounds/Fail1")},
-	{"key": KEY_E, "player": audioNode.get_node("Fail Sounds/Fail1")},
+	{"key": KEY_W, "player": audioNode.get_node("IndividualNotes/E4")},
+	{"key": KEY_E, "player": audioNode.get_node("IndividualNotes/G4")},
 	{"key": KEY_R, "player": audioNode.get_node("IndividualNotes/A4")} ,
 	
 	{"key": KEY_A, "player": audioNode.get_node("IndividualNotes/A#4")} ,
