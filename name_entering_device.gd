@@ -187,3 +187,4 @@ func complete():
 	print("Final Name:", current_name)
 	$AnimationPlayer.play("EJECT")
 	NamePlateLabel.text = "$0x" + current_name
+	$"../../MainMenu/GreenRoomDoorTimer".start()

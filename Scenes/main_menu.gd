@@ -62,7 +62,6 @@ func _on_start_pressed() -> void:
 func _on_eyes_opened():
 	hide()
 	$GreenRoomDoorTimer.wait_time = _randomizeWaitTime()
-	$GreenRoomDoorTimer.start()
 
 func flicker_and_turn_on_light(light : Light3D):
 	var starting_energy = light.light_energy

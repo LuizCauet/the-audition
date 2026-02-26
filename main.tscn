@@ -2389,6 +2389,16 @@ surface_material_override/0 = ExtResource("5_272bh")
 [node name="3D Model" parent="GreenRoom/Name Entering Device" instance=ExtResource("41_5aa3q")]
 transform = Transform3D(0.08057082, 0.003295546, 0.038440876, 0, 0.08269665, -0.0070896028, -0.042300627, 0.0062770895, 0.073219076, 5.540968, 0.881, 5.5777946)
 
+[node name="Support Beam2" type="MeshInstance3D" parent="GreenRoom/Name Entering Device"]
+transform = Transform3D(-0.02018721, 0, 0.0063100047, 0, 0.8692601, 0, -0.038450964, 0, -0.0033128269, 5.385436, 1.3050268, 5.698826)
+mesh = SubResource("BoxMesh_3exxq")
+surface_material_override/0 = ExtResource("5_272bh")
+
+[node name="Support Beam3" type="MeshInstance3D" parent="GreenRoom/Name Entering Device"]
+transform = Transform3D(0.020187216, 0, -0.006310005, 0, 0.8692601, 0, 0.03845096, 0, 0.0033128276, 5.73273, 1.3050268, 5.516493)
+mesh = SubResource("BoxMesh_3exxq")
+surface_material_override/0 = ExtResource("5_272bh")
+
 [node name="Stage" type="Node3D" parent="."]
 
 [node name="Stage Lighting" type="Node3D" parent="Stage"]
