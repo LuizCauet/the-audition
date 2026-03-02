@@ -1,13 +1,26 @@
-[gd_scene load_steps=11 format=3 uid="uid://b6dalpr7u0uub"]
+[gd_scene load_steps=9 format=3 uid="uid://b6dalpr7u0uub"]
 
 [ext_resource type="PackedScene" uid="uid://cq7naiijnfbie" path="res://Models/animBlendTreeTEST.glb" id="1_6ovnr"]
 [ext_resource type="Script" uid="uid://2voo35wybhch" path="res://anim_blend_tree_test.gd" id="2_w3jea"]
 
-[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_y3iwb"]
-
-[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_v616f"]
-
-[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_l4tfj"]
+[sub_resource type="AnimationNodeTransition" id="AnimationNodeTransition_6ovnr"]
+xfade_time = 0.1
+input_0/name = "play_Rest"
+input_0/auto_advance = false
+input_0/break_loop_at_end = false
+input_0/reset = true
+input_1/name = "play_A"
+input_1/auto_advance = false
+input_1/break_loop_at_end = false
+input_1/reset = true
+input_2/name = "play_D"
+input_2/auto_advance = false
+input_2/break_loop_at_end = false
+input_2/reset = true
+input_3/name = "play_X"
+input_3/auto_advance = false
+input_3/break_loop_at_end = false
+input_3/reset = true
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_tttsv"]
 animation = &"play_A"
@@ -22,23 +35,19 @@ animation = &"play_Rest"
 animation = &"play_X"
 
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_cu3p7"]
-graph_offset = Vector2(-402.31268, -53.51876)
+graph_offset = Vector2(-31.403046, -75.315765)
 nodes/output/position = Vector2(940, 40)
-nodes/play_A/node = SubResource("AnimationNodeAnimation_tttsv")
-nodes/play_A/position = Vector2(290, 220)
-nodes/play_D/node = SubResource("AnimationNodeAnimation_bgfr8")
-nodes/play_D/position = Vector2(460, 220)
-nodes/play_X/node = SubResource("AnimationNodeAnimation_xntb1")
-nodes/play_X/position = Vector2(620, 220)
-nodes/Aplay/node = SubResource("AnimationNodeBlend2_y3iwb")
-nodes/Aplay/position = Vector2(450, -60)
 nodes/play_Rest/node = SubResource("AnimationNodeAnimation_4s735")
 nodes/play_Rest/position = Vector2(280, -50)
-nodes/Dplay/node = SubResource("AnimationNodeBlend2_v616f")
-nodes/Dplay/position = Vector2(610, -60)
-nodes/Xplay/node = SubResource("AnimationNodeBlend2_l4tfj")
-nodes/Xplay/position = Vector2(760, -60)
-node_connections = [&"output", 0, &"Xplay", &"Aplay", 0, &"play_Rest", &"Aplay", 1, &"play_A", &"Dplay", 0, &"Aplay", &"Dplay", 1, &"play_D", &"Xplay", 0, &"Dplay", &"Xplay", 1, &"play_X"]
+nodes/play_X/node = SubResource("AnimationNodeAnimation_xntb1")
+nodes/play_X/position = Vector2(430, 270)
+nodes/play_D/node = SubResource("AnimationNodeAnimation_bgfr8")
+nodes/play_D/position = Vector2(280, 270)
+nodes/play_A/node = SubResource("AnimationNodeAnimation_tttsv")
+nodes/play_A/position = Vector2(280, 110)
+nodes/KeyPlaying/node = SubResource("AnimationNodeTransition_6ovnr")
+nodes/KeyPlaying/position = Vector2(590, -60)
+node_connections = [&"output", 0, &"KeyPlaying", &"KeyPlaying", 0, &"play_Rest", &"KeyPlaying", 1, &"play_A", &"KeyPlaying", 2, &"play_D", &"KeyPlaying", 3, &"play_X"]
 
 [node name="animBlendTreeTEST" instance=ExtResource("1_6ovnr")]
 script = ExtResource("2_w3jea")
@@ -134,6 +143,6 @@ visible = false
 [node name="AnimationTree" type="AnimationTree" parent="." index="7"]
 tree_root = SubResource("AnimationNodeBlendTree_cu3p7")
 anim_player = NodePath("../AnimationPlayer")
-parameters/Aplay/blend_amount = 0.0
-parameters/Dplay/blend_amount = 0.0
-parameters/Xplay/blend_amount = 0.0
+parameters/KeyPlaying/current_state = "play_A"
+parameters/KeyPlaying/transition_request = ""
+parameters/KeyPlaying/current_index = 1

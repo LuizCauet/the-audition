@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://cq7naiijnfbie"
-path="res://.godot/imported/animBlendTreeTEST.glb-8d220433317533cee2361be6ce2b43b3.scn"
+uid="uid://dvutryxv27moe"
+path="res://.godot/imported/blendTreeTest2.glb-1a6cb28f0a9b9b91fa0922f263d0faca.scn"
 
 [deps]
 
-source_file="res://Models/animBlendTreeTEST.glb"
-dest_files=["res://.godot/imported/animBlendTreeTEST.glb-8d220433317533cee2361be6ce2b43b3.scn"]
+source_file="res://Models/blendTreeTest2.glb"
+dest_files=["res://.godot/imported/blendTreeTest2.glb-1a6cb28f0a9b9b91fa0922f263d0faca.scn"]
 
 [params]
 

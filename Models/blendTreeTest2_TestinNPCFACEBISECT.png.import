@@ -2,21 +2,21 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bd1bn3ii7strq"
-path.s3tc="res://.godot/imported/animBlendTreeTEST_Sawblade.png-bee07536d8b18400cd70d77ebc4c579c.s3tc.ctex"
-path.etc2="res://.godot/imported/animBlendTreeTEST_Sawblade.png-bee07536d8b18400cd70d77ebc4c579c.etc2.ctex"
+uid="uid://f34q7ygekge8"
+path.s3tc="res://.godot/imported/blendTreeTest2_TestinNPCFACEBISECT.png-61eef9b000f7bbe083603fe00c1a1451.s3tc.ctex"
+path.etc2="res://.godot/imported/blendTreeTest2_TestinNPCFACEBISECT.png-61eef9b000f7bbe083603fe00c1a1451.etc2.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "33c3425d1f4b209ca1953b7adb33b477"
+"md5": "5ab3d1d2740e3264208f6751a418ea1f"
 }
 
 [deps]
 
-source_file="res://Models/animBlendTreeTEST_Sawblade.png"
-dest_files=["res://.godot/imported/animBlendTreeTEST_Sawblade.png-bee07536d8b18400cd70d77ebc4c579c.s3tc.ctex", "res://.godot/imported/animBlendTreeTEST_Sawblade.png-bee07536d8b18400cd70d77ebc4c579c.etc2.ctex"]
+source_file="res://Models/blendTreeTest2_TestinNPCFACEBISECT.png"
+dest_files=["res://.godot/imported/blendTreeTest2_TestinNPCFACEBISECT.png-61eef9b000f7bbe083603fe00c1a1451.s3tc.ctex", "res://.godot/imported/blendTreeTest2_TestinNPCFACEBISECT.png-61eef9b000f7bbe083603fe00c1a1451.etc2.ctex"]
 
 [params]
 
