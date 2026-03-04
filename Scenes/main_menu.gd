@@ -34,8 +34,6 @@ func _scale_ui():
 	scale = Vector2(min(scale_factor.x, scale_factor.y), min(scale_factor.x, scale_factor.y))
 
 func _on_start_pressed() -> void:
-	Main.game_started = true
-	
 	# Kill menu fade if still running
 	if menu_tween and menu_tween.is_valid():
 		menu_tween.kill()
@@ -49,7 +47,6 @@ func _on_start_pressed() -> void:
 	# Trigger wake up animation
 	eyelid.wake_up()
 	flicker_and_turn_on_light($"../GreenRoom/Name Entering Device/KeyboardLight")
-	print("wake_up() called")
 	
 	var tween := create_tween()
 	var fade_time : int = 3

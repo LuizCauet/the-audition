@@ -17,7 +17,7 @@ const BLEND_PRESS_TIME := 0.1
 # =============================
 
 var current_name : String = ""
-var input_enabled : bool = true
+var input_enabled : bool = false
 
 var blink_timer : float = 0.0
 var cursor_visible : bool = true
@@ -104,11 +104,16 @@ func _process(delta):
 		if pressed_shapes[index] <= 0:
 			Keyboard.set_blend_shape_value(index, 0.0)
 			pressed_shapes.erase(index)
+			$"Key Release".pitch_scale = randf_range(0.85, 1.2)
+			$"Key Release".play()
 
 # =============================
 # INPUT
 # =============================
 
+func set_input_enabled(value : bool):
+	input_enabled = value
+	
 func _input(event):
 	if not input_enabled:
 		return
@@ -118,6 +123,7 @@ func _input(event):
 		# ENTER
 		if event.keycode == KEY_ENTER:
 			press_key("ENTER")
+			$Bell.play()
 			complete()
 			return
 		
@@ -175,16 +181,29 @@ func press_key(logical_key : String):
 	var index = blendshape_indices[shape_name]
 	
 	Keyboard.set_blend_shape_value(index, 1.0)
+	$"Key Press".pitch_scale = randf_range(0.85, 1.2)
+	$"Key Press".play()
 	pressed_shapes[index] = BLEND_PRESS_TIME
 
 # =============================
 # COMPLETE
 # =============================
 
+@onready var Main = $"../.."
+
 func complete():
 	input_enabled = false
+	Main.game_started = true
 	update_display()
 	print("Final Name:", current_name)
 	$AnimationPlayer.play("EJECT")
 	NamePlateLabel.text = "$0x" + current_name
 	$"../../MainMenu/GreenRoomDoorTimer".start()
+
+# =========================
+# Signals
+# =========================
+
+func _on_color_rect_eyes_opened() -> void:
+	print("setting input")
+	set_input_enabled(true)

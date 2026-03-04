@@ -8,6 +8,7 @@ class_name VariantResource
 @export var flags : Dictionary = {
 	"HIDE_TV" : false,
 	"HIDE_NPC" : false,
+	"HIDE_GUITAR" : false,
 } # To control per venue gameplay behaviors
 
 @export_group("Meta")

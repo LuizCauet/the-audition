@@ -1,4 +1,4 @@
-[gd_scene load_steps=272 format=3 uid="uid://c00klomkb2a75"]
+[gd_scene load_steps=276 format=3 uid="uid://c00klomkb2a75"]
 
 [ext_resource type="Texture2D" uid="uid://buupsjpi3x1v4" path="res://Textures/painted_concrete_02_4k.gltf/textures/painted_concrete_02_diff_4k.jpg" id="1_h2yge"]
 [ext_resource type="PackedScene" uid="uid://bs72ogkvdd7d6" path="res://Addons/proto_controller/proto_controller.tscn" id="1_ig7tw"]
@@ -64,11 +64,15 @@
 [ext_resource type="Script" uid="uid://8di55nd6f8cs" path="res://name_entering_device.gd" id="36_s4o1y"]
 [ext_resource type="AudioStream" uid="uid://cyvtniu15a1hp" path="res://Audio/Individual Notes/A#5.ogg" id="37_0n3wm"]
 [ext_resource type="Script" uid="uid://mdymw5cl6q62" path="res://Scripts/light_flicker.gd" id="37_1iygd"]
+[ext_resource type="AudioStream" uid="uid://br0woi3hjjjfg" path="res://Audio/SFX/Typewriter_Key_Press.ogg" id="37_shlp4"]
 [ext_resource type="FontFile" uid="uid://o5xl43rvae37" path="res://Fonts/Digit Tech/DigitTech16-Regular.ttf" id="37_tttfs"]
+[ext_resource type="AudioStream" uid="uid://t52ah340qtn1" path="res://Audio/SFX/Typewriter_Key_Release.ogg" id="38_2n44k"]
+[ext_resource type="AudioStream" uid="uid://c2qjk5po4f4wf" path="res://Audio/SFX/Mechanical Movement.ogg" id="38_86lig"]
 [ext_resource type="AudioStream" uid="uid://drpjsqlob34ld" path="res://Audio/Individual Notes/C6.ogg" id="38_qnost"]
 [ext_resource type="PackedScene" uid="uid://dtaenha2w8ld0" path="res://Models/low poly man 2.glb" id="38_uatky"]
 [ext_resource type="AudioStream" uid="uid://pgn4fiovdxce" path="res://Audio/Individual Notes/D6.ogg" id="39_wnkbs"]
 [ext_resource type="AudioStream" uid="uid://b2lsel1b18r3i" path="res://Audio/Fail Sounds/Fail #1.ogg" id="40_0n3wm"]
+[ext_resource type="AudioStream" uid="uid://b381mlhr8lhtb" path="res://Audio/SFX/Typewriter Bell.mp3" id="40_2n44k"]
 [ext_resource type="Script" uid="uid://camkhv0ougs43" path="res://contestant_number_and_date.gd" id="40_7mmqq"]
 [ext_resource type="Script" uid="uid://dy4c7yy8yryoo" path="res://Models/opponent.gd" id="40_wu3dr"]
 [ext_resource type="PackedScene" uid="uid://b8phx1wtdp6ea" path="res://Models/NameEnteringDevice/NameEnteringMechWithEnter.glb" id="41_5aa3q"]
@@ -1090,17 +1094,71 @@ size = Vector2(2.55, 3.3)
 
 [sub_resource type="Animation" id="Animation_hnquj"]
 resource_name = "EJECT"
-length = 3.0
+length = 5.0
 tracks/0/type = "position_3d"
 tracks/0/imported = false
 tracks/0/enabled = true
 tracks/0/path = NodePath(".")
 tracks/0/interp = 2
 tracks/0/loop_wrap = true
-tracks/0/keys = PackedFloat32Array(0, 1, 0, 0, 0, 3, 1, 0, 0.9048188, 0)
+tracks/0/keys = PackedFloat32Array(0, 1, 0, 0, 0, 0.23333335, 1, 0, -0.01, 0, 0.8, 1, 0, -0.01, 0, 1.0666667, 1, 0, -0.01, 0, 1.4333335, 1, 0, -0.01, 0, 5, 1, 0, 0.9048188, 0)
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("KeyboardLight:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.16666667, 1.4666666, 1.5333333, 1.5999999, 1.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [true, false, true, false, true, false]
+}
+tracks/2/type = "audio"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("SFX")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("13_qwt6e")
+}, {
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("14_off2o")
+}, {
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("38_86lig")
+}],
+"times": PackedFloat32Array(-5.2154064e-08, 0.06666667, 1.3)
+}
+tracks/2/use_blend = true
 
 [sub_resource type="Animation" id="Animation_0h8y2"]
 length = 0.001
+tracks/0/type = "position_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 0, 0.011, 0)
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("KeyboardLight:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_0h8y2"]
 _data = {
@@ -2084,7 +2142,7 @@ visible = false
 [node name="FutureProps" parent="GreenRoom/Props" instance=ExtResource("24_lwnsi")]
 visible = false
 
-[node name="The First Props" parent="GreenRoom/Props" instance=ExtResource("22_s4o1y")]
+[node name="VISUALIZE_The First Props" parent="GreenRoom/Props" instance=ExtResource("22_s4o1y")]
 visible = false
 
 [node name="Ceiling2" parent="GreenRoom" instance=ExtResource("116_u81y6")]
@@ -2301,6 +2359,24 @@ modulate = Color(0, 0, 0, 1)
 text = "V"
 outline_size = 0
 
+[node name="Table Light" parent="GreenRoom/GuitarNeck" instance=ExtResource("3_2cqfq")]
+transform = Transform3D(0.49725848, 0, 0, 0, -0.49725848, 4.3471715e-08, 0, -4.3471715e-08, -0.49725848, 0.10686493, 3.6995382, -2.1929455)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="GreenRoom/GuitarNeck/Table Light"]
+transform = Transform3D(14.24073, 0, 0, 0, 14.24073, 0, 0, 0, 14.24073, -0.005630493, -1.6264868, 0.06791687)
+light_color = Color(0.24705882, 0.039215688, 0.3882353, 1)
+light_energy = 10.173
+omni_range = 0.041204996
+
+[node name="Table Light2" parent="GreenRoom/GuitarNeck" instance=ExtResource("3_2cqfq")]
+transform = Transform3D(0.49725848, 0, 0, 0, -0.49725848, 4.3471715e-08, 0, -4.3471715e-08, -0.49725848, 0.64748, 3.6995382, -2.1929455)
+
+[node name="Table Light3" parent="GreenRoom/GuitarNeck" instance=ExtResource("3_2cqfq")]
+transform = Transform3D(0.49725848, 0, 0, 0, -0.49725848, 4.3471715e-08, 0, -4.3471715e-08, -0.49725848, 1.1555519, 3.6995382, -2.1929455)
+
+[node name="Table Light4" parent="GreenRoom/GuitarNeck" instance=ExtResource("3_2cqfq")]
+transform = Transform3D(0.49725848, 0, 0, 0, -0.49725848, 4.3471715e-08, 0, -4.3471715e-08, -0.49725848, 1.6795578, 3.6995382, -2.1929455)
+
 [node name="TV_TEXTURED_FINALMAYBE" parent="GreenRoom" instance=ExtResource("20_jbvwl")]
 transform = Transform3D(0.032659877, 0, 0.043027796, 0, 0.054019064, 0, -0.043027796, 0, 0.032659877, 4.744586, 0.9610597, 4.6964335)
 
@@ -2336,6 +2412,7 @@ transform = Transform3D(2.634405, 0, 0.4524212, 0, 2.318, 0, -0.90031487, 0, 1.3
 transform = Transform3D(0.091083035, 0, 0, 0, 0.091083035, 0, 0, 0, 0.091083035, 5.6952004, 1.4753879, 5.159147)
 
 [node name="Name Entering Device" type="Node3D" parent="GreenRoom"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.011, 0)
 script = ExtResource("36_s4o1y")
 
 [node name="PAPER" type="MeshInstance3D" parent="GreenRoom/Name Entering Device"]
@@ -2348,12 +2425,23 @@ libraries = {
 &"": SubResource("AnimationLibrary_0h8y2")
 }
 
-[node name="Key Click" type="AudioStreamPlayer3D" parent="GreenRoom/Name Entering Device"]
+[node name="Key Press" type="AudioStreamPlayer3D" parent="GreenRoom/Name Entering Device"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.558306, 0.9768311, 5.607474)
+stream = ExtResource("37_shlp4")
+
+[node name="Key Release" type="AudioStreamPlayer3D" parent="GreenRoom/Name Entering Device"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.558306, 0.9768311, 5.607474)
+stream = ExtResource("38_2n44k")
+
+[node name="Bell" type="AudioStreamPlayer3D" parent="GreenRoom/Name Entering Device"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.558306, 0.9768311, 5.607474)
+stream = ExtResource("40_2n44k")
+
+[node name="SFX" type="AudioStreamPlayer3D" parent="GreenRoom/Name Entering Device"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.558306, 0.9768311, 5.607474)
 
 [node name="KeyboardLight" type="SpotLight3D" parent="GreenRoom/Name Entering Device"]
 transform = Transform3D(0.8853937, -0.3273478, 0.33003265, -7.0526402e-09, 0.7099889, 0.704213, -0.46484205, -0.6235057, 0.6286196, 5.6424847, 1.1938311, 5.771157)
-visible = false
 light_color = Color(0.697, 0.85, 0.72505003, 1)
 light_energy = 0.7
 spot_range = 0.382
@@ -75090,24 +75178,6 @@ material = ExtResource("3_1bvp3")
 transform = Transform3D(0.314089, 0, 0, 0, 0.314089, 0, 0, 0, 0.314089, 5.71185, 1.74696, 5.16148)
 visible = false
 
-[node name="Table Light" parent="GreyBox/Green Room" instance=ExtResource("3_2cqfq")]
-transform = Transform3D(0.07022111, 0, 0, 0, -0.07022111, 6.138924e-09, 0, -6.138924e-09, -0.07022111, 5.0717487, 0.6946366, 4.3547115)
-
-[node name="OmniLight3D" type="OmniLight3D" parent="GreyBox/Green Room/Table Light"]
-transform = Transform3D(14.24073, 0, 0, 0, 14.24073, 0, 0, 0, 14.24073, -0.005630493, -1.6264868, 0.06791687)
-light_color = Color(0.24705882, 0.039215688, 0.3882353, 1)
-light_energy = 10.173
-omni_range = 0.041204996
-
-[node name="Table Light2" parent="GreyBox/Green Room" instance=ExtResource("3_2cqfq")]
-transform = Transform3D(0.07022111, 0, 0, 0, -0.07022111, 6.138924e-09, 0, -6.138924e-09, -0.07022111, 5.1480927, 0.6946366, 4.3547115)
-
-[node name="Table Light3" parent="GreyBox/Green Room" instance=ExtResource("3_2cqfq")]
-transform = Transform3D(0.07022111, 0, 0, 0, -0.07022111, 6.138924e-09, 0, -6.138924e-09, -0.07022111, 5.2198405, 0.6946366, 4.3547115)
-
-[node name="Table Light4" parent="GreyBox/Green Room" instance=ExtResource("3_2cqfq")]
-transform = Transform3D(0.07022111, 0, 0, 0, -0.07022111, 6.138924e-09, 0, -6.138924e-09, -0.07022111, 5.293839, 0.6946366, 4.3547115)
-
 [node name="Hallway 1" type="CSGCombiner3D" parent="GreyBox"]
 transform = Transform3D(4.91, 0, 0, 0, 2, 0, 0, 0, 0.116, 1.701, 0.829, 4.43297)
 use_collision = true
@@ -75438,6 +75508,7 @@ transform = Transform3D(-1.1321247e-08, 0, -0.25899994, 0, 0.25899994, 0, 0.2589
 [connection signal="mouse_entered" from="Stage/StageEntrance" to="." method="_on_stage_entrance_mouse_entered"]
 [connection signal="mouse_exited" from="Stage/StageEntrance" to="." method="_on_stage_entrance_mouse_exited"]
 [connection signal="animation_finished" from="Stage/dj/AnimationPlayer" to="." method="_on_dj_animation_player_animation_finished"]
+[connection signal="eyes_opened" from="MainMenu/EyelidOverlay/ColorRect" to="GreenRoom/Name Entering Device" method="_on_color_rect_eyes_opened"]
 [connection signal="timeout" from="MainMenu/GreenRoomDoorTimer" to="." method="_on_green_room_door_timer_timeout"]
 [connection signal="input_event" from="TUTORIAL_NPC_OLD/NPC_AREA" to="." method="_on_npc_area_input_event"]
 [connection signal="mouse_entered" from="TUTORIAL_NPC_OLD/NPC_AREA" to="." method="_on_npc_area_mouse_entered"]
@@ -75454,12 +75525,11 @@ transform = Transform3D(-1.1321247e-08, 0, -0.25899994, 0, 0.25899994, 0, 0.2589
 [editable path="GreenRoom/Props/FutureProps/Hallway Props/Pipes/pipes_FORAUDITION5"]
 [editable path="GreenRoom/Props/FutureProps/Hallway Props/ExitDoorTex"]
 [editable path="GreenRoom/Props/FutureProps/audio_receiver/AudioReceiverCables"]
-[editable path="GreenRoom/Props/The First Props"]
-[editable path="GreenRoom/Props/The First Props/Hallway Props/Pipes/pipes_FORAUDITION2"]
-[editable path="GreenRoom/Props/The First Props/Hallway Props/Pipes/pipes_FORAUDITION3"]
-[editable path="GreenRoom/Props/The First Props/Hallway Props/Pipes/pipes_FORAUDITION4"]
-[editable path="GreenRoom/Props/The First Props/Hallway Props/Pipes/pipes_FORAUDITION5"]
-[editable path="GreenRoom/Props/The First Props/Hallway Props/ExitDoorTex"]
+[editable path="GreenRoom/Props/VISUALIZE_The First Props"]
+[editable path="GreenRoom/Props/VISUALIZE_The First Props/Hallway Props/Pipes/pipes_FORAUDITION2"]
+[editable path="GreenRoom/Props/VISUALIZE_The First Props/Hallway Props/Pipes/pipes_FORAUDITION3"]
+[editable path="GreenRoom/Props/VISUALIZE_The First Props/Hallway Props/Pipes/pipes_FORAUDITION4"]
+[editable path="GreenRoom/Props/VISUALIZE_The First Props/Hallway Props/Pipes/pipes_FORAUDITION5"]
 [editable path="GreenRoom/GuitarNeck"]
 [editable path="GreenRoom/Name Entering Device/3D Model"]
 [editable path="Stage/dj"]

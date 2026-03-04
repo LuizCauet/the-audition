@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://c2qjk5po4f4wf"
+path="res://.godot/imported/Mechanical Movement.ogg-e8aecce15f7513933435d043249f9b10.oggvorbisstr"
+
+[deps]
+
+source_file="res://Audio/SFX/Mechanical Movement.ogg"
+dest_files=["res://.godot/imported/Mechanical Movement.ogg-e8aecce15f7513933435d043249f9b10.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

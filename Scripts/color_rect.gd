@@ -93,7 +93,9 @@ func start_idle():
 	idle_started.emit()
 
 func wake_up():
-	#print("Starting full wakeup")
+	print("Starting full wakeup")
+	print("emitting eyes opened")
+	eyes_opened.emit()
 
 	if current_tween and current_tween.is_valid():
 		current_tween.kill()
