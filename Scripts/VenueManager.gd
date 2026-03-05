@@ -9,7 +9,8 @@ var variants: Array[VariantResource] = [
 func apply_new_variant(PropsContainer: Node3D) -> VariantResource:
 	var variant = pick_variant()
 	
-	if Globals.run_count == 1 and variant.id == "TheFirst":
+	# Avoid TheFirst on first 2 runs
+	if Globals.run_count <= 2 and variant.id == "TheFirst":
 		while variant.id == "TheFirst":
 			variant = pick_variant()
 	

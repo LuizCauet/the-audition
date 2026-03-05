@@ -41,6 +41,12 @@ func _ready():
 	var chosenVariant : VariantResource = VenueManager.apply_new_variant(PropsContainer)
 	chosen_variant_signal.emit(chosenVariant)
 	checkVariantFlags(chosenVariant)
+	
+	if Globals.run_count > 1:
+		$MainMenu/CanvasLayer.visible = false
+		await get_tree().create_timer(5).timeout
+		$MainMenu/EyelidOverlay/ColorRect.wake_up()
+		$MainMenu.flicker_and_turn_on_light(	$"GreenRoom/Name Entering Device/KeyboardLight")
 
 @onready var TV_Node = $GreenRoom/TV_TEXTURED_FINALMAYBE
 @onready var NPC_Node = $TUTORIAL_NPC_OLD

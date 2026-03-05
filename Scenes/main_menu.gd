@@ -79,12 +79,20 @@ func _randomizeWaitTime() -> float:
 	var wait_time : float
 
 	#return 1
-
-	if random < 0.1:
-		wait_time = randf_range(10, 20)
-	elif random < 0.8:
-		wait_time = randf_range(15, 25)
+	
+	if Globals.run_count <= 2:
+		if random < 0.1:
+			wait_time = randf_range(10, 20)
+		elif random < 0.8:
+			wait_time = randf_range(15, 25)
+		else:
+			wait_time = randf_range(25, 40)
 	else:
-		wait_time = randf_range(25, 40)
+		if random < 0.1:
+			wait_time = randf_range(3, 10)
+		elif random < 0.8:
+			wait_time = randf_range(10, 25)
+		else:
+			wait_time = randf_range(15, 25)
 	
 	return wait_time

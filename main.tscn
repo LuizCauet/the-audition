@@ -1157,7 +1157,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [true]
+"values": [false]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_0h8y2"]
@@ -2442,6 +2442,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.558306, 0.9768311, 5.607474
 
 [node name="KeyboardLight" type="SpotLight3D" parent="GreenRoom/Name Entering Device"]
 transform = Transform3D(0.8853937, -0.3273478, 0.33003265, -7.0526402e-09, 0.7099889, 0.704213, -0.46484205, -0.6235057, 0.6286196, 5.6424847, 1.1938311, 5.771157)
+visible = false
 light_color = Color(0.697, 0.85, 0.72505003, 1)
 light_energy = 0.7
 spot_range = 0.382
