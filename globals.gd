@@ -17,3 +17,5 @@ var light_to_starting_key = {
 }
 
 var points = 0
+
+var run_count : int = 1

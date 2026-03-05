@@ -25,6 +25,8 @@ var door_clicked = false
 signal chosen_variant_signal(VariantResource)
 
 func _ready():
+	print("Run_count: " + str(Globals.run_count))
+	
 	Globals.points = 0
 	
 	# Register BGMs with singleton, make sure paths are correct
@@ -59,7 +61,16 @@ func checkVariantFlags(variant):
 @onready var opponent_top = $Opponents/bisection_Final_Textured2/AnimationPlayer
 @onready var opponent_bottom = $Opponents/bisection_Final_Textured2/Bottom
 
+# This variable is necessary because kill_and_reset() is called
+# on_saw_animation_finished, which is wonky and can do double calls
+var player_killed : bool = false
+
 func kill_and_reset():
+	if player_killed:
+		return
+	
+	player_killed = true
+	
 	set_process(false) # Don't think this actually helps but might as well keep
 	
 	Globals.playingEnabled = false
@@ -74,6 +85,8 @@ func kill_and_reset():
 	await get_tree().create_timer(2).timeout
 	bisection_top.play("t_Bisection")
 	bisection_bottom.play("BisectionAnimation/b_Bisection")
+	Globals.run_count += 1
+	
 	
 func kill_opponent_and_reset():
 	set_process(false) # Don't think this actually helps but might as well keep
@@ -98,6 +111,7 @@ func kill_opponent_and_reset():
 	
 	Transition.fade_to_scene("res://Scenes/you_win.tscn")
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	Globals.run_count += 1
 
 # Stage Entrance
 func _on_stage_entrance_input_event(_camera: Node, event: InputEvent, _event_position: Vector3, _normal: Vector3, _shape_idx: int) -> void:
@@ -379,6 +393,7 @@ func _on_song_timer_timeout() -> void:
 		song_manager.end_and_resolve()
 		# Switch Scene
 		Transition.fade_to_scene("res://Scenes/you_win.tscn")
+		Globals.run_count += 1
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 #region NPC Interactions
