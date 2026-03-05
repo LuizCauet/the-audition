@@ -8,6 +8,11 @@ var variants: Array[VariantResource] = [
 
 func apply_new_variant(PropsContainer: Node3D) -> VariantResource:
 	var variant = pick_variant()
+	
+	if Globals.run_count == 1 and variant.id == "TheFirst":
+		while variant.id == "TheFirst":
+			variant = pick_variant()
+	
 	var instance = variant.props_and_lighting_scene.instantiate()
 	PropsContainer.add_child(instance)
 	
