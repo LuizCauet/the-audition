@@ -78,7 +78,6 @@ func _randomizeWaitTime() -> float:
 	var random = randf()
 	var wait_time : float
 
-	#return 1
 	
 	if Globals.run_count <= 2:
 		if random < 0.1:

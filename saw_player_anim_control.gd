@@ -9,6 +9,7 @@ var target_ratio = 0
 
 func _ready():
 	current_animation = "approach"
+
 var finished_emitted := false
 
 func _process(delta):

@@ -382,6 +382,7 @@ func _on_prev_camera_area_input_event(_camera: Node, event: InputEvent, _event_p
 @onready var ScoreLabel: Label3D = get_node("/root/Main/ScoreLabel")
 
 signal kill_player
+signal kill_opponent
 
 func _on_song_timer_timeout() -> void:
 	ScoreLabel.text = "00:00:00:00"
@@ -390,6 +391,7 @@ func _on_song_timer_timeout() -> void:
 		kill_player.emit()
 	else:
 		# You Win!
+		kill_opponent.emit()
 		# Reset stuff
 		Globals.playingEnabled = false
 		Globals.currentScale = Globals.SCALES.D_MINOR
@@ -397,7 +399,16 @@ func _on_song_timer_timeout() -> void:
 		Player.stop_all_players()
 		Opponent1.stop_all_players()
 		song_manager.end_and_resolve()
+		
+		$Player/AnimationPlayer.play("look_at_opponent")
+		$Saws/Opponent_Saw/Approach.play("kill_opponent")
+		opponent_top.play("t_Bisection")
+		opponent_bottom.play("BisectionAnimation/b_Bisection")
+		
+		OpponentSawHit.play()
+		
 		# Switch Scene
+		await get_tree().create_timer(8).timeout
 		Transition.fade_to_scene("res://Scenes/you_win.tscn")
 		Globals.run_count += 1
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
