@@ -1,4 +1,4 @@
-[gd_scene load_steps=276 format=3 uid="uid://c00klomkb2a75"]
+[gd_scene load_steps=278 format=3 uid="uid://c00klomkb2a75"]
 
 [ext_resource type="Texture2D" uid="uid://buupsjpi3x1v4" path="res://Textures/painted_concrete_02_4k.gltf/textures/painted_concrete_02_diff_4k.jpg" id="1_h2yge"]
 [ext_resource type="PackedScene" uid="uid://bs72ogkvdd7d6" path="res://Addons/proto_controller/proto_controller.tscn" id="1_ig7tw"]
@@ -779,6 +779,62 @@ tracks/3/keys = {
 "values": [Vector3(0.061307907, 2.3841858e-07, 0.001991272), Vector3(0, 0, 0)]
 }
 
+[sub_resource type="Animation" id="Animation_nycv6"]
+resource_name = "enterLab"
+length = 10.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 1.8333334, 2.7333333, 3.5666666, 4.3333335, 5.1, 7.8333335),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-1.3145766, 0.19673698, 5.41717), Vector3(-1.3145766, 0.19673698, 5.41717), Vector3(-1.6, 0.225, 5.3), Vector3(-1.8, 0.2, 5.2), Vector3(-2, 0.225, 5.2), Vector3(-2.2, 0.2, 5.2), Vector3(-2.4, 0.225, 5.2), Vector3(-2.6, 0.25, 5.2)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:rotation")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1, 1.8333334, 2.7333333, 3.5666666, 4.3333335, 5.1, 6.1249995, 6.3583326, 7.5916677, 7.8333335, 8.933333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.076205485, 0.51008916, 0.042558674), Vector3(0.07679449, 1.0471976, 0), Vector3(0.07679449, 1.3962634, 0.017453292), Vector3(0.07679449, 1.5707964, -0.017453292), Vector3(0.07679449, 1.5707964, 0.017453292), Vector3(0.07679449, 1.5707964, -0.017453292), Vector3(0.07679449, 1.5707964, 0.017453292), Vector3(0.07679449, 1.2217305, 0.019198623), Vector3(0.07679449, 1.2217305, 0.019198623), Vector3(0.07679449, 1.9198622, 0), Vector3(0.07679449, 1.9198622, 0), Vector3(0.07679449, 1.5707964, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_x4ftd"]
+resource_name = "escapeLab"
+length = 8.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.76666665, 1.6333333, 2.5333333, 3.4666667, 4.3, 5.0333333, 5.7, 6.5666666, 7.566667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-2.6, 0.25, 5.2), Vector3(-3, 0.225, 5.2), Vector3(-3.4, 0.25, 5.2), Vector3(-3.8, 0.225, 5.2), Vector3(-4.2, 0.25, 5.2), Vector3(-4.6, 0.225, 5.2), Vector3(-5, 0.25, 5.2), Vector3(-5, 0.25, 5.2), Vector3(-5.2, 0.225, 5.2), Vector3(-5.6, 0.25, 5.2)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.76666665, 1.6333333, 2.5333333, 3.4666667, 4.3, 5.0333333, 5.7, 6.3, 6.5666666, 7.566667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.07679449, 1.5707964, 0), Vector3(0.07679449, 1.5707964, -0.017453292), Vector3(0.07679449, 1.5707964, 0.017453292), Vector3(0.07679449, 1.5707964, -0.017453292), Vector3(0.07679449, 1.5707964, 0.017453292), Vector3(0.07679449, 1.5707964, -0.017453292), Vector3(0, 1.5707964, 0.017453292), Vector3(-0.04363323, 1.5707964, 0.017453292), Vector3(-0.04363323, 1.5707964, -0.017453292), Vector3(0, 1.5707964, -0.017453292), Vector3(0, 1.5707964, 0.017453292)]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_f6a44"]
 _data = {
 &"INSPECT NPC": SubResource("Animation_vieuh"),
@@ -789,6 +845,8 @@ _data = {
 &"UNINSPECT NPC": SubResource("Animation_yjja3"),
 &"UNINSPECT_GUITAR": SubResource("Animation_swlj1"),
 &"break_guitar_inspect": SubResource("Animation_n5t1e"),
+&"enterLab": SubResource("Animation_nycv6"),
+&"escapeLab": SubResource("Animation_x4ftd"),
 &"hallwayToStage": SubResource("Animation_f6a44"),
 &"look_at_opponent": SubResource("Animation_1vm84"),
 &"playerFall": SubResource("Animation_tko6h"),
