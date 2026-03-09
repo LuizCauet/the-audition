@@ -1,0 +1,81 @@
+[gd_scene load_steps=9 format=3 uid="uid://dtmtwuntb0ld4"]
+
+[ext_resource type="Script" uid="uid://bvu2sa21bkrmr" path="res://Scenes/to_be_continued.gd" id="1_vcn8x"]
+[ext_resource type="Environment" uid="uid://dxyivphinxpfj" path="res://AuditionWorldEnvironment.tres" id="1_wyywr"]
+[ext_resource type="FontFile" uid="uid://ds0hc4hdb3wq5" path="res://Fonts/Magnolia MVB Std Regular/Magnolia MVB Std Regular.otf" id="2_vcn8x"]
+[ext_resource type="PackedScene" uid="uid://bmc04ikaav0sy" path="res://Models/DJ/dj.glb" id="3_vv76n"]
+[ext_resource type="AudioStream" uid="uid://dikwu24yu1aa1" path="res://Audio/SFX/you_win.ogg" id="4_r64w7"]
+
+[sub_resource type="Animation" id="Animation_wyywr"]
+resource_name = "fade_ion"
+length = 5.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("YOU WIN:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0.043137256)]
+}
+
+[sub_resource type="Animation" id="Animation_vcn8x"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("YOU WIN:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_vv76n"]
+_data = {
+&"RESET": SubResource("Animation_vcn8x"),
+&"fade_in": SubResource("Animation_wyywr")
+}
+
+[node name="ToBeContinued" type="Node3D"]
+script = ExtResource("1_vcn8x")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = ExtResource("1_wyywr")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4567976, 0)
+
+[node name="YOU WIN" type="Label3D" parent="."]
+transform = Transform3D(0.18039997, 0, 0, 0, 0.13317269, 0, 0, 0, 0.18039997, 0, 0.237982, -0.52495563)
+modulate = Color(1, 1, 1, 0)
+text = "to be continued"
+font = ExtResource("2_vcn8x")
+font_size = 64
+outline_size = 4
+
+[node name="dj" parent="." instance=ExtResource("3_vv76n")]
+transform = Transform3D(0.193, 0, 0, 0, 0.193, 0, 0, 0, 0.193, 0, -0.592, -1.147)
+
+[node name="MONSTER_HIGHLIGHT" type="SpotLight3D" parent="."]
+transform = Transform3D(-1, 2.4416547e-08, -8.3943874e-08, 0, 0.960206, 0.2792928, 8.742278e-08, 0.2792928, -0.960206, -6.083287e-08, 0.82300305, -2.345884)
+light_color = Color(0.7342467, 0.4491465, 0.37579232, 1)
+spot_range = 1.0611798
+
+[node name="Background" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_r64w7")
+autoplay = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_vv76n")
+}
+autoplay = "fade_in"
+
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]

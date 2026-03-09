@@ -1,4 +1,4 @@
-[gd_scene load_steps=278 format=3 uid="uid://c00klomkb2a75"]
+[gd_scene load_steps=282 format=3 uid="uid://c00klomkb2a75"]
 
 [ext_resource type="Texture2D" uid="uid://buupsjpi3x1v4" path="res://Textures/painted_concrete_02_4k.gltf/textures/painted_concrete_02_diff_4k.jpg" id="1_h2yge"]
 [ext_resource type="PackedScene" uid="uid://bs72ogkvdd7d6" path="res://Addons/proto_controller/proto_controller.tscn" id="1_ig7tw"]
@@ -135,6 +135,7 @@
 [ext_resource type="Script" uid="uid://caugwk3ankfhf" path="res://Scripts/SongManager.gd" id="120_tttfs"]
 [ext_resource type="PackedScene" uid="uid://drdqayqmeji75" path="res://Models/Walls/wall.glb" id="122_asu84"]
 [ext_resource type="PackedScene" uid="uid://bguy5brj1u1a5" path="res://Models/Walls/cracked wall.glb" id="123_qwt6e"]
+[ext_resource type="Script" uid="uid://c3kbhtborirfa" path="res://Models/Exit Door/lab_door.gd" id="130_ldnlw"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_53bls"]
 shader = ExtResource("2_h6isl")
@@ -517,6 +518,62 @@ tracks/1/keys = {
 "values": [Vector3(-0.45136577, 0.03607756, -0.015742378), Vector3(0, 0.4831595, 0)]
 }
 
+[sub_resource type="Animation" id="Animation_nycv6"]
+resource_name = "enterLab"
+length = 10.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 1.8333334, 2.7333333, 3.5666666, 4.3333335, 5.1, 7.8333335),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-1.3145766, 0.19673698, 5.41717), Vector3(-1.3145766, 0.19673698, 5.41717), Vector3(-1.6, 0.225, 5.3), Vector3(-1.8, 0.2, 5.2), Vector3(-2, 0.225, 5.2), Vector3(-2.2, 0.2, 5.2), Vector3(-2.4, 0.225, 5.2), Vector3(-2.6, 0.25, 5.2)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:rotation")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1, 1.8333334, 2.7333333, 3.5666666, 4.3333335, 5.1, 6.1249995, 6.3583326, 7.5916677, 7.8333335, 8.933333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.076205485, 0.51008916, 0.042558674), Vector3(0.07679449, 1.0471976, 0), Vector3(0.07679449, 1.3962634, 0.017453292), Vector3(0.07679449, 1.5707964, -0.017453292), Vector3(0.07679449, 1.5707964, 0.017453292), Vector3(0.07679449, 1.5707964, -0.017453292), Vector3(0.07679449, 1.5707964, 0.017453292), Vector3(0.07679449, 1.2217305, 0.019198623), Vector3(0.07679449, 1.2217305, 0.019198623), Vector3(0.07679449, 1.9198622, 0), Vector3(0.07679449, 1.9198622, 0), Vector3(0.07679449, 1.5707964, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_x4ftd"]
+resource_name = "escapeLab"
+length = 8.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.76666665, 1.6333333, 2.5333333, 3.4666667, 4.3, 5.0333333, 5.7, 6.5666666, 7.566667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-2.6, 0.25, 5.2), Vector3(-3, 0.225, 5.2), Vector3(-3.4, 0.25, 5.2), Vector3(-3.8, 0.225, 5.2), Vector3(-4.2, 0.25, 5.2), Vector3(-4.6, 0.225, 5.2), Vector3(-5, 0.25, 5.2), Vector3(-5, 0.25, 5.2), Vector3(-5.2, 0.225, 5.2), Vector3(-5.6, 0.25, 5.2)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.76666665, 1.6333333, 2.5333333, 3.4666667, 4.3, 5.0333333, 5.7, 6.3, 6.5666666, 7.566667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.07679449, 1.5707964, 0), Vector3(0.07679449, 1.5707964, -0.017453292), Vector3(0.07679449, 1.5707964, 0.017453292), Vector3(0.07679449, 1.5707964, -0.017453292), Vector3(0.07679449, 1.5707964, 0.017453292), Vector3(0.07679449, 1.5707964, -0.017453292), Vector3(0, 1.5707964, 0.017453292), Vector3(-0.04363323, 1.5707964, 0.017453292), Vector3(-0.04363323, 1.5707964, -0.017453292), Vector3(0, 1.5707964, -0.017453292), Vector3(0, 1.5707964, 0.017453292)]
+}
+
 [sub_resource type="Animation" id="Animation_f6a44"]
 resource_name = "hallwayToStage"
 length = 5.0
@@ -777,62 +834,6 @@ tracks/3/keys = {
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Vector3(0.061307907, 2.3841858e-07, 0.001991272), Vector3(0, 0, 0)]
-}
-
-[sub_resource type="Animation" id="Animation_nycv6"]
-resource_name = "enterLab"
-length = 10.0
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 1, 1.8333334, 2.7333333, 3.5666666, 4.3333335, 5.1, 7.8333335),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
-"update": 0,
-"values": [Vector3(-1.3145766, 0.19673698, 5.41717), Vector3(-1.3145766, 0.19673698, 5.41717), Vector3(-1.6, 0.225, 5.3), Vector3(-1.8, 0.2, 5.2), Vector3(-2, 0.225, 5.2), Vector3(-2.2, 0.2, 5.2), Vector3(-2.4, 0.225, 5.2), Vector3(-2.6, 0.25, 5.2)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath(".:rotation")
-tracks/1/interp = 2
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 1, 1.8333334, 2.7333333, 3.5666666, 4.3333335, 5.1, 6.1249995, 6.3583326, 7.5916677, 7.8333335, 8.933333),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
-"update": 0,
-"values": [Vector3(0.076205485, 0.51008916, 0.042558674), Vector3(0.07679449, 1.0471976, 0), Vector3(0.07679449, 1.3962634, 0.017453292), Vector3(0.07679449, 1.5707964, -0.017453292), Vector3(0.07679449, 1.5707964, 0.017453292), Vector3(0.07679449, 1.5707964, -0.017453292), Vector3(0.07679449, 1.5707964, 0.017453292), Vector3(0.07679449, 1.2217305, 0.019198623), Vector3(0.07679449, 1.2217305, 0.019198623), Vector3(0.07679449, 1.9198622, 0), Vector3(0.07679449, 1.9198622, 0), Vector3(0.07679449, 1.5707964, 0)]
-}
-
-[sub_resource type="Animation" id="Animation_x4ftd"]
-resource_name = "escapeLab"
-length = 8.0
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.76666665, 1.6333333, 2.5333333, 3.4666667, 4.3, 5.0333333, 5.7, 6.5666666, 7.566667),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
-"update": 0,
-"values": [Vector3(-2.6, 0.25, 5.2), Vector3(-3, 0.225, 5.2), Vector3(-3.4, 0.25, 5.2), Vector3(-3.8, 0.225, 5.2), Vector3(-4.2, 0.25, 5.2), Vector3(-4.6, 0.225, 5.2), Vector3(-5, 0.25, 5.2), Vector3(-5, 0.25, 5.2), Vector3(-5.2, 0.225, 5.2), Vector3(-5.6, 0.25, 5.2)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath(".:rotation")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.76666665, 1.6333333, 2.5333333, 3.4666667, 4.3, 5.0333333, 5.7, 6.3, 6.5666666, 7.566667),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
-"update": 0,
-"values": [Vector3(0.07679449, 1.5707964, 0), Vector3(0.07679449, 1.5707964, -0.017453292), Vector3(0.07679449, 1.5707964, 0.017453292), Vector3(0.07679449, 1.5707964, -0.017453292), Vector3(0.07679449, 1.5707964, 0.017453292), Vector3(0.07679449, 1.5707964, -0.017453292), Vector3(0, 1.5707964, 0.017453292), Vector3(-0.04363323, 1.5707964, 0.017453292), Vector3(-0.04363323, 1.5707964, -0.017453292), Vector3(0, 1.5707964, -0.017453292), Vector3(0, 1.5707964, 0.017453292)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_f6a44"]
@@ -1854,6 +1855,43 @@ _data = {
 &"spin": SubResource("Animation_smeu8")
 }
 
+[sub_resource type="Animation" id="Animation_arf1h"]
+resource_name = "open"
+length = 8.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(5, 6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 1.5707964, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_s0om5"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_gkfde"]
+_data = {
+&"RESET": SubResource("Animation_s0om5"),
+&"open": SubResource("Animation_arf1h")
+}
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_272bh"]
 albedo_color = Color(0.753984, 0.753984, 0.753984, 1)
 albedo_texture = ExtResource("1_h2yge")
@@ -1909,7 +1947,7 @@ size = Vector3(3.7878675, 0.9135742, 5.810791)
 shape = 1
 
 [node name="Player" parent="." instance=ExtResource("1_ig7tw")]
-transform = Transform3D(0.4427658, 0, 0.2322897, 0, 0.49999988, 0, -0.23228973, 0, 0.44276574, 5.699549, 0.21104026, 5.833089)
+transform = Transform3D(0.4427658, 0, 0.2322897, 0, 0.49999997, 0, -0.23228973, 0, 0.44276574, 5.699549, 0.21104026, 5.833089)
 
 [node name="Mesh" parent="Player" index="0"]
 visible = false
@@ -2058,7 +2096,7 @@ bones/9/rotation = Quaternion(0.29490623, 0.12063074, -0.03755979, 0.94713664)
 visible = false
 
 [node name="Plane" parent="Player/bisection_Final_Textured" index="3"]
-transform = Transform3D(-11.606003, 0, 0, 0, -11.606003, 0, 0, 0, -11.606003, -0.0003681183, -0.013707161, -0.0010070801)
+transform = Transform3D(-11.606003, 1.7763568e-14, 0, -7.1054274e-15, -11.606003, 5.960465e-08, 0, 7.573118e-15, -11.606003, -0.00037002563, -0.013707161, -0.0010089874)
 
 [node name="AnimationPlayer" parent="Player/bisection_Final_Textured" index="4"]
 libraries = {
@@ -2201,6 +2239,7 @@ visible = false
 visible = false
 
 [node name="VISUALIZE_The First Props" parent="GreenRoom/Props" instance=ExtResource("22_s4o1y")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.001954615, 0.004920721, -0.03491211)
 visible = false
 
 [node name="Ceiling2" parent="GreenRoom" instance=ExtResource("116_u81y6")]
@@ -2209,13 +2248,13 @@ transform = Transform3D(0.06978684, 0, 0, 0, 0.06978684, 0, 0, 0, 0.06978684, 6.
 [node name="Hallway_Walls" type="Node3D" parent="GreenRoom"]
 
 [node name="wall3" parent="GreenRoom/Hallway_Walls" instance=ExtResource("122_asu84")]
-transform = Transform3D(0.5, 0, 6.364378e-08, 0, 0.255, 0, -8.742278e-08, 0, 0.364, 4.0574994, 0.174, 3.816687)
+transform = Transform3D(0.5, 0, 2.8652929e-08, 0, 0.2805101, 0, -8.742278e-08, 0, 0.16387564, 4.0574994, 0.12931594, 4.422847)
 
 [node name="wall4" parent="GreenRoom/Hallway_Walls" instance=ExtResource("122_asu84")]
 transform = Transform3D(0.5, 0, 6.364378e-08, 0, 0.255, 0, -8.742278e-08, 0, 0.364, 4.0575, 0.174, 6.7415624)
 
 [node name="wall5" parent="GreenRoom/Hallway_Walls" instance=ExtResource("122_asu84")]
-transform = Transform3D(0.5, 0, 6.364378e-08, 0, 0.255, 0, -8.742278e-08, 0, 0.364, 4.0575, 1.4971768, 5.688649)
+transform = Transform3D(0.5, 0, 6.364378e-08, 0, 0.255, 0, -8.742278e-08, 0, 0.364, 4.0594797, 1.4971768, 6.0059423)
 
 [node name="cracked wall2" parent="GreenRoom/Hallway_Walls" instance=ExtResource("123_qwt6e")]
 transform = Transform3D(3.3963744e-08, 0, -0.25899994, 0, 0.25899994, 0, 0.25899994, 0, 3.3963744e-08, 3.2800105, 0.19024457, 4.705449)
@@ -75097,15 +75136,11 @@ transform = Transform3D(3.3963737e-08, 0, -0.25899994, 0, 0.25899994, 0, 0.25899
 [node name="BrickWall6" parent="LabRoom" instance=ExtResource("122_asu84")]
 transform = Transform3D(-0.25899994, 0, -2.2642492e-08, 0, 0.25899994, 0, 2.2642492e-08, 0, -0.25899994, -5.395894, 0.19024457, 6.2803025)
 
-[node name="ExitDoorTex" parent="LabRoom" instance=ExtResource("105_k1udn")]
-transform = Transform3D(0.14225914, 0, 0, 0, 0.14225914, 0, 0, 0, 0.14225914, -5.407794, 0.21281216, 5.159715)
-script = null
-
 [node name="BrickWall7" parent="LabRoom" instance=ExtResource("122_asu84")]
-transform = Transform3D(-0.25899994, 0, -2.2642492e-08, 0, 0.25899994, 0, 2.2642492e-08, 0, -0.25899994, -5.395894, 0.19024457, 4.0362577)
+transform = Transform3D(-0.25899994, 0, -2.2642492e-08, 0, 0.25899994, 0, 2.2642492e-08, 0, -0.25899994, -5.395894, 0.19686116, 4.0362577)
 
 [node name="BrickWall8" parent="LabRoom" instance=ExtResource("122_asu84")]
-transform = Transform3D(-0.25899994, 0, -2.2642492e-08, 0, 0.25899994, 0, 2.2642492e-08, 0, -0.25899994, -5.395894, 1.4020984, 5.591307)
+transform = Transform3D(-0.25899994, 0, -2.2642492e-08, 0, 0.25899994, 0, 2.2642492e-08, 0, -0.25899994, -5.388943, 1.4020984, 5.591307)
 
 [node name="Ceiling4" parent="LabRoom" instance=ExtResource("116_u81y6")]
 transform = Transform3D(0.06978684, 0, 0, 0, 0.06978684, 0, 0, 0, 0.06978684, -3.8722663, 1.752, 5.637)
@@ -75119,6 +75154,7 @@ transform = Transform3D(-1.944087e-08, 0, 0.44475526, -3.888174e-08, -0.44475526
 transform = Transform3D(-9.8281895e-08, -1.9656379e-07, 2.2484276, 6.0175133e-22, -2.2484276, -1.9656379e-07, 2.2484276, -8.592076e-15, 9.8281895e-08, 0.03336239, 0.2528131, -0.049427986)
 light_color = Color(1, 0, 0, 1)
 omni_range = 2.22
+script = ExtResource("37_1iygd")
 
 [node name="Camera3D" type="Camera3D" parent="LabRoom"]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.3157208, 1.0768316, 5.1756215)
@@ -75215,6 +75251,18 @@ transform = Transform3D(0.35671422, 0, 0, 0, 0.23836903, 0, 0, 0, 0.35671422, -4
 
 [node name="LIQUID" parent="LabRoom/PrevTubes/AnimatedTube6" index="0"]
 visible = false
+
+[node name="LabDoor_Rotator" type="Node3D" parent="LabRoom"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.401381, 0.18620542, 5.479475)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="LabRoom/LabDoor_Rotator"]
+libraries = {
+&"": SubResource("AnimationLibrary_gkfde")
+}
+
+[node name="ExitDoorTex" parent="LabRoom/LabDoor_Rotator" instance=ExtResource("105_k1udn")]
+transform = Transform3D(0.14225914, 0, 0, 0, 0.14225914, 0, 0, 0, 0.14225914, -0.006412983, 0.026606739, -0.31975985)
+script = ExtResource("130_ldnlw")
 
 [node name="GreyBox" type="CSGCombiner3D" parent="."]
 use_collision = true
@@ -75574,6 +75622,8 @@ transform = Transform3D(-1.1321247e-08, 0, -0.25899994, 0, 0.25899994, 0, 0.2589
 [connection signal="mouse_entered" from="TUTORIAL_NPC_OLD/NPC_AREA" to="." method="_on_npc_area_mouse_entered"]
 [connection signal="mouse_exited" from="TUTORIAL_NPC_OLD/NPC_AREA" to="." method="_on_npc_area_mouse_exited"]
 [connection signal="animation_finished" from="Saws/Player_saw/Approach" to="." method="_on_saw_player_animation_finished"]
+[connection signal="animation_finished" from="LabRoom/LabDoor_Rotator/AnimationPlayer" to="." method="_on_labDoor_animation_player_animation_finished"]
+[connection signal="animation_finished" from="LabRoom/LabDoor_Rotator/AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
 
 [editable path="Player"]
 [editable path="Player/low poly man 2"]
@@ -75583,7 +75633,7 @@ transform = Transform3D(-1.1321247e-08, 0, -0.25899994, 0, 0.25899994, 0, 0.2589
 [editable path="GreenRoom/Props/FutureProps/Hallway Props/Pipes/pipes_FORAUDITION3"]
 [editable path="GreenRoom/Props/FutureProps/Hallway Props/Pipes/pipes_FORAUDITION4"]
 [editable path="GreenRoom/Props/FutureProps/Hallway Props/Pipes/pipes_FORAUDITION5"]
-[editable path="GreenRoom/Props/FutureProps/Hallway Props/ExitDoorTex"]
+[editable path="GreenRoom/Props/FutureProps/Hallway Props/ExitDoorRotator/ExitDoorTex"]
 [editable path="GreenRoom/Props/FutureProps/audio_receiver/AudioReceiverCables"]
 [editable path="GreenRoom/Props/VISUALIZE_The First Props"]
 [editable path="GreenRoom/Props/VISUALIZE_The First Props/Hallway Props/Pipes/pipes_FORAUDITION2"]
@@ -76235,7 +76285,6 @@ transform = Transform3D(-1.1321247e-08, 0, -0.25899994, 0, 0.25899994, 0, 0.2589
 [editable path="TUTORIAL_NPC_OLD/newPlayerModelAnimated_fixed"]
 [editable path="Saws/Player_saw/Rotator/ImprovedArmSeperateJoint"]
 [editable path="Saws/Opponent_Saw/Rotator2/ImprovedArmSeperateJoint2"]
-[editable path="LabRoom/ExitDoorTex"]
 [editable path="LabRoom/JesusTubes/A_Tube6"]
 [editable path="LabRoom/PrevTubes/AnimatedTube"]
 [editable path="LabRoom/PrevTubes/AnimatedTube2"]
@@ -76243,5 +76292,6 @@ transform = Transform3D(-1.1321247e-08, 0, -0.25899994, 0, 0.25899994, 0, 0.2589
 [editable path="LabRoom/PrevTubes/AnimatedTube4"]
 [editable path="LabRoom/PrevTubes/AnimatedTube5"]
 [editable path="LabRoom/PrevTubes/AnimatedTube6"]
+[editable path="LabRoom/LabDoor_Rotator/ExitDoorTex"]
 [editable path="GreyBox/pipes_FORAUDITION"]
 [editable path="GreyBox/pipes_FORAUDITION2"]

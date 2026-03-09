@@ -1,0 +1,45 @@
+[remap]
+
+importer="texture"
+type="CompressedTexture2D"
+uid="uid://i7he6kyobnv8"
+path.s3tc="res://.godot/imported/Arm animaton1_ArmBlock1.png-8537257285ca69d6054a88a5522588d7.s3tc.ctex"
+path.etc2="res://.godot/imported/Arm animaton1_ArmBlock1.png-8537257285ca69d6054a88a5522588d7.etc2.ctex"
+metadata={
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
+}
+generator_parameters={
+"md5": "1e6b843185fc52ca99ac6f22ef3cda8c"
+}
+
+[deps]
+
+source_file="res://Models/RoboticArm/Arm animaton1_ArmBlock1.png"
+dest_files=["res://.godot/imported/Arm animaton1_ArmBlock1.png-8537257285ca69d6054a88a5522588d7.s3tc.ctex", "res://.godot/imported/Arm animaton1_ArmBlock1.png-8537257285ca69d6054a88a5522588d7.etc2.ctex"]
+
+[params]
+
+compress/mode=2
+compress/high_quality=false
+compress/lossy_quality=0.7
+compress/uastc_level=0
+compress/rdo_quality_loss=0.0
+compress/hdr_compression=1
+compress/normal_map=0
+compress/channel_pack=0
+mipmaps/generate=true
+mipmaps/limit=-1
+roughness/mode=0
+roughness/src_normal=""
+process/channel_remap/red=0
+process/channel_remap/green=1
+process/channel_remap/blue=2
+process/channel_remap/alpha=3
+process/fix_alpha_border=true
+process/premult_alpha=false
+process/normal_map_invert_y=false
+process/hdr_as_srgb=false
+process/hdr_clamp_exposure=false
+process/size_limit=0
+detect_3d/compress_to=0

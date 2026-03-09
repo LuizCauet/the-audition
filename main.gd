@@ -21,6 +21,7 @@ var door_clicked = false
 @onready var PlayerIdleAnim := $Player/idleAnimation
 @onready var song_manager : SongManager = $Audio/SongManager
 @onready var PropsContainer : Node3D = $GreenRoom/Props
+var chosenVariant : VariantResource
 
 signal chosen_variant_signal(VariantResource)
 
@@ -38,7 +39,7 @@ func _ready():
 	BGMManager.play_next_bgm()
 	
 	# Load Venue Props
-	var chosenVariant : VariantResource = VenueManager.apply_new_variant(PropsContainer)
+	chosenVariant = VenueManager.apply_new_variant(PropsContainer)
 	chosen_variant_signal.emit(chosenVariant)
 	checkVariantFlags(chosenVariant)
 	
@@ -123,7 +124,7 @@ func kill_opponent_and_reset():
 func _on_stage_entrance_input_event(_camera: Node, event: InputEvent, _event_position: Vector3, _normal: Vector3, _shape_idx: int) -> void:
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		Input.set_default_cursor_shape(Input.CURSOR_ARROW)
-		# Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+		Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 		$Player/AnimationPlayer.play("hallwayToStage")
 		#WalkOnLightNoise.stop()
 		#StageWalkOn.stop()
@@ -448,3 +449,6 @@ func _on_npc_area_input_event(_camera: Node, event: InputEvent, _event_position:
 
 func _on_saw_player_animation_finished(_anim_name: StringName) -> void:
 	kill_and_reset()
+
+func _on_labDoor_animation_player_animation_finished(_anim_name: StringName) -> void:
+	Transition.fade_to_scene("res://Scenes/ToBeContinued.tscn")

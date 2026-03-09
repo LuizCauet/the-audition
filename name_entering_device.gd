@@ -123,6 +123,8 @@ func _input(event):
 		# ENTER
 		if event.keycode == KEY_ENTER:
 			press_key("ENTER")
+			if current_name == "":
+				return
 			$Bell.play()
 			complete()
 			return
