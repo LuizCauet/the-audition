@@ -1,0 +1,17 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://citk7wdailcmu"
+
+[deps]
+
+files=["res://Hendrix Engine/Neural Network/rankings.Original Index.translation", "res://Hendrix Engine/Neural Network/rankings.Sequence Data.translation", "res://Hendrix Engine/Neural Network/rankings.Elo Rating.translation", "res://Hendrix Engine/Neural Network/rankings.Wins.translation", "res://Hendrix Engine/Neural Network/rankings.Losses.translation", "res://Hendrix Engine/Neural Network/rankings.Win %.translation", "res://Hendrix Engine/Neural Network/rankings.Comparisons Count.translation"]
+
+source_file="res://Hendrix Engine/Neural Network/rankings.csv"
+dest_files=["res://Hendrix Engine/Neural Network/rankings.Original Index.translation", "res://Hendrix Engine/Neural Network/rankings.Sequence Data.translation", "res://Hendrix Engine/Neural Network/rankings.Elo Rating.translation", "res://Hendrix Engine/Neural Network/rankings.Wins.translation", "res://Hendrix Engine/Neural Network/rankings.Losses.translation", "res://Hendrix Engine/Neural Network/rankings.Win %.translation", "res://Hendrix Engine/Neural Network/rankings.Comparisons Count.translation"]
+
+[params]
+
+compress=true
+delimiter=0
