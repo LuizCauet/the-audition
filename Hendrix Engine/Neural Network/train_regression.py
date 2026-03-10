@@ -187,8 +187,8 @@ def main():
                 "epoch": epoch,
                 "model_state_dict": model.state_dict(),
                 "optimizer_state_dict": optimizer.state_dict(),
-                "val_loss": val_loss,
-                "spearman": spearman,
+                "val_loss": float(val_loss),
+                "spearman": float(spearman) if spearman == spearman else 0.0,
             }, save_path)
         else:
             patience_counter += 1

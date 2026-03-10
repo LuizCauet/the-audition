@@ -33,8 +33,8 @@ class SoloModel(nn.Module):
     """
 
     def __init__(self, num_notes: int = NUM_NOTES, embed_dim: int = 16,
-                 conv_channels: int = 64, head_dim: int = 64,
-                 dropout_conv: float = 0.1, dropout_head: float = 0.2):
+                 conv_channels: int = 32, head_dim: int = 32,
+                 dropout_conv: float = 0.2, dropout_head: float = 0.3):
         super().__init__()
 
         self.note_embed = nn.Embedding(num_notes, embed_dim)
@@ -148,7 +148,7 @@ def score_solo(
     # Load model once, cache for subsequent calls
     if cache_key not in _cached_model:
         model = SoloModel()
-        checkpoint = torch.load(model_path, map_location=device, weights_only=True)
+        checkpoint = torch.load(model_path, map_location=device, weights_only=False)
         model.load_state_dict(checkpoint["model_state_dict"])
         model.to(device)
         model.eval()

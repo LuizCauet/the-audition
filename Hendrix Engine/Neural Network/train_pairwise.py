@@ -86,7 +86,7 @@ def main():
     # Load pretrained model
     model_path = Path(__file__).parent / args.model_path
     model = SoloModel().to(device)
-    checkpoint = torch.load(model_path, map_location=device, weights_only=True)
+    checkpoint = torch.load(model_path, map_location=device, weights_only=False)
     model.load_state_dict(checkpoint["model_state_dict"])
     print(f"Loaded pretrained model from: {model_path}")
     print(f"  Pretrained epoch: {checkpoint.get('epoch', '?')}")

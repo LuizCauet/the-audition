@@ -80,7 +80,7 @@ def main():
     # Load model
     model_path = Path(__file__).parent / args.model_path
     model = SoloModel().to(device)
-    checkpoint = torch.load(model_path, map_location=device, weights_only=True)
+    checkpoint = torch.load(model_path, map_location=device, weights_only=False)
     model.load_state_dict(checkpoint["model_state_dict"])
     print(f"Loaded model from: {model_path}")
 
@@ -140,7 +140,7 @@ def main():
                    linewidth=0.3)
         ax.set_xlabel("True Elo Score")
         ax.set_ylabel("Predicted Score")
-        ax.set_title(f"Solo Taste Model — Spearman={spearman:.3f}")
+        ax.set_title(f"Hendrix Engine Model — Spearman={spearman:.3f}")
 
         # Fit line
         z = np.polyfit(targets, predictions, 1)
