@@ -4,8 +4,16 @@ import multiprocessing.pool as mpool
 import os
 import random
 import shutil
+import sys
 import time
 import math
+from pathlib import Path
+
+neural_network_dir = Path(__file__).resolve().parents[1] / "Neural Network"
+if str(neural_network_dir) not in sys.path:
+    sys.path.insert(0, str(neural_network_dir))
+
+from model import score_solo
 
 max_note = 12
 max_beat_len = 128
@@ -111,41 +119,48 @@ class Individual_Seq(object):
 
 
 def generate_successors(population, generation):
-    #Current Implementation:
-    """
-    fit_parents = top fittest 50% of population
-    population_copy = eventually turns into the least fit 50% of population due to line 159
+    # Return early so empty populations never hit sorting or random selection.
+    if not population:
+        return []
 
-    uses fittest population as parents for first 5 generations, then after generation 5 parent 1 is from fit pop. and parent 2 is from least fit pop. 
-    """
+    # Rank a copy of the population from most fit to least fit.
+    ranked_population = sorted(
+        population,
+        key=lambda individual: individual.fitness(),
+        reverse=True,
+    )
+
+    # Split the ranked population so odd sizes keep a larger fit parent pool.
+    split_index = int(math.ceil(len(ranked_population) / 2))
+    fit_parents = ranked_population[:split_index]
+    population_copy = ranked_population[split_index:]
+
+    # Build the next generation until it matches the current population size.
     results = []
-    population_copy = []
-    fit_parents = []
-    for every in population:
-        population_copy.append(every)
-
-    num_parents = 0.50 * len(population)
-    while len(fit_parents) < num_parents:
-        highest_fitness = max(population_copy, key = lambda individual: individual.fitness())
-        population_copy.remove(highest_fitness)
-        
-        fit_parents.append(highest_fitness)
-
-
     while len(results) < len(population):
+        # Parent 1 always comes from the fittest half of the population.
         parent1 = random.choice(fit_parents)
 
-        if generation < 5:
-            parent2 = random.choice(fit_parents)
-            while parent1 == parent2:
-                parent2 = random.choice(fit_parents)
-        else: 
-            parent2 = random.choice(population_copy)
+        # For generations 1-5 use only fit parents; after that mix in the
+        # lower-fitness half unless the population is too small to provide one.
+        if generation <= 5 or not population_copy:
+            parent_pool = fit_parents
+        else:
+            parent_pool = population_copy
 
-        child = parent1.generate_children(parent2)
+        # Choose Parent 2 from the active pool for this generation.
+        parent2 = random.choice(parent_pool)
 
-        results.append(child)
-    
+        # Avoid pairing an individual with itself when both parents come from
+        # the same pool and there is another valid choice available.
+        if parent_pool is fit_parents and len(parent_pool) > 1:
+            while parent2 is parent1:
+                parent2 = random.choice(parent_pool)
+
+        # Delegate crossover and mutation to the individual implementation.
+        results.append(parent1.generate_children(parent2))
+
+    # Return a full successor population for the next GA generation.
     return results
 
 Individual = Individual_Seq

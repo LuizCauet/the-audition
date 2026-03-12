@@ -20,3 +20,4 @@ mono_crash.*.json
 *.tscn.tmp
 *.tres.tmp
 *.godot.tmp
+/Hendrix Engine/Genetic Algorithm/misc
