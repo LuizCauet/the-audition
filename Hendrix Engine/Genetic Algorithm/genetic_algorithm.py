@@ -24,18 +24,19 @@ class Individual_Seq(object):
         total_beats = 0
 
         while total_beats < max_beat_len:
-            chosen_note = random.choices()
-            chosen_len = random.choices()
+            chosen_note = random.randrange(0,12)
+            chosen_len = random.randrange(0,128)
             new_element = [chosen_note,chosen_len]
 
-            for x in range(0, len(self.genome)-1, 2):
-                chosen_note = random.randrange(0,12)
-                chosen_len = random.randrange(0,128)
-                while total_beats + chosen_len > total_beats:
+            for x in range(0, len(self.genome)-1):
+                if x%2 != 0:
+                    chosen_note = random.randrange(0,12)
                     chosen_len = random.randrange(0,128)
-                new_element = [chosen_note,chosen_len]
-                genome.append(new_element)
-                total_beats += new_element[1]
+                    while total_beats + chosen_len > total_beats:
+                        chosen_len = random.randrange(0,128)
+                    new_element = [chosen_note,chosen_len]
+                    genome.append(new_element)
+                total_beats += genome[x][1]
 
         #TODO: Contstraints
         return genome
@@ -50,8 +51,8 @@ class Individual_Seq(object):
             #chooses rand parent and appends element until 128 beats
             #or if seq doesn't reach 128 beats then appends random elements
             chosen_parent = random.choice((self,other))
-            chosen_note = random.choices()
-            chosen_len = random.choices()
+            chosen_note = random.randrange(0,12)
+            chosen_len = random.randrange(0,128)
             new_element = [chosen_note,chosen_len]
 
             if chosen_parent.genome[x]:
@@ -93,7 +94,7 @@ class Individual_Seq(object):
             chosen_len = random.choices()
             new_element = [chosen_note,chosen_len]
 
-            for x in range(0, len(cls.genome)-1, 2):
+            while total_beats < max_beat_len:
                 chosen_note = random.randrange(0,12)
                 chosen_len = random.randrange(0,128)
                 while total_beats + chosen_len > total_beats:
