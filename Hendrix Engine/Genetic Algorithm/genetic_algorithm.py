@@ -90,8 +90,8 @@ class Individual_Seq(object):
         total_beats = 0
 
         while total_beats < max_beat_len:
-            chosen_note = random.choices()
-            chosen_len = random.choices()
+            chosen_note = random.randrange(0,12)
+            chosen_len = random.randrange(0,128)
             new_element = [chosen_note,chosen_len]
 
             while total_beats < max_beat_len:
