@@ -26,28 +26,34 @@ class Individual_Seq(object):
         self._fitness = None
 
     def mutate(self, genome):
-        #current implementation:
-        #iterates through current sequence and randomizes every other element
 
-        total_beats = 0
+        # Copy genome so we don't modify the parent
+        new_genome = copy.deepcopy(genome)
 
-        while total_beats < max_beat_len:
-            chosen_note = random.randrange(0,12)
-            chosen_len = random.randrange(0,128)
-            new_element = [chosen_note,chosen_len]
+        # If genome is empty, returns
+        if len(new_genome) == 0:
+            return new_genome
+        
+        # Chooses mutation type
+        mutation_type = random.choice(["random_note", "swap"])
 
-            for x in range(0, len(self.genome)-1):
-                if x%2 != 0:
-                    chosen_note = random.randrange(0,12)
-                    chosen_len = random.randrange(0,128)
-                    while total_beats + chosen_len > total_beats:
-                        chosen_len = random.randrange(0,128)
-                    new_element = [chosen_note,chosen_len]
-                    genome.append(new_element)
-                total_beats += genome[x][1]
+        # Change a random note (keeps the rhythm but changes the melody)
+        if mutation_type == "random_note":
+            idx = random.randrange(len(new_genome))
+            new_note = random.randrange(0, max_note)
 
+            new_genome[idx][0] = new_note
+
+        # Swap two notes, preserves the notes, but changes their order
+        elif mutation_type == "swap" and len(new_genome) > 1:
+
+            i, j = random.sample(range(len(new_genome)), 2)
+
+            new_genome[i][0], new_genome[j][0] = new_genome[j][0], new_genome[i][0]
+        
         #TODO: Contstraints
-        return genome
+
+        return new_genome
                     
     def generate_children(self, other):
         new_genome = copy.deepcopy(self.genome)
