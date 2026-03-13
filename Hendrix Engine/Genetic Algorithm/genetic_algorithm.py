@@ -41,14 +41,14 @@ class Individual_Seq(object):
             idx = random.randrange(len(new_genome))
             new_note = random.randrange(0, max_note)
 
-            new_genome[idx][0] = new_note
+            new_genome[idx] = (new_note, new_genome[idx][1])
 
         # Swap two notes, preserves the notes, but changes their order
         elif mutation_type == "swap" and len(new_genome) > 1:
 
             i, j = random.sample(range(len(new_genome)), 2)
 
-            new_genome[i][0], new_genome[j][0] = new_genome[j][0], new_genome[i][0]
+            new_genome[i], new_genome[j] = (new_genome[j][0], new_genome[i][1]), (new_genome[i][0], new_genome[j][1])
         
         #TODO: Contstraints
 
@@ -69,7 +69,7 @@ class Individual_Seq(object):
             else:
                 chosen_note = random.randrange(0, max_note + 1)
                 chosen_len = random.randint(1, min(remaining, 16))
-            new_genome.append([chosen_note, chosen_len])
+            new_genome.append((chosen_note, chosen_len))
             total_beats += chosen_len
             x += 1
 
@@ -111,7 +111,7 @@ class Individual_Seq(object):
             remaining = max_beat_len - total_beats
             chosen_note = random.randrange(0, max_note + 1)  # 0-12 including rest
             chosen_len = random.randint(1, min(remaining, 16))
-            g.append([chosen_note, chosen_len])
+            g.append((chosen_note, chosen_len))
             total_beats += chosen_len
 
         return cls(g)
