@@ -1,12 +1,14 @@
-import copy
-import heapq
+# Genetic algorithm that evolves 128-beat guitar-note sequences.
+# The neural network in ../Neural Network/model.py is the fitness function.
+# This file is intended to be imported and called by another script that
+# decides what to do with the final scored population.
+
+import math
 import multiprocessing.pool as mpool
 import os
 import random
-import shutil
 import sys
 import time
-import math
 from pathlib import Path
 
 neural_network_dir = Path(__file__).resolve().parents[1] / "Neural Network"
@@ -15,218 +17,232 @@ if str(neural_network_dir) not in sys.path:
 
 from model import score_solo
 
-max_note = 12
-max_beat_len = 128
+MAX_NOTE = 12
+MAX_BEAT_LEN = 128
+DURATION_CHOICES = (1, 2, 3, 4, 6, 8)
+DURATION_WEIGHTS = (1472, 1820, 640, 1110, 48, 130)
+POP_LIMIT = 480
+MAX_GENERATION = 10
+MUTATION_RATE = 0.40
+OUTPUT_COUNT = 10
+
+
+def _normalize_genome(genome):
+    # Keep each event as integer [note, duration] data.
+    return [[int(note), int(duration)] for note, duration in genome]
+
+
+def _random_event(remaining_beats):
+    # Make one short event that still fits in the remaining beats.
+    return [random.randrange(MAX_NOTE), _choose_duration(remaining_beats)]
+
+
+def _choose_duration(remaining_beats, preferred_duration=None):
+    # Prefer a valid parent duration, otherwise sample from short training rhythms.
+    valid_choices = [duration for duration in DURATION_CHOICES if duration <= remaining_beats]
+    valid_weights = [
+        weight
+        for duration, weight in zip(DURATION_CHOICES, DURATION_WEIGHTS)
+        if duration <= remaining_beats
+    ]
+
+    if preferred_duration in valid_choices:
+        return preferred_duration
+
+    return random.choices(valid_choices, weights=valid_weights, k=1)[0]
+
+
+def format_sequence(genome):
+    # Match the existing plain-text sequence file format.
+    return "[" + ", ".join(f"({note},{duration})" for note, duration in genome) + "]"
+
+
+def write_sequences(path, individuals, limit=OUTPUT_COUNT):
+    # Save the top sequences as one sequence per line.
+    lines = [format_sequence(individual.genome) for individual in individuals[:limit]]
+    path.write_text("\n".join(lines) + ("\n" if lines else ""))
+
+
+def top_individuals(population, limit=OUTPUT_COUNT):
+    # Return the highest-scoring individuals in descending fitness order.
+    return sorted(population, key=Individual.fitness, reverse=True)[:limit]
+
+
+def best_individual(population):
+    # Return the single highest-scoring individual from the population.
+    return top_individuals(population, limit=1)[0]
+
 
 class Individual_Seq(object):
+    # Store one candidate melody and its cached fitness score.
     __slots__ = ["genome", "_fitness"]
 
     def __init__(self, genome):
-        self.genome = copy.deepcopy(genome)
+        # Normalize the genome and clear any old fitness value.
+        self.genome = _normalize_genome(genome)
         self._fitness = None
 
-    def mutate(self, genome):
-        # Copy genome so we don't modify the parent
-        new_genome = copy.deepcopy(genome)
-
-        # If genome is empty, returns
-        if len(new_genome) == 0:
-            return new_genome
-        
-        # Chooses mutation type
-        mutation_type = random.choice(["random_note", "swap"])
-
-        # Change a random note (keeps the rhythm but changes the melody)
-        if mutation_type == "random_note":
-            idx = random.randrange(len(new_genome))
-            new_note = random.randrange(0, max_note)
-
-            new_genome[idx][0] = new_note
-
-        # Swap two notes, preserves the notes, but changes their order
-        elif mutation_type == "swap" and len(new_genome) > 1:
-
-            i, j = random.sample(range(len(new_genome)), 2)
-
-            new_genome[i][0], new_genome[j][0] = new_genome[j][0], new_genome[i][0]
-        
-        #TODO: Contstraints
-
-        return new_genome
-                    
-    def generate_children(self, other):
-        new_genome = []
-        total_beats = 0
-        x = 0
-        while total_beats < max_beat_len:
-            chosen_parent = random.choice((self, other))
-            remaining = max_beat_len - total_beats
-            if x < len(chosen_parent.genome):
-                chosen_note = chosen_parent.genome[x][0]
-                chosen_len = min(chosen_parent.genome[x][1], remaining)
-                if chosen_len <= 0:
-                    chosen_len = random.randint(1, min(remaining, 16))
-            else:
-                chosen_note = random.randrange(0, max_note + 1)
-                chosen_len = random.randint(1, min(remaining, 16))
-            new_genome.append([chosen_note, chosen_len])
-            total_beats += chosen_len
-            x += 1
-
-        #TODO: Contstraints
-        
-        #mutation
-        if random.random() < .40:
-            return Individual_Seq(self.mutate(new_genome))
-        
-        return Individual_Seq(new_genome)
-
     def fitness(self):
+        # Return the cached score and fail loudly if it was never computed.
         if self._fitness is None:
-            model_path = Path(__file__).resolve().parents[1] / "Neural Network" / "best_model_pairwise.pt"
-            self._fitness = score_solo(self.genome, model_path=model_path)
+            raise ValueError("Fitness has not been calculated for this individual.")
         return self._fitness
 
-    @classmethod
-    def calculate_fitness(cls, individual):
-        individual.fitness()
-        return individual
+    def calculate_fitness(self):
+        # Score the genome with the neural network and cache the result.
+        self._fitness = score_solo(self.genome)
+        return self
+
+    def mutate(self, genome):
+        # Change notes without changing durations so beat totals stay valid.
+        new_genome = _normalize_genome(genome)
+        if not new_genome:
+            return new_genome
+
+        mutation_type = random.choice(["random_note", "swap"])
+        if mutation_type == "random_note":
+            idx = random.randrange(len(new_genome))
+            new_genome[idx][0] = random.randrange(MAX_NOTE)
+        elif len(new_genome) > 1:
+            i, j = random.sample(range(len(new_genome)), 2)
+            new_genome[i][0], new_genome[j][0] = new_genome[j][0], new_genome[i][0]
+
+        return new_genome
+
+    def generate_children(self, other):
+        # Build one child from both parents using short allowed durations.
+        child_genome = []
+        parent_indices = {id(self): 0, id(other): 0}
+        total_beats = 0
+
+        while total_beats < MAX_BEAT_LEN:
+            remaining_beats = MAX_BEAT_LEN - total_beats
+            chosen_parent = random.choice((self, other))
+            parent_index = parent_indices[id(chosen_parent)]
+
+            if parent_index < len(chosen_parent.genome):
+                chosen_note, chosen_len = chosen_parent.genome[parent_index]
+                parent_indices[id(chosen_parent)] += 1
+            else:
+                chosen_note, chosen_len = _random_event(remaining_beats)
+
+            chosen_len = _choose_duration(remaining_beats, preferred_duration=chosen_len)
+            child_genome.append([chosen_note, chosen_len])
+            total_beats += chosen_len
+
+        if random.random() < MUTATION_RATE:
+            child_genome = self.mutate(child_genome)
+
+        return Individual_Seq(child_genome)
 
     def print_seq(self):
+        # Print the current genome for quick debugging.
         print(self.genome)
 
-    # These both start with every floor tile filled with Xs
-    # STUDENT Feel free to change these
     @classmethod
     def empty_individual(cls):
-        g = []
-        return cls(g)
+        # Allow an empty starter sequence in the initial population.
+        return cls([])
 
     @classmethod
     def random_individual(cls):
-        g = []
+        # Create a random sequence that sums to exactly 128 beats.
+        genome = []
         total_beats = 0
 
-        while total_beats < max_beat_len:
-            remaining = max_beat_len - total_beats
-            chosen_note = random.randrange(0, max_note + 1)  # 0-12 including rest
-            chosen_len = random.randint(1, min(remaining, 16))
-            g.append([chosen_note, chosen_len])
-            total_beats += chosen_len
+        while total_beats < MAX_BEAT_LEN:
+            remaining_beats = MAX_BEAT_LEN - total_beats
+            event = _random_event(remaining_beats)
+            genome.append(event)
+            total_beats += event[1]
 
-        return cls(g)
-
-# Inspired by https://www.researchgate.net/profile/Philippe_Pasquier/publication/220867545_Towards_a_Generic_Framework_for_Automated_Video_Game_Level_Creation/links/0912f510ac2bed57d1000000.pdf
+        return cls(genome)
 
 
 def generate_successors(population, generation):
-    # Return early so empty populations never hit sorting or random selection.
+    # Breed the next generation from the scored population.
     if not population:
         return []
 
-    # Rank a copy of the population from most fit to least fit.
     ranked_population = sorted(
         population,
         key=lambda individual: individual.fitness(),
         reverse=True,
     )
 
-    # Split the ranked population so odd sizes keep a larger fit parent pool.
     split_index = int(math.ceil(len(ranked_population) / 2))
     fit_parents = ranked_population[:split_index]
     population_copy = ranked_population[split_index:]
 
-    # Build the next generation until it matches the current population size.
     results = []
     while len(results) < len(population):
-        # Parent 1 always comes from the fittest half of the population.
         parent1 = random.choice(fit_parents)
 
-        # For generations 1-5 use only fit parents; after that mix in the
-        # lower-fitness half unless the population is too small to provide one.
         if generation <= 5 or not population_copy:
             parent_pool = fit_parents
         else:
             parent_pool = population_copy
 
-        # Choose Parent 2 from the active pool for this generation.
         parent2 = random.choice(parent_pool)
-
-        # Avoid pairing an individual with itself when both parents come from
-        # the same pool and there is another valid choice available.
         if parent_pool is fit_parents and len(parent_pool) > 1:
             while parent2 is parent1:
                 parent2 = random.choice(parent_pool)
 
-        # Delegate crossover and mutation to the individual implementation.
         results.append(parent1.generate_children(parent2))
 
-    # Return a full successor population for the next GA generation.
     return results
+
 
 Individual = Individual_Seq
 
+
 def ga():
-    # STUDENT Feel free to play with this parameter
-    pop_limit = 480
-    # Code to parallelize some computations
-    batches = os.cpu_count()
-    if pop_limit % batches != 0:
-        print("It's ideal if pop_limit divides evenly into " + str(batches) + " batches.")
-    batch_size = int(math.ceil(pop_limit / batches))
-    with mpool.ThreadPool(processes=os.cpu_count()) as pool:
+    # Run the full GA loop and return the final scored population.
+    cpu_count = os.cpu_count() or 1
+    if POP_LIMIT % cpu_count != 0:
+        print("It's ideal if pop_limit divides evenly into", cpu_count, "batches.")
+    batch_size = int(math.ceil(POP_LIMIT / cpu_count))
+
+    with mpool.Pool(processes=cpu_count) as pool:
         init_time = time.time()
-        # STUDENT (Optional) change population initialization
-        population = [Individual.random_individual() if random.random() < 0.9
-                      else Individual.empty_individual()
-                      for _g in range(pop_limit)]
-        # But leave this line alone; we have to reassign to population because we get a new population that has more cached stuff in it.
-        population = pool.map(Individual.calculate_fitness,
-                              population,
-                              batch_size)
+        population = [
+            Individual.random_individual() if random.random() < 0.9
+            else Individual.empty_individual()
+            for _ in range(POP_LIMIT)
+        ]
+        population = pool.map(Individual.calculate_fitness, population, batch_size)
         init_done = time.time()
         print("Created and calculated initial population statistics in:", init_done - init_time, "seconds")
+
         generation = 0
-        max_generation = 10
         start = time.time()
-        now = start
         print("Use ctrl-c to terminate this loop manually.")
         try:
-            #while True:
-            while generation < max_generation:
+            while generation < MAX_GENERATION:
                 now = time.time()
-                # Print out statistics
                 if generation > 0:
                     best = max(population, key=Individual.fitness)
-                    print("Generation:", str(generation))
-                    print("Max fitness:", str(best.fitness()))
+                    print("Generation:", generation)
+                    print("Max fitness:", best.fitness())
                     print("Average generation time:", (now - start) / generation)
                     print("Net time:", now - start)
-                    print("Best genome:", best.genome)
+
                 generation += 1
-                # STUDENT Determine stopping condition
-                stop_condition = False
-                if stop_condition:
-                    break
-                # STUDENT Also consider using FI-2POP as in the Sorenson & Pasquier paper
-                gentime = time.time()
                 next_population = generate_successors(population, generation)
                 gendone = time.time()
-                print("Generated successors in:", gendone - gentime, "seconds")
-                # Calculate fitness in batches in parallel
-                next_population = pool.map(Individual.calculate_fitness,
-                                           next_population,
-                                           batch_size)
+                print("Generated successors in:", gendone - now, "seconds")
+
+                next_population = pool.map(Individual.calculate_fitness, next_population, batch_size)
                 popdone = time.time()
                 print("Calculated fitnesses in:", popdone - gendone, "seconds")
                 population = next_population
         except KeyboardInterrupt:
             pass
+
     return population
 
 
 if __name__ == "__main__":
-    final_gen = sorted(ga(), key=Individual.fitness, reverse=True)
-    best = final_gen[0]
-    print("Best fitness: " + str(best.fitness()))
-    print("Best genome:", best.genome)
+    # Run the search and print the single best solo to the terminal.
+    best = best_individual(ga())
+    print(format_sequence(best.genome))
