@@ -81,7 +81,7 @@ With the venv active:
 cd "Neural Network"
 
 # Phase 1 — regression training
-python train_regression.py --data-dir data/ --epochs 500 --seed 42
+python train_regression.py --data-dir data/ --epochs 500 --seed 69
 
 # Phase 2 — pairwise fine-tuning (run after regression)
 python train_pairwise.py --model-path best_model.pt --data-dir data/ --epochs 20
