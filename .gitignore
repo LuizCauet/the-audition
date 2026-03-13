@@ -21,3 +21,4 @@ mono_crash.*.json
 *.tres.tmp
 *.godot.tmp
 /Hendrix Engine/Genetic Algorithm/misc
+Hendrix Engine/Genetic Algorithm/generated-sequences.txt
