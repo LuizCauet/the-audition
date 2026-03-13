@@ -11,7 +11,6 @@ from pathlib import Path
 
 import numpy as np
 import torch
-from scipy.stats import spearmanr
 
 # ---------------------------------------------------------------------------
 # Constants
@@ -108,6 +107,8 @@ def compute_spearman(predictions: np.ndarray, targets: np.ndarray):
         correlation: float
         p_value: float
     """
+    from scipy.stats import spearmanr
+
     corr, p_val = spearmanr(predictions, targets)
     return corr, p_val
 
