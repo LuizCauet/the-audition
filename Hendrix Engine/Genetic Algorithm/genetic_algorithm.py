@@ -114,8 +114,6 @@ class Individual_Seq(object):
             g.append([chosen_note, chosen_len])
             total_beats += chosen_len
 
-        #TODO: Contstraints
-
         return cls(g)
 
 # Inspired by https://www.researchgate.net/profile/Philippe_Pasquier/publication/220867545_Towards_a_Generic_Framework_for_Automated_Video_Game_Level_Creation/links/0912f510ac2bed57d1000000.pdf
