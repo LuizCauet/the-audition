@@ -26,7 +26,6 @@ class Individual_Seq(object):
         self._fitness = None
 
     def mutate(self, genome):
-
         # Copy genome so we don't modify the parent
         new_genome = copy.deepcopy(genome)
 
@@ -56,28 +55,22 @@ class Individual_Seq(object):
         return new_genome
                     
     def generate_children(self, other):
-        new_genome = copy.deepcopy(self.genome)
-        genome_length = len(self.genome)
+        new_genome = []
         total_beats = 0
         x = 0
         while total_beats < max_beat_len:
-            #current Implementation:
-            #chooses rand parent and appends element until 128 beats
-            #or if seq doesn't reach 128 beats then appends random elements
-            chosen_parent = random.choice((self,other))
-            chosen_note = random.randrange(0,12)
-            chosen_len = random.randrange(0,128)
-            new_element = [chosen_note,chosen_len]
-
-            if chosen_parent.genome[x]:
+            chosen_parent = random.choice((self, other))
+            remaining = max_beat_len - total_beats
+            if x < len(chosen_parent.genome):
                 chosen_note = chosen_parent.genome[x][0]
-                chosen_len = chosen_parent.genome[x][1]
+                chosen_len = min(chosen_parent.genome[x][1], remaining)
+                if chosen_len <= 0:
+                    chosen_len = random.randint(1, min(remaining, 16))
             else:
-                chosen_note = random.randrange(0,12)
-                chosen_len = random.randrange(0,128)
-            new_element = [chosen_note,chosen_len]
-            new_genome.append(new_element)
-            total_beats += new_element[1]
+                chosen_note = random.randrange(0, max_note + 1)
+                chosen_len = random.randint(1, min(remaining, 16))
+            new_genome.append([chosen_note, chosen_len])
+            total_beats += chosen_len
             x += 1
 
         #TODO: Contstraints
@@ -87,6 +80,17 @@ class Individual_Seq(object):
             return Individual_Seq(self.mutate(new_genome))
         
         return Individual_Seq(new_genome)
+
+    def fitness(self):
+        if self._fitness is None:
+            model_path = Path(__file__).resolve().parents[1] / "Neural Network" / "best_model_pairwise.pt"
+            self._fitness = score_solo(self.genome, model_path=model_path)
+        return self._fitness
+
+    @classmethod
+    def calculate_fitness(cls, individual):
+        individual.fitness()
+        return individual
 
     def print_seq(self):
         print(self.genome)
@@ -104,18 +108,11 @@ class Individual_Seq(object):
         total_beats = 0
 
         while total_beats < max_beat_len:
-            chosen_note = random.randrange(0,12)
-            chosen_len = random.randrange(0,128)
-            new_element = [chosen_note,chosen_len]
-
-            while total_beats < max_beat_len:
-                chosen_note = random.randrange(0,12)
-                chosen_len = random.randrange(0,128)
-                while total_beats + chosen_len > total_beats:
-                    chosen_len = random.randrange(0,128)
-                new_element = [chosen_note,chosen_len]
-                g.append(new_element)
-                total_beats += new_element[1]
+            remaining = max_beat_len - total_beats
+            chosen_note = random.randrange(0, max_note + 1)  # 0-12 including rest
+            chosen_len = random.randint(1, min(remaining, 16))
+            g.append([chosen_note, chosen_len])
+            total_beats += chosen_len
 
         #TODO: Contstraints
 
@@ -179,7 +176,7 @@ def ga():
     if pop_limit % batches != 0:
         print("It's ideal if pop_limit divides evenly into " + str(batches) + " batches.")
     batch_size = int(math.ceil(pop_limit / batches))
-    with mpool.Pool(processes=os.cpu_count()) as pool:
+    with mpool.ThreadPool(processes=os.cpu_count()) as pool:
         init_time = time.time()
         # STUDENT (Optional) change population initialization
         population = [Individual.random_individual() if random.random() < 0.9
@@ -207,9 +204,7 @@ def ga():
                     print("Max fitness:", str(best.fitness()))
                     print("Average generation time:", (now - start) / generation)
                     print("Net time:", now - start)
-                    with open("levels/last.txt", 'w') as f:
-                        for row in best.to_level():
-                            f.write("".join(row) + "\n")
+                    print("Best genome:", best.genome)
                 generation += 1
                 # STUDENT Determine stopping condition
                 stop_condition = False
@@ -236,9 +231,4 @@ if __name__ == "__main__":
     final_gen = sorted(ga(), key=Individual.fitness, reverse=True)
     best = final_gen[0]
     print("Best fitness: " + str(best.fitness()))
-    now = time.strftime("%m_%d_%H_%M_%S")
-    # STUDENT You can change this if you want to blast out the whole generation, or ten random samples, or...
-    for k in range(0, 10):
-        with open("levels/" + now + "_" + str(k) + ".txt", 'w') as f:
-            for row in final_gen[k].to_level():
-                f.write("".join(row) + "\n")
+    print("Best genome:", best.genome)
