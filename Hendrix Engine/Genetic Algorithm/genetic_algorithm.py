@@ -10,6 +10,7 @@ import random
 import sys
 import time
 import math
+import json
 from pathlib import Path
 
 neural_network_dir = Path(__file__).resolve().parents[1] / "Neural Network"
@@ -18,8 +19,70 @@ if str(neural_network_dir) not in sys.path:
 
 from model import score_solo
 
-max_note = 12
-max_beat_len = 128
+elo_scores_path = "../Neural Network/data/elo_scores.json"
+solos_path = "../Neural Network/data/solos.json"
+
+with open (elo_scores_path) as file :
+    sequence_scores = json.load(file)
+
+with open (solos_path) as file :
+    scored_sequences = json.load(file)
+
+MAX_NOTE = 12
+MAX_BEAT_LEN = 128
+DURATION_CHOICES = (1, 2, 3, 4, 6, 8)
+DURATION_WEIGHTS = (1472, 1820, 640, 1110, 48, 130)
+POP_LIMIT = 100
+MAX_GENERATION = 10
+MUTATION_RATE = 0.40
+OUTPUT_COUNT = 10
+
+
+def _normalize_genome(genome):
+    # Keep each event as integer [note, duration] data.
+    return [[int(note), int(duration)] for note, duration in genome]
+
+
+def _random_event(remaining_beats):
+    # Make one short event that still fits in the remaining beats.
+    return [random.randrange(MAX_NOTE), _choose_duration(remaining_beats)]
+
+
+def _choose_duration(remaining_beats, preferred_duration=None):
+    # Prefer a valid parent duration, otherwise sample from short training rhythms.
+    valid_choices = [duration for duration in DURATION_CHOICES if duration <= remaining_beats]
+    valid_weights = [
+        weight
+        for duration, weight in zip(DURATION_CHOICES, DURATION_WEIGHTS)
+        if duration <= remaining_beats
+    ]
+
+    if preferred_duration in valid_choices:
+        return preferred_duration
+
+    return random.choices(valid_choices, weights=valid_weights, k=1)[0]
+
+
+def format_sequence(genome):
+    # Match the existing plain-text sequence file format.
+    return "[" + ", ".join(f"({note},{duration})" for note, duration in genome) + "]"
+
+
+def write_sequences(path, individuals, limit=OUTPUT_COUNT):
+    # Save the top sequences as one sequence per line.
+    lines = [format_sequence(individual.genome) for individual in individuals[:limit]]
+    path.write_text("\n".join(lines) + ("\n" if lines else ""))
+
+
+def top_individuals(population, limit=OUTPUT_COUNT):
+    # Return the highest-scoring individuals in descending fitness order.
+    return sorted(population, key=Individual.fitness, reverse=True)[:limit]
+
+
+def best_individual(population):
+    # Return the single highest-scoring individual from the population.
+    return top_individuals(population, limit=1)[0]
+
 
 class Individual_Seq(object):
     # Store one candidate melody and its cached fitness score.
@@ -53,6 +116,14 @@ class Individual_Seq(object):
 
         return new_genome
                     
+    def get_rated_solo(population):
+        highest_fitness = max(sequence_scores, key = lambda individual: sequence_scores[individual])
+        if scored_sequences[highest_fitness] not in population:
+            rated_sequence = (scored_sequences[highest_fitness])
+            del scored_sequences[highest_fitness]
+            del sequence_scores[highest_fitness]
+        return Individual_Seq(rated_sequence)
+    
     def generate_children(self, other):
         new_genome = []
         total_beats = 0
@@ -150,23 +221,23 @@ Individual = Individual_Seq
 
 
 def ga():
-    # STUDENT Feel free to play with this parameter
-    pop_limit = 480
-    # Code to parallelize some computations
-    batches = os.cpu_count()
-    if pop_limit % batches != 0:
-        print("It's ideal if pop_limit divides evenly into " + str(batches) + " batches.")
-    batch_size = int(math.ceil(pop_limit / batches))
-    with mpool.ThreadPool(processes=os.cpu_count()) as pool:
+    # Run the full GA loop and return the final scored population.
+    cpu_count = os.cpu_count() or 1
+    if POP_LIMIT % cpu_count != 0:
+        print("It's ideal if pop_limit divides evenly into", cpu_count, "batches.")
+    batch_size = int(math.ceil(POP_LIMIT / cpu_count))
+
+    with mpool.Pool(processes=cpu_count) as pool:
         init_time = time.time()
-        # STUDENT (Optional) change population initialization
-        population = [Individual.random_individual() if random.random() < 0.9
-                      else Individual.empty_individual()
-                      for _g in range(pop_limit)]
-        # But leave this line alone; we have to reassign to population because we get a new population that has more cached stuff in it.
-        population = pool.map(Individual.calculate_fitness,
-                              population,
-                              batch_size)
+        population = []
+        for x in range(math.floor(POP_LIMIT / 2)):
+            population.append(Individual.get_rated_solo(population))
+        # for every in population:
+        #     print(every.genome)
+
+        while len(population) < POP_LIMIT:
+            population.append(Individual.random_individual())
+        population = pool.map(Individual.calculate_fitness, population, batch_size)
         init_done = time.time()
         print("Created and calculated initial population statistics in:", init_done - init_time, "seconds")
 
@@ -199,7 +270,6 @@ def ga():
 
 
 if __name__ == "__main__":
-    final_gen = sorted(ga(), key=Individual.fitness, reverse=True)
-    best = final_gen[0]
-    print("Best fitness: " + str(best.fitness()))
-    print("Best genome:", best.genome)
+    # Run the search and print the single best solo to the terminal.
+    best = best_individual(ga())
+    print(format_sequence(best.genome))
