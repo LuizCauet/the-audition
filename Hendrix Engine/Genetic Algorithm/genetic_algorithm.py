@@ -7,6 +7,7 @@ import shutil
 import sys
 import time
 import math
+import json
 from pathlib import Path
 
 neural_network_dir = Path(__file__).resolve().parents[1] / "Neural Network"
@@ -14,6 +15,15 @@ if str(neural_network_dir) not in sys.path:
     sys.path.insert(0, str(neural_network_dir))
 
 from model import score_solo
+
+elo_scores_path = "../Neural Network/data/elo_scores.json"
+solos_path = "../Neural Network/data/solos.json"
+
+with open (elo_scores_path) as file :
+    sequence_scores = json.load(file)
+
+with open (solos_path) as file :
+    scored_sequences = json.load(file)
 
 max_note = 12
 max_beat_len = 128
@@ -54,6 +64,14 @@ class Individual_Seq(object):
 
         return new_genome
                     
+    def get_rated_solo(population):
+        highest_fitness = max(sequence_scores, key = lambda individual: sequence_scores[individual])
+        if scored_sequences[highest_fitness] not in population:
+            rated_sequence = (scored_sequences[highest_fitness])
+            del scored_sequences[highest_fitness]
+            del sequence_scores[highest_fitness]
+        return Individual_Seq(rated_sequence)
+    
     def generate_children(self, other):
         new_genome = []
         total_beats = 0
@@ -168,7 +186,7 @@ Individual = Individual_Seq
 
 def ga():
     # STUDENT Feel free to play with this parameter
-    pop_limit = 480
+    pop_limit = 100
     # Code to parallelize some computations
     batches = os.cpu_count()
     if pop_limit % batches != 0:
@@ -177,9 +195,15 @@ def ga():
     with mpool.ThreadPool(processes=os.cpu_count()) as pool:
         init_time = time.time()
         # STUDENT (Optional) change population initialization
-        population = [Individual.random_individual() if random.random() < 0.9
-                      else Individual.empty_individual()
-                      for _g in range(pop_limit)]
+        population = []
+        for x in range(math.floor(pop_limit / 2)):
+            population.append(Individual.get_rated_solo(population))
+        for every in population:
+            print(every.genome)
+
+        while len(population) < pop_limit:
+            population.append(Individual.random_individual())
+        
         # But leave this line alone; we have to reassign to population because we get a new population that has more cached stuff in it.
         population = pool.map(Individual.calculate_fitness,
                               population,
