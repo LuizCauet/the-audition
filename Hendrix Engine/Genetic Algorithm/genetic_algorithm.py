@@ -131,11 +131,14 @@ class Individual_Seq(object):
         while total_beats < MAX_BEAT_LEN:
             chosen_parent = random.choice((self, other))
             remaining = MAX_BEAT_LEN - total_beats
+            if total_beats < MAX_BEAT_LEN / 2:
+                chosen_parent = self
+            else:
+                chosen_parent = other
+            
             if x < len(chosen_parent.genome):
                 chosen_note = chosen_parent.genome[x][0]
                 chosen_len = min(chosen_parent.genome[x][1], remaining)
-                if chosen_len <= 0:
-                    chosen_len = random.randint(1, min(remaining, 16))
             else:
                 chosen_note = random.randrange(MAX_NOTE)
                 chosen_len = random.randint(1, min(remaining, 16))
