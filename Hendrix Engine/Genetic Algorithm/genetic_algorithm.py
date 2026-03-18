@@ -34,7 +34,7 @@ DURATION_CHOICES = (1, 2, 3, 4, 6, 8)
 DURATION_WEIGHTS = (1472, 1820, 640, 1110, 48, 130)
 POP_LIMIT = 100
 MAX_GENERATION = 10
-MUTATION_RATE = 0.40
+MUTATION_RATE = 0.05
 OUTPUT_COUNT = 10
 
 
@@ -127,24 +127,32 @@ class Individual_Seq(object):
     def generate_children(self, other):
         new_genome = []
         total_beats = 0
-        x = 0
+        x_self = 0
+        x_other = 0
         while total_beats < MAX_BEAT_LEN:
-            chosen_parent = random.choice((self, other))
             remaining = MAX_BEAT_LEN - total_beats
             if total_beats < MAX_BEAT_LEN / 2:
                 chosen_parent = self
+                x = x_self
             else:
                 chosen_parent = other
-            
+                x = x_other
+
             if x < len(chosen_parent.genome):
                 chosen_note = chosen_parent.genome[x][0]
                 chosen_len = min(chosen_parent.genome[x][1], remaining)
+                if chosen_len <= 0:
+                    chosen_len = random.randint(1, min(remaining, 16))
             else:
                 chosen_note = random.randrange(MAX_NOTE)
                 chosen_len = random.randint(1, min(remaining, 16))
             new_genome.append([chosen_note, chosen_len])
             total_beats += chosen_len
-            x += 1
+
+            if total_beats <= MAX_BEAT_LEN / 2:
+                x_self += 1
+            else:
+                x_other += 1
 
         if random.random() < MUTATION_RATE:
             return Individual_Seq(self.mutate(new_genome))
@@ -233,7 +241,8 @@ def ga():
     with mpool.Pool(processes=cpu_count) as pool:
         init_time = time.time()
         population = []
-        for x in range(math.floor(POP_LIMIT / 2)):
+        rated_count = min(math.floor(POP_LIMIT / 2), len(sequence_scores))
+        for x in range(rated_count):
             population.append(Individual.get_rated_solo(population))
         # for every in population:
         #     print(every.genome)

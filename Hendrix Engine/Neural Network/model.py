@@ -139,7 +139,7 @@ def score_solo(
     """
     # Resolve default model path
     if model_path is None:
-        model_path = Path(__file__).parent / "best_model.pt"
+        model_path = Path(__file__).parent / "best_model_pairwise.pt"
     model_path = Path(model_path)
 
     # Cache key
