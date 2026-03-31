@@ -26,6 +26,7 @@ Transition="*res://Scenes/transition.tscn"
 GlobalCrowdManager="*res://Scripts/GlobalCrowdManager.gd"
 BGMManager="*res://Scripts/BGMManager.gd"
 VenueManager="*res://Scripts/VenueManager.gd"
+PythonServerManager="*res://Scripts/PythonServerManager.gd"
 
 [display]
 
