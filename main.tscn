@@ -73,7 +73,7 @@
 [ext_resource type="AudioStream" uid="uid://pgn4fiovdxce" path="res://Audio/Individual Notes/D6.ogg" id="39_wnkbs"]
 [ext_resource type="AudioStream" uid="uid://b2lsel1b18r3i" path="res://Audio/Fail Sounds/Fail #1.ogg" id="40_0n3wm"]
 [ext_resource type="AudioStream" uid="uid://b381mlhr8lhtb" path="res://Audio/SFX/Typewriter Bell.mp3" id="40_2n44k"]
-[ext_resource type="Script" uid="uid://camkhv0ougs43" path="res://contestant_number_and_date.gd" id="40_7mmqq"]
+[ext_resource type="Script" uid="uid://camkhv0ougs43" path="res://Scripts/contestant_number_and_date.gd" id="40_7mmqq"]
 [ext_resource type="Script" uid="uid://dy4c7yy8yryoo" path="res://Models/opponent.gd" id="40_wu3dr"]
 [ext_resource type="PackedScene" uid="uid://b8phx1wtdp6ea" path="res://Models/NameEnteringDevice/NameEnteringMechWithEnter.glb" id="41_5aa3q"]
 [ext_resource type="AudioStream" uid="uid://s1hppfygvutf" path="res://Audio/Fail Sounds/Fail #2.ogg" id="41_qnost"]
@@ -2235,7 +2235,7 @@ spot_angle = 23.91
 [node name="VISUALIZE_BaseProps" parent="GreenRoom/Props" instance=ExtResource("22_53bls")]
 visible = false
 
-[node name="FutureProps" parent="GreenRoom/Props" instance=ExtResource("24_lwnsi")]
+[node name="VISUALIZE_FutureProps" parent="GreenRoom/Props" instance=ExtResource("24_lwnsi")]
 visible = false
 
 [node name="VISUALIZE_The First Props" parent="GreenRoom/Props" instance=ExtResource("22_s4o1y")]
@@ -75628,13 +75628,13 @@ transform = Transform3D(-1.1321247e-08, 0, -0.25899994, 0, 0.25899994, 0, 0.2589
 [editable path="Player"]
 [editable path="Player/low poly man 2"]
 [editable path="Player/bisection_Final_Textured"]
-[editable path="GreenRoom/Props/FutureProps"]
-[editable path="GreenRoom/Props/FutureProps/Hallway Props/Pipes/pipes_FORAUDITION2"]
-[editable path="GreenRoom/Props/FutureProps/Hallway Props/Pipes/pipes_FORAUDITION3"]
-[editable path="GreenRoom/Props/FutureProps/Hallway Props/Pipes/pipes_FORAUDITION4"]
-[editable path="GreenRoom/Props/FutureProps/Hallway Props/Pipes/pipes_FORAUDITION5"]
-[editable path="GreenRoom/Props/FutureProps/Hallway Props/ExitDoorRotator/ExitDoorTex"]
-[editable path="GreenRoom/Props/FutureProps/audio_receiver/AudioReceiverCables"]
+[editable path="GreenRoom/Props/VISUALIZE_FutureProps"]
+[editable path="GreenRoom/Props/VISUALIZE_FutureProps/Hallway Props/Pipes/pipes_FORAUDITION2"]
+[editable path="GreenRoom/Props/VISUALIZE_FutureProps/Hallway Props/Pipes/pipes_FORAUDITION3"]
+[editable path="GreenRoom/Props/VISUALIZE_FutureProps/Hallway Props/Pipes/pipes_FORAUDITION4"]
+[editable path="GreenRoom/Props/VISUALIZE_FutureProps/Hallway Props/Pipes/pipes_FORAUDITION5"]
+[editable path="GreenRoom/Props/VISUALIZE_FutureProps/Hallway Props/ExitDoorRotator/ExitDoorTex"]
+[editable path="GreenRoom/Props/VISUALIZE_FutureProps/audio_receiver/AudioReceiverCables"]
 [editable path="GreenRoom/Props/VISUALIZE_The First Props"]
 [editable path="GreenRoom/Props/VISUALIZE_The First Props/Hallway Props/Pipes/pipes_FORAUDITION2"]
 [editable path="GreenRoom/Props/VISUALIZE_The First Props/Hallway Props/Pipes/pipes_FORAUDITION3"]
