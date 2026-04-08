@@ -1,13 +1,5 @@
 extends Node3D
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
-
 enum {play_Rest,QPLAY,APLAY,ZPLAY,WPLAY,SPLAY,XPLAY,EPLAY,DPLAY,CPLAY,RPLAY,FPLAY,VPLAY}
 var curAnim = play_Rest
 
