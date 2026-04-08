@@ -1,0 +1,163 @@
+[gd_scene load_steps=18 format=3 uid="uid://yi16fs2f505y"]
+
+[ext_resource type="PackedScene" uid="uid://dvutryxv27moe" path="res://Models/blendTreeTest2.glb" id="1_j75if"]
+[ext_resource type="Script" path="res://blend_tree_test_2.gd" id="2_ufle4"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_j75if"]
+animation = &"play_F"
+
+[sub_resource type="AnimationNodeTransition" id="AnimationNodeTransition_ufle4"]
+xfade_time = 0.1
+input_0/name = "play_Rest"
+input_0/auto_advance = false
+input_0/break_loop_at_end = false
+input_0/reset = true
+input_1/name = "play_Q"
+input_1/auto_advance = false
+input_1/break_loop_at_end = false
+input_1/reset = true
+input_2/name = "play_A"
+input_2/auto_advance = false
+input_2/break_loop_at_end = false
+input_2/reset = true
+input_3/name = "play_Z"
+input_3/auto_advance = false
+input_3/break_loop_at_end = false
+input_3/reset = true
+input_4/name = "play_W"
+input_4/auto_advance = false
+input_4/break_loop_at_end = false
+input_4/reset = true
+input_5/name = "play_S"
+input_5/auto_advance = false
+input_5/break_loop_at_end = false
+input_5/reset = true
+input_6/name = "play_X"
+input_6/auto_advance = false
+input_6/break_loop_at_end = false
+input_6/reset = true
+input_7/name = "play_E"
+input_7/auto_advance = false
+input_7/break_loop_at_end = false
+input_7/reset = true
+input_8/name = "play_D"
+input_8/auto_advance = false
+input_8/break_loop_at_end = false
+input_8/reset = true
+input_9/name = "play_C"
+input_9/auto_advance = false
+input_9/break_loop_at_end = false
+input_9/reset = true
+input_10/name = "play_R"
+input_10/auto_advance = false
+input_10/break_loop_at_end = false
+input_10/reset = true
+input_11/name = "play_F"
+input_11/auto_advance = false
+input_11/break_loop_at_end = false
+input_11/reset = true
+input_12/name = "play_V"
+input_12/auto_advance = false
+input_12/break_loop_at_end = false
+input_12/reset = true
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_xbnw5"]
+animation = &"play_A"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_hq7bk"]
+animation = &"play_C"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_o6bai"]
+animation = &"play_D"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_xxggs"]
+animation = &"play_E"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_laqqc"]
+animation = &"play_Q"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_qpf4g"]
+animation = &"play_R"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_k2wod"]
+animation = &"play_Rest"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_mnnev"]
+animation = &"play_S"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_1npa8"]
+animation = &"play_V"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_syknv"]
+animation = &"play_W"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_hmo06"]
+animation = &"play_X"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_gpl5n"]
+animation = &"play_Z"
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_mnnev"]
+graph_offset = Vector2(-384.1671, -51.254272)
+nodes/output/position = Vector2(600, 140)
+nodes/play_Rest/node = SubResource("AnimationNodeAnimation_k2wod")
+nodes/play_Rest/position = Vector2(-600, 90)
+"nodes/play_Q /node" = SubResource("AnimationNodeAnimation_laqqc")
+"nodes/play_Q /position" = Vector2(-420, -120)
+nodes/play_A/node = SubResource("AnimationNodeAnimation_xbnw5")
+nodes/play_A/position = Vector2(-420, 90)
+nodes/play_Z/node = SubResource("AnimationNodeAnimation_gpl5n")
+nodes/play_Z/position = Vector2(-420, 310)
+nodes/play_W/node = SubResource("AnimationNodeAnimation_syknv")
+nodes/play_W/position = Vector2(-250, -120)
+nodes/play_S/node = SubResource("AnimationNodeAnimation_mnnev")
+nodes/play_S/position = Vector2(-250, 90)
+nodes/play_E/node = SubResource("AnimationNodeAnimation_xxggs")
+nodes/play_E/position = Vector2(-80, -120)
+nodes/play_X/node = SubResource("AnimationNodeAnimation_hmo06")
+nodes/play_X/position = Vector2(-250, 310)
+nodes/play_D/node = SubResource("AnimationNodeAnimation_o6bai")
+nodes/play_D/position = Vector2(-80, 90)
+nodes/play_C/node = SubResource("AnimationNodeAnimation_hq7bk")
+nodes/play_C/position = Vector2(-80, 310)
+nodes/play_R/node = SubResource("AnimationNodeAnimation_qpf4g")
+nodes/play_R/position = Vector2(90, -120)
+"nodes/ play_F/node" = SubResource("AnimationNodeAnimation_j75if")
+"nodes/ play_F/position" = Vector2(90, 90)
+nodes/play_V/node = SubResource("AnimationNodeAnimation_1npa8")
+nodes/play_V/position = Vector2(90, 310)
+nodes/Playing/node = SubResource("AnimationNodeTransition_ufle4")
+nodes/Playing/position = Vector2(370, -130)
+node_connections = [&"output", 0, &"Playing", &"Playing", 0, &"play_Rest", &"Playing", 1, &"play_Q ", &"Playing", 2, &"play_A", &"Playing", 3, &"play_Z", &"Playing", 4, &"play_W", &"Playing", 5, &"play_S", &"Playing", 6, &"play_X", &"Playing", 7, &"play_E", &"Playing", 8, &"play_D", &"Playing", 9, &"play_C", &"Playing", 10, &"play_R", &"Playing", 11, &" play_F", &"Playing", 12, &"play_V"]
+
+[node name="blendTreeTest2" instance=ExtResource("1_j75if")]
+script = ExtResource("2_ufle4")
+
+[node name="Skeleton3D" parent="NEWtopArmature" index="0"]
+bones/9/rotation = Quaternion(0.009491245, 0.0021459875, 0.22058745, 0.97531873)
+bones/13/rotation = Quaternion(0.07790056, -0.0005454758, -0.0069831563, 0.9969366)
+bones/23/rotation = Quaternion(0.05545451, -1.0367603e-06, 7.15192e-07, 0.99846125)
+bones/27/rotation = Quaternion(0.07313037, -0.011065901, -0.14920495, 0.9860363)
+bones/41/rotation = Quaternion(0.08610809, 9.004411e-07, -5.2605577e-07, 0.99628586)
+bones/42/rotation = Quaternion(0.24165753, 0.045865048, 0.18073696, 0.9522775)
+
+[node name="NEWbottomArmature" parent="." index="1"]
+visible = false
+
+[node name="Skeleton3D" parent="NEWbottomArmature" index="0"]
+visible = false
+bones/1/rotation = Quaternion(-4.2676616e-05, -0.0011703387, 0.9993462, -0.036136907)
+bones/7/rotation = Quaternion(0.010073551, -0.00011081853, -0.011205574, 0.9998865)
+
+[node name="bottom" parent="NEWbottomArmature/Skeleton3D" index="0"]
+visible = false
+
+[node name="Sawblade" parent="." index="2"]
+visible = false
+
+[node name="AnimationTree" type="AnimationTree" parent="." index="7"]
+tree_root = SubResource("AnimationNodeBlendTree_mnnev")
+anim_player = NodePath("../AnimationPlayer")
+parameters/Playing/current_state = "play_R"
+parameters/Playing/transition_request = ""
+parameters/Playing/current_index = 10
