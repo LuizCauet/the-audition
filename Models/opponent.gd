@@ -190,10 +190,11 @@ func stop_all_players():
 		key_to_player_D_SHARP_PHRYGIAN[key].stop()
 	
 # Tutorial Pre_Performance
-@onready var OpponentAnim = $AnimationPlayer
+@onready var OpponentAnim = $"../blendTreeTest2/AnimationPlayer"
 var lastKey = ""
 
 func _pre_perform():
+	await get_tree().create_timer(2).timeout # Node Setup Time
 	while(true):
 		if not pre_performing:
 			print("no more pre performing")
@@ -201,11 +202,14 @@ func _pre_perform():
 		press_random_valid_key()
 		await get_tree().create_timer(0.5).timeout
 
+var anim_name : String
+
 func press_random_valid_key():
 	# First key: use startingKey
 	if currentKey == "" or currentKey == null:
 		currentKey = startingKey
-		lastKey = ""
+		anim_name = "play_%s" % [currentKey]
+		$"../blendTreeTest2".set_anim(anim_name)
 		return
 		
 	var possible_moves : Array = valid_move_map.get(currentKey, [])
@@ -215,17 +219,18 @@ func press_random_valid_key():
 	var next_key : String = possible_moves.pick_random()
 	
 	# Build animation name
-	var anim_name = "%s_to_%s" % [currentKey, next_key]
+	anim_name = "play_%s" % [next_key]
 	
 	if not OpponentAnim.has_animation(anim_name):
 		push_warning("Missing animation: " + anim_name)
 		return
 		
 	lastKey = currentKey
+	$"../blendTreeTest2".set_anim(anim_name)
 	currentKey = next_key
-	
+	print("set curAnim to %s", anim_name)
 	#print("playing anim: " + anim_name)
-	OpponentAnim.play(anim_name)
+	#OpponentAnim.play(anim_name)
 	
 	#await OpponentAnim.animation_finished
 	
