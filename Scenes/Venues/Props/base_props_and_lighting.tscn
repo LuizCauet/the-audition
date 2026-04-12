@@ -135,6 +135,21 @@ shadow_mesh = SubResource("ArrayMesh_xlxwg")
 
 [sub_resource type="BoxMesh" id="BoxMesh_yvsr8"]
 
+[sub_resource type="Animation" id="Animation_oa6hu"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("..:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
 [sub_resource type="Animation" id="Animation_2kuye"]
 resource_name = "open"
 length = 10.0
@@ -149,21 +164,6 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Vector3(0, 0, 0), Vector3(0, 1.5707964, 0)]
-}
-
-[sub_resource type="Animation" id="Animation_oa6hu"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("..:rotation")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector3(0, 0, 0)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_vifo7"]
@@ -413,7 +413,7 @@ transform = Transform3D(3.0535934, 0, 0.7872678, 0, 3.153445, 0, -0.7872678, 0, 
 transform = Transform3D(0.55870456, 0, 1.0590848, 0, 0.81147313, 0, -1.3931578, 0, 0.4247297, -0.18399566, 2.4373288, -0.115723975)
 
 [node name="LeftSideSpeaker" parent="." instance=ExtResource("26_rim53")]
-transform = Transform3D(0.16036955, 0, 0, 0, 0.13493037, 0, 0, 0, 0.16945644, 4.550745, 0.16533878, 4.6365347)
+transform = Transform3D(0.16036955, 0, 0, 0, 0.13493037, 0, 0, 0, 0.16945644, 4.550745, 0.15721968, 4.6365347)
 
 [node name="Mirror3" parent="." instance=ExtResource("27_l4vwf")]
 transform = Transform3D(-3.2882719e-09, 7.9224166e-10, -0.17565177, 0.008438048, 0.16158246, 0, 0.07522689, -0.018124375, -7.677983e-09, 5.305818, 0.8055591, 4.2469616)

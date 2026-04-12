@@ -185,7 +185,6 @@ func playValidMove():
 	
 	lastKey = currentKey
 	$"../blendTreeTest2".set_anim(anim_name)
-	print("Playing anim: %s" % anim_name)
 		
 func playInvalidMove():
 	currentPlayer.stop()
@@ -239,7 +238,6 @@ func press_random_valid_key():
 	lastKey = currentKey
 	$"../blendTreeTest2".set_anim(anim_name)
 	currentKey = next_key
-	print("set curAnim to %s", anim_name)
 	#print("playing anim: " + anim_name)
 	#OpponentAnim.play(anim_name)
 	
