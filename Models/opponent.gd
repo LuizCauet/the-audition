@@ -156,25 +156,36 @@ func playValidMove():
 	var next : String
 	var possible_moves : Array
 	
-	if not currentKey: # The first note
+	if not currentKey: # First note
 		next = startingKey
 	else:
 		possible_moves = valid_move_map[currentKey]
 		next = possible_moves.pick_random()
 	
-	#print("Playing Valid Move: " + next)
-	
+	# Stop previous audio
 	if currentPlayer:
 		currentPlayer.stop()
 	previousPlayer = currentPlayer
 	
+	# Select correct audio player
 	if Globals.currentScale == Globals.SCALES.D_MINOR:
 		currentPlayer = key_to_player_D_MINOR[next]
 	elif Globals.currentScale == Globals.SCALES.D_SHARP_PHRYGIAN:
 		currentPlayer = key_to_player_D_SHARP_PHRYGIAN[next]
-		
+	
 	currentPlayer.play()
 	currentKey = next
+	
+
+	anim_name = "play_%s" % [next]
+	
+	if not OpponentAnim.has_animation(anim_name):
+		push_warning("Missing animation: " + anim_name)
+		return
+	
+	lastKey = currentKey
+	$"../blendTreeTest2".set_anim(anim_name)
+	print("Playing anim: %s" % anim_name)
 		
 func playInvalidMove():
 	currentPlayer.stop()
