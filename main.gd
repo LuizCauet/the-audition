@@ -72,6 +72,10 @@ func checkVariantFlags(variant):
 # on_saw_animation_finished, which is wonky and can do double calls
 var player_killed : bool = false
 
+@onready var eyelid_shader = $"Eyelid Shader"
+@onready var eyelid_rect = $"Eyelid Shader/ColorRect"
+@onready var camera_shake = $Player/Head/Camera3D
+
 func kill_and_reset():
 	if player_killed:
 		return
@@ -119,6 +123,11 @@ func kill_opponent_and_reset():
 	Transition.fade_to_scene("res://Scenes/you_win.tscn")
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	Globals.run_count += 1
+	camera_shake.start_shake(4.0)
+
+func _on_death_eyes_closed():
+	Transition.fade_to_scene("res://main.tscn")
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 # Stage Entrance
 func _on_stage_entrance_input_event(_camera: Node, event: InputEvent, _event_position: Vector3, _normal: Vector3, _shape_idx: int) -> void:
@@ -334,9 +343,12 @@ func ResetPlayingComponents():
 func _on_player_animation_finished(_anim_name: StringName) -> void:
 	animating = false
 	if _anim_name == "playerFall":
-		Transition.fade_to_scene("res://main.tscn")
-		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-		
+		camera_shake.stop_shake()
+		# Delay (in seconds) between playerFall landing and eyelids closing
+		await get_tree().create_timer(0.0).timeout
+		eyelid_shader.visible = true
+		eyelid_rect.close_eyes()
+		eyelid_rect.eyes_closed.connect(_on_death_eyes_closed, CONNECT_ONE_SHOT)
 	if _anim_name == "hallwayToStage":
 		DJAnimationPlayer.play("LoadSong")
 		NameplatesAnim.play("setup")

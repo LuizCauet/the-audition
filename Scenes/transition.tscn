@@ -56,6 +56,7 @@ _data = {
 }
 
 [node name="CanvasLayer" type="CanvasLayer"]
+layer = 10
 script = ExtResource("1_jnsx0")
 
 [node name="ColorRect" type="ColorRect" parent="."]

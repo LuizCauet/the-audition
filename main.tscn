@@ -137,12 +137,23 @@
 [ext_resource type="PackedScene" uid="uid://drdqayqmeji75" path="res://Models/Walls/wall.glb" id="122_asu84"]
 [ext_resource type="PackedScene" uid="uid://bguy5brj1u1a5" path="res://Models/Walls/cracked wall.glb" id="123_qwt6e"]
 [ext_resource type="Script" uid="uid://c3kbhtborirfa" path="res://Models/Exit Door/lab_door.gd" id="130_ldnlw"]
+[ext_resource type="Shader" uid="uid://bhc0vrwaevlkw" path="res://Shader/blood_vignette.gdshader" id="124_bldvg"]
+[ext_resource type="Script" uid="uid://do6jf88x6wasd" path="res://Scripts/blood_vignette.gd" id="125_bldvg"]
+[ext_resource type="Texture2D" uid="uid://b206doyiwyjqk" path="res://Textures/Blood Textures/Effect_3.png" id="126_bldvg"]
+[ext_resource type="Script" uid="uid://7rdpv56u77ko" path="res://Scripts/camera_shake.gd" id="127_shake"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_53bls"]
 shader = ExtResource("2_h6isl")
 shader_parameter/openness = 0.0
 shader_parameter/softness = 0.15
 shader_parameter/curve_amount = 0.15
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bldvg"]
+shader = ExtResource("124_bldvg")
+shader_parameter/intensity = 0.0
+shader_parameter/blood_texture = ExtResource("126_bldvg")
+shader_parameter/tint_color = Color(0.6, 0, 0, 1)
+shader_parameter/tint_strength = 0.2
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_5dllo"]
 shader = ExtResource("3_gx4rg")
@@ -1914,10 +1925,11 @@ script = ExtResource("2_vieuh")
 [node name="Tutorial Manager" type="Node" parent="Managers"]
 script = ExtResource("3_yjja3")
 
-[node name="Eyelid Test" type="CanvasLayer" parent="."]
+[node name="Eyelid Shader" type="CanvasLayer" parent="."]
+layer = 3
 visible = false
 
-[node name="ColorRect" type="ColorRect" parent="Eyelid Test"]
+[node name="ColorRect" type="ColorRect" parent="Eyelid Shader"]
 material = SubResource("ShaderMaterial_53bls")
 anchors_preset = 15
 anchor_right = 1.0
@@ -1928,9 +1940,22 @@ mouse_filter = 2
 script = ExtResource("3_53bls")
 metadata/_edit_use_anchors_ = true
 
-[node name="New Current Shader" type="CanvasLayer" parent="."]
+[node name="Death Blood Shader" type="CanvasLayer" parent="."]
+layer = 2
 
-[node name="ColorRect" type="ColorRect" parent="New Current Shader"]
+[node name="ColorRect" type="ColorRect" parent="Death Blood Shader"]
+material = SubResource("ShaderMaterial_bldvg")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("125_bldvg")
+
+[node name="Main Shader" type="CanvasLayer" parent="."]
+
+[node name="ColorRect" type="ColorRect" parent="Main Shader"]
 material = SubResource("ShaderMaterial_5dllo")
 anchors_preset = 15
 anchor_right = 1.0
@@ -1960,6 +1985,7 @@ transform = Transform3D(1, -9.313226e-10, -2.9802322e-08, 0, 1, 0, 0, 0, 1, -0.0
 transform = Transform3D(1.9999998, 0, 0, 0, 2.0000002, 0, 0, 0, 1.9999995, 0, 0, 0)
 current = true
 far = 500.0
+script = ExtResource("127_shake")
 
 [node name="Dialogue" type="Control" parent="Player/Head/Camera3D" index="0"]
 layout_mode = 3
@@ -74796,6 +74822,10 @@ stream = ExtResource("50_uypp3")
 volume_db = -7.0
 
 [node name="MainMenu" parent="." instance=ExtResource("46_qnost")]
+
+[node name="Start Button" parent="MainMenu/CanvasLayer" index="0"]
+theme_override_fonts/font = ExtResource("7_yvsr8")
+text = "START"
 
 [node name="GreenRoomDoorTimer" type="Timer" parent="MainMenu"]
 wait_time = 30.0
