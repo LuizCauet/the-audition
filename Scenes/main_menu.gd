@@ -48,14 +48,8 @@ func _on_start_pressed() -> void:
 	eyelid.wake_up()
 	flicker_and_turn_on_light($"../GreenRoom/Name Entering Device/KeyboardLight")
 	
-	var tween := create_tween()
-	var fade_time : int = 3
-	var target_volume : int = -7
-	var bgms = BGMManager.bgms
-	for bgm_player in bgms:
-		if bgm_player.playing:
-			tween.tween_property(bgm_player, "volume_db", target_volume, fade_time)
-
+	BGMManager.raise_volume()
+	
 func _on_eyes_opened():
 	hide()
 	$GreenRoomDoorTimer.wait_time = _randomizeWaitTime()

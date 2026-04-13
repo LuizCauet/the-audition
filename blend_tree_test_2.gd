@@ -25,5 +25,4 @@ func get_anim_index(_name: String) -> int:
 	return anim_to_index.get(_name, -1)
 
 func set_anim(anim_name: String):
-	print("SETTING ANIM:", anim_name)
 	animation_tree.set("parameters/Playing/transition_request", anim_name)

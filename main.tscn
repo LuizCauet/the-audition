@@ -1,4 +1,4 @@
-[gd_scene load_steps=283 format=3 uid="uid://c00klomkb2a75"]
+[gd_scene load_steps=288 format=3 uid="uid://c00klomkb2a75"]
 
 [ext_resource type="Texture2D" uid="uid://buupsjpi3x1v4" path="res://Textures/painted_concrete_02_4k.gltf/textures/painted_concrete_02_diff_4k.jpg" id="1_h2yge"]
 [ext_resource type="PackedScene" uid="uid://bs72ogkvdd7d6" path="res://Addons/proto_controller/proto_controller.tscn" id="1_ig7tw"]
@@ -136,11 +136,11 @@
 [ext_resource type="Script" uid="uid://caugwk3ankfhf" path="res://Scripts/SongManager.gd" id="120_tttfs"]
 [ext_resource type="PackedScene" uid="uid://drdqayqmeji75" path="res://Models/Walls/wall.glb" id="122_asu84"]
 [ext_resource type="PackedScene" uid="uid://bguy5brj1u1a5" path="res://Models/Walls/cracked wall.glb" id="123_qwt6e"]
-[ext_resource type="Script" uid="uid://c3kbhtborirfa" path="res://Models/Exit Door/lab_door.gd" id="130_ldnlw"]
 [ext_resource type="Shader" uid="uid://bhc0vrwaevlkw" path="res://Shader/blood_vignette.gdshader" id="124_bldvg"]
 [ext_resource type="Script" uid="uid://do6jf88x6wasd" path="res://Scripts/blood_vignette.gd" id="125_bldvg"]
 [ext_resource type="Texture2D" uid="uid://b206doyiwyjqk" path="res://Textures/Blood Textures/Effect_3.png" id="126_bldvg"]
 [ext_resource type="Script" uid="uid://7rdpv56u77ko" path="res://Scripts/camera_shake.gd" id="127_shake"]
+[ext_resource type="Script" uid="uid://c3kbhtborirfa" path="res://Models/Exit Door/lab_door.gd" id="130_ldnlw"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_53bls"]
 shader = ExtResource("2_h6isl")
@@ -74510,6 +74510,8 @@ libraries = {
 
 [node name="bisection_Final_Textured2" parent="Opponents" instance=ExtResource("11_smeu8")]
 transform = Transform3D(0.20436725, 0, 5.2154064e-08, 0, 0.20436731, 0, -5.9604645e-08, 0, 0.20436728, -0.05535817, -0.015473843, -0.015420198)
+
+[node name="NEWtopArmature" parent="Opponents/bisection_Final_Textured2" index="0"]
 visible = false
 
 [node name="Skeleton3D" parent="Opponents/bisection_Final_Textured2/NEWtopArmature" index="0"]
@@ -74650,6 +74652,9 @@ bones/23/position = Vector3(0.0011540066, 0.12953807, -0.00092166424)
 bones/23/rotation = Quaternion(0.110384405, -9.967672e-07, 7.302845e-07, 0.993889)
 bones/24/position = Vector3(8.162111e-05, 0.107994236, 3.3386425e-07)
 bones/24/rotation = Quaternion(0.3827942, 7.0064146e-07, -1.4059393e-06, 0.9238337)
+
+[node name="NEWbottomArmature" parent="Opponents/blendTreeTest2" index="1"]
+visible = false
 
 [node name="AnimationTree" parent="Opponents/blendTreeTest2" index="7"]
 parameters/Playing/current_state = "play_D"

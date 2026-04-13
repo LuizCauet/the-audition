@@ -48,6 +48,7 @@ func _ready():
 		await get_tree().create_timer(5).timeout
 		$MainMenu/EyelidOverlay/ColorRect.wake_up()
 		$MainMenu.flicker_and_turn_on_light(	$"GreenRoom/Name Entering Device/KeyboardLight")
+		BGMManager.raise_volume()
 
 @onready var TV_Node = $GreenRoom/TV_TEXTURED_FINALMAYBE
 @onready var NPC_Node = $TUTORIAL_NPC_OLD
@@ -65,7 +66,7 @@ func checkVariantFlags(variant):
 
 @onready var bisection_bottom = $Player/bisection_Final_Textured/Bottom
 @onready var bisection_top = $Player/bisection_Final_Textured/AnimationPlayer
-@onready var opponent_top = $Opponents/bisection_Final_Textured2/AnimationPlayer
+@onready var opponent_top = $Opponents/blendTreeTest2
 @onready var opponent_bottom = $Opponents/bisection_Final_Textured2/Bottom
 
 # This variable is necessary because kill_and_reset() is called
@@ -93,6 +94,7 @@ func kill_and_reset():
 	PlayerIdleAnim.stop()
 	$Player/AnimationPlayer.play("playerFall")
 	ChainsawHit.play()
+	camera_shake.start_shake(4.0)
 	await get_tree().create_timer(2).timeout
 	bisection_top.play("t_Bisection")
 	bisection_bottom.play("BisectionAnimation/b_Bisection")
@@ -113,7 +115,10 @@ func kill_opponent_and_reset():
 	
 	$Player/AnimationPlayer.play("look_at_opponent")
 	$Saws/Opponent_Saw/Approach.play("kill_opponent")
-	opponent_top.play("t_Bisection")
+	
+	opponent_top.set_anim("t_Bisection")
+	
+	
 	opponent_bottom.play("BisectionAnimation/b_Bisection")
 	
 	OpponentSawHit.play()
@@ -123,7 +128,6 @@ func kill_opponent_and_reset():
 	Transition.fade_to_scene("res://Scenes/you_win.tscn")
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	Globals.run_count += 1
-	camera_shake.start_shake(4.0)
 
 func _on_death_eyes_closed():
 	Transition.fade_to_scene("res://main.tscn")
@@ -415,7 +419,7 @@ func _on_song_timer_timeout() -> void:
 		
 		$Player/AnimationPlayer.play("look_at_opponent")
 		$Saws/Opponent_Saw/Approach.play("kill_opponent")
-		opponent_top.play("t_Bisection")
+		opponent_top.set_anim("t_Bisection")
 		opponent_bottom.play("BisectionAnimation/b_Bisection")
 		
 		OpponentSawHit.play()

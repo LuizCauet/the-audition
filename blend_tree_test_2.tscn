@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3 uid="uid://yi16fs2f505y"]
+[gd_scene load_steps=19 format=3 uid="uid://yi16fs2f505y"]
 
 [ext_resource type="PackedScene" uid="uid://dvutryxv27moe" path="res://Models/blendTreeTest2.glb" id="1_j75if"]
 [ext_resource type="Script" uid="uid://ddqyi72ft1iyr" path="res://blend_tree_test_2.gd" id="2_ufle4"]
@@ -60,6 +60,10 @@ input_12/name = "play_V"
 input_12/auto_advance = false
 input_12/break_loop_at_end = false
 input_12/reset = true
+input_13/name = "t_Bisection"
+input_13/auto_advance = false
+input_13/break_loop_at_end = false
+input_13/reset = true
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_xbnw5"]
 animation = &"play_A"
@@ -97,7 +101,11 @@ animation = &"play_X"
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_gpl5n"]
 animation = &"play_Z"
 
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ufle4"]
+animation = &"t_Bisection"
+
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_mnnev"]
+graph_offset = Vector2(-58.643677, 28.919508)
 nodes/output/position = Vector2(600, 140)
 nodes/play_Rest/node = SubResource("AnimationNodeAnimation_k2wod")
 nodes/play_Rest/position = Vector2(-600, 90)
@@ -127,7 +135,9 @@ nodes/play_V/node = SubResource("AnimationNodeAnimation_1npa8")
 nodes/play_V/position = Vector2(90, 310)
 nodes/Playing/node = SubResource("AnimationNodeTransition_ufle4")
 nodes/Playing/position = Vector2(370, -130)
-node_connections = [&"output", 0, &"Playing", &"Playing", 0, &"play_Rest", &"Playing", 1, &"play_Q ", &"Playing", 2, &"play_A", &"Playing", 3, &"play_Z", &"Playing", 4, &"play_W", &"Playing", 5, &"play_S", &"Playing", 6, &"play_X", &"Playing", 7, &"play_E", &"Playing", 8, &"play_D", &"Playing", 9, &"play_C", &"Playing", 10, &"play_R", &"Playing", 11, &" play_F", &"Playing", 12, &"play_V"]
+nodes/t_Bisection/node = SubResource("AnimationNodeAnimation_ufle4")
+nodes/t_Bisection/position = Vector2(220, 420)
+node_connections = [&"output", 0, &"Playing", &"Playing", 0, &"play_Rest", &"Playing", 1, &"play_Q ", &"Playing", 2, &"play_A", &"Playing", 3, &"play_Z", &"Playing", 4, &"play_W", &"Playing", 5, &"play_S", &"Playing", 6, &"play_X", &"Playing", 7, &"play_E", &"Playing", 8, &"play_D", &"Playing", 9, &"play_C", &"Playing", 10, &"play_R", &"Playing", 11, &" play_F", &"Playing", 12, &"play_V", &"Playing", 13, &"t_Bisection"]
 
 [node name="blendTreeTest2" instance=ExtResource("1_j75if")]
 script = ExtResource("2_ufle4")
@@ -139,38 +149,38 @@ bones/2/rotation = Quaternion(-1.9185245e-07, 7.380365e-08, 8.3683094e-10, 1)
 bones/3/rotation = Quaternion(-0.022230577, -6.466726e-08, -3.7742387e-09, 0.9997529)
 bones/4/rotation = Quaternion(2.6352467e-09, -6.6830442e-15, 1.0765797e-09, 1)
 bones/5/rotation = Quaternion(0.60797685, 0.36721212, -0.5959104, 0.37471354)
-bones/6/rotation = Quaternion(0.3940349, 0.033130955, -0.07941167, 0.9150589)
-bones/7/rotation = Quaternion(0.11017375, 0.22232337, 0.8790266, 0.4071195)
-bones/8/rotation = Quaternion(-0.036932174, -0.6222107, 0.1871302, 0.7592576)
-bones/9/position = Vector3(-0.10737448, 0.15813062, 0.05575452)
-bones/9/rotation = Quaternion(0.38073412, 0.20800108, 0.28098935, 0.8560503)
-bones/10/position = Vector3(-0.023100935, 0.14952369, 6.935722e-08)
-bones/10/rotation = Quaternion(0.12051471, 0.009944729, -0.09964026, 0.9876483)
-bones/11/rotation = Quaternion(-0.0464243, -3.0124707e-07, -6.385402e-07, 0.9989218)
-bones/13/position = Vector3(-0.13245918, 0.35485384, -0.004080185)
-bones/13/rotation = Quaternion(-0.06746925, 0.00047279825, -0.0069884835, 0.99769676)
-bones/14/position = Vector3(0.003623262, 0.14258729, 8.6213646e-07)
-bones/14/rotation = Quaternion(0.36459416, 2.1563098e-08, 1.5978647e-07, 0.9311666)
-bones/15/position = Vector3(-0.00029972754, 0.13307673, -1.3249232e-07)
-bones/15/rotation = Quaternion(0.17501903, 1.8815523e-07, -7.981623e-08, 0.9845651)
-bones/16/position = Vector3(-0.04078536, 0.37487277, -0.023665974)
-bones/16/rotation = Quaternion(0.059781455, -0.004262626, -0.071, 0.9956742)
-bones/17/position = Vector3(0.0028933156, 0.15001762, -2.0344456e-07)
-bones/17/rotation = Quaternion(0.21119145, -6.755102e-07, 2.9794134e-07, 0.9774447)
-bones/18/position = Vector3(0.00012332946, 0.14192204, -1.3331089e-07)
-bones/18/rotation = Quaternion(0.18876341, 1.5149912e-07, -1.5464238e-07, 0.9820226)
-bones/19/position = Vector3(0.04537342, 0.3761183, -0.031302333)
-bones/19/rotation = Quaternion(0.07707953, -0.010211296, -0.1309289, 0.98833805)
-bones/20/position = Vector3(0.0018952116, 0.13700518, 1.7402317e-07)
-bones/20/rotation = Quaternion(0.22261232, 2.0223794e-07, 1.749292e-07, 0.9749071)
-bones/21/position = Vector3(-0.00016180053, 0.12556897, 1.5080735e-07)
-bones/21/rotation = Quaternion(0.06401768, 6.8753945e-07, -4.7358282e-07, 0.99794877)
-bones/22/position = Vector3(0.12718168, 0.33575836, -0.030475562)
-bones/22/rotation = Quaternion(-0.018857785, 0.003327693, -0.1737441, 0.9846047)
-bones/23/position = Vector3(0.0011545047, 0.13237227, -1.2308554e-08)
-bones/23/rotation = Quaternion(0.34376827, -8.038532e-07, 9.89361e-07, 0.9390546)
-bones/24/position = Vector3(8.14721e-05, 0.10799384, -3.33888e-07)
-bones/24/rotation = Quaternion(0.42007393, 7.428207e-07, -1.483641e-06, 0.9074899)
+bones/6/rotation = Quaternion(0.39510447, 0.015921986, -0.039445322, 0.91765076)
+bones/7/rotation = Quaternion(0.11017375, 0.22232334, 0.8790266, 0.40711954)
+bones/8/rotation = Quaternion(-0.05705281, -0.60875577, 0.20711383, 0.763718)
+bones/9/position = Vector3(-0.10737481, 0.15813085, 0.05575499)
+bones/9/rotation = Quaternion(0.38073412, 0.20800105, 0.28098938, 0.85605025)
+bones/10/position = Vector3(-0.023100942, 0.14952466, 1.4741276e-07)
+bones/10/rotation = Quaternion(0.12051469, 0.009944695, -0.09964026, 0.9876483)
+bones/11/rotation = Quaternion(-0.046424292, -3.1275678e-07, -6.45464e-07, 0.9989218)
+bones/13/position = Vector3(-0.13245939, 0.35485384, -0.004080161)
+bones/13/rotation = Quaternion(-0.12348428, 0.0008651599, -0.0069508096, 0.9923218)
+bones/14/position = Vector3(0.0036234371, 0.14258751, 3.2979722e-07)
+bones/14/rotation = Quaternion(0.30959356, -1.0241625e-09, 1.7135685e-07, 0.950869)
+bones/15/position = Vector3(-0.0002996903, 0.1330769, -9.831396e-09)
+bones/15/rotation = Quaternion(0.17501903, 2.0043507e-07, -9.557253e-08, 0.9845651)
+bones/16/position = Vector3(-0.040785436, 0.37487265, -0.023666061)
+bones/16/rotation = Quaternion(0.059781484, -0.004262626, -0.070999995, 0.9956742)
+bones/17/position = Vector3(0.002893947, 0.1500167, -6.8479665e-08)
+bones/17/rotation = Quaternion(0.1517344, -6.91417e-07, 2.6579818e-07, 0.9884214)
+bones/18/position = Vector3(0.00012224168, 0.14192228, 1.7898304e-07)
+bones/18/rotation = Quaternion(0.18876341, 1.6037298e-07, -9.2666475e-08, 0.9820226)
+bones/19/position = Vector3(0.045373175, 0.37611794, -0.031302378)
+bones/19/rotation = Quaternion(0.19751047, -0.0261652, -0.12869361, 0.97146434)
+bones/20/position = Vector3(0.0018955544, 0.13700488, 2.226559e-08)
+bones/20/rotation = Quaternion(0.14615235, 1.7002418e-07, 1.9007534e-07, 0.98926216)
+bones/21/position = Vector3(-0.0001627393, 0.12556994, 3.9892665e-08)
+bones/21/rotation = Quaternion(0.06401768, 7.013474e-07, -4.2696848e-07, 0.99794877)
+bones/22/position = Vector3(0.12718144, 0.33575815, -0.030475933)
+bones/22/rotation = Quaternion(0.19346894, -0.034139637, -0.17038947, 0.965594)
+bones/23/position = Vector3(0.001153864, 0.13237254, 1.9305432e-07)
+bones/23/rotation = Quaternion(0.2386515, -9.1732784e-07, 8.6598993e-07, 0.97110534)
+bones/24/position = Vector3(8.0905855e-05, 0.10799347, -2.6568097e-07)
+bones/24/rotation = Quaternion(0.3252705, 8.69698e-07, -1.3792015e-06, 0.9456211)
 bones/25/rotation = Quaternion(0.6092776, -0.3664256, 0.5945051, 0.37560204)
 bones/26/rotation = Quaternion(0.18238722, -0.022101877, 0.09287904, 0.97858053)
 bones/27/rotation = Quaternion(0.048050668, 0.11898447, -0.89737326, 0.42220265)
@@ -213,6 +223,6 @@ visible = false
 [node name="AnimationTree" type="AnimationTree" parent="." index="7"]
 tree_root = SubResource("AnimationNodeBlendTree_mnnev")
 anim_player = NodePath("../AnimationPlayer")
-parameters/Playing/current_state = "play_R"
+parameters/Playing/current_state = "play_F"
 parameters/Playing/transition_request = ""
-parameters/Playing/current_index = 10
+parameters/Playing/current_index = 11
