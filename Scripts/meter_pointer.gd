@@ -1,8 +1,8 @@
 extends Node3D
 
 # Rotation limits (in degrees)
-const MIN_ANGLE := 90.0
-const MAX_ANGLE :=  -90.0
+const MIN_ANGLE := -90.0
+const MAX_ANGLE :=  90.0
 
 # Globals.points is assumed to be in [-5000, 5000]
 const MIN_POINTS := -5000.0

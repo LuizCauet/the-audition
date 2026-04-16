@@ -1,4 +1,4 @@
-[gd_scene load_steps=288 format=3 uid="uid://c00klomkb2a75"]
+[gd_scene load_steps=295 format=4 uid="uid://c00klomkb2a75"]
 
 [ext_resource type="Texture2D" uid="uid://buupsjpi3x1v4" path="res://Textures/painted_concrete_02_4k.gltf/textures/painted_concrete_02_diff_4k.jpg" id="1_h2yge"]
 [ext_resource type="PackedScene" uid="uid://bs72ogkvdd7d6" path="res://Addons/proto_controller/proto_controller.tscn" id="1_ig7tw"]
@@ -77,6 +77,7 @@
 [ext_resource type="Script" uid="uid://dy4c7yy8yryoo" path="res://Models/opponent.gd" id="40_wu3dr"]
 [ext_resource type="PackedScene" uid="uid://b8phx1wtdp6ea" path="res://Models/NameEnteringDevice/NameEnteringMechWithEnter.glb" id="41_5aa3q"]
 [ext_resource type="AudioStream" uid="uid://s1hppfygvutf" path="res://Audio/Fail Sounds/Fail #2.ogg" id="41_qnost"]
+[ext_resource type="Texture2D" uid="uid://cmf3yw7xm7xc" path="res://THE AUDITION PAPER_new.png" id="42_37eu1"]
 [ext_resource type="AudioStream" uid="uid://bgqicjjc2w5bj" path="res://Audio/Fail Sounds/Fail #3.ogg" id="42_wnkbs"]
 [ext_resource type="AudioStream" uid="uid://jfu3sqres3el" path="res://Audio/Fail Sounds/Fail #4.ogg" id="43_f6a44"]
 [ext_resource type="AudioStream" uid="uid://bh0m4u0q6uqr5" path="res://Audio/BGM techno.ogg" id="44_0dhbp"]
@@ -91,9 +92,11 @@
 [ext_resource type="AudioStream" uid="uid://dak1qysxqf8sw" path="res://Audio/Individual Notes/B4.ogg" id="54_uatky"]
 [ext_resource type="AudioStream" uid="uid://c0lmow1lqnmjf" path="res://Audio/Individual Notes/C#5.ogg" id="55_rqtf5"]
 [ext_resource type="AudioStream" uid="uid://b53igmx8odu58" path="res://Audio/Individual Notes/D#5.ogg" id="56_1vm84"]
+[ext_resource type="PackedScene" uid="uid://ug3d3jly0bs5" path="res://Models/Meter/Gauge_Meter_Update(1).glb" id="57_37eu1"]
 [ext_resource type="AudioStream" uid="uid://btjvuo8rlbcw3" path="res://Audio/Individual Notes/F#5.ogg" id="57_wu3dr"]
 [ext_resource type="AudioStream" uid="uid://db0ne22p858gx" path="res://Audio/Individual Notes/C#6.ogg" id="58_cyx1q"]
 [ext_resource type="PackedScene" uid="uid://cmdqvp247nsl4" path="res://Models/DJ/dj_2.glb" id="58_qwt6e"]
+[ext_resource type="Texture2D" uid="uid://dynbmg42plkae" path="res://Models/Meter/Gauge_Meter_Update(1)_0.png" id="60_0wkqm"]
 [ext_resource type="Script" uid="uid://csdcukyrfuqiq" path="res://Scripts/PanelLight.gd" id="60_dij0e"]
 [ext_resource type="AudioStream" uid="uid://bo74jma6vq2br" path="res://Audio/SFX/nameplates_moving.ogg" id="62_l0gw7"]
 [ext_resource type="PackedScene" uid="uid://diqva5d06quve" path="res://Models/3DStuffChart-main/Modified/DJMainDesk.glb" id="63_sm6fg"]
@@ -1163,6 +1166,11 @@ size = Vector3(0.8786011, 0.68878174, 0.04496765)
 [sub_resource type="PlaneMesh" id="PlaneMesh_off2o"]
 size = Vector2(2.55, 3.3)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pw0td"]
+albedo_texture = ExtResource("42_37eu1")
+uv1_scale = Vector3(0.92, 0.92, 0.92)
+uv1_offset = Vector3(0.04, 0.03, 0)
+
 [sub_resource type="Animation" id="Animation_hnquj"]
 resource_name = "EJECT"
 length = 5.0
@@ -1246,6 +1254,46 @@ density = 0.05
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_htxhm"]
 size = Vector3(1, 1, 0.1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ffo82"]
+resource_name = "material_0"
+cull_mode = 2
+albedo_texture = ExtResource("60_0wkqm")
+texture_repeat = false
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_3ub8y"]
+_surfaces = [{
+"aabb": AABB(-0.011021, -0.002727, -0.966671, 0.082072005, 0.019932, 1.063396),
+"format": 34896613377,
+"index_count": 96,
+"index_data": PackedByteArray("AAABAAIAAgAFAAAAAQADAAIAAgADAAUAAQAHAAMABwAIAAMAAQAIAAcAAwAIAAUACQAIAAEAAAAJAAEACgAIAAkAAAAKAAkABQAIAAsACgALAAgABQALAAwADQALAAoAAAANAAoADQAMAAsAAAAFAA4ABQAMAA4AAAAEAA0ABAAMAA0AAAAOAA8ABAAGAAwAAAAQAAQAEAAGAAQAAAAPABAAEQAMAAYADgAMABEAEAARAAYADwAOABEADwARABAA"),
+"lods": [0.050934006, PackedByteArray("AAABAAIAAQADAAIAAAAEAAEAAgADAAUAAgAFAAAAAAAGAAQAAAAFAAYABAAHAAEAAQAHAAMABAAGAAcAAwAHAAUABQAHAAYA")],
+"name": "material_0",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 18,
+"vertex_data": PackedByteArray("1y68PAAAAAClILwC+/8AAAABAADu/wAAAABCw/L/AAD//645n18AANgt//8DAAAA/v7w/KNfAAClH/7F//8AAHIvLNwqogAAcTDqGCaiAABLQeAfVIkAAExAI+NYiQAAVFZW5wl/AABTVxMkBX8AAGWnE/pDSgAAAKezNjdKAABj0qA3CFcAAIPR5foNVwAA")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_nlo27"]
+resource_name = "empty_1_mesh4"
+_surfaces = [{
+"aabb": AABB(-0.011021, -0.002727, -0.966671, 0.082072005, 0.019932, 1.063396),
+"attribute_data": PackedByteArray("V/kAAGj4i2FX+Yphr/JZJFf5AABF+oth//9ZJFf5imHefxTK736vyO9+FMref6/Iw/qLYVf5G4a8+huGXvmLYbz6G4ZX+RuGXvkQw8P6EMPx9xXDV/mLYfH3i2FX+RXDV/kAAHD4yT1o+IthV/kAABL4UjRw+Mk9V/kAAHr3YjAS+FI0V/kAAHr3YjBX+QAAEvQYIa/yWSRX+QAAavU7HBL0GCGc/hghM/tiME79Phwz+2IwnP4YITP7YjBO/T4cV/kAAJv6UjQz+2IwV/kAAD36yT2b+lI0PfrJPVf5AAA9+sk9V/mKYVz595HB+veRvPobhlz595FZ+eh9v/rlfcP6i2FZ+eh93n8Uyu9+r8jB+veRXfnhlcL64ZXB+veRXPn3kV354ZW/+uV9WPnOgr36zoK/+uV9WfnofVj5zoLC+uGVXflTn8L6U5/C+uGVXfnhlV35U5+9+s6CvfrOglj5zoJX+RuG8fcVw1f5i2HC+lOfXflTn8P6EMNd+VOf"),
+"format": 34896613399,
+"index_count": 96,
+"index_data": PackedByteArray("AAABAAIAGAAZABoAGwAcAB0AHgAfACAAIQADACIAIwAkACUAJgAnACgAKQAqAAYAKwAsAC0ABAAuAC8AMAAxADIAMwA0ADUABwA2ADcABQA4ADkAEAA6ADsAPAARAD0ADAA+AD8AQAAPAEEACAAJAAoAQgALAEMARABFAEYARwBIAEkASgBLAEwATQBOAE8AUABRAFIAUwBUAFUAVgANAA4AVwBYAFkAFAAVABYAWgAXAFsAXABdABMAXgBfABIA"),
+"lods": [0.050934006, PackedByteArray("AAABAAIAAAADAAEABAAFAAYABwAFAAQACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAASABMAFAAVABYAFAAXABUA")],
+"material": SubResource("StandardMaterial3D_ffo82"),
+"name": "material_0",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 96,
+"vertex_data": PackedByteArray("1y68PAAANQClILwC+/81AAABAADu/zUA//+uOZ9fNQDYLf//AwDQP6Uf/sX//9A//v7w/KNf0D8AAELD8v/QP6UgvAL7/y0AAABCw/L/LQAAAQAA7v8tAKUf/sX//y0A1y68PAAAqS3+/vD8o1+kM///rjmfX6Yz2C3//wMAqi3//645n18kIf7+8PyjXyQhpR/+xf//viqlILwC+/++KgABAADu/2Qq2C3//wMAZCrXLrw8AABkKgAAQsPy/2Qq1y68PAAANQBxMOoYJqI3AKUgvAL7/zUA1y68PAAANQBLQeAfVIkyAHEw6hgmojcA1y68PAAANQBTVxMkBX81AEtB4B9UiTIA1y68PAAANQBTVxMkBX81ANcuvDwAADUAY9KgNwhXNQD//645n181ANcuvDwAADUAAKezNjdKNQBj0qA3CFc1AIPR5foNV9A/VFZW5wl/0D9lpxP6Q0rQP1RWVucJf9A/g9Hl+g1X0D9UVlbnCX/QP2WnE/pDStA/2C3//wMA0D9MQCPjWInQP1RWVucJf9A/2C3//wMA0D9yLyzcKqLQP0xAI+NYidA/ci8s3Cqi0D/YLf//AwDQP3IvLNwqotA/AABCw/L/0D9UVlbnCX8lIVNXEyQFfyUh//+uOZ9fJCFUVlbnCX8lIWWnE/pDSpgtAKezNjdKly3XLrw8AACpLWWnE/pDSpgtpSC8Avv/LQAAAELD8v8tAFNXEyQFfw0nTEAj41iJDSdLQeAfVIkNJ1NXEyQFfw0nVFZW5wl/DidMQCPjWIkNJwCnszY3Sl0wg9Hl+g1XeDBj0qA3CFd+MACnszY3Sl0wZacT+kNKVjCD0eX6DVd4MEtB4B9Uicspci8s3CqizClxMOoYJqLMKUtB4B9UicspTEAj41iJyylyLyzcKqLMKWPSoDcIV6AzY9KgNwhXoDOD0eX6DVefM/7+8PyjX6QzAAEAAO7/ZCrYLf//AwBkKnEw6hgmor8qci8s3CqivyqlILwC+/++KnIvLNwqor8q435Ov+N+Tr/jfk6/435Ov3MAXH1zAFx9cwBcfXMAXH1l/VGBZf1RgWX9UYFl/VGB6FarqLVaVaS1Wlek6FasqFtPfa9bT32ve1RsqntUbKqlKu4ppCrvKaQq7ymlKu4p435Ov+Z+T7/jfk6/435Ov+B+TL/mfk+/435Ov+N+Tr/gfky/435Ov+N+Tr/jfk6/435Ov+N+Tr/jfk6/5H5Ov+N+Tr90AFx9cwBcfXMAXH1zAFx9dABcfXMAXH1zAFx9cwBcfW4AXH1zAFx9cwBcfXUAXH1uAFx9dQBcfXMAXH11AFx9cwBcfVtPfq9bT36vW099r1tPfq/fVpio31aYqOhWq6jfVpioZf1RgWX9UYFmUnysZVJ8rGVSe6xmUnysZlJ9rGVSfKzUWKam31jApuJYxqbUWKam0Vifpt9YwKbuU/iq7lP5qu5T+aruU/iq7lP4qu5T+aq0WlKktFpSpLNaUKS1WlWkpSruKaQq7yl8VG2qfFRtqntUbKp8VG2q")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_3ub8y")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0dhbp"]
 transparency = 2
@@ -2158,7 +2206,7 @@ transform = Transform3D(-0.5410478, -0.4435148, 0.7145362, 2.8871002e-08, 0.8496
 transform = Transform3D(0.49140248, -0.2093893, 0.84538734, 0.009105201, 0.9718512, 0.23541977, -0.8708851, -0.10798844, 0.47947654, 4.807511, 1.6461115, 2.2143908)
 
 [node name="CCTV4" type="Camera3D" parent="GreenRoom/TvManager/TVViewport"]
-transform = Transform3D(0.8720343, -0.2665815, 0.41047585, 0.009105238, 0.8473469, 0.53096163, -0.48936003, -0.4592793, 0.7413429, 5.9942594, 1.5541353, 7.097236)
+transform = Transform3D(0.41164267, -0.4870816, 0.77026093, 0.00910523, 0.84734696, 0.5309617, -0.9112998, -0.2115531, 0.35323912, 5.730067, 1.3293186, 5.1173577)
 fov = 83.87027
 
 [node name="CCTV5" type="Camera3D" parent="GreenRoom/TvManager/TVViewport"]
@@ -2543,6 +2591,7 @@ script = ExtResource("36_s4o1y")
 transform = Transform3D(0.07346192, 0.03852219, 0.0018867443, 2.3283064e-10, 0.004058895, -0.082871586, -0.03856837, 0.07337395, 0.0035937172, 5.521142, 1.080359, 5.540031)
 mesh = SubResource("PlaneMesh_off2o")
 skeleton = NodePath("")
+surface_material_override/0 = SubResource("StandardMaterial3D_pw0td")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="GreenRoom/Name Entering Device"]
 libraries = {
@@ -2565,13 +2614,14 @@ stream = ExtResource("40_2n44k")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.558306, 0.9768311, 5.607474)
 
 [node name="KeyboardLight" type="SpotLight3D" parent="GreenRoom/Name Entering Device"]
-transform = Transform3D(0.8853937, -0.3273478, 0.33003265, -7.0526402e-09, 0.7099889, 0.704213, -0.46484205, -0.6235057, 0.6286196, 5.6424847, 1.1938311, 5.771157)
+transform = Transform3D(0.8853937, -0.29230115, 0.36143896, -7.4505797e-09, 0.7775523, 0.62881833, -0.464842, -0.5567518, 0.6884399, 5.6424847, 1.1935285, 5.771157)
 visible = false
 light_color = Color(0.697, 0.85, 0.72505003, 1)
-light_energy = 0.7
+light_energy = 0.4
 spot_range = 0.382
+spot_angle = 49.48737
 script = ExtResource("37_1iygd")
-max_intensity = 0.7
+max_intensity = 0.4
 max_flicker_time = 0.1
 base_interval = 0.5
 
@@ -2809,8 +2859,34 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.029999733, 0, 0.5372134)
 shape = SubResource("BoxShape3D_htxhm")
 debug_color = Color(0, 0.6, 0.7019608, 0.41960785)
 
+[node name="Meter" parent="Stage" instance=ExtResource("57_37eu1")]
+transform = Transform3D(-1.2013216e-07, -1.3910694e-07, -1.5911983, -2.4026426e-07, -1.5911983, 1.3910696e-07, -1.5911983, 2.4026426e-07, 1.2013213e-07, -0.019853711, 3.127393, 0.4490826)
+
+[node name="g Needle_001" parent="Stage/Meter/empty_2" index="0"]
+visible = false
+
+[node name="g Gauge_001" parent="Stage/Meter/empty_2" index="1"]
+visible = false
+
+[node name="g Gauge" parent="Stage/Meter/empty_2" index="2"]
+transform = Transform3D(1, -1.4210855e-14, 0, -1.4210855e-14, 1, -2.810988e-15, -7.1054274e-15, 4.2944393e-15, 1, 0, 0.0032646656, 0)
+
+[node name="g Needle" parent="Stage/Meter/empty_2" index="3"]
+transform = Transform3D(1, -2.842171e-14, 0, -2.842171e-14, 1, -2.810988e-15, -1.4210855e-14, 4.294441e-15, 1, 0, 0.019179106, -1.8626451e-09)
+visible = false
+
+[node name="Rotator" type="Node3D" parent="Stage/Meter"]
+transform = Transform3D(-1, -8.7422755e-08, 1.5099587e-07, 8.742282e-08, -1, 1.7484551e-07, 1.5099582e-07, 1.7484552e-07, 1, 0, 0.025859118, -1.8626451e-09)
+script = ExtResource("28_34ol3")
+
+[node name="g Needle" type="MeshInstance3D" parent="Stage/Meter/Rotator"]
+transform = Transform3D(-1, 8.7422876e-08, 1.5099586e-07, -8.7422734e-08, -1, 1.7484552e-07, 1.5099582e-07, 1.7484552e-07, 1, 0, 0.007558346, 0)
+mesh = SubResource("ArrayMesh_nlo27")
+skeleton = NodePath("")
+
 [node name="Meter2" type="CSGBox3D" parent="Stage"]
 transform = Transform3D(-2.313, 0, -5.1485927e-07, 0, 0.01, 0, 4.0441773e-07, 0, -2.9446516, 0.8956003, 3.1734715, 0.51)
+visible = false
 size = Vector3(1.0951904, 0.2, 1.2)
 material = SubResource("StandardMaterial3D_0dhbp")
 script = ExtResource("19_b1qrp")
@@ -75662,6 +75738,12 @@ transform = Transform3D(0.033038676, 0, 0, 0, 0.02453708, -0.033472553, 0, 0.022
 [node name="BloodyWall2" parent="GreyBox" instance=ExtResource("115_cpm2s")]
 transform = Transform3D(-1.1321247e-08, 0, -0.25899994, 0, 0.25899994, 0, 0.25899994, 0, -1.1321247e-08, 1.7260748, 0.20145054, 4.705449)
 
+[node name="SpotLight3D" type="SpotLight3D" parent="."]
+transform = Transform3D(0.5605522, -0.10846379, -0.8209853, -0.82811916, -0.07341892, -0.5557233, -3.6638297e-09, 0.9913855, -0.13097608, -0.16413015, 2.674437, 0.38426077)
+light_energy = 0.452
+spot_range = 1.6
+spot_angle = 52.49774
+
 [connection signal="chosen_variant_signal" from="." to="GreenRoom/Name Entering Device/Contestant Number and Date" method="_on_main_chosen_variant_signal"]
 [connection signal="kill_opponent" from="." to="Saws/Opponent_Saw/Approach" method="_on_kill_opponent"]
 [connection signal="kill_player" from="." to="Saws/Player_saw/Approach" method="_on_main_kill_player"]
@@ -75721,6 +75803,7 @@ transform = Transform3D(-1.1321247e-08, 0, -0.25899994, 0, 0.25899994, 0, 0.2589
 [editable path="GreenRoom/Props/VISUALIZE_The First Props/Hallway Props/Pipes/pipes_FORAUDITION5"]
 [editable path="GreenRoom/GuitarNeck"]
 [editable path="GreenRoom/Name Entering Device/3D Model"]
+[editable path="Stage/Meter"]
 [editable path="Stage/dj"]
 [editable path="Stage/Crowd/Row/mascAnimated"]
 [editable path="Stage/Crowd/Row/mascAnimated/mascAnimated_v2"]
