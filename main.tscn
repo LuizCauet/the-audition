@@ -1,4 +1,4 @@
-[gd_scene load_steps=295 format=4 uid="uid://c00klomkb2a75"]
+[gd_scene load_steps=297 format=4 uid="uid://c00klomkb2a75"]
 
 [ext_resource type="Texture2D" uid="uid://buupsjpi3x1v4" path="res://Textures/painted_concrete_02_4k.gltf/textures/painted_concrete_02_diff_4k.jpg" id="1_h2yge"]
 [ext_resource type="PackedScene" uid="uid://bs72ogkvdd7d6" path="res://Addons/proto_controller/proto_controller.tscn" id="1_ig7tw"]
@@ -79,9 +79,11 @@
 [ext_resource type="AudioStream" uid="uid://s1hppfygvutf" path="res://Audio/Fail Sounds/Fail #2.ogg" id="41_qnost"]
 [ext_resource type="Texture2D" uid="uid://cmf3yw7xm7xc" path="res://THE AUDITION PAPER_new.png" id="42_37eu1"]
 [ext_resource type="AudioStream" uid="uid://bgqicjjc2w5bj" path="res://Audio/Fail Sounds/Fail #3.ogg" id="42_wnkbs"]
+[ext_resource type="Script" uid="uid://mkdqptmfc4ky" path="res://paper_names.gd" id="43_0wkqm"]
 [ext_resource type="AudioStream" uid="uid://jfu3sqres3el" path="res://Audio/Fail Sounds/Fail #4.ogg" id="43_f6a44"]
 [ext_resource type="AudioStream" uid="uid://bh0m4u0q6uqr5" path="res://Audio/BGM techno.ogg" id="44_0dhbp"]
 [ext_resource type="PackedScene" uid="uid://dbmj04quyox80" path="res://Models/Stage Light/Stage_Light.glb" id="44_sn1fb"]
+[ext_resource type="Script" uid="uid://7vt06qtfw0cg" path="res://name_entry_label.gd" id="45_ve5sr"]
 [ext_resource type="PackedScene" uid="uid://bhbmhyssrpft1" path="res://Scenes/MainMenu.tscn" id="46_qnost"]
 [ext_resource type="AudioStream" uid="uid://ddpmjsp4v2l8w" path="res://Audio/Individual Notes/A#3.ogg" id="49_rm4vd"]
 [ext_resource type="AudioStream" uid="uid://cs3uesmkicuin" path="res://Audio/Individual Notes/B3.ogg" id="50_pjyto"]
@@ -2588,10 +2590,83 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.011, 0)
 script = ExtResource("36_s4o1y")
 
 [node name="PAPER" type="MeshInstance3D" parent="GreenRoom/Name Entering Device"]
-transform = Transform3D(0.07346192, 0.03852219, 0.0018867443, 2.3283064e-10, 0.004058895, -0.082871586, -0.03856837, 0.07337395, 0.0035937172, 5.521142, 1.080359, 5.540031)
+transform = Transform3D(0.07346192, 0.03852218, 0.0018867468, 2.3283078e-10, 0.004058898, -0.082871586, -0.038568366, 0.07337395, 0.003593723, 5.521357, 1.0709133, 5.5404406)
 mesh = SubResource("PlaneMesh_off2o")
 skeleton = NodePath("")
 surface_material_override/0 = SubResource("StandardMaterial3D_pw0td")
+
+[node name="Names" type="Node3D" parent="GreenRoom/Name Entering Device/PAPER"]
+script = ExtResource("43_0wkqm")
+
+[node name="Name 1" type="Label3D" parent="GreenRoom/Name Entering Device/PAPER/Names"]
+transform = Transform3D(1.0000002, 1.8626451e-09, -2.9802322e-08, 0, 0.02118671, 0.99977577, -1.8626451e-09, -0.9997759, 0.021186713, -0.03109169, 0.005355835, 0.1779232)
+modulate = Color(0, 0, 0, 1)
+text = "08452   21-02-2012   ALEXIS"
+font = ExtResource("37_tttfs")
+font_size = 28
+outline_size = 0
+script = ExtResource("45_ve5sr")
+label_number = 1
+
+[node name="Name 2" type="Label3D" parent="GreenRoom/Name Entering Device/PAPER/Names"]
+transform = Transform3D(1.0000002, 0, -5.9604645e-08, 0, -0.022320926, 0.9997511, -1.8626451e-09, -0.9997511, -0.022320915, -0.031089783, 0.026008606, 0.0027751923)
+modulate = Color(0, 0, 0, 1)
+text = "08452   21-02-2012   ALEXIS"
+font = ExtResource("37_tttfs")
+font_size = 28
+outline_size = 0
+script = ExtResource("45_ve5sr")
+label_number = 2
+
+[node name="Name 3" type="Label3D" parent="GreenRoom/Name Entering Device/PAPER/Names"]
+transform = Transform3D(1.0000002, 0, -5.9604645e-08, 0, -0.022320926, 0.9997511, -1.8626451e-09, -0.9997511, -0.022320915, -0.031089783, 0.022354126, -0.16088295)
+modulate = Color(0, 0, 0, 1)
+text = "08452   21-02-2012   ALEXIS"
+font = ExtResource("37_tttfs")
+font_size = 28
+outline_size = 0
+script = ExtResource("45_ve5sr")
+label_number = 3
+
+[node name="Name 4" type="Label3D" parent="GreenRoom/Name Entering Device/PAPER/Names"]
+transform = Transform3D(1.0000002, 0, -5.9604645e-08, 0, -0.022320926, 0.9997511, -1.8626451e-09, -0.9997511, -0.022320915, -0.03109169, 0.018409729, -0.33744717)
+modulate = Color(0, 0, 0, 1)
+text = "08452   21-02-2012   ALEXIS"
+font = ExtResource("37_tttfs")
+font_size = 28
+outline_size = 0
+script = ExtResource("45_ve5sr")
+label_number = 4
+
+[node name="Name 5" type="Label3D" parent="GreenRoom/Name Entering Device/PAPER/Names"]
+transform = Transform3D(1.0000002, 0, -5.9604645e-08, 0, -0.022320926, 0.9997511, -1.8626451e-09, -0.9997511, -0.022320915, -0.031087875, 0.014282227, -0.5223484)
+modulate = Color(0, 0, 0, 1)
+text = "08452   21-02-2012   ALEXIS"
+font = ExtResource("37_tttfs")
+font_size = 28
+outline_size = 0
+script = ExtResource("45_ve5sr")
+label_number = 5
+
+[node name="Name 6" type="Label3D" parent="GreenRoom/Name Entering Device/PAPER/Names"]
+transform = Transform3D(1.0000002, 0, -5.9604645e-08, 0, -0.022320926, 0.9997511, -1.8626451e-09, -0.9997511, -0.022320915, -0.031093597, 0.010673523, -0.6836605)
+modulate = Color(0, 0, 0, 1)
+text = "08452   21-02-2012   ALEXIS"
+font = ExtResource("37_tttfs")
+font_size = 28
+outline_size = 0
+script = ExtResource("45_ve5sr")
+label_number = 6
+
+[node name="Name 7" type="Label3D" parent="GreenRoom/Name Entering Device/PAPER/Names"]
+transform = Transform3D(1.0000002, 0, -5.9604645e-08, 0, -0.022320926, 0.9997511, -1.8626451e-09, -0.9997511, -0.022320915, -0.031089783, 0.006881714, -0.8539305)
+modulate = Color(0, 0, 0, 1)
+text = "08452   21-02-2012   ALEXIS"
+font = ExtResource("37_tttfs")
+font_size = 28
+outline_size = 0
+script = ExtResource("45_ve5sr")
+label_number = 7
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="GreenRoom/Name Entering Device"]
 libraries = {
@@ -2633,9 +2708,9 @@ font = ExtResource("37_tttfs")
 horizontal_alignment = 0
 
 [node name="Contestant Number and Date" type="Label3D" parent="GreenRoom/Name Entering Device"]
-transform = Transform3D(0.07346193, 0.0032668945, 0.03842977, -2.8478025e-10, 0.08267276, -0.0070279646, -0.03856837, 0.006222518, 0.0731979, 5.4978123, 1.0384977, 5.5594954)
+transform = Transform3D(0.07346193, 0.0032668945, 0.03842977, -2.8478025e-10, 0.08267276, -0.0070279646, -0.03856837, 0.006222518, 0.0731979, 5.4949, 1.0384977, 5.5610247)
 modulate = Color(0, 0.59651214, 3.85046e-07, 1)
-text = "08452 21-02-2012"
+text = "08452  21-02-2012"
 font = ExtResource("37_tttfs")
 script = ExtResource("40_7mmqq")
 
@@ -75744,7 +75819,9 @@ light_energy = 0.452
 spot_range = 1.6
 spot_angle = 52.49774
 
+[connection signal="chosen_variant_signal" from="." to="GreenRoom/Name Entering Device" method="_on_main_chosen_variant_signal"]
 [connection signal="chosen_variant_signal" from="." to="GreenRoom/Name Entering Device/Contestant Number and Date" method="_on_main_chosen_variant_signal"]
+[connection signal="chosen_variant_signal" from="." to="GreenRoom/Name Entering Device/PAPER/Names" method="_on_main_chosen_variant_signal"]
 [connection signal="kill_opponent" from="." to="Saws/Opponent_Saw/Approach" method="_on_kill_opponent"]
 [connection signal="kill_player" from="." to="Saws/Player_saw/Approach" method="_on_main_kill_player"]
 [connection signal="animation_finished" from="Player/AnimationPlayer" to="." method="_on_player_animation_finished"]
@@ -75772,6 +75849,8 @@ spot_angle = 52.49774
 [connection signal="mouse_entered" from="GreenRoom/TV_TEXTURED_FINALMAYBE/TV_Area" to="." method="_on_tv_area_mouse_entered"]
 [connection signal="mouse_exited" from="GreenRoom/TV_TEXTURED_FINALMAYBE/TV_Area" to="." method="_on_tv_area_mouse_exited"]
 [connection signal="contestant_number_signal" from="GreenRoom/Name Entering Device/Contestant Number and Date" to="Stage/Nameplates/Rotator/OpponentPlate/$OPPONENT" method="_on_contestant_number_and_date_contestant_number_signal"]
+[connection signal="contestant_number_signal" from="GreenRoom/Name Entering Device/Contestant Number and Date" to="GreenRoom/Name Entering Device/PAPER/Names" method="_on_contestant_number_signal"]
+[connection signal="date_and_number_signal" from="GreenRoom/Name Entering Device/Contestant Number and Date" to="GreenRoom/Name Entering Device/PAPER/Names" method="_on_date_and_number_signal"]
 [connection signal="timeout" from="Stage/Timer/Timer" to="." method="_on_song_timer_timeout"]
 [connection signal="input_event" from="Stage/StageEntrance" to="." method="_on_stage_entrance_input_event"]
 [connection signal="mouse_entered" from="Stage/StageEntrance" to="." method="_on_stage_entrance_mouse_entered"]

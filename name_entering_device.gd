@@ -12,6 +12,8 @@ const BLEND_PRESS_TIME := 0.1
 @onready var name_label : Label3D = $Name
 @onready var NamePlateLabel : Label3D = $"../../Stage/Nameplates/Rotator/NamePlate/$PLAYER"
 
+var chosenVariant : VariantResource
+
 # =============================
 # STATE
 # =============================
@@ -32,7 +34,6 @@ var pressed_shapes := {}
 # QWERTY LOGICAL MAP
 # =============================
 
-# ⚠️ CHANGE NUMBERS to match your mesh order if needed
 var KEY_MAP := {
 	"Q": "Key 1",
 	"W": "Key 2",
@@ -122,8 +123,10 @@ func _input(event):
 		
 		# ENTER
 		if event.keycode == KEY_ENTER:
-			press_key("ENTER")
+			press_key("ENTER")			
 			if current_name == "":
+				return
+			if current_name in Globals.chosen_names and chosenVariant.id != "TheFirst":
 				return
 			$Bell.play()
 			complete()
@@ -197,11 +200,11 @@ func complete():
 	input_enabled = false
 	Main.game_started = true
 	update_display()
-	print("Final Name:", current_name)
+	Globals.chosen_names.append(current_name.to_upper())
 	$AnimationPlayer.play("EJECT")
 	NamePlateLabel.text = "$0x" + current_name
 	$"../../MainMenu/GreenRoomDoorTimer".start()
-
+	
 # =========================
 # Signals
 # =========================
@@ -209,3 +212,7 @@ func complete():
 func _on_color_rect_eyes_opened() -> void:
 	print("setting input")
 	set_input_enabled(true)
+
+
+func _on_main_chosen_variant_signal(variant : VariantResource) -> void:
+	chosenVariant = variant

@@ -2,6 +2,7 @@ extends Label3D
 
 # Updates label with generated CONTESTANT NUMBER and DATE based on chosen variant
 signal contestant_number_signal(int)
+signal date_and_number_signal(String, int)
 
 var variant_id : String
 var variant_info := {
@@ -46,7 +47,11 @@ func _on_main_chosen_variant_signal(chosen_variant : VariantResource) -> void:
 			contestant_number_signal.emit(contestant_number - 1)
 	
 	date = "%02d-%02d-%04d" % [day, month, YEAR]
-	text = str(contestant_number) + " " + date
+	text = "%05d %s" % [contestant_number, date] #str(contestant_number) + " " + date
+	
+	
+	# Update name Labels
+	date_and_number_signal.emit(date, contestant_number)
 
 func _get_random_day_for_month(month: int, year: int) -> int:
 	var days_in_month : int

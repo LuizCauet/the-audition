@@ -7,6 +7,8 @@ extends Control
 @onready var main_title = $"CanvasLayer/Main Title"
 @onready var Main = $/root/Main
 
+@export var debugging : bool = false
+
 var menu_tween: Tween
 
 func _ready():
@@ -72,7 +74,8 @@ func _randomizeWaitTime() -> float:
 	var random = randf()
 	var wait_time : float
 	
-	#return 1
+	if debugging:
+		return 1
 	
 	if Globals.run_count <= 2:
 		if random < 0.1:
