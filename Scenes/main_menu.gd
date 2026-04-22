@@ -8,11 +8,11 @@ extends Control
 @onready var Main = $/root/Main
 
 @export var debugging : bool = false
+@export var debug_door_time : int = 0
 
 var menu_tween: Tween
 
 func _ready():
-	Main.connect("RANDOMIZE_TIMER", self._on_eyes_opened) # calls randomize time again and starts timer
 	_scale_ui()
 	eyelid.eyes_opened.connect(_on_eyes_opened)
 	eyelid.idle_started.connect(_on_idle_started)
@@ -75,7 +75,7 @@ func _randomizeWaitTime() -> float:
 	var wait_time : float
 	
 	if debugging:
-		return 1
+		return debug_door_time
 	
 	if Globals.run_count <= 2:
 		if random < 0.1:
@@ -93,3 +93,7 @@ func _randomizeWaitTime() -> float:
 			wait_time = randf_range(15, 25)
 	
 	return wait_time
+
+func _on_main_randomize_and_start_timer() -> void:
+	$GreenRoomDoorTimer.wait_time = _randomizeWaitTime()
+	$GreenRoomDoorTimer.start()

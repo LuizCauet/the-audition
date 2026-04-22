@@ -1,4 +1,4 @@
-[gd_scene load_steps=297 format=4 uid="uid://c00klomkb2a75"]
+[gd_scene load_steps=299 format=4 uid="uid://c00klomkb2a75"]
 
 [ext_resource type="Texture2D" uid="uid://buupsjpi3x1v4" path="res://Textures/painted_concrete_02_4k.gltf/textures/painted_concrete_02_diff_4k.jpg" id="1_h2yge"]
 [ext_resource type="PackedScene" uid="uid://bs72ogkvdd7d6" path="res://Addons/proto_controller/proto_controller.tscn" id="1_ig7tw"]
@@ -61,7 +61,7 @@
 [ext_resource type="Script" uid="uid://3osrep7nw2y7" path="res://Scripts/speaker.gd" id="34_1vm84"]
 [ext_resource type="AudioStream" uid="uid://cifkcwg7b7o5x" path="res://Audio/Individual Notes/G5.ogg" id="35_d2t1y"]
 [ext_resource type="AudioStream" uid="uid://8go2tkw4by2v" path="res://Audio/Individual Notes/A5.ogg" id="36_gngh3"]
-[ext_resource type="Script" uid="uid://8di55nd6f8cs" path="res://name_entering_device.gd" id="36_s4o1y"]
+[ext_resource type="Script" uid="uid://8di55nd6f8cs" path="res://Scripts/name_entering_device.gd" id="36_s4o1y"]
 [ext_resource type="AudioStream" uid="uid://cyvtniu15a1hp" path="res://Audio/Individual Notes/A#5.ogg" id="37_0n3wm"]
 [ext_resource type="Script" uid="uid://mdymw5cl6q62" path="res://Scripts/light_flicker.gd" id="37_1iygd"]
 [ext_resource type="AudioStream" uid="uid://br0woi3hjjjfg" path="res://Audio/SFX/Typewriter_Key_Press.ogg" id="37_shlp4"]
@@ -79,11 +79,11 @@
 [ext_resource type="AudioStream" uid="uid://s1hppfygvutf" path="res://Audio/Fail Sounds/Fail #2.ogg" id="41_qnost"]
 [ext_resource type="Texture2D" uid="uid://cmf3yw7xm7xc" path="res://THE AUDITION PAPER_new.png" id="42_37eu1"]
 [ext_resource type="AudioStream" uid="uid://bgqicjjc2w5bj" path="res://Audio/Fail Sounds/Fail #3.ogg" id="42_wnkbs"]
-[ext_resource type="Script" uid="uid://mkdqptmfc4ky" path="res://paper_names.gd" id="43_0wkqm"]
+[ext_resource type="Script" uid="uid://mkdqptmfc4ky" path="res://Scripts/paper_names.gd" id="43_0wkqm"]
 [ext_resource type="AudioStream" uid="uid://jfu3sqres3el" path="res://Audio/Fail Sounds/Fail #4.ogg" id="43_f6a44"]
 [ext_resource type="AudioStream" uid="uid://bh0m4u0q6uqr5" path="res://Audio/BGM techno.ogg" id="44_0dhbp"]
 [ext_resource type="PackedScene" uid="uid://dbmj04quyox80" path="res://Models/Stage Light/Stage_Light.glb" id="44_sn1fb"]
-[ext_resource type="Script" uid="uid://7vt06qtfw0cg" path="res://name_entry_label.gd" id="45_ve5sr"]
+[ext_resource type="Script" uid="uid://7vt06qtfw0cg" path="res://Scripts/name_entry_label.gd" id="45_ve5sr"]
 [ext_resource type="PackedScene" uid="uid://bhbmhyssrpft1" path="res://Scenes/MainMenu.tscn" id="46_qnost"]
 [ext_resource type="AudioStream" uid="uid://ddpmjsp4v2l8w" path="res://Audio/Individual Notes/A#3.ogg" id="49_rm4vd"]
 [ext_resource type="AudioStream" uid="uid://cs3uesmkicuin" path="res://Audio/Individual Notes/B3.ogg" id="50_pjyto"]
@@ -105,7 +105,7 @@
 [ext_resource type="PackedScene" uid="uid://c1ivyasb52mw5" path="res://Models/3DStuffChart-main/Modified/DJSideDesk.glb" id="64_b17eg"]
 [ext_resource type="PackedScene" uid="uid://cgavfhxk2cvt5" path="res://Models/dj.glb" id="65_ntx8l"]
 [ext_resource type="AudioStream" uid="uid://c6s1h7isjn3p3" path="res://Audio/fuzzy-jumpscare-80560.mp3" id="67_1vm84"]
-[ext_resource type="Script" uid="uid://bilnpw3gt4i2w" path="res://name_label_opponent.gd" id="71_7mmqq"]
+[ext_resource type="Script" uid="uid://bilnpw3gt4i2w" path="res://Scripts/name_label_opponent.gd" id="71_7mmqq"]
 [ext_resource type="PackedScene" uid="uid://bmc04ikaav0sy" path="res://Models/DJ/dj.glb" id="78_off2o"]
 [ext_resource type="PackedScene" uid="uid://yi16fs2f505y" path="res://blend_tree_test_2.tscn" id="78_qe8ju"]
 [ext_resource type="PackedScene" uid="uid://b0y8ugdoong36" path="res://Models/GuitarNeck/GuitarNeck.glb" id="89_swlj1"]
@@ -122,10 +122,10 @@
 [ext_resource type="AudioStream" uid="uid://clt18446bh2lp" path="res://Audio/SFX/Click.ogg" id="101_dij0e"]
 [ext_resource type="AudioStream" uid="uid://1637qtxw7uil" path="res://Audio/SFX/Ventilation.ogg" id="102_k1udn"]
 [ext_resource type="PackedScene" uid="uid://nvjkwwaabrkx" path="res://Models/Tube/Tank_LowPolly(910~Quads).glb" id="102_m74q3"]
-[ext_resource type="Script" uid="uid://cgvmx7adod4cl" path="res://saw_player_anim_control.gd" id="103_0arob"]
+[ext_resource type="Script" uid="uid://cgvmx7adod4cl" path="res://Scripts/saw_player_anim_control.gd" id="103_0arob"]
 [ext_resource type="AudioStream" uid="uid://wjxhmsqwiltn" path="res://Audio/SFX/tv_static.ogg" id="103_wat4s"]
 [ext_resource type="PackedScene" uid="uid://oyu1w37m35rm" path="res://Models/Saw/sawblade_Blood.glb" id="103_ywjan"]
-[ext_resource type="Script" uid="uid://dkq7ovqf7d30v" path="res://saw_opponent_anim_control.gd" id="104_0arob"]
+[ext_resource type="Script" uid="uid://dkq7ovqf7d30v" path="res://Scripts/saw_opponent_anim_control.gd" id="104_0arob"]
 [ext_resource type="PackedScene" uid="uid://dpdtb5mqjfv0x" path="res://Models/Tube/AnimatedTube.glb" id="104_dij0e"]
 [ext_resource type="PackedScene" uid="uid://c654f7logwavt" path="res://Models/Exit Door/exit_door_tex.tscn" id="105_k1udn"]
 [ext_resource type="PackedScene" uid="uid://cyesag3m0sqok" path="res://Models/Hallway Lamp/HallwayLights.glb" id="106_k1udn"]
@@ -146,6 +146,8 @@
 [ext_resource type="Texture2D" uid="uid://b206doyiwyjqk" path="res://Textures/Blood Textures/Effect_3.png" id="126_bldvg"]
 [ext_resource type="Script" uid="uid://7rdpv56u77ko" path="res://Scripts/camera_shake.gd" id="127_shake"]
 [ext_resource type="Script" uid="uid://c3kbhtborirfa" path="res://Models/Exit Door/lab_door.gd" id="130_ldnlw"]
+[ext_resource type="PackedScene" uid="uid://dgy1b5whdsg2" path="res://Models/Railing/RailingV2.glb" id="147_5s44m"]
+[ext_resource type="PackedScene" uid="uid://c3h6dqmkssysl" path="res://Models/Stage/StageWider.glb" id="148_ibca3"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_53bls"]
 shader = ExtResource("2_h6isl")
@@ -3203,10 +3205,10 @@ spot_angle = 36.602367
 transform = Transform3D(-9.954377e-09, 0, 0.22772959, 0, 0.22772959, 0, -0.22772959, 0, -9.954377e-09, 1.4285092, 1.1283658, 0.57011664)
 
 [node name="DJSideDesk" parent="Stage" instance=ExtResource("64_b17eg")]
-transform = Transform3D(0.169, 0, 0, 0, 0.187, 0, 0, 0, 0.169, 2.1809442, 1.0163536, -0.14007643)
+transform = Transform3D(0.169, 0, 0, 0, 0.187, 0, 0, 0, 0.169, 2.157945, 1.1203823, -0.12789461)
 
 [node name="DJSideDesk2" parent="Stage" instance=ExtResource("64_b17eg")]
-transform = Transform3D(-0.16899998, 0, -1.4774448e-08, 0, 0.187, 0, 1.4774448e-08, 0, -0.16899998, 2.1809442, 1.0163536, 1.2763822)
+transform = Transform3D(-0.16899998, 0, -1.4774448e-08, 0, 0.187, 0, 1.4774448e-08, 0, -0.16899998, 2.1809442, 1.1088336, 1.2763822)
 
 [node name="dj" parent="Stage" instance=ExtResource("65_ntx8l")]
 transform = Transform3D(-1.22934765e-08, -0.06636113, -0.28895995, -2.9007379e-09, 0.28895995, -0.06636113, 0.29648215, 7.551223e-11, -1.26308395e-08, 2.2818534, 0.13205093, 0.44105905)
@@ -74625,11 +74627,15 @@ mesh = SubResource("BoxMesh_lwnsi")
 skeleton = NodePath("../../..")
 surface_material_override/0 = SubResource("StandardMaterial3D_lwnsi")
 
+[node name="StageWider" parent="Stage" instance=ExtResource("148_ibca3")]
+transform = Transform3D(-3.046065e-08, 0, 1.2719482, 0, 1, 0, -0.6968584, 0, -5.5598626e-08, -1.8325986, 0.6761694, 0.5065358)
+visible = false
+
 [node name="Opponents" type="Node3D" parent="."]
 transform = Transform3D(0.27350348, 0, 0.6590268, 0, 0.7135268, 0, -0.6590268, 0, 0.27350348, -2.0531502, 0.66621816, -0.91150725)
 
 [node name="Support" type="MeshInstance3D" parent="Opponents"]
-transform = Transform3D(-0.00026757643, 1.01169796e-07, -0.07001347, 3.9157153e-09, 1.0381776, 8.157741e-10, 0.046037767, 2.584597e-08, -0.000406906, 0.19031858, 1.6560655, 0.100171804)
+transform = Transform3D(-0.00026757643, 2.375641e-07, -0.07001347, 3.9157153e-09, 2.43782, 8.157741e-10, 0.046037767, 6.069079e-08, -0.000406906, 0.19031866, 2.4469295, 0.10017183)
 mesh = SubResource("BoxMesh_lwnsi")
 skeleton = NodePath("../..")
 surface_material_override/0 = SubResource("StandardMaterial3D_41lik")
@@ -74978,6 +74984,7 @@ stream = ExtResource("50_uypp3")
 volume_db = -7.0
 
 [node name="MainMenu" parent="." instance=ExtResource("46_qnost")]
+debug_door_time = 5
 
 [node name="Start Button" parent="MainMenu/CanvasLayer" index="0"]
 theme_override_fonts/font = ExtResource("7_yvsr8")
@@ -75346,6 +75353,12 @@ libraries = {
 }
 autoplay = "spin"
 
+[node name="Arm_Railing" parent="Saws" instance=ExtResource("147_5s44m")]
+transform = Transform3D(0.026775336, 0, 0, 0, 0.026775336, 0, 0, 0, 0.026775336, 1.361201, 3.1765852, 2.573391)
+
+[node name="Arm_Railing2" parent="Saws" instance=ExtResource("147_5s44m")]
+transform = Transform3D(0.026775336, 0, 0, 0, 0.026775336, 0, 0, 0, 0.026775336, 1.361201, 3.1765852, -1.481122)
+
 [node name="LabRoom" type="Node3D" parent="."]
 
 [node name="BrickWall" parent="LabRoom" instance=ExtResource("122_asu84")]
@@ -75550,7 +75563,7 @@ size = Vector3(1, 0.888733, 1)
 material = SubResource("StandardMaterial3D_272bh")
 
 [node name="CSGBox3D5" type="CSGBox3D" parent="GreyBox/Hallway 1"]
-transform = Transform3D(-1.6397799e-08, 0, -0.007575855, 0, 1, 0, 15.878598, 0, -1.4016789e-08, -0.5083002, 0.338867, -69.42055)
+transform = Transform3D(-1.6397799e-08, 0, -0.007575855, 0, 1, 0, 15.878598, 0, -1.4016789e-08, -0.5021066, 0.338867, -69.42055)
 use_collision = true
 size = Vector3(1.4835544, 1.67773, 1)
 material = ExtResource("4_lquwl")
@@ -75766,7 +75779,7 @@ size = Vector3(1.174408, 0.7298584, 0.021118164)
 material = ExtResource("4_7mycd")
 
 [node name="LeftTable" type="CSGBox3D" parent="GreyBox/DJ Area/DJ Table"]
-transform = Transform3D(1.0111256, 0, 0, 0, -4.3711353e-08, -0.9999846, 0, 1, -4.371139e-08, 0.40592515, 3.5559998, -0.397)
+transform = Transform3D(1.0111256, 0, 0, 0, -4.3711353e-08, -0.9999846, 0, 1, -4.371139e-08, 0.40592515, 4.0987844, -0.40211764)
 size = Vector3(0.89204407, 0.17837524, 0.021118164)
 material = ExtResource("4_7mycd")
 
@@ -75776,7 +75789,7 @@ size = Vector3(1.174408, 0.736145, 0.021118164)
 material = ExtResource("4_7mycd")
 
 [node name="RightTable" type="CSGBox3D" parent="GreyBox/DJ Area"]
-transform = Transform3D(1, 0, 0, 0, -4.3711353e-08, -1.0257922, 0, 1, -4.4839126e-08, 0.41624534, 3.5743837, 0.40539935)
+transform = Transform3D(1, 0, 0, 0, -4.3711353e-08, -1.0257922, 0, 1, -4.4839126e-08, 0.41624534, 4.45606, 0.40539938)
 size = Vector3(0.8832092, 0.18765259, 0.021118164)
 material = ExtResource("4_7mycd")
 
@@ -75825,6 +75838,7 @@ light_energy = 0.452
 spot_range = 1.6
 spot_angle = 52.49774
 
+[connection signal="RANDOMIZE_AND_START_TIMER" from="." to="MainMenu" method="_on_main_randomize_and_start_timer"]
 [connection signal="chosen_variant_signal" from="." to="GreenRoom/Name Entering Device" method="_on_main_chosen_variant_signal"]
 [connection signal="chosen_variant_signal" from="." to="GreenRoom/Name Entering Device/PAPER/Names" method="_on_main_chosen_variant_signal"]
 [connection signal="chosen_variant_signal" from="." to="GreenRoom/Name Entering Device/Contestant Number and Date" method="_on_main_chosen_variant_signal"]

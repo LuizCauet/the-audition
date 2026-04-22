@@ -47,7 +47,7 @@ func _ready():
 		$MainMenu/CanvasLayer.visible = false
 		await get_tree().create_timer(5).timeout
 		$MainMenu/EyelidOverlay/ColorRect.wake_up()
-		$MainMenu.flicker_and_turn_on_light(	$"GreenRoom/Name Entering Device/KeyboardLight")
+		$MainMenu.flicker_and_turn_on_light($"GreenRoom/Name Entering Device/KeyboardLight")
 		BGMManager.raise_volume()
 
 @onready var TV_Node = $GreenRoom/TV_TEXTURED_FINALMAYBE
@@ -249,12 +249,13 @@ func _on_tv_animation_player_animation_finished(_anim_name: StringName) -> void:
 	animating = false
 #endregion
 
-signal RANDOMIZE_TIMER
+signal RANDOMIZE_AND_START_TIMER
 
 #region Door Knocking
 func _on_green_room_door_timer_timeout() -> void:
-	if Globals.IN_TUTORIAL:
-		emit_signal("RANDOMIZE_TIMER")
+	if Globals.IN_TUTORIAL: # Delays in case player is talking to npc
+		emit_signal("RANDOMIZE_AND_START_TIMER")
+		print("IN_TUTORIAL: RANDOMIZE_TIMER")
 		return
 	
 	$GreenRoom/DoorKnocking.play()
