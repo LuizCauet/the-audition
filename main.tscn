@@ -1,4 +1,4 @@
-[gd_scene load_steps=299 format=4 uid="uid://c00klomkb2a75"]
+[gd_scene load_steps=306 format=4 uid="uid://c00klomkb2a75"]
 
 [ext_resource type="Texture2D" uid="uid://buupsjpi3x1v4" path="res://Textures/painted_concrete_02_4k.gltf/textures/painted_concrete_02_diff_4k.jpg" id="1_h2yge"]
 [ext_resource type="PackedScene" uid="uid://bs72ogkvdd7d6" path="res://Addons/proto_controller/proto_controller.tscn" id="1_ig7tw"]
@@ -148,6 +148,11 @@
 [ext_resource type="Script" uid="uid://c3kbhtborirfa" path="res://Models/Exit Door/lab_door.gd" id="130_ldnlw"]
 [ext_resource type="PackedScene" uid="uid://dgy1b5whdsg2" path="res://Models/Railing/RailingV2.glb" id="147_5s44m"]
 [ext_resource type="PackedScene" uid="uid://c3h6dqmkssysl" path="res://Models/Stage/StageWider.glb" id="148_ibca3"]
+[ext_resource type="PackedScene" uid="uid://c4bipthosc1fo" path="res://Models/Window/FragmentWindow4.2.glb" id="149_uo83y"]
+[ext_resource type="Script" uid="uid://d2h1yvmhml8k3" path="res://Addons/proto_controller/first_proto_controller.gd" id="149_wm5rm"]
+[ext_resource type="Script" uid="uid://dvxdrc1w0e8n8" path="res://first_name_entering_device.gd" id="150_ekl5k"]
+[ext_resource type="PackedScene" uid="uid://yyuqwfjdmcnp" path="res://Models/Wooden Crate/Long Wooden Crate.glb" id="150_y0aao"]
+[ext_resource type="PackedScene" uid="uid://pgbmtgbcqolh" path="res://Models/Barrel/Rusty Barrel.glb" id="151_wm5rm"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_53bls"]
 shader = ExtResource("2_h6isl")
@@ -1966,6 +1971,20 @@ albedo_color = Color(0.753984, 0.753984, 0.753984, 1)
 albedo_texture = ExtResource("1_h2yge")
 uv1_scale = Vector3(4, 4, 4)
 
+[sub_resource type="ViewportTexture" id="ViewportTexture_ekl5k"]
+viewport_path = NodePath("TheFirst/GreenRoom/TvManager/TVViewport")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fdpg8"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("12_yaehf")
+shader_parameter/tv_texture = SubResource("ViewportTexture_ekl5k")
+shader_parameter/curvature = 0.0
+shader_parameter/scanline_strength = 0.3
+shader_parameter/vignette_strength = 0.4
+shader_parameter/glow_strength = 0.05
+shader_parameter/pixel_size = 11.000000475
+
 [node name="Main" type="Node3D"]
 script = ExtResource("1_wnkbs")
 
@@ -2960,6 +2979,12 @@ script = ExtResource("28_34ol3")
 transform = Transform3D(-1, 8.7422876e-08, 1.5099586e-07, -8.7422734e-08, -1, 1.7484552e-07, 1.5099582e-07, 1.7484552e-07, 1, 0, 0.007558346, 0)
 mesh = SubResource("ArrayMesh_nlo27")
 skeleton = NodePath("")
+
+[node name="SpotLight3D" type="SpotLight3D" parent="Stage/Meter"]
+transform = Transform3D(5.4289785e-08, -0.62304336, 0.08231294, 0.52043736, 0.04614075, 0.34924838, -0.35228312, 0.068164885, 0.5159541, 0.040737778, 0.28466344, 0.09067154)
+light_energy = 0.452
+spot_range = 1.6
+spot_angle = 52.49774
 
 [node name="Meter2" type="CSGBox3D" parent="Stage"]
 transform = Transform3D(-2.313, 0, -5.1485927e-07, 0, 0.01, 0, 4.0441773e-07, 0, -2.9446516, 0.8956003, 3.1734715, 0.51)
@@ -75832,11 +75857,1464 @@ transform = Transform3D(0.033038676, 0, 0, 0, 0.02453708, -0.033472553, 0, 0.022
 [node name="BloodyWall2" parent="GreyBox" instance=ExtResource("115_cpm2s")]
 transform = Transform3D(-1.1321247e-08, 0, -0.25899994, 0, 0.25899994, 0, 0.25899994, 0, -1.1321247e-08, 1.7260748, 0.20145054, 4.705449)
 
-[node name="SpotLight3D" type="SpotLight3D" parent="."]
-transform = Transform3D(0.5605522, -0.10846379, -0.8209853, -0.82811916, -0.07341892, -0.5557233, -3.6638297e-09, 0.9913855, -0.13097608, -0.16413015, 2.674437, 0.38426077)
-light_energy = 0.452
-spot_range = 1.6
-spot_angle = 52.49774
+[node name="TheFirst" type="Node3D" parent="."]
+
+[node name="Player" parent="TheFirst" instance=ExtResource("1_ig7tw")]
+transform = Transform3D(0.4427658, 0, 0.2322897, 0, 0.49999997, 0, -0.23228973, 0, 0.44276574, 5.699549, 0.21104026, 5.833089)
+script = ExtResource("149_wm5rm")
+
+[node name="Mesh" parent="TheFirst/Player" index="0"]
+visible = false
+
+[node name="Collider" parent="TheFirst/Player" index="1"]
+transform = Transform3D(1, -9.313226e-10, -2.9802322e-08, 0, 1, 0, 0, 0, 1, -0.00011920929, 0.8999996, 0.13541317)
+
+[node name="Camera3D" parent="TheFirst/Player/Head" index="0"]
+transform = Transform3D(1.9999998, 0, 0, 0, 2.0000002, 0, 0, 0, 1.9999995, 0, 0, 0)
+far = 500.0
+script = ExtResource("127_shake")
+
+[node name="Dialogue" type="Control" parent="TheFirst/Player/Head/Camera3D" index="0"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Backdrop" type="ColorRect" parent="TheFirst/Player/Head/Camera3D/Dialogue"]
+visible = false
+layout_mode = 0
+offset_left = 560.0
+offset_top = 796.0
+offset_right = 1360.0
+offset_bottom = 955.0
+color = Color(0, 0, 0, 1)
+
+[node name="Text" type="Label" parent="TheFirst/Player/Head/Camera3D/Dialogue"]
+visible = false
+layout_mode = 0
+offset_left = 580.0
+offset_top = 796.0
+offset_right = 1340.0
+offset_bottom = 955.0
+text = "WHAT ARE YOU LOOKING AT?"
+label_settings = SubResource("LabelSettings_vieuh")
+vertical_alignment = 1
+
+[node name="low poly man 2" parent="TheFirst/Player" instance=ExtResource("38_uatky")]
+transform = Transform3D(-1.1210705, 0, -0.068980016, 0, 1.1231905, 0, 0.068980016, 0, -1.1210705, 0.009911874, 0, 0.16108856)
+visible = false
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="TheFirst/Player"]
+libraries = {
+&"": SubResource("AnimationLibrary_f6a44")
+}
+
+[node name="bisection_Final_Textured" parent="TheFirst/Player" instance=ExtResource("11_smeu8")]
+transform = Transform3D(-0.2620536, 0, -3.9569e-08, 0, 0.26205364, 0, 3.9568995e-08, 0, -0.26205364, 2.7660478e-08, 0, 0.13963854)
+
+[node name="NEWtopArmature" parent="TheFirst/Player/bisection_Final_Textured" index="0"]
+visible = false
+
+[node name="Skeleton3D" parent="TheFirst/Player/bisection_Final_Textured/NEWtopArmature" index="0"]
+bones/0/position = Vector3(-2.1044707, 4.422125, -0.014443922)
+bones/0/rotation = Quaternion(0.01571936, 0.7069321, -0.015719363, 0.70693195)
+bones/2/rotation = Quaternion(-1.9185245e-07, 7.380365e-08, 8.3683094e-10, 1)
+bones/3/rotation = Quaternion(-0.022230577, -6.466726e-08, -3.7742387e-09, 0.9997529)
+bones/4/rotation = Quaternion(2.6352467e-09, -6.6830442e-15, 1.0765797e-09, 1)
+bones/5/rotation = Quaternion(0.60797685, 0.36721212, -0.5959104, 0.37471354)
+bones/6/rotation = Quaternion(0.2955851, -0.028309973, 0.008763651, 0.95485663)
+bones/7/rotation = Quaternion(0.052549277, -0.05455105, 0.8875062, 0.4545278)
+bones/8/rotation = Quaternion(0.19805746, -0.094668746, 0.007253663, 0.9755811)
+bones/9/position = Vector3(-0.10737464, 0.1581302, 0.055754498)
+bones/9/rotation = Quaternion(0.009491242, 0.0021459798, 0.22058745, 0.97531873)
+bones/10/position = Vector3(-0.0231006, 0.18957298, 0.032357562)
+bones/10/rotation = Quaternion(0.019085633, -5.5066526e-08, 9.06283e-08, 0.99981785)
+bones/11/rotation = Quaternion(-0.046424285, -3.5100717e-07, -6.6606214e-07, 0.9989218)
+bones/13/position = Vector3(-0.13273321, 0.33532125, -0.016940363)
+bones/13/rotation = Quaternion(0.07790055, -0.0005454607, -0.0069831572, 0.99693656)
+bones/14/position = Vector3(0.0036241785, 0.14495207, -0.025502201)
+bones/14/rotation = Quaternion(0.06570367, 1.3132068e-08, 1.032651e-07, 0.9978392)
+bones/15/position = Vector3(-0.0002996549, 0.13307664, -6.099383e-07)
+bones/15/rotation = Quaternion(0.060158253, 1.6002984e-07, -7.70859e-08, 0.99818885)
+bones/16/position = Vector3(-0.044605225, 0.3482225, -0.040797215)
+bones/16/rotation = Quaternion(0.16000575, -0.0114094755, -0.07020681, 0.9845502)
+bones/17/position = Vector3(0.002893624, 0.14419048, -0.020419596)
+bones/17/rotation = Quaternion(0.05687116, -6.940204e-07, 1.641081e-07, 0.99838156)
+bones/18/position = Vector3(0.0001219362, 0.14192249, -1.0160386e-07)
+bones/18/rotation = Quaternion(0.07840224, 1.8198295e-07, -1.2262035e-07, 0.99692184)
+bones/19/position = Vector3(0.03799842, 0.3487696, -0.051427647)
+bones/19/rotation = Quaternion(0.2237176, -0.02963706, -0.1279386, 0.96576595)
+bones/20/position = Vector3(0.0018945711, 0.12396679, -0.019517789)
+bones/20/rotation = Quaternion(0.07495698, 1.506387e-07, 1.9483058e-07, 0.9971868)
+bones/21/position = Vector3(-0.00016300008, 0.12556979, -6.7877295e-08)
+bones/21/rotation = Quaternion(0.06401768, 6.8044795e-07, -4.3577506e-07, 0.99794877)
+bones/22/position = Vector3(0.116651304, 0.30684972, -0.05394915)
+bones/22/rotation = Quaternion(0.26185423, -0.046206955, -0.16752015, 0.9493336)
+bones/23/position = Vector3(0.0011542883, 0.114765845, -0.023744462)
+bones/23/rotation = Quaternion(0.0554545, -1.0451823e-06, 7.2431095e-07, 0.9984612)
+bones/24/position = Vector3(8.139759e-05, 0.10799381, 1.445063e-07)
+bones/24/rotation = Quaternion(0.09795424, 1.1797533e-06, -1.1740858e-06, 0.9951909)
+bones/25/rotation = Quaternion(0.6092776, -0.3664256, 0.5945051, 0.37560204)
+bones/26/rotation = Quaternion(0.2956091, 0.023653222, -0.007321623, 0.95498806)
+bones/27/rotation = Quaternion(0.051419824, 0.053164884, -0.8898668, 0.4501851)
+bones/28/rotation = Quaternion(0.19715387, 0.10261476, -0.006064527, 0.9749686)
+bones/29/rotation = Quaternion(0.009892106, -0.0022393367, -0.22088803, 0.9752464)
+bones/30/rotation = Quaternion(0.027011218, -1.4252314e-06, 6.6770883e-07, 0.99963516)
+bones/31/rotation = Quaternion(-0.11056832, 1.9928113e-06, 4.2689555e-07, 0.9938685)
+bones/33/position = Vector3(0.1326199, 0.3711751, -0.009278937)
+bones/33/rotation = Quaternion(0.10691344, 0.0010213841, 0.009504604, 0.9942224)
+bones/34/position = Vector3(-0.0019160948, 0.10748835, 0.006236856)
+bones/34/rotation = Quaternion(0.040733922, 9.619915e-07, -3.4993853e-08, 0.99917)
+bones/35/position = Vector3(0.0003717415, 0.15101202, 0.0031921135)
+bones/35/rotation = Quaternion(0.03177234, -6.889632e-08, 2.712424e-07, 0.99949515)
+bones/36/position = Vector3(0.038482618, 0.36846578, -0.020037217)
+bones/36/rotation = Quaternion(0.14943403, 0.007746806, 0.05118348, 0.9874157)
+bones/37/position = Vector3(-0.0038494659, 0.1250446, 0.009562871)
+bones/37/rotation = Quaternion(0.06352852, -9.133728e-07, -3.8228188e-07, 0.99798006)
+bones/38/position = Vector3(-0.0004093724, 0.15395787, 0.01076421)
+bones/38/rotation = Quaternion(0.10327427, 2.7878647e-07, 3.3376898e-07, 0.9946529)
+bones/39/position = Vector3(-0.041831158, 0.3746751, -0.025409227)
+bones/39/rotation = Quaternion(0.21742171, 0.035175648, 0.15578473, 0.96292347)
+bones/40/position = Vector3(-0.0014084141, 0.109009236, 0.013669619)
+bones/40/rotation = Quaternion(0.085548654, -3.4116684e-07, 1.2028133e-07, 0.996334)
+bones/41/position = Vector3(0.00013195226, 0.1264652, 0.00012308845)
+bones/41/rotation = Quaternion(0.08610807, 8.9370536e-07, -5.2066264e-07, 0.9962858)
+bones/42/position = Vector3(-0.12927425, 0.33599147, -0.028132124)
+bones/42/rotation = Quaternion(0.24165747, 0.045865037, 0.18073694, 0.9522775)
+bones/43/position = Vector3(-0.0007739373, 0.1091964, 0.014808086)
+bones/43/rotation = Quaternion(0.10437051, -5.990936e-08, 5.2909195e-07, 0.9945385)
+bones/44/position = Vector3(0.00025210434, 0.099912554, -0.012887732)
+bones/44/rotation = Quaternion(0.06722129, 4.1190677e-07, -5.690891e-07, 0.9977381)
+
+[node name="Skeleton3D" parent="TheFirst/Player/bisection_Final_Textured/NEWbottomArmature" index="0"]
+bones/0/position = Vector3(-212.03767, -1.4443588, -406.46384)
+bones/1/position = Vector3(25.849182, -19.838428, 4.3585496)
+bones/1/rotation = Quaternion(-4.2676606e-05, -0.0011703384, 0.99934626, -0.036136907)
+bones/2/position = Vector3(1.9976867e-06, 176.66653, 2.0887172e-05)
+bones/2/rotation = Quaternion(0.009898569, 0.000108811735, 0.011210136, 0.9998882)
+bones/3/position = Vector3(4.315975e-06, 177.09126, -2.493441e-05)
+bones/3/rotation = Quaternion(0.45974883, -0.014047155, 0.007273342, 0.8879081)
+bones/4/rotation = Quaternion(0.28496218, -0.12526123, 0.037589613, 0.9495753)
+bones/6/position = Vector3(-25.849186, -19.838411, 4.087472)
+bones/6/rotation = Quaternion(-4.550779e-05, 0.0012486994, 0.9993461, 0.036136873)
+bones/7/position = Vector3(6.7542046e-06, 176.6665, 1.2494871e-05)
+bones/7/rotation = Quaternion(0.010073552, -0.00011081856, -0.011205567, 0.9998866)
+bones/8/position = Vector3(2.6146336e-07, 177.10956, -1.0133719e-05)
+bones/8/rotation = Quaternion(0.44782406, 0.0146650225, -0.0073461225, 0.89397126)
+bones/9/rotation = Quaternion(0.29490623, 0.12063074, -0.03755979, 0.94713664)
+
+[node name="Sawblade" parent="TheFirst/Player/bisection_Final_Textured" index="2"]
+visible = false
+
+[node name="Plane" parent="TheFirst/Player/bisection_Final_Textured" index="3"]
+transform = Transform3D(-11.606003, 1.7763568e-14, 0, -7.1054274e-15, -11.606003, 5.960465e-08, 0, 7.573118e-15, -11.606003, -0.00037002563, -0.013707161, -0.0010089874)
+
+[node name="AnimationPlayer" parent="TheFirst/Player/bisection_Final_Textured" index="4"]
+libraries = {
+&"": ExtResource("12_f3y11")
+}
+
+[node name="Bottom" type="AnimationPlayer" parent="TheFirst/Player/bisection_Final_Textured"]
+libraries = {
+&"": SubResource("AnimationLibrary_bil4k"),
+&"BisectionAnimation": ExtResource("12_f3y11")
+}
+
+[node name="Feet SFX" type="AudioStreamPlayer3D" parent="TheFirst/Player"]
+transform = Transform3D(1.9999998, 0, 0, 0, 2.0000005, 0, 0, 0, 2, -0.035378456, 0.111807376, 0.06743431)
+volume_db = -24.0
+
+[node name="GreenRoom" type="Node3D" parent="TheFirst"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -51.2835)
+
+[node name="TvManager" type="Node" parent="TheFirst/GreenRoom"]
+script = ExtResource("19_41lik")
+
+[node name="TVViewport" type="SubViewport" parent="TheFirst/GreenRoom/TvManager"]
+size = Vector2i(1920, 1080)
+
+[node name="CCTV" type="Camera3D" parent="TheFirst/GreenRoom/TvManager/TVViewport"]
+transform = Transform3D(0.26883715, -0.08593729, -0.95934427, -0.56009144, 0.79635465, -0.22829132, 0.783597, 0.5986937, 0.16595696, 2.568541, 0.26407528, -47.99667)
+
+[node name="CCTV5" type="Camera3D" parent="TheFirst/GreenRoom/TvManager/TVViewport"]
+transform = Transform3D(0.80426604, 0.39450112, -0.44443792, -0.592028, 0.4669959, -0.6568242, -0.051567107, 0.791381, 0.6091445, 3.6172109, 0.2520855, -53.34377)
+fov = 83.87027
+
+[node name="CCTV6" type="Camera3D" parent="TheFirst/GreenRoom/TvManager/TVViewport"]
+transform = Transform3D(-0.32772753, -0.22243024, 0.9182154, 0.09009897, 0.96010286, 0.2647351, -0.9404663, 0.16949123, -0.29461142, -2.4356887, 1.55131, -52.19726)
+fov = 42.8
+
+[node name="NextCameraArea" type="Area3D" parent="TheFirst/GreenRoom/TvManager"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TheFirst/GreenRoom/TvManager/NextCameraArea"]
+transform = Transform3D(0.013580467, 0.017891604, -7.8206686e-10, 0, -9.818424e-10, -0.022461936, -0.017891604, 0.013580467, -5.9362104e-10, 4.789262, 0.9147973, 4.687491)
+shape = SubResource("CylinderShape3D_41lik")
+
+[node name="PrevCameraArea" type="Area3D" parent="TheFirst/GreenRoom/TvManager"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.049, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TheFirst/GreenRoom/TvManager/PrevCameraArea"]
+transform = Transform3D(0.014422336, 0.019000728, -8.305482e-10, 0, -1.042708e-09, -0.023854379, -0.019000728, 0.014422336, -6.304203e-10, 4.772355, 0.9612444, 4.7085495)
+shape = SubResource("CylinderShape3D_41lik")
+
+[node name="TV + Stand" type="Node3D" parent="TheFirst/GreenRoom"]
+transform = Transform3D(0.349392, 0, 0.46014, 0, 0.577758, 0, -0.46014, 0, 0.349392, 4.59776, 0.815081, 4.75982)
+visible = false
+
+[node name="Television_01_4k" parent="TheFirst/GreenRoom/TV + Stand" instance=ExtResource("13_ycdy4")]
+visible = false
+
+[node name="TV_AnimationPlayer" type="AnimationPlayer" parent="TheFirst/GreenRoom/TV + Stand/Television_01_4k"]
+libraries = {
+&"": SubResource("AnimationLibrary_4w656")
+}
+
+[node name="cardboard_box_01_4k" parent="TheFirst/GreenRoom/TV + Stand" instance=ExtResource("12_dg77c")]
+transform = Transform3D(1.0467, 0, -1.37848, 0, 1.73083, 0, 1.37848, 0, 1.0467, 0.160078, -1.10102, -0.407572)
+
+[node name="cardboard_box_01_4k2" parent="TheFirst/GreenRoom/TV + Stand" instance=ExtResource("12_dg77c")]
+transform = Transform3D(0.0510553, 0, -1.45475, 0, 1.45565, 0, 1.45475, 0, 0.0510553, 0.0683618, -0.477146, -0.0845299)
+
+[node name="GreenRoomDoor" parent="TheFirst/GreenRoom" instance=ExtResource("26_vieuh")]
+transform = Transform3D(0.2012027, 0, 0, 0, 0.2012027, 0, 0, 0, 0.2012027, 4.045607, 0.19547999, 5.278546)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="TheFirst/GreenRoom/GreenRoomDoor"]
+libraries = {
+&"": SubResource("AnimationLibrary_qwt6e")
+}
+
+[node name="DoorOpenSFX" type="AudioStreamPlayer3D" parent="TheFirst/GreenRoom/GreenRoomDoor"]
+transform = Transform3D(4.970112, 0, 0, 0, 4.970112, 0, 0, 0, 4.970112, 0.6676998, 4.2779818, 1.1586952)
+stream = ExtResource("18_hrvbo")
+
+[node name="DoorArea" type="Area3D" parent="TheFirst/GreenRoom"]
+transform = Transform3D(0.06983503, 0, 0, 0, 1.2769378, 0, 0, 0, 0.6153409, 4.0508156, 0.8419842, 5.279171)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TheFirst/GreenRoom/DoorArea"]
+shape = SubResource("BoxShape3D_qnost")
+
+[node name="SSM_Reading_Light" type="SpotLight3D" parent="TheFirst/GreenRoom"]
+transform = Transform3D(0.81321955, 0.5819543, 0.0018768933, -0.15526739, 0.21385926, 0.96444625, 0.5608622, -0.7845977, 0.264273, 5.1774774, 1.0415021, 4.5940676)
+light_energy = 0.05
+spot_range = 0.20787539
+
+[node name="SSM" type="MeshInstance3D" parent="TheFirst/GreenRoom"]
+transform = Transform3D(0.59814453, 0, 0, 0, 0.22410755, -0.5545743, 0, 0.55457425, 0.22410758, 5.1712217, 0.840603, 4.274323)
+visible = false
+mesh = SubResource("PlaneMesh_hrvbo")
+
+[node name="SSM_Animation" type="AnimationPlayer" parent="TheFirst/GreenRoom/SSM"]
+libraries = {
+&"": SubResource("AnimationLibrary_uypp3")
+}
+
+[node name="SSM" type="Area3D" parent="TheFirst/GreenRoom/SSM"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TheFirst/GreenRoom/SSM/SSM"]
+transform = Transform3D(0.204, 0, 0, 0, 0.204, 2.2351742e-08, 0, -2.9802322e-08, 0.204, 0.0024137497, -0.0037856102, -0.0043872595)
+shape = SubResource("BoxShape3D_f6a44")
+
+[node name="SSM Click Highlight" type="SpotLight3D" parent="TheFirst/GreenRoom/SSM"]
+transform = Transform3D(1.6718367, 0, 0, 0, -0.94895786, 1.3764148, 0, -1.3764145, -0.9489579, 0, 0.15700579, -0.13584995)
+spot_range = 0.15
+spot_attenuation = -0.47
+spot_angle = 31.81
+
+[node name="DoorKnocking" type="AudioStreamPlayer3D" parent="TheFirst/GreenRoom"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.7278142, 1.1067152, 5.2624674)
+stream = ExtResource("20_uypp3")
+
+[node name="TV light" type="SpotLight3D" parent="TheFirst/GreenRoom"]
+transform = Transform3D(-0.83353895, 0.33414346, 0.43995568, -0.41759312, -0.9024583, -0.10575977, 0.36170268, -0.27187732, 0.89177006, 5.4443793, 1.033773, 5.7210054)
+light_color = Color(0.6392157, 0.57254905, 0.5254902, 1)
+light_energy = 1.907
+spot_range = 1.268
+spot_attenuation = -2.48
+spot_angle = 23.91
+
+[node name="Props" type="Node3D" parent="TheFirst/GreenRoom"]
+
+[node name="VISUALIZE_The First Props" parent="TheFirst/GreenRoom/Props" instance=ExtResource("22_s4o1y")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.001954615, 0.004920721, -0.03491211)
+
+[node name="Ceiling2" parent="TheFirst/GreenRoom" instance=ExtResource("116_u81y6")]
+transform = Transform3D(0.06978684, 0, 0, 0, 0.06978684, 0, 0, 0, 0.06978684, 6.0302224, 1.7610238, 5.636623)
+
+[node name="Hallway_Walls" type="Node3D" parent="TheFirst/GreenRoom"]
+
+[node name="wall3" parent="TheFirst/GreenRoom/Hallway_Walls" instance=ExtResource("122_asu84")]
+transform = Transform3D(0.5, 0, 2.8652929e-08, 0, 0.2805101, 0, -8.742278e-08, 0, 0.16387564, 4.0574994, 0.12931594, 4.422847)
+
+[node name="wall4" parent="TheFirst/GreenRoom/Hallway_Walls" instance=ExtResource("122_asu84")]
+transform = Transform3D(0.5, 0, 6.364378e-08, 0, 0.255, 0, -8.742278e-08, 0, 0.364, 4.0575, 0.174, 6.7415624)
+
+[node name="wall5" parent="TheFirst/GreenRoom/Hallway_Walls" instance=ExtResource("122_asu84")]
+transform = Transform3D(0.5, 0, 6.364378e-08, 0, 0.255, 0, -8.742278e-08, 0, 0.364, 4.0594797, 1.4971768, 6.0059423)
+
+[node name="cracked wall2" parent="TheFirst/GreenRoom/Hallway_Walls" instance=ExtResource("123_qwt6e")]
+transform = Transform3D(3.3963744e-08, 0, -0.25899994, 0, 0.25899994, 0, 0.25899994, 0, 3.3963744e-08, 3.2800105, 0.19024457, 4.705449)
+
+[node name="wall6" parent="TheFirst/GreenRoom/Hallway_Walls" instance=ExtResource("122_asu84")]
+transform = Transform3D(-1.1321249e-08, 0, -0.25899997, 0, 0.25899997, 0, 0.25899997, 0, -1.1321249e-08, 1.7260748, 0.19024457, 4.705449)
+visible = false
+
+[node name="wall7" parent="TheFirst/GreenRoom/Hallway_Walls" instance=ExtResource("122_asu84")]
+transform = Transform3D(-1.132125e-08, 0, -0.28795075, 0, 0.259, 0, 0.259, 0, -1.2586726e-08, 0.08772743, 0.18800803, 4.705449)
+visible = false
+
+[node name="cracked wall3" parent="TheFirst/GreenRoom/Hallway_Walls" instance=ExtResource("123_qwt6e")]
+transform = Transform3D(-5.660624e-08, 0, 0.25899994, 0, 0.25899994, 0, -0.25899994, 0, -5.660624e-08, 1.7260747, 0.19024457, 5.73068)
+
+[node name="wall8" parent="TheFirst/GreenRoom/Hallway_Walls" instance=ExtResource("122_asu84")]
+transform = Transform3D(-1.1321244e-08, 0, 0.25899994, 0, 0.25899994, 0, -0.25899994, 0, -1.1321244e-08, 3.2800107, 0.19024457, 5.73068)
+
+[node name="wall9" parent="TheFirst/GreenRoom/Hallway_Walls" instance=ExtResource("122_asu84")]
+transform = Transform3D(-1.1321244e-08, 0, 0.25899994, 0, 0.25899994, 0, -0.25899994, 0, -1.1321244e-08, 0.17859876, 0.19024457, 5.73068)
+
+[node name="cracked wall5" parent="TheFirst/GreenRoom/Hallway_Walls" instance=ExtResource("123_qwt6e")]
+transform = Transform3D(-1.1339775e-08, 2.3579839e-08, 0.363983, 0, -0.2697219, 3.1820406e-08, 0.25942382, 1.0307075e-15, 1.5910203e-08, 5.1542835, 1.7559187, 4.14)
+
+[node name="wall10" parent="TheFirst/GreenRoom/Hallway_Walls" instance=ExtResource("122_asu84")]
+transform = Transform3D(-1.1321244e-08, -2.2642494e-08, -0.25899994, 0, -0.25899994, 2.2642494e-08, -0.25899994, 9.897346e-16, 1.1321244e-08, -1.3691682, 1.7442442, 5.73068)
+
+[node name="BloodyWall7" parent="TheFirst/GreenRoom/Hallway_Walls" instance=ExtResource("116_rt5wr")]
+transform = Transform3D(-1.132125e-08, 0, -0.28795075, 0, 0.259, 0, 0.259, 0, -1.2586727e-08, 0.08772743, 0.18800803, 4.705449)
+
+[node name="GuitarNeck" parent="TheFirst/GreenRoom" instance=ExtResource("89_swlj1")]
+transform = Transform3D(0.14121652, 0, 0, 0, 0.14121652, 0, 0, 0, 0.14121652, 5.056658, 0.17220068, 4.6643915)
+
+[node name="Cube" parent="TheFirst/GreenRoom/GuitarNeck" index="0"]
+transform = Transform3D(-8.742278e-08, -1, -4.3711385e-08, 4.371139e-08, -4.371139e-08, 1, -1, 8.742278e-08, 4.371139e-08, 3.7061386, 4.2246304, -1.6013889)
+
+[node name="Guitar_Area" type="Area3D" parent="TheFirst/GreenRoom/GuitarNeck"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.2079268, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TheFirst/GreenRoom/GuitarNeck/Guitar_Area"]
+transform = Transform3D(1, 0, 0, 0, 13.8219185, 0, 0, 0, 1.2933792, 1.0274963, -0.83252, -1.1854267)
+shape = SubResource("BoxShape3D_swlj1")
+
+[node name="3" type="Label3D" parent="TheFirst/GreenRoom/GuitarNeck"]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.17902756, 4.373944, -1.8748531)
+modulate = Color(1, 0, 0, 1)
+text = "..."
+outline_size = 6
+
+[node name="2" type="Label3D" parent="TheFirst/GreenRoom/GuitarNeck"]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.15514755, 4.373944, -1.6059227)
+modulate = Color(1, 0, 0, 1)
+text = ".."
+outline_size = 6
+
+[node name="1" type="Label3D" parent="TheFirst/GreenRoom/GuitarNeck"]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.14661407, 4.373944, -1.3603306)
+modulate = Color(1, 0, 0, 1)
+text = "."
+outline_size = 6
+
+[node name="Q_HL" type="MeshInstance3D" parent="TheFirst/GreenRoom/GuitarNeck"]
+transform = Transform3D(0.21922255, 0, 0, 0, 0.11369253, 0, 0, 0, 0.10658355, 0.14287567, 4.339888, -1.8489304)
+visible = false
+mesh = SubResource("TorusMesh_yysqy")
+surface_material_override/0 = SubResource("StandardMaterial3D_n5t1e")
+
+[node name="W_HL" type="MeshInstance3D" parent="TheFirst/GreenRoom/GuitarNeck"]
+transform = Transform3D(0.21922255, 0, 0, 0, 0.11369253, 0, 0, 0, 0.10658355, 0.6255913, 4.339888, -1.8489304)
+visible = false
+mesh = SubResource("TorusMesh_yysqy")
+surface_material_override/0 = SubResource("StandardMaterial3D_yysqy")
+
+[node name="E_HL" type="MeshInstance3D" parent="TheFirst/GreenRoom/GuitarNeck"]
+transform = Transform3D(0.21922255, 0, 0, 0, 0.11369253, 0, 0, 0, 0.10658355, 1.1123047, 4.339888, -1.8489304)
+visible = false
+mesh = SubResource("TorusMesh_yysqy")
+surface_material_override/0 = SubResource("StandardMaterial3D_h6isl")
+
+[node name="R_HL" type="MeshInstance3D" parent="TheFirst/GreenRoom/GuitarNeck"]
+transform = Transform3D(0.21922255, 0, 0, 0, 0.11369253, 0, 0, 0, 0.10658355, 1.6346855, 4.339888, -1.8489304)
+visible = false
+mesh = SubResource("TorusMesh_yysqy")
+surface_material_override/0 = SubResource("StandardMaterial3D_53bls")
+
+[node name="A_HL" type="MeshInstance3D" parent="TheFirst/GreenRoom/GuitarNeck"]
+transform = Transform3D(0.21922255, 0, 0, 0, 0.11369253, 0, 0, 0, 0.10658355, 0.14287567, 4.339888, -1.5933228)
+visible = false
+mesh = SubResource("TorusMesh_yysqy")
+surface_material_override/0 = SubResource("StandardMaterial3D_n5t1e")
+
+[node name="S_HL" type="MeshInstance3D" parent="TheFirst/GreenRoom/GuitarNeck"]
+transform = Transform3D(0.21922255, 0, 0, 0, 0.11369253, 0, 0, 0, 0.10658355, 0.639431, 4.339888, -1.5933247)
+visible = false
+mesh = SubResource("TorusMesh_yysqy")
+surface_material_override/0 = SubResource("StandardMaterial3D_yysqy")
+
+[node name="D_HL" type="MeshInstance3D" parent="TheFirst/GreenRoom/GuitarNeck"]
+transform = Transform3D(0.21922255, 0, 0, 0, 0.11369253, 0, 0, 0, 0.10658355, 1.1123047, 4.339888, -1.5933228)
+visible = false
+mesh = SubResource("TorusMesh_yysqy")
+surface_material_override/0 = SubResource("StandardMaterial3D_h6isl")
+
+[node name="F_HL" type="MeshInstance3D" parent="TheFirst/GreenRoom/GuitarNeck"]
+transform = Transform3D(0.21922255, 0, 0, 0, 0.11369253, 0, 0, 0, 0.10658355, 1.6346855, 4.339888, -1.5933228)
+visible = false
+mesh = SubResource("TorusMesh_yysqy")
+surface_material_override/0 = SubResource("StandardMaterial3D_53bls")
+
+[node name="Z_HL" type="MeshInstance3D" parent="TheFirst/GreenRoom/GuitarNeck"]
+transform = Transform3D(0.21922255, 0, 0, 0, 0.11369253, 0, 0, 0, 0.10658355, 0.14287567, 4.339888, -1.3470936)
+visible = false
+mesh = SubResource("TorusMesh_yysqy")
+surface_material_override/0 = SubResource("StandardMaterial3D_n5t1e")
+
+[node name="X_HL" type="MeshInstance3D" parent="TheFirst/GreenRoom/GuitarNeck"]
+transform = Transform3D(0.21922255, 0, 0, 0, 0.11369253, 0, 0, 0, 0.10658355, 0.63755417, 4.339888, -1.3470936)
+visible = false
+mesh = SubResource("TorusMesh_yysqy")
+surface_material_override/0 = SubResource("StandardMaterial3D_yysqy")
+
+[node name="C_HL" type="MeshInstance3D" parent="TheFirst/GreenRoom/GuitarNeck"]
+transform = Transform3D(0.21922255, 0, 0, 0, 0.11369253, 0, 0, 0, 0.10658355, 1.1123047, 4.339888, -1.3470936)
+visible = false
+mesh = SubResource("TorusMesh_yysqy")
+surface_material_override/0 = SubResource("StandardMaterial3D_h6isl")
+
+[node name="V_HL" type="MeshInstance3D" parent="TheFirst/GreenRoom/GuitarNeck"]
+transform = Transform3D(0.21922255, 0, 0, 0, 0.11369253, 0, 0, 0, 0.10658355, 1.6346855, 4.339888, -1.3470936)
+visible = false
+mesh = SubResource("TorusMesh_yysqy")
+surface_material_override/0 = SubResource("StandardMaterial3D_53bls")
+
+[node name="Q" type="Label3D" parent="TheFirst/GreenRoom/GuitarNeck"]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.14323044, 4.3490868, -1.8425713)
+modulate = Color(0.4335868, 0.0024329133, 0.81902874, 1)
+text = "Q"
+
+[node name="W" type="Label3D" parent="TheFirst/GreenRoom/GuitarNeck"]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.6225319, 4.3490868, -1.8425713)
+modulate = Color(1, 0.003921569, 0, 1)
+text = "W"
+
+[node name="E" type="Label3D" parent="TheFirst/GreenRoom/GuitarNeck"]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 1.1092873, 4.3490863, -1.8425713)
+modulate = Color(5.390644e-06, 0, 0.94646615, 1)
+text = "E"
+
+[node name="R" type="Label3D" parent="TheFirst/GreenRoom/GuitarNeck"]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 1.6332169, 4.3490863, -1.8425713)
+modulate = Color(1, 1, 0, 1)
+text = "R"
+
+[node name="A" type="Label3D" parent="TheFirst/GreenRoom/GuitarNeck"]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.14323044, 4.3490863, -1.5995388)
+modulate = Color(0, 0, 0, 1)
+text = "A"
+outline_size = 0
+
+[node name="S" type="Label3D" parent="TheFirst/GreenRoom/GuitarNeck"]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.6225319, 4.3490863, -1.5995388)
+modulate = Color(0, 0, 0, 1)
+text = "S"
+outline_size = 0
+
+[node name="D" type="Label3D" parent="TheFirst/GreenRoom/GuitarNeck"]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 1.1092873, 4.3490863, -1.5995388)
+modulate = Color(0, 0, 0, 1)
+text = "D"
+outline_size = 0
+
+[node name="F" type="Label3D" parent="TheFirst/GreenRoom/GuitarNeck"]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 1.6332169, 4.3490863, -1.5995388)
+modulate = Color(0, 0, 0, 1)
+text = "F"
+outline_size = 0
+
+[node name="Z" type="Label3D" parent="TheFirst/GreenRoom/GuitarNeck"]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.14323044, 4.3490863, -1.3299103)
+modulate = Color(0, 0, 0, 1)
+text = "Z"
+outline_size = 0
+
+[node name="X" type="Label3D" parent="TheFirst/GreenRoom/GuitarNeck"]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.6225319, 4.3490863, -1.3299103)
+modulate = Color(0, 0, 0, 1)
+text = "X"
+outline_size = 0
+
+[node name="C" type="Label3D" parent="TheFirst/GreenRoom/GuitarNeck"]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 1.1092873, 4.3490863, -1.3299103)
+modulate = Color(0, 0, 0, 1)
+text = "C"
+outline_size = 0
+
+[node name="V" type="Label3D" parent="TheFirst/GreenRoom/GuitarNeck"]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 1.6332169, 4.3490863, -1.3299103)
+modulate = Color(0, 0, 0, 1)
+text = "V"
+outline_size = 0
+
+[node name="Table Light" parent="TheFirst/GreenRoom/GuitarNeck" instance=ExtResource("3_2cqfq")]
+transform = Transform3D(0.49725848, 0, 0, 0, -0.49725848, 4.3471715e-08, 0, -4.3471715e-08, -0.49725848, 0.10686493, 3.6995382, -2.1929455)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="TheFirst/GreenRoom/GuitarNeck/Table Light"]
+transform = Transform3D(14.24073, 0, 0, 0, 14.24073, 0, 0, 0, 14.24073, -0.005630493, -1.6264868, 0.06791687)
+light_color = Color(0.24705882, 0.039215688, 0.3882353, 1)
+light_energy = 10.173
+omni_range = 0.041204996
+
+[node name="Table Light2" parent="TheFirst/GreenRoom/GuitarNeck" instance=ExtResource("3_2cqfq")]
+transform = Transform3D(0.49725848, 0, 0, 0, -0.49725848, 4.3471715e-08, 0, -4.3471715e-08, -0.49725848, 0.64748, 3.6995382, -2.1929455)
+
+[node name="Table Light3" parent="TheFirst/GreenRoom/GuitarNeck" instance=ExtResource("3_2cqfq")]
+transform = Transform3D(0.49725848, 0, 0, 0, -0.49725848, 4.3471715e-08, 0, -4.3471715e-08, -0.49725848, 1.1555519, 3.6995382, -2.1929455)
+
+[node name="Table Light4" parent="TheFirst/GreenRoom/GuitarNeck" instance=ExtResource("3_2cqfq")]
+transform = Transform3D(0.49725848, 0, 0, 0, -0.49725848, 4.3471715e-08, 0, -4.3471715e-08, -0.49725848, 1.6795578, 3.6995382, -2.1929455)
+
+[node name="TV_TEXTURED_FINALMAYBE" parent="TheFirst/GreenRoom" instance=ExtResource("20_jbvwl")]
+transform = Transform3D(0.032659877, 0, 0.043027796, 0, 0.054019064, 0, -0.043027796, 0, 0.032659877, 4.744586, 0.9610597, 4.6964335)
+
+[node name="TvScreen" type="MeshInstance3D" parent="TheFirst/GreenRoom/TV_TEXTURED_FINALMAYBE"]
+transform = Transform3D(1.801872, -0.00121665, 2.0268232e-11, -4.6791345e-15, -3.0403152e-07, -1.4948525, 0.00031507015, 6.9554243, -1.1593127e-07, -3.2401106, -0.12331581, 0.5221948)
+mesh = SubResource("PlaneMesh_2cqfq")
+skeleton = NodePath("../../../../TV + Stand/Television_01_4k")
+surface_material_override/0 = SubResource("ShaderMaterial_fdpg8")
+
+[node name="TV_Area" type="Area3D" parent="TheFirst/GreenRoom/TV_TEXTURED_FINALMAYBE"]
+transform = Transform3D(8.582964, 0, -0.0014996529, 0, 8.582974, 0, 0.0014996529, 0, 8.582964, -2.664016, -2.3543644, -1.1578295)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TheFirst/GreenRoom/TV_TEXTURED_FINALMAYBE/TV_Area"]
+transform = Transform3D(0.48746496, 0, -5.9604645e-08, 0, 0.4875006, 0, 5.9604645e-08, 0, 0.48746496, -0.067706026, 0.25649023, 0.18766785)
+shape = SubResource("BoxShape3D_0cbny")
+
+[node name="NextButtonHighlight" type="Label3D" parent="TheFirst/GreenRoom/TV_TEXTURED_FINALMAYBE"]
+transform = Transform3D(9.120838, 0, -4.7683716e-07, 0, 10.425155, 0, 4.1717897e-07, 0, 10.425153, 0.14629975, -0.6558056, 0.43495178)
+modulate = Color(0, 1, 0, 1)
+text = "-"
+outline_size = 0
+
+[node name="PrevButtonHighlight" type="Label3D" parent="TheFirst/GreenRoom/TV_TEXTURED_FINALMAYBE"]
+transform = Transform3D(9.120838, 0, -4.7683716e-07, 0, 10.425155, 0, 4.1717897e-07, 0, 10.425153, 0.625, -0.656, 0.435)
+modulate = Color(0, 1, 0, 1)
+text = "-"
+outline_size = 0
+
+[node name="TVCables" parent="TheFirst/GreenRoom/TV_TEXTURED_FINALMAYBE" instance=ExtResource("21_tko6h")]
+transform = Transform3D(2.634405, 0, 0.4524212, 0, 2.318, 0, -0.90031487, 0, 1.3238264, 2.5520253, -14.708192, -1.4656274)
+
+[node name="Lamp" parent="TheFirst/GreenRoom" instance=ExtResource("30_rt5wr")]
+transform = Transform3D(0.091083035, 0, 0, 0, 0.091083035, 0, 0, 0, 0.091083035, 5.6952004, 1.4753879, 5.159147)
+
+[node name="Name Entering Device" type="Node3D" parent="TheFirst/GreenRoom"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.011, 0)
+script = ExtResource("150_ekl5k")
+
+[node name="PAPER" type="MeshInstance3D" parent="TheFirst/GreenRoom/Name Entering Device"]
+transform = Transform3D(0.07346192, 0.03852218, 0.0018867468, 2.3283078e-10, 0.004058898, -0.082871586, -0.038568366, 0.07337395, 0.003593723, 5.521357, 1.0709133, 5.5404406)
+mesh = SubResource("PlaneMesh_off2o")
+skeleton = NodePath("")
+surface_material_override/0 = SubResource("StandardMaterial3D_pw0td")
+
+[node name="Names" type="Node3D" parent="TheFirst/GreenRoom/Name Entering Device/PAPER"]
+script = ExtResource("43_0wkqm")
+
+[node name="Name 1" type="Label3D" parent="TheFirst/GreenRoom/Name Entering Device/PAPER/Names"]
+transform = Transform3D(1.0000002, 1.8626451e-09, -2.9802322e-08, 0, 0.02118671, 0.99977577, -1.8626451e-09, -0.9997759, 0.021186713, -0.03109169, 0.005355835, 0.1779232)
+modulate = Color(0, 0, 0, 1)
+text = "08452   21-02-2012   ALEXIS"
+font = ExtResource("37_tttfs")
+font_size = 28
+outline_size = 0
+script = ExtResource("45_ve5sr")
+label_number = 1
+
+[node name="Name 2" type="Label3D" parent="TheFirst/GreenRoom/Name Entering Device/PAPER/Names"]
+transform = Transform3D(1.0000002, 0, -5.9604645e-08, 0, -0.022320926, 0.9997511, -1.8626451e-09, -0.9997511, -0.022320915, -0.031089783, 0.026008606, 0.0027751923)
+modulate = Color(0, 0, 0, 1)
+text = "08452   21-02-2012   ALEXIS"
+font = ExtResource("37_tttfs")
+font_size = 28
+outline_size = 0
+script = ExtResource("45_ve5sr")
+label_number = 2
+
+[node name="Name 3" type="Label3D" parent="TheFirst/GreenRoom/Name Entering Device/PAPER/Names"]
+transform = Transform3D(1.0000002, 0, -5.9604645e-08, 0, -0.022320926, 0.9997511, -1.8626451e-09, -0.9997511, -0.022320915, -0.031089783, 0.022354126, -0.16088295)
+modulate = Color(0, 0, 0, 1)
+text = "08452   21-02-2012   ALEXIS"
+font = ExtResource("37_tttfs")
+font_size = 28
+outline_size = 0
+script = ExtResource("45_ve5sr")
+label_number = 3
+
+[node name="Name 4" type="Label3D" parent="TheFirst/GreenRoom/Name Entering Device/PAPER/Names"]
+transform = Transform3D(1.0000002, 0, -5.9604645e-08, 0, -0.022320926, 0.9997511, -1.8626451e-09, -0.9997511, -0.022320915, -0.03109169, 0.018409729, -0.33744717)
+modulate = Color(0, 0, 0, 1)
+text = "08452   21-02-2012   ALEXIS"
+font = ExtResource("37_tttfs")
+font_size = 28
+outline_size = 0
+script = ExtResource("45_ve5sr")
+label_number = 4
+
+[node name="Name 5" type="Label3D" parent="TheFirst/GreenRoom/Name Entering Device/PAPER/Names"]
+transform = Transform3D(1.0000002, 0, -5.9604645e-08, 0, -0.022320926, 0.9997511, -1.8626451e-09, -0.9997511, -0.022320915, -0.031087875, 0.014282227, -0.5223484)
+modulate = Color(0, 0, 0, 1)
+text = "08452   21-02-2012   ALEXIS"
+font = ExtResource("37_tttfs")
+font_size = 28
+outline_size = 0
+script = ExtResource("45_ve5sr")
+label_number = 5
+
+[node name="Name 6" type="Label3D" parent="TheFirst/GreenRoom/Name Entering Device/PAPER/Names"]
+transform = Transform3D(1.0000002, 0, -5.9604645e-08, 0, -0.022320926, 0.9997511, -1.8626451e-09, -0.9997511, -0.022320915, -0.031093597, 0.010673523, -0.6836605)
+modulate = Color(0, 0, 0, 1)
+text = "08452   21-02-2012   ALEXIS"
+font = ExtResource("37_tttfs")
+font_size = 28
+outline_size = 0
+script = ExtResource("45_ve5sr")
+label_number = 6
+
+[node name="Name 7" type="Label3D" parent="TheFirst/GreenRoom/Name Entering Device/PAPER/Names"]
+transform = Transform3D(1.0000002, 0, -5.9604645e-08, 0, -0.022320926, 0.9997511, -1.8626451e-09, -0.9997511, -0.022320915, -0.031089783, 0.006881714, -0.8539305)
+modulate = Color(0, 0, 0, 1)
+text = "08452   21-02-2012   ALEXIS"
+font = ExtResource("37_tttfs")
+font_size = 28
+outline_size = 0
+script = ExtResource("45_ve5sr")
+label_number = 7
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="TheFirst/GreenRoom/Name Entering Device"]
+libraries = {
+&"": SubResource("AnimationLibrary_0h8y2")
+}
+
+[node name="Key Press" type="AudioStreamPlayer3D" parent="TheFirst/GreenRoom/Name Entering Device"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.558306, 0.9768311, 5.607474)
+stream = ExtResource("37_shlp4")
+
+[node name="Key Release" type="AudioStreamPlayer3D" parent="TheFirst/GreenRoom/Name Entering Device"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.558306, 0.9768311, 5.607474)
+stream = ExtResource("38_2n44k")
+
+[node name="Bell" type="AudioStreamPlayer3D" parent="TheFirst/GreenRoom/Name Entering Device"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.558306, 0.9768311, 5.607474)
+stream = ExtResource("40_2n44k")
+
+[node name="SFX" type="AudioStreamPlayer3D" parent="TheFirst/GreenRoom/Name Entering Device"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.558306, 0.9768311, 5.607474)
+
+[node name="KeyboardLight" type="SpotLight3D" parent="TheFirst/GreenRoom/Name Entering Device"]
+transform = Transform3D(0.8853937, -0.29230115, 0.36143896, -7.4505797e-09, 0.7775523, 0.62881833, -0.464842, -0.5567518, 0.6884399, 5.6424847, 1.1935285, 5.771157)
+visible = false
+light_color = Color(0.697, 0.85, 0.72505003, 1)
+light_energy = 0.4
+spot_range = 0.382
+spot_angle = 49.48737
+script = ExtResource("37_1iygd")
+max_intensity = 0.4
+max_flicker_time = 0.1
+base_interval = 0.5
+
+[node name="Name" type="Label3D" parent="TheFirst/GreenRoom/Name Entering Device"]
+transform = Transform3D(0.07346193, 0.0032668945, 0.03842977, -2.8478025e-10, 0.08267276, -0.0070279646, -0.03856837, 0.006222518, 0.0731979, 5.566852, 1.0384977, 5.523249)
+modulate = Color(0, 0.59651214, 3.85046e-07, 1)
+text = "______"
+font = ExtResource("37_tttfs")
+horizontal_alignment = 0
+
+[node name="Contestant Number and Date" type="Label3D" parent="TheFirst/GreenRoom/Name Entering Device"]
+transform = Transform3D(0.07346193, 0.0032668945, 0.03842977, -2.8478025e-10, 0.08267276, -0.0070279646, -0.03856837, 0.006222518, 0.0731979, 5.4949, 1.0384977, 5.5610247)
+modulate = Color(0, 0.59651214, 3.85046e-07, 1)
+text = "08452  21-02-2012"
+font = ExtResource("37_tttfs")
+script = ExtResource("40_7mmqq")
+
+[node name="Suport Plate" type="MeshInstance3D" parent="TheFirst/GreenRoom/Name Entering Device"]
+transform = Transform3D(-0.11435117, 0, 0.34592855, 0, 0.018, 0, -0.21780682, 0, -0.1816166, 5.5410333, 0.87876016, 5.5783687)
+mesh = SubResource("BoxMesh_7mmqq")
+surface_material_override/0 = ExtResource("5_272bh")
+
+[node name="Support Beam" type="MeshInstance3D" parent="TheFirst/GreenRoom/Name Entering Device"]
+transform = Transform3D(0.038450964, 0, 0.0033128266, 0, 0.86925995, 0, -0.020187208, 0, 0.0063100047, 5.471147, 1.3050268, 5.4649634)
+mesh = SubResource("BoxMesh_3exxq")
+surface_material_override/0 = ExtResource("5_272bh")
+
+[node name="3D Model" parent="TheFirst/GreenRoom/Name Entering Device" instance=ExtResource("41_5aa3q")]
+transform = Transform3D(0.08057082, 0.003295546, 0.038440876, 0, 0.08269665, -0.0070896028, -0.042300627, 0.0062770895, 0.073219076, 5.540968, 0.881, 5.5777946)
+
+[node name="Support Beam2" type="MeshInstance3D" parent="TheFirst/GreenRoom/Name Entering Device"]
+transform = Transform3D(-0.02018721, 0, 0.0063100047, 0, 0.8692601, 0, -0.038450964, 0, -0.0033128269, 5.385436, 1.3050268, 5.698826)
+mesh = SubResource("BoxMesh_3exxq")
+surface_material_override/0 = ExtResource("5_272bh")
+
+[node name="Support Beam3" type="MeshInstance3D" parent="TheFirst/GreenRoom/Name Entering Device"]
+transform = Transform3D(0.020187216, 0, -0.006310005, 0, 0.8692601, 0, 0.03845096, 0, 0.0033128276, 5.73273, 1.3050268, 5.516493)
+mesh = SubResource("BoxMesh_3exxq")
+surface_material_override/0 = ExtResource("5_272bh")
+
+[node name="Stage" type="Node3D" parent="TheFirst"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -51.2835)
+
+[node name="Stage Lighting" type="Node3D" parent="TheFirst/Stage"]
+
+[node name="FogVolume" type="FogVolume" parent="TheFirst/Stage/Stage Lighting"]
+transform = Transform3D(2.527996, -5.9604645e-08, -5.9604645e-08, 2.8014183e-06, 2.5279965, -1.7285347e-06, -4.172325e-07, 0, 2.5279942, 2.0223916, 1.2110405, -1.859404)
+visible = false
+size = Vector3(4.2000003, 1.61316, 3.6998048)
+material = SubResource("FogMaterial_cegan")
+
+[node name="PlayerSpotLight" parent="TheFirst/Stage/Stage Lighting" instance=ExtResource("18_074og")]
+transform = Transform3D(-0.07453702, -0.1568772, -0.13163567, 3.3015963e-16, 0.1400837, -0.16694532, 0.20478877, -0.05709864, -0.04791147, -0.597577, 2.9258418, 2.1784422)
+
+[node name="Spotlight" type="SpotLight3D" parent="TheFirst/Stage/Stage Lighting/PlayerSpotLight"]
+transform = Transform3D(-4.5599446, -0.49292636, 0.13832211, -0.3974477, 4.189772, 1.8284059, -0.3227145, 1.8050083, -4.2063055, 0.026888847, 1.4807262, 0.6942234)
+light_energy = 2.3
+light_volumetric_fog_energy = 0.125
+light_specular = 4.7
+spot_range = 4.227
+spot_angle = 15.91
+
+[node name="OmniLight3D" type="OmniLight3D" parent="TheFirst/Stage/Stage Lighting"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12159675, 2.9202633, -1.563773)
+visible = false
+light_color = Color(0.80784315, 0, 0, 1)
+light_energy = 0.284
+
+[node name="OmniLight3D2" type="OmniLight3D" parent="TheFirst/Stage/Stage Lighting"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12159675, 2.9202633, 2.5509334)
+visible = false
+light_color = Color(0.80784315, 0, 0, 1)
+light_energy = 0.284
+
+[node name="Stage Metal Support" type="Node3D" parent="TheFirst/Stage"]
+
+[node name="TrussBarLong" type="Node3D" parent="TheFirst/Stage/Stage Metal Support"]
+
+[node name="TrussBar" parent="TheFirst/Stage/Stage Metal Support/TrussBarLong" instance=ExtResource("115_f3y11")]
+transform = Transform3D(0.09294538, 0, 0, 0, 0.09294538, 0, 0, 0, 0.09294538, -0.57368755, 2.4755628, 2.5969098)
+
+[node name="TrussBar2" parent="TheFirst/Stage/Stage Metal Support/TrussBarLong" instance=ExtResource("115_f3y11")]
+transform = Transform3D(0.09294538, 0, 0, 0, 0.09294538, 0, 0, 0, 0.09294538, -0.57368755, 1.613847, 2.5969098)
+
+[node name="TrussBar3" parent="TheFirst/Stage/Stage Metal Support/TrussBarLong" instance=ExtResource("115_f3y11")]
+transform = Transform3D(0.09294538, 0, 0, 0, 0.09294538, 0, 0, 0, 0.09294538, -0.57368755, 0.74584997, 2.5969098)
+
+[node name="TrussBarLong2" type="Node3D" parent="TheFirst/Stage/Stage Metal Support"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4.600818)
+
+[node name="TrussBar" parent="TheFirst/Stage/Stage Metal Support/TrussBarLong2" instance=ExtResource("115_f3y11")]
+transform = Transform3D(0.09294538, 0, 0, 0, 0.09294538, 0, 0, 0, 0.09294538, -0.57368755, 2.4755628, 2.5969098)
+
+[node name="TrussBar2" parent="TheFirst/Stage/Stage Metal Support/TrussBarLong2" instance=ExtResource("115_f3y11")]
+transform = Transform3D(0.09294538, 0, 0, 0, 0.09294538, 0, 0, 0, 0.09294538, -0.57368755, 1.613847, 2.5969098)
+
+[node name="TrussBar3" parent="TheFirst/Stage/Stage Metal Support/TrussBarLong2" instance=ExtResource("115_f3y11")]
+transform = Transform3D(0.09294538, 0, 0, 0, 0.09294538, 0, 0, 0, 0.09294538, -0.57368755, 0.74584997, 2.5969098)
+
+[node name="TrussBarLong3" type="Node3D" parent="TheFirst/Stage/Stage Metal Support"]
+transform = Transform3D(1, 0, 0, 0, 1.3113416e-07, 1, 0, -1, 1.3113416e-07, 0, 0.39274445, 0.8210386)
+
+[node name="TrussBar" parent="TheFirst/Stage/Stage Metal Support/TrussBarLong3" instance=ExtResource("115_f3y11")]
+transform = Transform3D(0.09294538, 0, 0, 0, 0.09294538, 0, 0, 0, 0.09294538, -0.57368755, 2.4755628, 2.5969098)
+
+[node name="TrussBar2" parent="TheFirst/Stage/Stage Metal Support/TrussBarLong3" instance=ExtResource("115_f3y11")]
+transform = Transform3D(0.09294538, 0, 0, 0, 0.09294538, 0, 0, 0, 0.09294538, -0.57368755, 1.613847, 2.5969098)
+
+[node name="TrussBar3" parent="TheFirst/Stage/Stage Metal Support/TrussBarLong3" instance=ExtResource("115_f3y11")]
+transform = Transform3D(0.09294538, 0, 0, 0, 0.09294538, 0, 0, 0, 0.09294538, -0.57368755, 0.74584997, 2.5969098)
+
+[node name="TrussBar4" parent="TheFirst/Stage/Stage Metal Support/TrussBarLong3" instance=ExtResource("115_f3y11")]
+transform = Transform3D(0.09294538, 0, 0, 0, 0.09294538, 0, 0, 0, 0.09294538, -0.57368755, -0.11063363, 2.5969098)
+
+[node name="TrussBar5" parent="TheFirst/Stage/Stage Metal Support/TrussBarLong3" instance=ExtResource("115_f3y11")]
+transform = Transform3D(0.09294538, 0, 0, 0, 0.09294538, 0, 0, 0, 0.09294538, -0.57368755, -0.9723494, 2.5969098)
+
+[node name="TrussBar6" parent="TheFirst/Stage/Stage Metal Support/TrussBarLong3" instance=ExtResource("115_f3y11")]
+transform = Transform3D(0.09294538, 0, 0, 0, 0.09294538, 0, 0, 0, 0.09294538, -0.57368755, -1.8403465, 2.5969098)
+
+[node name="TrussBarLong4" type="Node3D" parent="TheFirst/Stage/Stage Metal Support"]
+transform = Transform3D(-4.371139e-08, 1, 4.371139e-08, 0, -4.371139e-08, 1, 1, 4.371139e-08, 1.9106855e-15, -3.4719129, 0.3973701, 3.0170493)
+
+[node name="TrussBar" parent="TheFirst/Stage/Stage Metal Support/TrussBarLong4" instance=ExtResource("115_f3y11")]
+transform = Transform3D(0.09294538, 0, 0, 0, 0.09294538, 0, 0, 0, 0.09294538, -0.4278412, 2.4755628, 2.5969098)
+
+[node name="TrussBar2" parent="TheFirst/Stage/Stage Metal Support/TrussBarLong4" instance=ExtResource("115_f3y11")]
+transform = Transform3D(0.09294538, 0, 0, 0, 0.09294538, 0, 0, 0, 0.09294538, -0.4278412, 1.613847, 2.5969098)
+
+[node name="TrussBar3" parent="TheFirst/Stage/Stage Metal Support/TrussBarLong4" instance=ExtResource("115_f3y11")]
+transform = Transform3D(0.09294538, 0, 0, 0, 0.09294538, 0, 0, 0, 0.09294538, -0.4278412, 0.74584997, 2.5969098)
+
+[node name="TrussBar4" parent="TheFirst/Stage/Stage Metal Support/TrussBarLong4" instance=ExtResource("115_f3y11")]
+transform = Transform3D(0.09294538, 0, 0, 0, 0.09294538, 0, 0, 0, 0.09294538, -0.4278412, -0.113695085, 2.5969098)
+
+[node name="TrussBarLong5" type="Node3D" parent="TheFirst/Stage/Stage Metal Support"]
+transform = Transform3D(-4.371139e-08, 1, 4.371139e-08, 0, -4.371139e-08, 1, 1, 4.371139e-08, 1.9106855e-15, -3.4719126, 0.3973701, -0.9862559)
+
+[node name="TrussBar" parent="TheFirst/Stage/Stage Metal Support/TrussBarLong5" instance=ExtResource("115_f3y11")]
+transform = Transform3D(0.09294538, 0, 0, 0, 0.09294538, 0, 0, 0, 0.09294538, -0.57368755, 2.4755628, 2.5969098)
+
+[node name="TrussBar2" parent="TheFirst/Stage/Stage Metal Support/TrussBarLong5" instance=ExtResource("115_f3y11")]
+transform = Transform3D(0.09294538, 0, 0, 0, 0.09294538, 0, 0, 0, 0.09294538, -0.57368755, 1.613847, 2.5969098)
+
+[node name="TrussBar3" parent="TheFirst/Stage/Stage Metal Support/TrussBarLong5" instance=ExtResource("115_f3y11")]
+transform = Transform3D(0.09294538, 0, 0, 0, 0.09294538, 0, 0, 0, 0.09294538, -0.57368755, 0.74584997, 2.5969098)
+
+[node name="TrussBar4" parent="TheFirst/Stage/Stage Metal Support/TrussBarLong5" instance=ExtResource("115_f3y11")]
+transform = Transform3D(0.09294538, 0, 0, 0, 0.09294538, 0, 0, 0, 0.09294538, -0.57368755, -0.113695085, 2.5969098)
+
+[node name="BGMStopHitBox" type="Area3D" parent="TheFirst/Stage"]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.59999996, 0.8, 5.2000003)
+script = ExtResource("19_jq2sk")
+
+[node name="HallwayCollisionShape" type="CollisionShape3D" parent="TheFirst/Stage/BGMStopHitBox"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.029999733, 0, 0.5372134)
+shape = SubResource("BoxShape3D_htxhm")
+debug_color = Color(0, 0.6, 0.7019608, 0.41960785)
+
+[node name="StageEntrance" type="Area3D" parent="TheFirst/Stage"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5756584, 0)
+script = ExtResource("28_0cp0l")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TheFirst/Stage/StageEntrance"]
+transform = Transform3D(0.99899274, 0, -0.044874802, 0, 1, 0, 0.044874802, 0, 0.99899274, -1.532651, 0.91406006, 2.6684668)
+shape = SubResource("BoxShape3D_d2t1y")
+debug_fill = false
+
+[node name="stairs2" parent="TheFirst/Stage" instance=ExtResource("112_8dc3g")]
+transform = Transform3D(-2.3008224e-09, 0, -0.1341214, 0, 0.05263669, 0, 0.052636698, 0, -5.862631e-09, -1.5009232, 0.4094841, 4.1804914)
+
+[node name="Light" parent="TheFirst/Stage/stairs2" index="0"]
+visible = false
+
+[node name="Camera" parent="TheFirst/Stage/stairs2" index="1"]
+visible = false
+
+[node name="stairs" parent="TheFirst/Stage/stairs2" index="2"]
+transform = Transform3D(1, 0, 0, 0, 0.9999998, 0, 0, 0, 0.9999997, -1.0082397, 0, 0)
+
+[node name="StageWider" parent="TheFirst/Stage" instance=ExtResource("148_ibca3")]
+transform = Transform3D(-4.2731465e-08, 0, 1.2719482, 0, 1, 0, -0.97758186, 0, -5.5598626e-08, -1.8325986, 0.6761694, 0.5065358)
+
+[node name="Audio" type="Node3D" parent="TheFirst"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -51.2835)
+
+[node name="BGM 78" type="AudioStreamPlayer3D" parent="TheFirst/Audio"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3000001, 1.7, 0.5)
+stream = ExtResource("20_82xsv")
+volume_db = -23.0
+
+[node name="BGM techno" type="AudioStreamPlayer3D" parent="TheFirst/Audio"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3000001, 1.7, 0.5)
+stream = ExtResource("44_0dhbp")
+volume_db = -30.0
+
+[node name="jumpscare" type="AudioStreamPlayer" parent="TheFirst/Audio"]
+stream = ExtResource("67_1vm84")
+
+[node name="IndividualNotes" type="Node3D" parent="TheFirst/Audio"]
+
+[node name="D4" type="AudioStreamPlayer" parent="TheFirst/Audio/IndividualNotes"]
+stream = ExtResource("30_seu75")
+volume_db = -10.0
+
+[node name="A4" type="AudioStreamPlayer" parent="TheFirst/Audio/IndividualNotes"]
+stream = ExtResource("31_htxhm")
+volume_db = -10.0
+
+[node name="A#4" type="AudioStreamPlayer" parent="TheFirst/Audio/IndividualNotes"]
+stream = ExtResource("32_h8e4i")
+volume_db = -10.0
+
+[node name="D5" type="AudioStreamPlayer" parent="TheFirst/Audio/IndividualNotes"]
+stream = ExtResource("33_4lmeg")
+volume_db = -10.0
+
+[node name="F5" type="AudioStreamPlayer" parent="TheFirst/Audio/IndividualNotes"]
+stream = ExtResource("34_0cp0l")
+volume_db = -10.0
+
+[node name="G5" type="AudioStreamPlayer" parent="TheFirst/Audio/IndividualNotes"]
+stream = ExtResource("35_d2t1y")
+volume_db = -10.0
+
+[node name="A5" type="AudioStreamPlayer" parent="TheFirst/Audio/IndividualNotes"]
+stream = ExtResource("36_gngh3")
+volume_db = -10.0
+
+[node name="A#5" type="AudioStreamPlayer" parent="TheFirst/Audio/IndividualNotes"]
+stream = ExtResource("37_0n3wm")
+volume_db = -10.0
+
+[node name="C6" type="AudioStreamPlayer" parent="TheFirst/Audio/IndividualNotes"]
+stream = ExtResource("38_qnost")
+volume_db = -10.0
+
+[node name="D6" type="AudioStreamPlayer" parent="TheFirst/Audio/IndividualNotes"]
+stream = ExtResource("39_wnkbs")
+volume_db = -10.0
+
+[node name="A#3" type="AudioStreamPlayer" parent="TheFirst/Audio/IndividualNotes"]
+stream = ExtResource("49_rm4vd")
+volume_db = -7.0
+
+[node name="B3" type="AudioStreamPlayer" parent="TheFirst/Audio/IndividualNotes"]
+stream = ExtResource("50_pjyto")
+volume_db = -7.0
+
+[node name="C#4" type="AudioStreamPlayer" parent="TheFirst/Audio/IndividualNotes"]
+stream = ExtResource("51_sm6fg")
+volume_db = -7.0
+
+[node name="D#4" type="AudioStreamPlayer" parent="TheFirst/Audio/IndividualNotes"]
+stream = ExtResource("52_b17eg")
+volume_db = -7.0
+
+[node name="F#4" type="AudioStreamPlayer" parent="TheFirst/Audio/IndividualNotes"]
+stream = ExtResource("53_ntx8l")
+volume_db = -7.0
+
+[node name="B4" type="AudioStreamPlayer" parent="TheFirst/Audio/IndividualNotes"]
+stream = ExtResource("54_uatky")
+volume_db = -7.0
+
+[node name="C#5" type="AudioStreamPlayer" parent="TheFirst/Audio/IndividualNotes"]
+stream = ExtResource("55_rqtf5")
+volume_db = -10.0
+
+[node name="D#5" type="AudioStreamPlayer" parent="TheFirst/Audio/IndividualNotes"]
+stream = ExtResource("56_1vm84")
+volume_db = -10.0
+
+[node name="F#5" type="AudioStreamPlayer" parent="TheFirst/Audio/IndividualNotes"]
+stream = ExtResource("57_wu3dr")
+volume_db = -10.0
+
+[node name="C#6" type="AudioStreamPlayer" parent="TheFirst/Audio/IndividualNotes"]
+stream = ExtResource("58_cyx1q")
+volume_db = -10.0
+
+[node name="E4" type="AudioStreamPlayer" parent="TheFirst/Audio/IndividualNotes"]
+stream = ExtResource("89_tttfs")
+volume_db = -10.0
+
+[node name="G4" type="AudioStreamPlayer" parent="TheFirst/Audio/IndividualNotes"]
+stream = ExtResource("90_1iygd")
+volume_db = -10.0
+
+[node name="Fail Sounds" type="Node3D" parent="TheFirst/Audio"]
+
+[node name="Fail1" type="AudioStreamPlayer" parent="TheFirst/Audio/Fail Sounds"]
+stream = ExtResource("40_0n3wm")
+
+[node name="Fail2" type="AudioStreamPlayer" parent="TheFirst/Audio/Fail Sounds"]
+stream = ExtResource("41_qnost")
+
+[node name="Fail3" type="AudioStreamPlayer" parent="TheFirst/Audio/Fail Sounds"]
+stream = ExtResource("42_wnkbs")
+
+[node name="Fail4" type="AudioStreamPlayer" parent="TheFirst/Audio/Fail Sounds"]
+stream = ExtResource("43_f6a44")
+
+[node name="SFX" type="Node3D" parent="TheFirst/Audio"]
+
+[node name="FlickeringLight" type="AudioStreamPlayer3D" parent="TheFirst/Audio/SFX"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.19729996, 1.6350589, 5.211028)
+stream = ExtResource("109_u81y6")
+volume_db = -28.0
+
+[node name="WalkOnLightNoise" type="AudioStreamPlayer3D" parent="TheFirst/Audio/SFX"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.19729996, 1.7227827, 5.211028)
+stream = ExtResource("109_cpm2s")
+volume_db = -35.0
+
+[node name="StageWalkOn" type="AudioStreamPlayer3D" parent="TheFirst/Audio/SFX"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0887904, 0.9467952, 4.7415724)
+stream = ExtResource("109_f3y11")
+volume_db = -38.0
+autoplay = true
+
+[node name="Click" type="AudioStreamPlayer3D" parent="TheFirst/Audio/SFX"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.7824864, 0.9190228, 4.701779)
+stream = ExtResource("101_dij0e")
+
+[node name="Ventilation" type="AudioStreamPlayer3D" parent="TheFirst/Audio/SFX"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0591985, 2.0108979, 6.652529)
+stream = ExtResource("102_k1udn")
+volume_db = -15.0
+autoplay = true
+
+[node name="PaperPickUp" type="AudioStreamPlayer3D" parent="TheFirst/Audio/SFX"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.1743255, 0.8606476, 4.3281884)
+stream = ExtResource("111_smeu8")
+volume_db = -30.0
+
+[node name="TV_Static" type="AudioStreamPlayer3D" parent="TheFirst/Audio/SFX"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.4721184, 0.86819434, 4.651907)
+stream = ExtResource("103_wat4s")
+volume_db = -25.5
+autoplay = true
+
+[node name="SongManager" type="Node" parent="TheFirst/Audio"]
+script = ExtResource("120_tttfs")
+
+[node name="BattleSongsPlayer" type="AudioStreamPlayer3D" parent="TheFirst/Audio/SongManager"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3000001, 1.7, 0.5)
+stream = ExtResource("50_uypp3")
+volume_db = -7.0
+
+[node name="LabRoom" type="Node3D" parent="TheFirst"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -51.2835)
+
+[node name="BrickWall" parent="TheFirst/LabRoom" instance=ExtResource("122_asu84")]
+transform = Transform3D(-1.1321244e-08, 0, 0.25899994, 0, 0.25899994, 0, -0.25899994, 0, -1.1321244e-08, -3.1428256, 0.19024457, 6.2462406)
+
+[node name="BrickWall2" parent="TheFirst/LabRoom" instance=ExtResource("122_asu84")]
+transform = Transform3D(0.25899994, 0, 4.5284985e-08, 0, 0.25899994, 0, -4.5284985e-08, 0, 0.25899994, -2.2919621, 0.19024457, 6.8253617)
+
+[node name="BrickWall3" parent="TheFirst/LabRoom" instance=ExtResource("122_asu84")]
+transform = Transform3D(-1.1321244e-08, 0, 0.25899994, 0, 0.25899994, 0, -0.25899994, 0, -1.1321244e-08, -4.6898336, 0.19024457, 6.2462406)
+
+[node name="BrickWall4" parent="TheFirst/LabRoom" instance=ExtResource("122_asu84")]
+transform = Transform3D(3.3963737e-08, 0, -0.25899994, 0, 0.25899994, 0, 0.25899994, 0, 3.3963737e-08, -4.6898336, 0.19024457, 4.102726)
+
+[node name="BrickWall5" parent="TheFirst/LabRoom" instance=ExtResource("122_asu84")]
+transform = Transform3D(3.3963737e-08, 0, -0.25899994, 0, 0.25899994, 0, 0.25899994, 0, 3.3963737e-08, -3.1428256, 0.19024457, 4.102726)
+
+[node name="BrickWall6" parent="TheFirst/LabRoom" instance=ExtResource("122_asu84")]
+transform = Transform3D(-0.25899994, 0, -2.2642492e-08, 0, 0.25899994, 0, 2.2642492e-08, 0, -0.25899994, -5.395894, 0.19024457, 6.2803025)
+
+[node name="BrickWall7" parent="TheFirst/LabRoom" instance=ExtResource("122_asu84")]
+transform = Transform3D(-0.25899994, 0, -2.2642492e-08, 0, 0.25899994, 0, 2.2642492e-08, 0, -0.25899994, -5.395894, 0.19686116, 4.0362577)
+
+[node name="BrickWall8" parent="TheFirst/LabRoom" instance=ExtResource("122_asu84")]
+transform = Transform3D(-0.25899994, 0, -2.2642492e-08, 0, 0.25899994, 0, 2.2642492e-08, 0, -0.25899994, -5.388943, 1.4020984, 5.591307)
+
+[node name="Ceiling4" parent="TheFirst/LabRoom" instance=ExtResource("116_u81y6")]
+transform = Transform3D(0.06978684, 0, 0, 0, 0.06978684, 0, 0, 0, 0.06978684, -3.8722663, 1.752, 5.637)
+
+[node name="Lights" type="Node3D" parent="TheFirst/LabRoom"]
+
+[node name="HallwayLights2" parent="TheFirst/LabRoom/Lights" instance=ExtResource("106_k1udn")]
+transform = Transform3D(-1.944087e-08, 0, 0.44475526, -3.888174e-08, -0.44475526, -1.6995748e-15, 0.44475526, -3.888174e-08, 1.944087e-08, -4.152699, 1.708224, 5.210806)
+
+[node name="Main Light" type="OmniLight3D" parent="TheFirst/LabRoom/Lights/HallwayLights2"]
+transform = Transform3D(-9.8281895e-08, -1.9656379e-07, 2.2484276, 6.0175133e-22, -2.2484276, -1.9656379e-07, 2.2484276, -8.592076e-15, 9.8281895e-08, 0.03336239, 0.2528131, -0.049427986)
+light_color = Color(1, 0, 0, 1)
+omni_range = 2.22
+script = ExtResource("37_1iygd")
+
+[node name="Camera3D" type="Camera3D" parent="TheFirst/LabRoom"]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.3157208, 1.0768316, 5.1756215)
+visible = false
+far = 500.0
+
+[node name="Dialogue" type="Control" parent="TheFirst/LabRoom/Camera3D"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Backdrop" type="ColorRect" parent="TheFirst/LabRoom/Camera3D/Dialogue"]
+visible = false
+layout_mode = 0
+offset_left = 560.0
+offset_top = 796.0
+offset_right = 1360.0
+offset_bottom = 955.0
+color = Color(0, 0, 0, 1)
+
+[node name="Text" type="Label" parent="TheFirst/LabRoom/Camera3D/Dialogue"]
+visible = false
+layout_mode = 0
+offset_left = 580.0
+offset_top = 796.0
+offset_right = 1340.0
+offset_bottom = 955.0
+text = "WHAT ARE YOU LOOKING AT?"
+label_settings = SubResource("LabelSettings_vieuh")
+vertical_alignment = 1
+
+[node name="floor_hella_flipped4" parent="TheFirst/LabRoom" instance=ExtResource("13_h6isl")]
+transform = Transform3D(-1.4381047e-08, 0, -0.329, 0, 0.329, 0, 0.329, 0, -1.4381047e-08, -4.0469403, 0.15373155, 5.5354137)
+
+[node name="JesusTubes" type="Node3D" parent="TheFirst/LabRoom"]
+
+[node name="A_Tube4" parent="TheFirst/LabRoom/JesusTubes" instance=ExtResource("102_m74q3")]
+transform = Transform3D(2.0877863e-08, 0, -0.15920995, 0, 0.15920995, 0, 0.15920995, 0, 2.0877863e-08, -4.4929543, 0.23461866, 4.4852805)
+
+[node name="A_Tube5" parent="TheFirst/LabRoom/JesusTubes" instance=ExtResource("102_m74q3")]
+transform = Transform3D(2.0877863e-08, 0, -0.15920995, 0, 0.15920995, 0, 0.15920995, 0, 2.0877863e-08, -3.6503115, 0.23461866, 4.4620113)
+
+[node name="A_Tube6" parent="TheFirst/LabRoom/JesusTubes" instance=ExtResource("102_m74q3")]
+transform = Transform3D(2.0877863e-08, 0, -0.15920995, 0, 0.15920995, 0, 0.15920995, 0, 2.0877863e-08, -2.922488, 0.23461866, 4.4206233)
+
+[node name="A_Tube7" parent="TheFirst/LabRoom/JesusTubes" instance=ExtResource("102_m74q3")]
+transform = Transform3D(-3.479644e-08, 0, 0.15920995, 0, 0.15920995, 0, -0.15920995, 0, -3.479644e-08, -2.8842149, 0.23461866, 5.8924155)
+
+[node name="A_Tube8" parent="TheFirst/LabRoom/JesusTubes" instance=ExtResource("102_m74q3")]
+transform = Transform3D(-3.479644e-08, 0, 0.15920995, 0, 0.15920995, 0, -0.15920995, 0, -3.479644e-08, -3.726858, 0.23461866, 5.9156847)
+
+[node name="A_Tube9" parent="TheFirst/LabRoom/JesusTubes" instance=ExtResource("102_m74q3")]
+transform = Transform3D(-3.479644e-08, 0, 0.15920995, 0, 0.15920995, 0, -0.15920995, 0, -3.479644e-08, -4.4546814, 0.23461866, 5.9570727)
+
+[node name="PrevTubes" type="Node3D" parent="TheFirst/LabRoom"]
+visible = false
+
+[node name="AnimatedTube" parent="TheFirst/LabRoom/PrevTubes" instance=ExtResource("104_dij0e")]
+transform = Transform3D(0.35671422, 0, 0, 0, 0.23836903, 0, 0, 0, 0.35671422, -2.8762128, 0.26108378, 5.8732285)
+
+[node name="LIQUID" parent="TheFirst/LabRoom/PrevTubes/AnimatedTube" index="0"]
+visible = false
+
+[node name="AnimatedTube2" parent="TheFirst/LabRoom/PrevTubes" instance=ExtResource("104_dij0e")]
+transform = Transform3D(0.35671422, 0, 0, 0, 0.23836903, 0, 0, 0, 0.35671422, -3.6614518, 0.26108378, 5.8732285)
+
+[node name="LIQUID" parent="TheFirst/LabRoom/PrevTubes/AnimatedTube2" index="0"]
+visible = false
+
+[node name="AnimatedTube3" parent="TheFirst/LabRoom/PrevTubes" instance=ExtResource("104_dij0e")]
+transform = Transform3D(0.35671422, 0, 0, 0, 0.23836903, 0, 0, 0, 0.35671422, -4.5068226, 0.26108378, 5.8732285)
+
+[node name="LIQUID" parent="TheFirst/LabRoom/PrevTubes/AnimatedTube3" index="0"]
+visible = false
+
+[node name="AnimatedTube4" parent="TheFirst/LabRoom/PrevTubes" instance=ExtResource("104_dij0e")]
+transform = Transform3D(0.35671422, 0, 0, 0, 0.23836903, 0, 0, 0, 0.35671422, -2.8762128, 0.26108378, 4.5381956)
+
+[node name="LIQUID" parent="TheFirst/LabRoom/PrevTubes/AnimatedTube4" index="0"]
+visible = false
+
+[node name="AnimatedTube5" parent="TheFirst/LabRoom/PrevTubes" instance=ExtResource("104_dij0e")]
+transform = Transform3D(0.35671422, 0, 0, 0, 0.23836903, 0, 0, 0, 0.35671422, -3.6614518, 0.26108378, 4.5381956)
+
+[node name="LIQUID" parent="TheFirst/LabRoom/PrevTubes/AnimatedTube5" index="0"]
+visible = false
+
+[node name="AnimatedTube6" parent="TheFirst/LabRoom/PrevTubes" instance=ExtResource("104_dij0e")]
+transform = Transform3D(0.35671422, 0, 0, 0, 0.23836903, 0, 0, 0, 0.35671422, -4.5068226, 0.26108378, 4.5381956)
+
+[node name="LIQUID" parent="TheFirst/LabRoom/PrevTubes/AnimatedTube6" index="0"]
+visible = false
+
+[node name="LabDoor_Rotator" type="Node3D" parent="TheFirst/LabRoom"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.401381, 0.18620542, 5.479475)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="TheFirst/LabRoom/LabDoor_Rotator"]
+libraries = {
+&"": SubResource("AnimationLibrary_gkfde")
+}
+
+[node name="ExitDoorTex" parent="TheFirst/LabRoom/LabDoor_Rotator" instance=ExtResource("105_k1udn")]
+transform = Transform3D(0.14225914, 0, 0, 0, 0.14225914, 0, 0, 0, 0.14225914, -0.006412983, 0.026606739, -0.31975985)
+script = ExtResource("130_ldnlw")
+
+[node name="GreyBox" type="CSGCombiner3D" parent="TheFirst"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -51.2835)
+use_collision = true
+
+[node name="Green Room" type="CSGCombiner3D" parent="TheFirst/GreyBox"]
+use_collision = true
+
+[node name="Behind" type="CSGBox3D" parent="TheFirst/GreyBox/Green Room"]
+transform = Transform3D(1.14641e-15, -2, -1.75575e-07, -2.62268e-08, -8.74228e-08, 4.01669, -0.59992, 0, -1.75551e-07, 5.87057, 0.879119, 7)
+size = Vector3(0.5, 1.91565, 0.437012)
+material = ExtResource("3_1bvp3")
+
+[node name="Right" type="CSGBox3D" parent="TheFirst/GreyBox/Green Room"]
+transform = Transform3D(0.6, 0, 0, 0, -8.74228e-08, -2.671, 0, 2, -1.16753e-07, 6.39312, 0.647823, 5.597)
+use_collision = true
+size = Vector3(0.5, 1.56604, 0.864258)
+material = ExtResource("3_1bvp3")
+
+[node name="Ceiling Light" parent="TheFirst/GreyBox/Green Room" instance=ExtResource("3_2cqfq")]
+transform = Transform3D(0.314089, 0, 0, 0, 0.314089, 0, 0, 0, 0.314089, 5.71185, 1.74696, 5.16148)
+visible = false
+
+[node name="Hallway 1" type="CSGCombiner3D" parent="TheFirst/GreyBox"]
+transform = Transform3D(4.91, 0, 0, 0, 2, 0, 0, 0, 0.116, 1.701, 0.829, 4.43297)
+use_collision = true
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="TheFirst/GreyBox/Hallway 1"]
+transform = Transform3D(-2.8451199e-08, 0, -0.023625296, 0, 1, 0, 27.550488, 0, -4.3711363e-08, -0.810936, 0.36080897, -0.89390945)
+use_collision = true
+size = Vector3(1.06737, 1.72162, 1)
+material = ExtResource("4_lquwl")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="TheFirst/GreyBox/Hallway 1/CSGBox3D4"]
+transform = Transform3D(0.9999706, 0, -2.220446e-16, 0, 0.9999765, 0, -1.4892976e-11, 0, 0.99996626, 0.26228654, -0.38014123, -0.06224823)
+operation = 2
+size = Vector3(0.20124054, 0.61865234, 1.27594)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="TheFirst/GreyBox/Hallway 1"]
+transform = Transform3D(-1.6397799e-08, 0, -0.007575855, 0, 1, 0, 15.878598, 0, -1.4016789e-08, -0.50830024, 0.338867, -6.419321)
+use_collision = true
+size = Vector3(1.1165229, 1.67773, 1)
+material = ExtResource("4_lquwl")
+
+[node name="Stairs" type="CSGBox3D" parent="TheFirst/GreyBox/Hallway 1"]
+transform = Transform3D(-1.37352e-08, 0, -0.297049, 0, 0.288783, 0, 13.3004, 0, -5.49599e-07, -0.651614, -0.209484, -7.06662)
+use_collision = true
+size = Vector3(1.27325, 0.888733, 1)
+material = ExtResource("4_lquwl")
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="TheFirst/GreyBox/Hallway 1/Stairs"]
+transform = Transform3D(0.672224, 0.866025, 0, -1.16433, 0.5, 0, 7.10543e-15, 0, 1, 0.606366, 0.286286, 0)
+operation = 2
+use_collision = true
+size = Vector3(1, 0.888733, 1)
+material = SubResource("StandardMaterial3D_272bh")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="TheFirst/GreyBox/Hallway 1"]
+transform = Transform3D(-1.6397799e-08, 0, -0.007575855, 0, 1, 0, 15.878598, 0, -1.4016789e-08, -0.5021066, 0.338867, -69.42055)
+use_collision = true
+size = Vector3(1.4835544, 1.67773, 1)
+material = ExtResource("4_lquwl")
+
+[node name="Hallway 2" type="CSGCombiner3D" parent="TheFirst/GreyBox"]
+use_collision = true
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="TheFirst/GreyBox/Hallway 2"]
+transform = Transform3D(-0.0138623, 0, 0.115997, 0, 2, 0, -1.84189, 0, -0.000873018, -2.312, 1.52199, -2.61532)
+use_collision = true
+size = Vector3(0.995972, 1.69299, 1)
+material = ExtResource("4_lquwl")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="TheFirst/GreyBox/Hallway 2"]
+transform = Transform3D(-6.37383, 0, -0.000873031, 0, 2, 0, 0.047971, 0, -0.115999, -3.27893, 1.53798, -5.04683)
+use_collision = true
+size = Vector3(0.791382, 1.70898, 1)
+material = ExtResource("3_1bvp3")
+
+[node name="Stairs" type="CSGBox3D" parent="TheFirst/GreyBox/Hallway 2"]
+transform = Transform3D(-0.011608699, 0, 1.50514, 0, 0.57756597, 0, -1.5424598, 0, -0.011327999, -1.52333, 0.410032, -2.60738)
+use_collision = true
+size = Vector3(1.19083, 0.888733, 1.07317)
+material = ExtResource("4_lquwl")
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="TheFirst/GreyBox/Hallway 2/Stairs"]
+transform = Transform3D(0.672224, 0.866025, 0, -1.16433, 0.5, 0, 7.10543e-15, 0, 1, 0.606366, 0.286286, 0)
+operation = 2
+use_collision = true
+size = Vector3(1, 0.888733, 1)
+material = ExtResource("4_lquwl")
+
+[node name="Hallway wall 2" type="CSGBox3D" parent="TheFirst/GreyBox/Hallway 2"]
+transform = Transform3D(-4.90986, 0, -0.000873015, 0, 2, 0, 0.0369526, 0, -0.115997, -3.94921, 1.52126, -3.47268)
+use_collision = true
+size = Vector3(0.689698, 1.69226, 1)
+material = ExtResource("3_1bvp3")
+
+[node name="ClubWalls" type="CSGCombiner3D" parent="TheFirst/GreyBox"]
+transform = Transform3D(4.20688, 0, 2.66454e-15, 0, 0.517745, 0, 1.42109e-13, 0, 0.116, 3.27984, 1.6904, 3.51462)
+
+[node name="Right" type="CSGBox3D" parent="TheFirst/GreyBox/ClubWalls"]
+transform = Transform3D(0.9999976, 0, -1.2176099e-21, 0, 1, 0, 3.3610267e-18, 0, 1, -0.34460276, 0, 0)
+use_collision = true
+size = Vector3(1.2292445, 6.07176, 1)
+material = ExtResource("3_1bvp3")
+
+[node name="Back" type="CSGBox3D" parent="TheFirst/GreyBox/ClubWalls"]
+transform = Transform3D(-4.37112e-08, 0, 0.027573798, 0, 1, 0, -36.2662, 0, -4.3711417e-08, 0.26678395, -0.008923292, -31.39737)
+use_collision = true
+size = Vector3(1.7564461, 6.05392, 1)
+material = ExtResource("3_1bvp3")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="TheFirst/GreyBox/ClubWalls/Back"]
+transform = Transform3D(0.99999917, 0, 8.2533853e-16, 0, 1.4177651, 0, 1.6825652e-11, 0, 1.2389902, -0.014832497, 1.4988043, -0.008354187)
+operation = 2
+size = Vector3(1.53479, 1.074707, 0.98327637)
+
+[node name="Left" type="CSGBox3D" parent="TheFirst/GreyBox/ClubWalls"]
+transform = Transform3D(-1.5150949, 0, -0.00020752427, 0, 3.8629098, 0, 0.413543, 0, -0.99999136, -0.34557414, -0.29439187, -63.65085)
+use_collision = true
+size = Vector3(0.8218679, 1.70898, 1)
+material = ExtResource("3_1bvp3")
+
+[node name="MainFloor" type="CSGBox3D" parent="TheFirst/GreyBox"]
+transform = Transform3D(19.9075, 0, 0, 0, 0.3444, 0, 0, 0, 17.3743, 1.31613, 0, -0.956866)
+use_collision = true
+size = Vector3(0.696426, 1, 0.53875)
+material = ExtResource("5_272bh")
+
+[node name="MainCeiling" type="CSGBox3D" parent="TheFirst/GreyBox"]
+transform = Transform3D(1, 0, 0, 0, 0.0568484, 0, 0, 0, 4.01861, 0.48468876, 3.21113, -0.7720909)
+size = Vector3(7.8726573, 1, 2.13429)
+material = ExtResource("4_lquwl")
+
+[node name="Smaller Ceiling" type="CSGCombiner3D" parent="TheFirst/GreyBox"]
+use_collision = true
+
+[node name="Smaller Ceiling Ramp" type="CSGBox3D" parent="TheFirst/GreyBox/Smaller Ceiling"]
+transform = Transform3D(1, 0, 0, 0, 0.0495806, -3.47954, 0, 0.0394318, 5.26804, -1.48294, 2.12386, 4.18062)
+size = Vector3(1.71291, 1, 0.190313)
+material = ExtResource("4_lquwl")
+
+[node name="Wall" type="CSGBox3D" parent="TheFirst/GreyBox/Smaller Ceiling"]
+transform = Transform3D(1, 0, 0, 0, -2.76907e-09, -6.31343, 0, 0.0633491, -2.75969e-07, -1.50371, 3.02757, 3.67441)
+size = Vector3(1.62557, 1, 0.190313)
+material = ExtResource("4_lquwl")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="TheFirst/GreyBox/Smaller Ceiling"]
+transform = Transform3D(1, 0, 0, 0, 0.160428, 0, 0, 0, 0.831406, -1.53397, 1.81574, 4.27208)
+operation = 2
+size = Vector3(1.59888, 1, 0.496399)
+
+[node name="Smaller Ceiling" type="CSGBox3D" parent="TheFirst/GreyBox/Smaller Ceiling"]
+transform = Transform3D(1, 0, 0, 0, 0.0568484, 0, 0, 0, 4.01861, 4.212616, 1.77887, 5.61589)
+size = Vector3(0.5504667, 1, 0.744447)
+material = ExtResource("4_lquwl")
+
+[node name="Smaller Ceiling2" type="CSGBox3D" parent="TheFirst/GreyBox/Smaller Ceiling"]
+transform = Transform3D(1, 0, 0, 0, 0.0568484, 0, 0, 0, 4.01861, -1.4683347, 1.77887, 5.6436567)
+size = Vector3(1.5945693, 1, 0.7784735)
+material = ExtResource("4_lquwl")
+
+[node name="VIP_Floor" type="CSGCombiner3D" parent="TheFirst/GreyBox"]
+use_collision = true
+
+[node name="Barricade" type="CSGCombiner3D" parent="TheFirst/GreyBox/VIP_Floor"]
+transform = Transform3D(4.20687, 0, 9.76996e-15, 0, 0.517745, 0, -7.95808e-13, 0, 0.116, -0.0976846, 0.482244, -2.40698)
+
+[node name="ClubWall6" type="CSGBox3D" parent="TheFirst/GreyBox/VIP_Floor/Barricade"]
+transform = Transform3D(1, 0, -2.11758e-22, 0, 1, 0, -8.67362e-19, 0, 1, 1.58298, 0, 0)
+use_collision = true
+size = Vector3(0.31274, 1.40479, 1)
+material = ExtResource("4_lquwl")
+
+[node name="ClubWall5" type="CSGBox3D" parent="TheFirst/GreyBox/VIP_Floor/Barricade"]
+transform = Transform3D(1, 0, -2.11758e-22, 0, 1, 0, 4.33681e-19, 0, 1, 0.79101, 0, 0)
+use_collision = true
+size = Vector3(0.866363, 1.40479, 1)
+material = ExtResource("4_lquwl")
+
+[node name="VIP Barricade" type="CSGBox3D" parent="TheFirst/GreyBox/VIP_Floor/Barricade"]
+transform = Transform3D(1, 0, -2.11758e-22, 0, 1, 0, -8.67362e-19, 0, 1, 0, 0, 0)
+use_collision = true
+size = Vector3(0.31274, 1.40479, 1)
+material = ExtResource("4_lquwl")
+
+[node name="VIP_Floor" type="CSGBox3D" parent="TheFirst/GreyBox/VIP_Floor"]
+transform = Transform3D(-6.744e-08, 0, -2.82944, 0, 0.577565, 0, 1.54285, 0, -1.23679e-07, 3.28426, 0.325172, -3.80564)
+use_collision = true
+size = Vector3(1.73679, 0.594879, 2.83496)
+material = SubResource("StandardMaterial3D_5vw27")
+
+[node name="Stairs" type="CSGBox3D" parent="TheFirst/GreyBox/VIP_Floor/VIP_Floor"]
+transform = Transform3D(-1.44459, 1.01754, 4.3725e-08, -0.9541, -1.54058, 1.3136e-08, 7.56946e-08, -2.42528e-08, 1, 0.893768, 0.237275, 0.814009)
+operation = 2
+size = Vector3(0.44751, 0.568848, 0.3)
+material = ExtResource("4_lquwl")
+
+[node name="Stairs2" type="CSGBox3D" parent="TheFirst/GreyBox/VIP_Floor/VIP_Floor"]
+transform = Transform3D(-1.44456, 1.01752, 4.37237e-08, -0.9541, -1.54058, 1.3136e-08, 7.56945e-08, -2.42528e-08, 1, 0.893762, 0.237275, -0.774362)
+operation = 2
+size = Vector3(0.44751, 0.568848, 0.3)
+material = ExtResource("4_lquwl")
+
+[node name="Stage" type="CSGCombiner3D" parent="TheFirst/GreyBox"]
+use_collision = true
+
+[node name="StageWalls" type="CSGBox3D" parent="TheFirst/GreyBox/Stage"]
+transform = Transform3D(-1.83889e-07, 0, -0.116, 0, 2, 0, 4.20689, 0, -5.07053e-09, -3.0320373, 1.52712, 0.45598903)
+use_collision = true
+size = Vector3(1.06737, 1.69812, 1)
+material = ExtResource("4_lquwl")
+
+[node name="StageWalls2" type="CSGBox3D" parent="TheFirst/GreyBox/Stage"]
+transform = Transform3D(1.1826, 0, 9.76996e-15, 0, 2, 0, -3.55271e-14, 0, 0.116, -2.8609, 1.52712, 2.65599)
+use_collision = true
+size = Vector3(1, 1.69812, 1)
+material = ExtResource("4_lquwl")
+
+[node name="StageWalls3" type="CSGBox3D" parent="TheFirst/GreyBox/Stage"]
+transform = Transform3D(1.1826, 0, 9.76996e-15, 0, 2, 0, -3.55271e-14, 0, 0.116, -2.8609, 1.52712, -1.75267)
+use_collision = true
+size = Vector3(1, 1.69812, 1)
+material = ExtResource("4_lquwl")
+
+[node name="Stage" type="CSGBox3D" parent="TheFirst/GreyBox/Stage"]
+transform = Transform3D(-6.744e-08, 0, -2.82944, 0, 0.577565, 0, 1.54285, 0, -1.23679e-07, -2.08725, 0.410032, 0.262133)
+use_collision = true
+size = Vector3(3.12107, 0.888733, 0.983887)
+material = ExtResource("4_lquwl")
+
+[node name="floor_hella_flipped" parent="TheFirst/GreyBox" instance=ExtResource("13_h6isl")]
+transform = Transform3D(0.329, 0, 5.752419e-08, 0, 0.329, 0, -5.752419e-08, 0, 0.329, 4.808, 0.15, 5.795)
+
+[node name="floor_hella_flipped2" parent="TheFirst/GreyBox" instance=ExtResource("13_h6isl")]
+transform = Transform3D(1.4381047e-08, 2.8762091e-08, 0.329, 0, -0.329, 2.8762093e-08, 0.329, 0, -1.4381047e-08, 1.847, 0.1651558, 5.796)
+
+[node name="floor_hella_flipped3" parent="TheFirst/GreyBox" instance=ExtResource("13_h6isl")]
+transform = Transform3D(-1.4381047e-08, 0, -0.329, 0, 0.329, 0, 0.329, 0, -1.4381047e-08, -0.38157004, 0.15373155, 5.795637)
+
+[node name="pipes_FORAUDITION" parent="TheFirst/GreyBox" instance=ExtResource("14_inymm")]
+transform = Transform3D(0.04574046, 0, 0, 0, 0.04574046, 0, 0, 0, 0.04574046, 1.4819946, 1.54246, 4.9103265)
+
+[node name="BendConnector" parent="TheFirst/GreyBox/pipes_FORAUDITION" index="0"]
+transform = Transform3D(-8.392522e-09, 0, 0.19199854, 0, 0.19199854, 0, -0.19199854, 0, -8.392522e-09, 77.278656, 3.2839584, -13.304077)
+
+[node name="StraightPipe" parent="TheFirst/GreyBox/pipes_FORAUDITION" index="1"]
+transform = Transform3D(-1.4227945e-08, 0, 0.1756836, 0, 0.1756836, 0, -0.32549748, 0, -7.679374e-09, 77.48648, 2.1896324, 12.6044235)
+
+[node name="pipes_FORAUDITION2" parent="TheFirst/GreyBox" instance=ExtResource("14_inymm")]
+transform = Transform3D(0.04574046, 0, 0, 0, 0.04574046, 0, 0, 0, 0.04574046, 1.58371, 1.54246, 4.9103265)
+
+[node name="BendConnector" parent="TheFirst/GreyBox/pipes_FORAUDITION2" index="0"]
+transform = Transform3D(-8.392522e-09, 0, 0.19199854, 0, 0.19199854, 0, -0.19199854, 0, -8.392522e-09, 77.278656, 3.2839584, -13.304077)
+
+[node name="StraightPipe" parent="TheFirst/GreyBox/pipes_FORAUDITION2" index="1"]
+transform = Transform3D(-1.4227945e-08, 0, 0.1756836, 0, 0.1756836, 0, -0.32549748, 0, -7.679374e-09, 77.48648, 2.1896324, 12.6044235)
+
+[node name="Ceiling3" parent="TheFirst/GreyBox" instance=ExtResource("116_u81y6")]
+transform = Transform3D(0.074246, 0, 0, 0, 0.074246, 0, 0, 0, 0.074246, 2.4211218, 1.7514122, 5.636623)
+
+[node name="Ceiling4" parent="TheFirst/GreyBox" instance=ExtResource("116_u81y6")]
+transform = Transform3D(0.06978684, 0, 0, 0, 0.06978684, 0, 0, 0, 0.06978684, -0.752, 1.752, 5.637)
+
+[node name="Ceiling5" parent="TheFirst/GreyBox" instance=ExtResource("116_u81y6")]
+transform = Transform3D(0.033038676, 0, 0, 0, 0.02453708, -0.033472553, 0, 0.022124324, 0.037122887, -1.5016742, 2.5251524, 3.2715828)
+
+[node name="BloodyWall2" parent="TheFirst/GreyBox" instance=ExtResource("115_cpm2s")]
+transform = Transform3D(-1.1321247e-08, 0, -0.25899994, 0, 0.25899994, 0, 0.25899994, 0, -1.1321247e-08, 1.7260748, 0.20145054, 4.705449)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="TheFirst"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.959296, 2.4858363, -49.11694)
+light_color = Color(0.6465941, 0.44317722, 0, 1)
+light_energy = 4.986
+
+[node name="FragmentWindow4_2" parent="TheFirst" instance=ExtResource("149_uo83y")]
+transform = Transform3D(-1.1892191e-08, 0, 0.27206162, 0, 0.27206162, 0, -0.27206162, 0, -1.1892191e-08, 4.3390026, 2.0478914, -51.357212)
+
+[node name="Long Wooden Crate" parent="TheFirst" instance=ExtResource("150_y0aao")]
+transform = Transform3D(0.16947241, 0, -0.17308371, 0, 0.24223721, 0, 0.17308371, 0, 0.16947241, 3.1884732, 0.19806767, -48.869568)
+
+[node name="OmniLight3D2" type="OmniLight3D" parent="TheFirst"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2797806, 1.9254861, -50.94902)
+light_color = Color(0.6465941, 0.44317722, 0, 1)
+light_energy = 4.986
+
+[node name="SpotLight3D" type="SpotLight3D" parent="TheFirst"]
+transform = Transform3D(-0.47929412, -0.44167268, 0.758421, -0.11223737, 0.8878957, 0.4461435, -0.8704482, 0.12871076, -0.4751354, 5.114294, 2.9122972, -54.848736)
+light_color = Color(0.64705884, 0.44313726, 0, 1)
+light_energy = 10.338
+
+[node name="Rusty Barrel" parent="TheFirst" instance=ExtResource("151_wm5rm")]
+transform = Transform3D(0.2397675, 0, 0, 0, 0.2397675, 0, 0, 0, 0.2397675, 3.5221043, 0.17393446, -53.043266)
+
+[node name="Rusty Barrel2" parent="TheFirst" instance=ExtResource("151_wm5rm")]
+transform = Transform3D(0.23819098, 0.027450107, -1.1998821e-09, 0, -1.0480568e-08, -0.23976749, -0.027450107, 0.23819098, -1.0411657e-08, 3.4333048, 0.17393446, -52.68665)
+
+[node name="Rusty Barrel3" parent="TheFirst" instance=ExtResource("151_wm5rm")]
+transform = Transform3D(0.2397675, 0, 0, 0, 0.2397675, 0, 0, 0, 0.2397675, 3.8643126, 0.5009056, -54.584606)
 
 [connection signal="RANDOMIZE_AND_START_TIMER" from="." to="MainMenu" method="_on_main_randomize_and_start_timer"]
 [connection signal="chosen_variant_signal" from="." to="GreenRoom/Name Entering Device" method="_on_main_chosen_variant_signal"]
@@ -75884,6 +77362,8 @@ spot_angle = 52.49774
 [connection signal="animation_finished" from="Saws/Player_saw/Approach" to="." method="_on_saw_player_animation_finished"]
 [connection signal="animation_finished" from="LabRoom/LabDoor_Rotator/AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
 [connection signal="animation_finished" from="LabRoom/LabDoor_Rotator/AnimationPlayer" to="." method="_on_labDoor_animation_player_animation_finished"]
+[connection signal="contestant_number_signal" from="TheFirst/GreenRoom/Name Entering Device/Contestant Number and Date" to="TheFirst/GreenRoom/Name Entering Device/PAPER/Names" method="_on_contestant_number_signal"]
+[connection signal="date_and_number_signal" from="TheFirst/GreenRoom/Name Entering Device/Contestant Number and Date" to="TheFirst/GreenRoom/Name Entering Device/PAPER/Names" method="_on_date_and_number_signal"]
 
 [editable path="Player"]
 [editable path="Player/low poly man 2"]
@@ -76557,3 +78037,24 @@ spot_angle = 52.49774
 [editable path="LabRoom/LabDoor_Rotator/ExitDoorTex"]
 [editable path="GreyBox/pipes_FORAUDITION"]
 [editable path="GreyBox/pipes_FORAUDITION2"]
+[editable path="TheFirst/Player"]
+[editable path="TheFirst/Player/low poly man 2"]
+[editable path="TheFirst/Player/bisection_Final_Textured"]
+[editable path="TheFirst/GreenRoom/Props/VISUALIZE_The First Props"]
+[editable path="TheFirst/GreenRoom/Props/VISUALIZE_The First Props/Hallway Props/Pipes/pipes_FORAUDITION2"]
+[editable path="TheFirst/GreenRoom/Props/VISUALIZE_The First Props/Hallway Props/Pipes/pipes_FORAUDITION3"]
+[editable path="TheFirst/GreenRoom/Props/VISUALIZE_The First Props/Hallway Props/Pipes/pipes_FORAUDITION4"]
+[editable path="TheFirst/GreenRoom/Props/VISUALIZE_The First Props/Hallway Props/Pipes/pipes_FORAUDITION5"]
+[editable path="TheFirst/GreenRoom/GuitarNeck"]
+[editable path="TheFirst/GreenRoom/Name Entering Device/3D Model"]
+[editable path="TheFirst/Stage/stairs2"]
+[editable path="TheFirst/LabRoom/JesusTubes/A_Tube6"]
+[editable path="TheFirst/LabRoom/PrevTubes/AnimatedTube"]
+[editable path="TheFirst/LabRoom/PrevTubes/AnimatedTube2"]
+[editable path="TheFirst/LabRoom/PrevTubes/AnimatedTube3"]
+[editable path="TheFirst/LabRoom/PrevTubes/AnimatedTube4"]
+[editable path="TheFirst/LabRoom/PrevTubes/AnimatedTube5"]
+[editable path="TheFirst/LabRoom/PrevTubes/AnimatedTube6"]
+[editable path="TheFirst/LabRoom/LabDoor_Rotator/ExitDoorTex"]
+[editable path="TheFirst/GreyBox/pipes_FORAUDITION"]
+[editable path="TheFirst/GreyBox/pipes_FORAUDITION2"]
