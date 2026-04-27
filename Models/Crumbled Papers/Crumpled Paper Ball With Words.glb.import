@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://c4bipthosc1fo"
-path="res://.godot/imported/FragmentWindow4.2.glb-9ea718f5c6a1af493dc06b418d6c8600.scn"
+uid="uid://dsbhhs22xk2fc"
+path="res://.godot/imported/Crumpled Paper Ball With Words.glb-89ace5b912d40ba68ca86a1bd3ac5e51.scn"
 
 [deps]
 
-source_file="res://Models/Window/FragmentWindow4.2.glb"
-dest_files=["res://.godot/imported/FragmentWindow4.2.glb-9ea718f5c6a1af493dc06b418d6c8600.scn"]
+source_file="res://Models/Crumbled Papers/Crumpled Paper Ball With Words.glb"
+dest_files=["res://.godot/imported/Crumpled Paper Ball With Words.glb-89ace5b912d40ba68ca86a1bd3ac5e51.scn"]
 
 [params]
 
