@@ -23,6 +23,9 @@ var door_clicked = false
 @onready var PropsContainer : Node3D = $GreenRoom/Props
 var chosenVariant : VariantResource
 
+# The First
+@onready var TheFirstPlayer : CharacterBody3D = $TheFirst/PlayerNode/Player
+
 signal chosen_variant_signal(VariantResource)
 
 func _ready():
@@ -40,6 +43,15 @@ func _ready():
 	
 	# Load Venue Props
 	chosenVariant = VenueManager.apply_new_variant(PropsContainer)
+	
+	# Catch The First
+	if chosenVariant.id == "TheFirst":
+		# Send to diff room
+		print("The First Picked")
+		$Player/Head/Camera3D.current = false
+		$TheFirst/PlayerNode/Player/Head/Camera3D.current = true
+		$MainMenu.flicker_and_turn_on_light($"TheFirst/GreenRoom/Name Entering Device/KeyboardLight")
+	
 	chosen_variant_signal.emit(chosenVariant)
 	checkVariantFlags(chosenVariant)
 	

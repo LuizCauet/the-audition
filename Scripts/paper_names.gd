@@ -36,4 +36,5 @@ func _ready():
 
 
 func _on_main_chosen_variant_signal(chosen : VariantResource) -> void:
+	print("Paper names received variant signal: " + chosen.id)
 	chosenVariant = chosen

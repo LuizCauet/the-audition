@@ -9,10 +9,13 @@ var variants: Array[VariantResource] = [
 func apply_new_variant(PropsContainer: Node3D) -> VariantResource:
 	var variant = pick_variant()
 	
+	#var minRunCount : int = 2
+	
 	# Avoid TheFirst on first 2 runs
-	if Globals.run_count <= 2 and (variant.id == "TheFirst" or variant.id == "Near-Future"):
-		while variant.id == "TheFirst" or variant.id == "Near-Future":
-			variant = pick_variant()
+	#if Globals.run_count <= minRunCount and (variant.id == "TheFirst" or variant.id == "Near-Future"):
+	#	while variant.id == "TheFirst" or variant.id == "Near-Future":
+	#		print("rolling new variant")
+	#		variant = pick_variant()
 	
 	var instance = variant.props_and_lighting_scene.instantiate()
 	PropsContainer.add_child(instance)
