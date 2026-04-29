@@ -133,6 +133,7 @@ func _input(event):
 			if current_name == "":
 				return
 			if current_name in Globals.chosen_names and chosenVariant.id != "TheFirst":
+				flash_text("TAKEN", 0.1)
 				return
 			$Bell.play()
 			complete()
@@ -175,6 +176,29 @@ func update_display():
 			display += "_"
 	
 	name_label.text = display
+
+var name_label_default_color := "009800" # green
+
+func flash_text(_text : String, interval : float):
+	name_label.modulate = "ff0000" # red
+	current_name = _text
+	update_display()
+	await get_tree().create_timer(interval).timeout
+	current_name = ""
+	update_display()
+	await get_tree().create_timer(interval).timeout
+	current_name = _text
+	update_display()
+	await get_tree().create_timer(interval).timeout
+	current_name = ""
+	update_display()
+	current_name = _text
+	update_display()
+	await get_tree().create_timer(interval).timeout
+	current_name = ""
+	update_display()
+	name_label.modulate = name_label_default_color
+	return
 
 # =============================
 # KEY PRESS VISUAL
