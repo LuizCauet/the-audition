@@ -38,7 +38,3 @@ func _ready():
 func _on_main_chosen_variant_signal(chosen : VariantResource) -> void:
 	print("Paper names received variant signal: " + chosen.id)
 	chosenVariant = chosen
-
-
-func _on_contestant_number_and_date_date_and_number_signal(String: Variant, int: Variant) -> void:
-	pass # Replace with function body.

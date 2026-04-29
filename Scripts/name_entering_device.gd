@@ -77,7 +77,13 @@ func _ready():
 	#set_process_input(true)
 	cache_blendshapes()
 	update_display()
+	VenueManager.connect("the_first", on_theFirst_signal)
 
+var in_the_first : bool = false
+
+func on_theFirst_signal():
+	in_the_first = true
+	
 func cache_blendshapes():
 	var mesh = Keyboard.mesh
 	if mesh == null:
@@ -123,7 +129,7 @@ func _input(event):
 		
 		# ENTER
 		if event.keycode == KEY_ENTER:
-			press_key("ENTER")			
+			press_key("ENTER")
 			if current_name == "":
 				return
 			if current_name in Globals.chosen_names and chosenVariant.id != "TheFirst":
@@ -210,6 +216,8 @@ func complete():
 # =========================
 
 func _on_color_rect_eyes_opened() -> void:
+	if in_the_first:
+		return
 	print("setting input")
 	set_input_enabled(true)
 

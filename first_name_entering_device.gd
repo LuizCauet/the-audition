@@ -1,5 +1,7 @@
 extends Node3D
 
+var canon_name : String = "ALEXIS"
+
 # =============================
 # CONFIG
 # =============================
@@ -123,9 +125,7 @@ func _input(event):
 		# ENTER
 		if event.keycode == KEY_ENTER:
 			press_key("ENTER")			
-			if current_name == "":
-				return
-			if current_name in Globals.chosen_names and chosenVariant.id != "TheFirst":
+			if current_name != canon_name:
 				return
 			$Bell.play()
 			complete()
@@ -147,14 +147,24 @@ func _input(event):
 			press_key("SPACE")
 			return
 		
-		# Letters
-		var character := OS.get_keycode_string(event.keycode).to_upper()
+		# Any letter
 		
-		if character.length() == 1 and current_name.length() < MAX_LENGTH:
-			if KEY_MAP.has(character):
-				current_name += character
-				update_display()
-				press_key(character)
+		if current_name == canon_name:
+			return
+		
+		# Letters
+		#var character := OS.get_keycode_string(event.keycode).to_upper()
+		var next_letter = canon_name[len(current_name)]
+		
+		press_key(next_letter)
+		current_name += next_letter
+		update_display()
+		
+		#if character.length() == 1 and current_name.length() < MAX_LENGTH:
+		#	if KEY_MAP.has(character):
+		#		current_name += character
+		#		update_display()
+		#		press_key(character)
 
 # =============================
 # DISPLAY

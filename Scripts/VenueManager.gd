@@ -6,17 +6,30 @@ var variants: Array[VariantResource] = [
 	preload("res://Scenes/Venues/VariantsResources/TheFirstVenue.tres"),
 ]
 
+signal the_first
+
 func apply_new_variant(PropsContainer: Node3D) -> VariantResource:
-	var variant = pick_variant()
+	var variant : VariantResource = pick_variant()
 	
-	#var minRunCount : int = 2
+	var minRunCount : int = 1
 	
 	# Avoid TheFirst on first 2 runs
-	#if Globals.run_count <= minRunCount and (variant.id == "TheFirst" or variant.id == "Near-Future"):
-	#	while variant.id == "TheFirst" or variant.id == "Near-Future":
-	#		print("rolling new variant")
-	#		variant = pick_variant()
+	if Globals.run_count <= minRunCount and (variant.id == "TheFirst" or variant.id == "Near-Future"):
+		while variant.id == "TheFirst" or variant.id == "Near-Future":
+			print("rolling new variant")
+			variant = pick_variant()
 	
+	# Goal here is to load a different variant while signaling that the player is in TheFirst
+	if variant.id == "TheFirst":
+		# signal
+		the_first.emit()
+		#load different version
+		while variant.id == "TheFirst":
+			print("rolling new variant")
+			variant = pick_variant()
+
+	
+	print("Variant: " + variant.id)
 	var instance = variant.props_and_lighting_scene.instantiate()
 	PropsContainer.add_child(instance)
 	

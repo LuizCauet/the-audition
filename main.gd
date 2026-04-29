@@ -21,6 +21,8 @@ var door_clicked = false
 @onready var PlayerIdleAnim := $Player/idleAnimation
 @onready var song_manager : SongManager = $Audio/SongManager
 @onready var PropsContainer : Node3D = $GreenRoom/Props
+@onready var name_entering_device : Node3D = $"GreenRoom/Name Entering Device"
+
 var chosenVariant : VariantResource
 
 # The First
@@ -28,9 +30,18 @@ var chosenVariant : VariantResource
 
 signal chosen_variant_signal(VariantResource)
 
+var in_theFirst : bool = false
+
+func on_TheFirst_signal():
+	print("The First Signal Arrived")
+	in_theFirst = true
+	await get_tree().create_timer(1).timeout
+	name_entering_device.set_input_enabled(false)
+
 func _ready():
 	print("Run_count: " + str(Globals.run_count))
 	
+	VenueManager.connect("the_first", on_TheFirst_signal)
 	Globals.points = 0
 	
 	# Register BGMs with singleton, make sure paths are correct
@@ -44,8 +55,8 @@ func _ready():
 	# Load Venue Props
 	chosenVariant = VenueManager.apply_new_variant(PropsContainer)
 	
-	# Catch The First
-	if chosenVariant.id == "TheFirst":
+	#  The First
+	if in_theFirst:
 		# Send to diff room
 		print("The First Picked")
 		$Player/Head/Camera3D.current = false
@@ -145,7 +156,7 @@ func _on_death_eyes_closed():
 	Transition.fade_to_scene("res://main.tscn")
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
-# Stage Entrance
+#region Stage Entrance
 func _on_stage_entrance_input_event(_camera: Node, event: InputEvent, _event_position: Vector3, _normal: Vector3, _shape_idx: int) -> void:
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		Input.set_default_cursor_shape(Input.CURSOR_ARROW)
@@ -161,6 +172,7 @@ func _on_stage_entrance_mouse_entered() -> void:
 
 func _on_stage_entrance_mouse_exited() -> void:
 	Input.set_default_cursor_shape(Input.CURSOR_ARROW)
+#endregion
 
 @onready var WalkOnLightNoise : AudioStreamPlayer3D = $Audio/SFX/WalkOnLightNoise
 @onready var StageWalkOn : AudioStreamPlayer3D = $Audio/SFX/StageWalkOn
