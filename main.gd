@@ -397,14 +397,10 @@ func _on_prev_camera_area_input_event(_camera: Node, event: InputEvent, _event_p
 			ClickSound.play()
 #endregion
 
-@onready var ScoreLabel: Label3D = get_node("/root/Main/ScoreLabel")
-
 signal kill_player
 signal kill_opponent
 
-func _on_song_timer_timeout() -> void:
-	ScoreLabel.text = "00:00:00:00"
-	
+func _on_song_timer_timeout() -> void:	
 	if Globals.points <= 0:
 		kill_player.emit()
 	else:

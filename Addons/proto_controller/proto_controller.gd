@@ -4,9 +4,6 @@ extends CharacterBody3D
 @onready var head: Node3D = $Head
 @onready var collider: CollisionShape3D = $Collider
 
-# Points Tracking For Testing
-@onready var ScoreLabel: Label3D = get_node("/root/Main/ScoreLabel")
-
 @onready var DjAnimationPlayer: AnimationPlayer = get_node("/root/Main/Stage/dj/AnimationPlayer")
 @onready var jumpscareSFX := get_node("/root/Main/Audio/jumpscare")
 @onready var audioNode : Node3D = get_node("/root/Main/Audio")
@@ -355,7 +352,6 @@ func isPlayerLooping() -> bool:
 		return false
 
 func _physics_process(_delta: float) -> void:
-	ScoreLabel.text = "%04d" % [Globals.points]
 	if Globals.points < -5000 and player_alive:
 		player_alive = false
 		get_node("/root/Main").kill_and_reset()
