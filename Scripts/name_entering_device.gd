@@ -229,6 +229,7 @@ func press_key(logical_key : String):
 func complete():
 	input_enabled = false
 	Main.game_started = true
+	Main.player_name = current_name
 	update_display()
 	Globals.chosen_names.append(current_name.to_upper())
 	$AnimationPlayer.play("EJECT")

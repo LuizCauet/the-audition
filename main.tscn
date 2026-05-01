@@ -2261,7 +2261,7 @@ spot_angle = 23.91
 [node name="VISUALIZE_BaseProps" parent="GreenRoom/Props" instance=ExtResource("22_53bls")]
 visible = false
 
-[node name="VISUALIZE_FutureProps" parent="GreenRoom/Props" instance=ExtResource("24_lwnsi")]
+[node name="VISUALIZE_NearFutureProps" parent="GreenRoom/Props" instance=ExtResource("24_lwnsi")]
 visible = false
 
 [node name="VISUALIZE_The First Props" parent="GreenRoom/Props" instance=ExtResource("22_s4o1y")]
@@ -74959,6 +74959,7 @@ stream = ExtResource("50_uypp3")
 volume_db = -7.0
 
 [node name="MainMenu" parent="." instance=ExtResource("46_qnost")]
+debugging = true
 debug_door_time = 5
 
 [node name="Start Button" parent="MainMenu/CanvasLayer" index="0"]
@@ -76863,6 +76864,10 @@ transform = Transform3D(3.52483e-08, 0, -0.2687957, 0, 0.2687957, 0, 0.2687957, 
 [node name="2partnfragmentWindow2_9" parent="TheFirst/Window" instance=ExtResource("167_s0om5")]
 transform = Transform3D(3.52483e-08, 0, -0.2687957, 0, 0.2687957, 0, 0.2687957, 0, 3.52483e-08, 4.3639994, 2.0572457, -53.785652)
 
+[node name="OmniLight3D" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.031123161, 2.2093894, -0.6174149)
+visible = false
+
 [connection signal="RANDOMIZE_AND_START_TIMER" from="." to="MainMenu" method="_on_main_randomize_and_start_timer"]
 [connection signal="chosen_variant_signal" from="." to="GreenRoom/Name Entering Device" method="_on_main_chosen_variant_signal"]
 [connection signal="chosen_variant_signal" from="." to="GreenRoom/Name Entering Device/PAPER/Names" method="_on_main_chosen_variant_signal"]
@@ -76922,13 +76927,13 @@ transform = Transform3D(3.52483e-08, 0, -0.2687957, 0, 0.2687957, 0, 0.2687957, 
 [editable path="Player"]
 [editable path="Player/low poly man 2"]
 [editable path="Player/bisection_Final_Textured"]
-[editable path="GreenRoom/Props/VISUALIZE_FutureProps"]
-[editable path="GreenRoom/Props/VISUALIZE_FutureProps/Hallway Props/Pipes/pipes_FORAUDITION2"]
-[editable path="GreenRoom/Props/VISUALIZE_FutureProps/Hallway Props/Pipes/pipes_FORAUDITION3"]
-[editable path="GreenRoom/Props/VISUALIZE_FutureProps/Hallway Props/Pipes/pipes_FORAUDITION4"]
-[editable path="GreenRoom/Props/VISUALIZE_FutureProps/Hallway Props/Pipes/pipes_FORAUDITION5"]
-[editable path="GreenRoom/Props/VISUALIZE_FutureProps/Hallway Props/ExitDoorRotator/ExitDoorTex"]
-[editable path="GreenRoom/Props/VISUALIZE_FutureProps/audio_receiver/AudioReceiverCables"]
+[editable path="GreenRoom/Props/VISUALIZE_NearFutureProps"]
+[editable path="GreenRoom/Props/VISUALIZE_NearFutureProps/Hallway Props/Pipes/pipes_FORAUDITION2"]
+[editable path="GreenRoom/Props/VISUALIZE_NearFutureProps/Hallway Props/Pipes/pipes_FORAUDITION3"]
+[editable path="GreenRoom/Props/VISUALIZE_NearFutureProps/Hallway Props/Pipes/pipes_FORAUDITION4"]
+[editable path="GreenRoom/Props/VISUALIZE_NearFutureProps/Hallway Props/Pipes/pipes_FORAUDITION5"]
+[editable path="GreenRoom/Props/VISUALIZE_NearFutureProps/Hallway Props/ExitDoorRotator/ExitDoorTex"]
+[editable path="GreenRoom/Props/VISUALIZE_NearFutureProps/audio_receiver/AudioReceiverCables"]
 [editable path="GreenRoom/Props/VISUALIZE_The First Props"]
 [editable path="GreenRoom/Props/VISUALIZE_The First Props/Hallway Props/Pipes/pipes_FORAUDITION2"]
 [editable path="GreenRoom/Props/VISUALIZE_The First Props/Hallway Props/Pipes/pipes_FORAUDITION3"]

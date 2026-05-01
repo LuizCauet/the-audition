@@ -24,6 +24,7 @@ var door_clicked = false
 @onready var name_entering_device : Node3D = $"GreenRoom/Name Entering Device"
 
 var chosenVariant : VariantResource
+var player_name : String
 
 # The First
 @onready var TheFirstPlayer : CharacterBody3D = $TheFirst/PlayerNode/Player
@@ -106,6 +107,8 @@ func kill_and_reset():
 	
 	player_killed = true
 	
+	report_death_to_database()
+	
 	set_process(false) # Don't think this actually helps but might as well keep
 	
 	Globals.playingEnabled = false
@@ -123,7 +126,19 @@ func kill_and_reset():
 	bisection_bottom.play("BisectionAnimation/b_Bisection")
 	Globals.run_count += 1
 	
+func report_death_to_database():
+	var http = HTTPRequest.new()
+	add_child(http)
 	
+	var url = "https://ysadklannwrrtlyjtxqu.supabase.co/functions/v1/report_death"
+	var headers = [
+		"Content-Type: application/json",
+		"Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlzYWRrbGFubndycnRseWp0eHF1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzc2NTI2NTMsImV4cCI6MjA5MzIyODY1M30.FdgjNDB0LMPuqvgkRrRSljMgOEeQYU7d07vpwbc1Ai4",
+		"x-game-token: Gt77CG6XZadfqAfdl6R3dMS7G4WYzSw6"
+		]
+	
+	http.request(url, headers, HTTPClient.METHOD_POST, "{}")
+
 func kill_opponent_and_reset():
 	set_process(false) # Don't think this actually helps but might as well keep
 	$"Stage/Stage Lighting/OpponentSpotLight/Spotlight".visible = true
@@ -148,9 +163,25 @@ func kill_opponent_and_reset():
 	
 	await get_tree().create_timer(6).timeout
 	
+	report_winner()
+	
 	Transition.fade_to_scene("res://Scenes/you_win.tscn")
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	Globals.run_count += 1
+
+func report_winner():
+	var http = HTTPRequest.new()
+	add_child(http)
+
+	var url = "https://ysadklannwrrtlyjtxqu.supabase.co/functions/v1/report_winner"
+	var headers = [
+		"Content-Type: application/json",
+		"Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlzYWRrbGFubndycnRseWp0eHF1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzc2NTI2NTMsImV4cCI6MjA5MzIyODY1M30.FdgjNDB0LMPuqvgkRrRSljMgOEeQYU7d07vpwbc1Ai4",
+		"x-game-token: Gt77CG6XZadfqAfdl6R3dMS7G4WYzSw6"
+		]
+	var body = JSON.stringify({ "name": player_name })
+	
+	http.request(url, headers, HTTPClient.METHOD_POST, body)
 
 func _on_death_eyes_closed():
 	Transition.fade_to_scene("res://main.tscn")
