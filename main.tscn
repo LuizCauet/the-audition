@@ -1,4 +1,4 @@
-[gd_scene load_steps=327 format=4 uid="uid://c00klomkb2a75"]
+[gd_scene load_steps=320 format=4 uid="uid://c00klomkb2a75"]
 
 [ext_resource type="Texture2D" uid="uid://buupsjpi3x1v4" path="res://Textures/painted_concrete_02_4k.gltf/textures/painted_concrete_02_diff_4k.jpg" id="1_h2yge"]
 [ext_resource type="PackedScene" uid="uid://bs72ogkvdd7d6" path="res://Addons/proto_controller/proto_controller.tscn" id="1_ig7tw"]
@@ -2278,110 +2278,6 @@ _data = {
 &"approach": SubResource("Animation_fe76k"),
 &"kill_opponent": SubResource("Animation_oiuw5"),
 &"unfold": SubResource("Animation_oy6td")
-}
-
-[sub_resource type="Animation" id="Animation_ywjan"]
-length = 4.0
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Rotator2/ImprovedArmSeperateJoint2/Armature/Skeleton3D/BoneAttachment3D/sawblade_Blood:rotation")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector3(0, 0, 0.20943952)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Rotator2:position")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector3(1.5798404, 1.9258596, 1.6804205)]
-}
-
-[sub_resource type="Animation" id="Animation_wat4s"]
-resource_name = "approach"
-length = 4.0
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Rotator2:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 4),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector3(1.58, 1.926, 1.265), Vector3(-1.569, 1.415, 1.265)]
-}
-
-[sub_resource type="Animation" id="Animation_bil4k"]
-resource_name = "kill_opponent"
-length = 3.75
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Rotator2:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 3.75),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector3(-1.569, 1.415, 1.265), Vector3(-2.074, 1.307, 1.265)]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_m74q3"]
-_data = {
-&"RESET": SubResource("Animation_ywjan"),
-&"approach": SubResource("Animation_wat4s"),
-&"kill_opponent": SubResource("Animation_bil4k")
-}
-
-[sub_resource type="Animation" id="Animation_f3y11"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Rotator2/ImprovedArmSeperateJoint2/Armature/Skeleton3D/BoneAttachment3D/sawblade_Blood:rotation")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector3(0, 0, 0)]
-}
-
-[sub_resource type="Animation" id="Animation_smeu8"]
-resource_name = "spin"
-length = 0.1
-loop_mode = 1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Rotator2/ImprovedArmSeperateJoint2/Armature/Skeleton3D/BoneAttachment3D/sawblade_Blood:rotation")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.05, 0.1),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 0,
-"values": [Vector3(1.5707964, 0, 0), Vector3(0, 6.2831855, 0), Vector3(0, 0, 0)]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_cpm2s"]
-_data = {
-&"RESET": SubResource("Animation_f3y11"),
-&"spin": SubResource("Animation_smeu8")
 }
 
 [sub_resource type="Animation" id="Animation_s0om5"]
@@ -75606,7 +75502,7 @@ stream = ExtResource("99_tko6h")
 volume_db = -10.0
 
 [node name="Player_Saw_Highlight" type="SpotLight3D" parent="Saws/Player_saw/Rotator"]
-transform = Transform3D(35.89689, -7.63012, 7.80058, -75.432236, 16.0336, 362.80905, -7.8005805, -36.698845, -1.6399953e-06, -6.046803, 148.12856, 1.9193659)
+transform = Transform3D(35.89689, -7.63012, 7.80058, -75.432236, 16.0336, 362.80905, -7.8005805, -36.698845, -1.6399953e-06, -52.31315, 216.97937, 8.391767)
 light_color = Color(0.47397572, 0.47397572, 0.47397572, 1)
 light_specular = 0.0
 spot_range = 0.696
@@ -75693,51 +75589,6 @@ spot_angle = 55.08
 [node name="Spin" type="AnimationPlayer" parent="Saws/Opponent_sawNEW"]
 libraries = {
 &"": SubResource("AnimationLibrary_htgcl")
-}
-autoplay = "spin"
-
-[node name="Opponent_Saw" type="Node3D" parent="Saws"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.3309414)
-visible = false
-
-[node name="Approach" type="AnimationPlayer" parent="Saws/Opponent_Saw"]
-libraries = {
-&"": SubResource("AnimationLibrary_m74q3")
-}
-script = ExtResource("104_0arob")
-
-[node name="Rotator2" type="Node3D" parent="Saws/Opponent_Saw"]
-transform = Transform3D(0.026070932, -0.00056053826, 0, 0.0055415477, 0.0026371253, 0, 0, 0, 0.026653366, 1.5798404, 1.9258596, 1.6804205)
-
-[node name="ImprovedArmSeperateJoint2" parent="Saws/Opponent_Saw/Rotator2" instance=ExtResource("98_tko6h")]
-transform = Transform3D(1.3036527e-07, -0.016554385, -0.9941367, 2.1461261e-08, 9.828154, -0.16365874, 0.99427485, 2.1054589e-22, 1.3038338e-07, -2.5401747, 10.878954, 1.7275952)
-
-[node name="Skeleton3D" parent="Saws/Opponent_Saw/Rotator2/ImprovedArmSeperateJoint2/Armature" index="0"]
-transform = Transform3D(0.9999999, 2.1175821e-22, 0, 3.888851e-16, 0.9999998, -6.4782696e-22, 0, -1.4901161e-08, 0.9999999, 7.6293945e-06, -13.2519, -57.611263)
-
-[node name="BoneAttachment3D" type="BoneAttachment3D" parent="Saws/Opponent_Saw/Rotator2/ImprovedArmSeperateJoint2/Armature/Skeleton3D" index="8"]
-transform = Transform3D(1, -7.645702e-15, 8.7422755e-08, 8.7422755e-08, 2.0168127e-07, -0.99999994, -7.142731e-15, 0.99999964, 2.016814e-07, -7.66988e-13, 2.0173818e-05, -28.261795)
-bone_name = "Bone.006"
-bone_idx = 6
-
-[node name="sawblade_Blood" parent="Saws/Opponent_Saw/Rotator2/ImprovedArmSeperateJoint2/Armature/Skeleton3D/BoneAttachment3D" instance=ExtResource("103_ywjan")]
-transform = Transform3D(0.9840075, 0, 0, 0, 0.23157942, 0, 0, 0, 1.0057577, -0.047870636, 27.525343, 0.048812866)
-
-[node name="Player_Saw_Highlight" type="SpotLight3D" parent="Saws/Opponent_Saw/Rotator2"]
-transform = Transform3D(35.89689, -7.63012, 7.80058, -75.432236, 16.0336, 362.80905, -7.8005805, -36.698845, -1.6399953e-06, -6.046803, 148.12856, 1.9193659)
-light_color = Color(0.47397572, 0.47397572, 0.47397572, 1)
-light_specular = 0.0
-spot_range = 0.696
-spot_angle = 55.08
-
-[node name="ChainsawHit" type="AudioStreamPlayer3D" parent="Saws/Opponent_Saw/Rotator2"]
-transform = Transform3D(36.69885, 7.800581, 0, -77.11745, 362.80902, 0, 0, 0, 37.51872, -13.803023, 41.054638, 6.418886)
-stream = ExtResource("99_tko6h")
-volume_db = -10.0
-
-[node name="Spin" type="AnimationPlayer" parent="Saws/Opponent_Saw"]
-libraries = {
-&"": SubResource("AnimationLibrary_cpm2s")
 }
 autoplay = "spin"
 
@@ -77525,7 +77376,6 @@ transform = Transform3D(3.52483e-08, 0, -0.2687957, 0, 0.2687957, 0, 0.2687957, 
 [connection signal="chosen_variant_signal" from="." to="GreenRoom/Name Entering Device/Contestant Number and Date" method="_on_main_chosen_variant_signal"]
 [connection signal="chosen_variant_signal" from="." to="TheFirst/GreenRoom/Name Entering Device" method="_on_main_chosen_variant_signal"]
 [connection signal="chosen_variant_signal" from="." to="TheFirst/GreenRoom/Name Entering Device/PAPER/Names" method="_on_main_chosen_variant_signal"]
-[connection signal="kill_opponent" from="." to="Saws/Opponent_Saw/Approach" method="_on_kill_opponent"]
 [connection signal="kill_player" from="." to="Saws/Player_saw/playerArmAnimations" method="_on_main_kill_player"]
 [connection signal="animation_finished" from="Player/AnimationPlayer" to="." method="_on_player_animation_finished"]
 [connection signal="animation_finished" from="Player/AnimationPlayer" to="Managers/Tutorial Manager" method="_on_animation_player_animation_finished"]
@@ -78239,7 +78089,6 @@ transform = Transform3D(3.52483e-08, 0, -0.2687957, 0, 0.2687957, 0, 0.2687957, 
 [editable path="TUTORIAL_NPC_OLD/newPlayerModelAnimated_fixed"]
 [editable path="Saws/Player_saw/Rotator/ImprovedArmSeperateJoint"]
 [editable path="Saws/Opponent_sawNEW/Rotator/ImprovedArmSeperateJoint"]
-[editable path="Saws/Opponent_Saw/Rotator2/ImprovedArmSeperateJoint2"]
 [editable path="LabRoom/JesusTubes/A_Tube6"]
 [editable path="LabRoom/PrevTubes/AnimatedTube"]
 [editable path="LabRoom/PrevTubes/AnimatedTube2"]
