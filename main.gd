@@ -152,7 +152,7 @@ func kill_opponent_and_reset():
 	song_manager.end_and_resolve()
 	
 	$Player/AnimationPlayer.play("look_at_opponent")
-	$Saws/Opponent_Saw/Approach.play("kill_opponent")
+	oppponent_arm_animations.play("kill_opponent")
 	
 	opponent_top.set_anim("t_Bisection")
 	
@@ -210,7 +210,7 @@ func _on_stage_entrance_mouse_exited() -> void:
 @onready var FlickeringLight : AudioStreamPlayer3D = $Audio/SFX/FlickeringLight
 @onready var Chainsaw : AudioStreamPlayer3D = $Saws/Player_saw/Rotator/ImprovedArmSeperateJoint/Armature/Skeleton3D/BoneAttachment3D/sawblade_Blood/Chainsaw
 @onready var ChainsawHit : AudioStreamPlayer3D = $Saws/Player_saw/Rotator/ImprovedArmSeperateJoint/Armature/Skeleton3D/BoneAttachment3D/sawblade_Blood/ChainsawHit
-@onready var OpponentSawHit: AudioStreamPlayer3D = $Saws/Opponent_Saw/Rotator2/ChainsawHit
+@onready var OpponentSawHit: AudioStreamPlayer3D = $Saws/Opponent_sawNEW/Rotator/ImprovedArmSeperateJoint/Armature/Skeleton3D/BoneAttachment3D/sawblade_Blood/ChainsawHit
 
 #region Door Area
 func _on_door_area_input_event(_camera: Node, event: InputEvent, _event_position: Vector3, _normal: Vector3, _shape_idx: int) -> void: # Eliminated Extra Parameters
