@@ -75073,6 +75073,9 @@ libraries = {
 [node name="bisection_Final_Textured2" parent="Opponents" instance=ExtResource("11_smeu8")]
 transform = Transform3D(0.20436725, 0, 5.2154064e-08, 0, 0.20436731, 0, -5.9604645e-08, 0, 0.20436728, -0.05535817, -0.015473843, -0.015420198)
 
+[node name="NEWtopArmature" parent="Opponents/bisection_Final_Textured2" index="0"]
+visible = false
+
 [node name="Skeleton3D" parent="Opponents/bisection_Final_Textured2/NEWtopArmature" index="0"]
 bones/0/position = Vector3(-2.1044707, 4.422125, -0.014443922)
 bones/0/rotation = Quaternion(0.01571936, 0.7069321, -0.015719363, 0.70693195)
@@ -75165,7 +75168,7 @@ bones/9/rotation = Quaternion(0.29490623, 0.12063074, -0.03755979, 0.94713664)
 visible = false
 
 [node name="Plane" parent="Opponents/bisection_Final_Textured2" index="3"]
-transform = Transform3D(-11.606002, 0, -4.7683716e-07, 0, -11.606002, 0, 0, 0, -11.606003, 0, 0, 0)
+transform = Transform3D(-11.606002, 0, -1.4305115e-06, 0, -11.606002, 0, 0, 0, -11.606003, 2.0812368, 0.0692544, -1.5966644)
 
 [node name="AnimationPlayer" parent="Opponents/bisection_Final_Textured2" index="4"]
 libraries = {
@@ -75389,7 +75392,6 @@ stream = ExtResource("50_uypp3")
 volume_db = -7.0
 
 [node name="MainMenu" parent="." instance=ExtResource("46_qnost")]
-debugging = true
 debug_door_time = 5
 
 [node name="Start Button" parent="MainMenu/CanvasLayer" index="0"]
@@ -75581,7 +75583,7 @@ stream = ExtResource("99_tko6h")
 volume_db = -10.0
 
 [node name="Player_Saw_Highlight" type="SpotLight3D" parent="Saws/Opponent_sawNEW/Rotator"]
-transform = Transform3D(35.89689, -7.63012, 7.80058, -75.432236, 16.0336, 362.80905, -7.8005805, -36.698845, -1.6399953e-06, -6.046803, 148.12856, 1.9193659)
+transform = Transform3D(35.89689, -7.63012, 7.80058, -75.432236, 16.0336, 362.80905, -7.8005805, -36.698845, -1.6399953e-06, -64.933, -170.20306, 19.614965)
 light_color = Color(0.47397572, 0.47397572, 0.47397572, 1)
 light_specular = 0.0
 spot_range = 0.696
