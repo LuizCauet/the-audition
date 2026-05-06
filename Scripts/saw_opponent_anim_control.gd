@@ -8,9 +8,12 @@ var target_ratio : float = 0
 var killing_opponent : bool = false
 
 func _ready():
-	current_animation = "approach"
+	pass
 
 func _process(delta):
+	if current_animation != "approach":
+		return
+	
 	# Convert points → 0..1
 	if not killing_opponent:
 		target_ratio = clamp(
@@ -31,3 +34,9 @@ func _process(delta):
 
 func _on_kill_opponent() -> void:
 	killing_opponent = true
+
+
+func _on_animation_finished(anim_name: StringName) -> void:
+	if anim_name == "unfold":
+		current_animation = "approach"
+		current_ratio = 0.0
