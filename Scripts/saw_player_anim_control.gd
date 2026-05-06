@@ -8,11 +8,15 @@ var killing_player : bool = false
 var target_ratio = 0
 
 func _ready():
-	current_animation = "approach"
+	animation_finished.connect(_on_animation_finished)
 
 var finished_emitted := false
 
+
 func _process(delta):
+	if current_animation != "approach":
+		return
+	
 	if Globals.points <= -5000:
 		return
 
@@ -38,6 +42,11 @@ func _process(delta):
 		finished_emitted = true
 		emit_signal("animation_finished", current_animation)
 
+func _on_animation_finished(anim_name : String):
+	if anim_name == "unfold":
+		current_animation = "approach"
+		current_ratio = 0.0
+		finished_emitted = false
 
 func _on_main_kill_player() -> void:
 	killing_player = true

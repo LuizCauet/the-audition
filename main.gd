@@ -177,8 +177,8 @@ func _on_stage_entrance_mouse_exited() -> void:
 @onready var WalkOnLightNoise : AudioStreamPlayer3D = $Audio/SFX/WalkOnLightNoise
 @onready var StageWalkOn : AudioStreamPlayer3D = $Audio/SFX/StageWalkOn
 @onready var FlickeringLight : AudioStreamPlayer3D = $Audio/SFX/FlickeringLight
-@onready var Chainsaw : AudioStreamPlayer3D = $Saws/Player_saw/Rotator/sawblade_Blood/Chainsaw
-@onready var ChainsawHit : AudioStreamPlayer3D = $Saws/Player_saw/Rotator/sawblade_Blood/ChainsawHit
+@onready var Chainsaw : AudioStreamPlayer3D = $Saws/Player_saw/Rotator/ImprovedArmSeperateJoint/Armature/Skeleton3D/BoneAttachment3D/sawblade_Blood/Chainsaw
+@onready var ChainsawHit : AudioStreamPlayer3D = $Saws/Player_saw/Rotator/ImprovedArmSeperateJoint/Armature/Skeleton3D/BoneAttachment3D/sawblade_Blood/ChainsawHit
 @onready var OpponentSawHit: AudioStreamPlayer3D = $Saws/Opponent_Saw/Rotator2/ChainsawHit
 
 #region Door Area
@@ -369,6 +369,9 @@ func ResetPlayingComponents():
 	Player.currentString = 3
 	Player.currentFret = 1
 
+@onready var player_arm_animations : AnimationPlayer = $Saws/Player_saw/playerArmAnimations
+@onready var oppponent_arm_animations : AnimationPlayer = $Saws/Opponent_sawNEW/opponentArmAnimations
+
 func _on_player_animation_finished(_anim_name: StringName) -> void:
 	animating = false
 	if _anim_name == "playerFall":
@@ -380,6 +383,11 @@ func _on_player_animation_finished(_anim_name: StringName) -> void:
 		eyelid_rect.eyes_closed.connect(_on_death_eyes_closed, CONNECT_ONE_SHOT)
 	if _anim_name == "hallwayToStage":
 		DJAnimationPlayer.play("LoadSong")
+		
+		print("Playing Saw Setup Animations")
+		player_arm_animations.play("unfold")
+		oppponent_arm_animations.play("unfold")
+		
 		NameplatesAnim.play("setup")
 		Chainsaw.play()
 	
@@ -485,7 +493,8 @@ func _on_npc_area_input_event(_camera: Node, event: InputEvent, _event_position:
 #endregion
 
 func _on_saw_player_animation_finished(_anim_name: StringName) -> void:
-	kill_and_reset()
+	if _anim_name == "approach":
+		kill_and_reset()
 
 func _on_labDoor_animation_player_animation_finished(_anim_name: StringName) -> void:
 	Transition.fade_to_scene("res://Scenes/ToBeContinued.tscn")

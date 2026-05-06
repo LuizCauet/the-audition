@@ -742,10 +742,10 @@ tracks/2/path = NodePath("../Saws/Player_saw/Rotator:position")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0, 3.75),
+"times": PackedFloat32Array(0, 3.6666667),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector3(-1.3712031, 1.476021, 1.6804205), Vector3(-2.119125, 1.2630744, 1.5926898)]
+"values": [Vector3(-0.15, 1.526, 1.5), Vector3(-0.85720235, 1.423031, 1.5)]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -1875,7 +1875,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 4),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector3(1.5877966, 1.9258596, 1.6804205), Vector3(-0.15, 1.476, 1.68)]
+"values": [Vector3(1.5877966, 1.9258596, 1.6804205), Vector3(-0.15, 1.526, 1.5)]
 }
 
 [sub_resource type="Animation" id="Animation_4qxq8"]
@@ -1984,7 +1984,7 @@ tracks/13/keys = PackedFloat32Array(0, 1, 1.0905576e-06, 6.0375204, 4.039949e-06
 _data = {
 &"RESET": SubResource("Animation_m74q3"),
 &"approach": SubResource("Animation_k1udn"),
-&"unfoldDRAFT_2": SubResource("Animation_4qxq8")
+&"unfold": SubResource("Animation_4qxq8")
 }
 
 [sub_resource type="Animation" id="Animation_8dc3g"]
@@ -1999,7 +1999,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0, 0, 0)]
+"values": [Vector3(1.5707964, 0, 0)]
 }
 
 [sub_resource type="Animation" id="Animation_am8a1"]
@@ -2277,7 +2277,7 @@ _data = {
 &"RESET": SubResource("Animation_ryg4g"),
 &"approach": SubResource("Animation_fe76k"),
 &"kill_opponent": SubResource("Animation_oiuw5"),
-&"unfold_opponent": SubResource("Animation_oy6td")
+&"unfold": SubResource("Animation_oy6td")
 }
 
 [sub_resource type="Animation" id="Animation_ywjan"]
@@ -75249,25 +75249,27 @@ bones/44/position = Vector3(0.00025210434, 0.099912554, -0.012887732)
 bones/44/rotation = Quaternion(0.06722129, 4.1190677e-07, -5.690891e-07, 0.9977381)
 
 [node name="Skeleton3D" parent="Opponents/bisection_Final_Textured2/NEWbottomArmature" index="0"]
-bones/0/position = Vector3(126.5403, -290.08493, -84.19769)
-bones/0/rotation = Quaternion(0.645685, 0.36402336, 0.6068798, -0.28683606)
+bones/0/position = Vector3(-212.03767, -1.4443588, -406.46384)
 bones/1/position = Vector3(25.849182, -19.838428, 4.3585496)
-bones/1/rotation = Quaternion(0.03727823, 0.2966385, 0.9470348, -0.11722323)
+bones/1/rotation = Quaternion(-4.2676606e-05, -0.0011703384, 0.99934626, -0.036136907)
 bones/2/position = Vector3(1.9976867e-06, 176.66653, 2.0887172e-05)
-bones/2/rotation = Quaternion(-0.5833432, 0.1621797, -0.14892098, 0.78181267)
+bones/2/rotation = Quaternion(0.009898569, 0.000108811735, 0.011210136, 0.9998882)
 bones/3/position = Vector3(4.315975e-06, 177.09126, -2.493441e-05)
-bones/3/rotation = Quaternion(0.4334464, -0.059746582, 0.15640178, 0.88549024)
-bones/4/rotation = Quaternion(0.27239984, -0.12574607, 0.035931993, 0.95325506)
+bones/3/rotation = Quaternion(0.45974883, -0.014047155, 0.007273342, 0.8879081)
+bones/4/rotation = Quaternion(0.28496218, -0.12526123, 0.037589613, 0.9495753)
 bones/6/position = Vector3(-25.849186, -19.838411, 4.087472)
-bones/6/rotation = Quaternion(-0.052532054, 0.32518414, 0.9297907, -0.16427112)
+bones/6/rotation = Quaternion(-4.550779e-05, 0.0012486994, 0.9993461, 0.036136873)
 bones/7/position = Vector3(6.7542046e-06, 176.6665, 1.2494871e-05)
-bones/7/rotation = Quaternion(-0.4484288, 0.06792131, -0.046668883, 0.8900114)
+bones/7/rotation = Quaternion(0.010073552, -0.00011081856, -0.011205567, 0.9998866)
 bones/8/position = Vector3(2.6146336e-07, 177.10956, -1.0133719e-05)
-bones/8/rotation = Quaternion(0.3354562, -0.009938617, 0.05834892, 0.94019455)
-bones/9/rotation = Quaternion(0.2820777, 0.12638935, -0.075451024, 0.94803226)
+bones/8/rotation = Quaternion(0.44782406, 0.0146650225, -0.0073461225, 0.89397126)
+bones/9/rotation = Quaternion(0.29490623, 0.12063074, -0.03755979, 0.94713664)
 
 [node name="Sawblade" parent="Opponents/bisection_Final_Textured2" index="2"]
 visible = false
+
+[node name="Plane" parent="Opponents/bisection_Final_Textured2" index="3"]
+transform = Transform3D(-11.606002, 0, -4.7683716e-07, 0, -11.606002, 0, 0, 0, -11.606003, 0, 0, 0)
 
 [node name="AnimationPlayer" parent="Opponents/bisection_Final_Textured2" index="4"]
 libraries = {
@@ -75589,7 +75591,7 @@ bone_name = "Bone.006"
 bone_idx = 6
 
 [node name="sawblade_Blood" parent="Saws/Player_saw/Rotator/ImprovedArmSeperateJoint/Armature/Skeleton3D/BoneAttachment3D" instance=ExtResource("103_ywjan")]
-transform = Transform3D(1.0057584, 0, 0, 0, 0.10173437, 0, 0, 0, 1.0057579, -0.018013, 28.219345, -0.06388855)
+transform = Transform3D(1.0057584, 0, 0, 0, -4.4469504e-09, -1.0057579, 0, 0.10173437, -4.3963077e-08, -0.018013, 28.219345, -0.06388855)
 rotation_order = 0
 
 [node name="Chainsaw" type="AudioStreamPlayer3D" parent="Saws/Player_saw/Rotator/ImprovedArmSeperateJoint/Armature/Skeleton3D/BoneAttachment3D/sawblade_Blood"]
@@ -75599,7 +75601,7 @@ volume_db = -33.449
 max_distance = 4.0
 
 [node name="ChainsawHit" type="AudioStreamPlayer3D" parent="Saws/Player_saw/Rotator/ImprovedArmSeperateJoint/Armature/Skeleton3D/BoneAttachment3D/sawblade_Blood"]
-transform = Transform3D(36.69885, 7.800581, 0, -77.11745, 362.80902, 0, 0, 0, 37.51872, -63.11469, -578.19824, -64.727646)
+transform = Transform3D(36.701485, 7.8084598, -0.00024700165, -77.122986, 362.79776, -0.008682251, 1.9073486e-06, 7.6293945e-06, 37.51546, 1.651413, -1.9510803, -1.8558693)
 stream = ExtResource("99_tko6h")
 volume_db = -10.0
 
@@ -75623,12 +75625,12 @@ transform = Transform3D(1, 0, 0, 0, 1, -1.509958e-07, 0, -1.509958e-07, -1, 0, 0
 libraries = {
 &"": SubResource("AnimationLibrary_tko6h")
 }
-script = ExtResource("103_0arob")
 
 [node name="opponentArmAnimations" type="AnimationPlayer" parent="Saws/Opponent_sawNEW"]
 libraries = {
 &"": SubResource("AnimationLibrary_mldrc")
 }
+script = ExtResource("104_0arob")
 
 [node name="Rotator" type="Node3D" parent="Saws/Opponent_sawNEW"]
 transform = Transform3D(0.026070923, -0.0005605382, 0, 0.005541546, 0.002637125, 0, 0, 0, 0.026653364, 1.5877966, 1.9258596, 1.6804205)
@@ -75667,7 +75669,7 @@ bone_name = "Bone.006"
 bone_idx = 6
 
 [node name="sawblade_Blood" parent="Saws/Opponent_sawNEW/Rotator/ImprovedArmSeperateJoint/Armature/Skeleton3D/BoneAttachment3D" instance=ExtResource("103_ywjan")]
-transform = Transform3D(1.0057584, 0, 0, 0, 0.10173437, 0, 0, 0, 1.0057579, -0.018013, 28.219345, -0.06388855)
+transform = Transform3D(1.0057584, 0, 0, 0, -4.4469504e-09, -1.0057579, 0, 0.10173437, -4.3963077e-08, -0.018013, 28.219345, -0.06388855)
 rotation_order = 0
 
 [node name="Chainsaw" type="AudioStreamPlayer3D" parent="Saws/Opponent_sawNEW/Rotator/ImprovedArmSeperateJoint/Armature/Skeleton3D/BoneAttachment3D/sawblade_Blood"]
@@ -75746,7 +75748,8 @@ transform = Transform3D(0.026775336, 0, 0, 0, 0.026775336, 0, 0, 0, 0.026775336,
 transform = Transform3D(0.026775336, 0, 0, 0, 0.026775336, 0, 0, 0, 0.026775336, 1.361201, 3.1765852, -1.481122)
 
 [node name="OmniLight3D_mechArn" type="OmniLight3D" parent="Saws"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1930966, 2.0107665, 0.32263178)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6408607, 2.088033, 1.1819985)
+visible = false
 
 [node name="LabRoom" type="Node3D" parent="."]
 
@@ -77563,7 +77566,7 @@ transform = Transform3D(3.52483e-08, 0, -0.2687957, 0, 0.2687957, 0, 0.2687957, 
 [connection signal="mouse_entered" from="TUTORIAL_NPC_OLD/NPC_AREA" to="." method="_on_npc_area_mouse_entered"]
 [connection signal="mouse_exited" from="TUTORIAL_NPC_OLD/NPC_AREA" to="." method="_on_npc_area_mouse_exited"]
 [connection signal="animation_finished" from="Saws/Player_saw/playerArmAnimations" to="." method="_on_saw_player_animation_finished"]
-[connection signal="animation_finished" from="Saws/Opponent_sawNEW/(IGNORE_BACKUP)" to="." method="_on_saw_player_animation_finished"]
+[connection signal="animation_finished" from="Saws/Opponent_sawNEW/opponentArmAnimations" to="Saws/Opponent_sawNEW/opponentArmAnimations" method="_on_animation_finished"]
 [connection signal="animation_finished" from="LabRoom/LabDoor_Rotator/AnimationPlayer" to="." method="_on_labDoor_animation_player_animation_finished"]
 [connection signal="animation_finished" from="TheFirst/PlayerNode/Player/AnimationPlayer" to="TheFirst" method="_on_player_animation_finished"]
 [connection signal="input_event" from="TheFirst/GreenRoom/DoorArea" to="TheFirst" method="_on_door_area_input_event"]
