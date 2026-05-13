@@ -43,7 +43,7 @@
 [ext_resource type="PackedScene" uid="uid://vduj652xd6gy" path="res://Scenes/Venues/Props/base_props_and_lighting.tscn" id="22_53bls"]
 [ext_resource type="Material" uid="uid://d1bsbm1jjcjcl" path="res://Materials/LightPanelOffBeat.tres" id="22_b1qrp"]
 [ext_resource type="PackedScene" uid="uid://7vgpfefsg0ur" path="res://Scenes/Venues/Props/the_first_props.tscn" id="22_s4o1y"]
-[ext_resource type="PackedScene" uid="uid://j87k8crb3f34" path="res://Scenes/Venues/Props/future_props.tscn" id="24_lwnsi"]
+[ext_resource type="PackedScene" uid="uid://j87k8crb3f34" path="res://Scenes/Venues/Props/near_future_props.tscn" id="24_lwnsi"]
 [ext_resource type="Script" uid="uid://bit6c4f8pvoa8" path="res://Scripts/RightPanel.gd" id="26_h8e4i"]
 [ext_resource type="Texture2D" uid="uid://d3tq0hl7c4u4i" path="res://Models/Meter/METER.png" id="26_jx0wj"]
 [ext_resource type="PackedScene" uid="uid://bkci6mo0n8ii1" path="res://Models/GreenRoomDoor/GreenRoomDoor.glb" id="26_vieuh"]
@@ -76332,6 +76332,7 @@ spot_angle = 23.91
 
 [node name="VISUALIZE_The First Props" parent="TheFirst/GreenRoom/Props" instance=ExtResource("22_s4o1y")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.001954615, 0.004920721, -0.03491211)
+visible = false
 
 [node name="Exit_Sign" parent="TheFirst/GreenRoom/Props/VISUALIZE_The First Props/Hallway Props" index="4"]
 transform = Transform3D(0.012682287, 0, 0, 0, 0.12834182, 0, 0, 0, 0.26871365, -5.3806233, 1.5366795, 5.2033544)
