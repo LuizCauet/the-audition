@@ -2,7 +2,7 @@ extends Node
 
 var variants: Array[VariantResource] = [
 	preload("res://Scenes/Venues/VariantsResources/BaseVenue.tres"),
-	preload("res://Scenes/Venues/VariantsResources/FutureVenue.tres"),
+	preload("res://Scenes/Venues/VariantsResources/Near-Future.tres"),
 	preload("res://Scenes/Venues/VariantsResources/TheFirstVenue.tres"),
 ]
 

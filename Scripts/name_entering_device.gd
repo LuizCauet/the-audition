@@ -243,7 +243,6 @@ func complete():
 func _on_color_rect_eyes_opened() -> void:
 	if in_the_first:
 		return
-	print("setting input")
 	set_input_enabled(true)
 
 

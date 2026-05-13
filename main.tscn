@@ -75656,8 +75656,8 @@ transform = Transform3D(36.69885, 7.800581, 0, -77.11745, 362.80902, 0, 0, 0, 37
 stream = ExtResource("99_tko6h")
 volume_db = -10.0
 
-[node name="Player_Saw_Highlight" type="SpotLight3D" parent="Saws/Opponent_sawNEW/Rotator"]
-transform = Transform3D(35.89689, -7.63012, 7.80058, -75.432236, 16.0336, 362.80905, -7.8005805, -36.698845, -1.6399953e-06, -64.933, -170.20306, 19.614965)
+[node name="Opponent_Saw_Highlight" type="SpotLight3D" parent="Saws/Opponent_sawNEW/Rotator"]
+transform = Transform3D(-1.6399954e-06, 37.454903, -2.1873684, 0, -21.624592, -370.2835, -37.51872, -1.6372057e-06, 9.561336e-08, -69.116516, -364.77966, 19.614965)
 light_color = Color(0.47397572, 0.47397572, 0.47397572, 1)
 light_specular = 0.0
 spot_range = 0.696
@@ -78171,6 +78171,7 @@ visible = false
 [editable path="TUTORIAL_NPC_OLD/newPlayerModelAnimated_fixed"]
 [editable path="Saws/Player_saw/Rotator/ImprovedArmSeperateJoint"]
 [editable path="Saws/Opponent_sawNEW/Rotator/ImprovedArmSeperateJoint"]
+[editable path="Saws/Opponent_sawNEW/Rotator/ImprovedArmSeperateJoint/Armature/Skeleton3D/BoneAttachment3D/sawblade_Blood"]
 [editable path="LabRoom/JesusTubes/A_Tube6"]
 [editable path="LabRoom/PrevTubes/AnimatedTube"]
 [editable path="LabRoom/PrevTubes/AnimatedTube2"]
