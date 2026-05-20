@@ -344,11 +344,13 @@ func _on_door_open_animation_finished(_anim_name: StringName) -> void:
 #endregion
 
 @onready var NameplatesAnim = $Stage/Nameplates/AnimationPlayer
+@onready var DJ_Skills_Anim_Player = $Stage/dj/monsterRig_v5_DJ/AnimationPlayer
 func _on_dj_animation_player_animation_finished(anim_name: StringName) -> void:
 	if anim_name == "LoadSong":
 		print("LoadingSong Animation")
 		song_manager.start_song("Song1")
 		DJAnimationPlayer.play("wobblebabywobblebabywobble")
+		DJ_Skills_Anim_Player.play("dj2")
 		$Player/AnimationPlayer.play("talk_to_opponent")
 	elif anim_name == "kill":
 		Transition.fade_to_scene("res://main.tscn")
