@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://djkt7qh00s0wn"
-path="res://.godot/imported/HAPPY NEW YEAR.glb-4f1ac1f1b9bfc8f8fe2d032db95aee5b.scn"
+uid="uid://d110ce23pbf1y"
+path="res://.godot/imported/Cave_Part_4_way_split.glb-f2b58ef611effadc407440db31ba4070.scn"
 
 [deps]
 
-source_file="res://Scenes/Venues/VariantsResources/HAPPY NEW YEAR.glb"
-dest_files=["res://.godot/imported/HAPPY NEW YEAR.glb-4f1ac1f1b9bfc8f8fe2d032db95aee5b.scn"]
+source_file="res://Models/Cave Modules/4 Way/Cave_Part_4_way_split.glb"
+dest_files=["res://.godot/imported/Cave_Part_4_way_split.glb-f2b58ef611effadc407440db31ba4070.scn"]
 
 [params]
 
