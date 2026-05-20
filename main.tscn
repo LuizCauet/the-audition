@@ -76145,7 +76145,6 @@ spot_angle = 23.91
 
 [node name="VISUALIZE_The First Props" parent="TheFirst/GreenRoom/Props" instance=ExtResource("22_s4o1y")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.001954615, 0.004920721, -0.03491211)
-visible = false
 
 [node name="Exit_Sign" parent="TheFirst/GreenRoom/Props/VISUALIZE_The First Props/Hallway Props" index="4"]
 transform = Transform3D(0.012682287, 0, 0, 0, 0.12834182, 0, 0, 0, 0.26871365, -5.3806233, 1.5366795, 5.2033544)
