@@ -416,6 +416,7 @@ func _on_player_animation_finished(_anim_name: StringName) -> void:
 		eyelid_rect.eyes_closed.connect(_on_death_eyes_closed, CONNECT_ONE_SHOT)
 	if _anim_name == "hallwayToStage":
 		DJAnimationPlayer.play("LoadSong")
+		name_entering_device.set_input_enabled(false) # idk man weird bug band-aid
 		
 		print("Playing Saw Setup Animations")
 		player_arm_animations.play("unfold")

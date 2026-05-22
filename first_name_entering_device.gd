@@ -88,10 +88,6 @@ func cache_blendshapes():
 		var shape_name = mesh.get_blend_shape_name(i)
 		blendshape_indices[shape_name] = i
 
-# =============================
-# PROCESS
-# =============================
-
 func _process(delta):
 	if input_enabled:
 		blink_timer += delta
@@ -219,7 +215,8 @@ func complete():
 
 func _on_color_rect_eyes_opened() -> void:
 	print("setting input")
-	set_input_enabled(true)
+	if Main.in_theFirst:
+		set_input_enabled(true)
 
 
 func _on_main_chosen_variant_signal(variant : VariantResource) -> void:

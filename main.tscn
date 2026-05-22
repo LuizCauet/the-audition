@@ -1183,8 +1183,8 @@ shader_parameter/tv_texture = SubResource("ViewportTexture_lwnsi")
 shader_parameter/curvature = 1.0
 shader_parameter/scanline_strength = 0.3
 shader_parameter/vignette_strength = 0.4
-shader_parameter/glow_strength = 0.05
-shader_parameter/pixel_size = 11.000000475
+shader_parameter/glow_strength = 0.2
+shader_parameter/pixel_size = 4.7600001786
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_0cbny"]
 size = Vector3(0.8786011, 0.68878174, 0.04496765)
