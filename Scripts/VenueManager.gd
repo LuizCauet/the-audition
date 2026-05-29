@@ -4,6 +4,7 @@ var variants: Array[VariantResource] = [
 	preload("res://Scenes/Venues/VariantsResources/BaseVenue.tres"),
 	preload("res://Scenes/Venues/VariantsResources/Near-Future.tres"),
 	preload("res://Scenes/Venues/VariantsResources/TheFirstVenue.tres"),
+	preload("res://Scenes/Venues/VariantsResources/Future.tres")
 ]
 
 signal the_first

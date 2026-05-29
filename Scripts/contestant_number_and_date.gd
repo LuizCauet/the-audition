@@ -8,7 +8,8 @@ var variant_id : String
 var variant_info := {
 	"Base" : {"CN_MIN" : 9000, "CN_MAX" : 10000, "YEAR" : 2012},
 	"Near-Future" : {"CN_MIN" : 10001, "CN_MAX" : 10500, "YEAR" : 2013},
-	"TheFirst" : {"CN_MIN" : 1, "CN_MAX" : 1, "YEAR" : 2007},	
+	"TheFirst" : {"CN_MIN" : 1, "CN_MAX" : 1, "YEAR" : 2007},
+	"Future" : {"CN_MIN" : 55000, "CN_MAX" : 57000, "YEAR" : 2035},
 }
 
 var contestant_number : int = 0
