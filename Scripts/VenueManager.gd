@@ -15,8 +15,8 @@ func apply_new_variant(PropsContainer: Node3D) -> VariantResource:
 	var minRunCount : int = 1
 	
 	# Avoid TheFirst on first minRunCount runs
-	if Globals.run_count <= minRunCount and (variant.id == "TheFirst" or variant.id == "Near-Future"):
-		while variant.id == "TheFirst" or variant.id == "Near-Future":
+	if Globals.run_count <= minRunCount and (variant.id == "TheFirst" or variant.id == "Near-Future" or variant.id == "Future"):
+		while variant.id == "TheFirst" or variant.id == "Near-Future" or variant.id == "Future":
 			print("rolling new variant")
 			variant = pick_variant()
 	

@@ -531,4 +531,4 @@ func _on_saw_player_animation_finished(_anim_name: StringName) -> void:
 		kill_and_reset()
 
 func _on_labDoor_animation_player_animation_finished(_anim_name: StringName) -> void:
-	Transition.fade_to_scene("res://Scenes/ToBeContinued.tscn")
+	Transition.fade_to_scene("res://Scenes/Cave.tscn")
