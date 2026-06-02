@@ -2,18 +2,21 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d2638b2et14pb"
-path.s3tc="res://.godot/imported/lambert1_normal.png-ab28414306c2f8e763bf9d0922070b49.s3tc.ctex"
-path.etc2="res://.godot/imported/lambert1_normal.png-ab28414306c2f8e763bf9d0922070b49.etc2.ctex"
+uid="uid://d1j4hg4f5d656"
+path.s3tc="res://.godot/imported/thermostat_ThermostatTEXTURE.png-96a3264a5cb36b65a57dba853000456f.s3tc.ctex"
+path.etc2="res://.godot/imported/thermostat_ThermostatTEXTURE.png-96a3264a5cb36b65a57dba853000456f.etc2.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
+generator_parameters={
+"md5": "d641c906d6835a5ae4f1b877b63ee246"
+}
 
 [deps]
 
-source_file="res://Models/old_couch/textures/lambert1_normal.png"
-dest_files=["res://.godot/imported/lambert1_normal.png-ab28414306c2f8e763bf9d0922070b49.s3tc.ctex", "res://.godot/imported/lambert1_normal.png-ab28414306c2f8e763bf9d0922070b49.etc2.ctex"]
+source_file="res://Models/Thermostat/thermostat_ThermostatTEXTURE.png"
+dest_files=["res://.godot/imported/thermostat_ThermostatTEXTURE.png-96a3264a5cb36b65a57dba853000456f.s3tc.ctex", "res://.godot/imported/thermostat_ThermostatTEXTURE.png-96a3264a5cb36b65a57dba853000456f.etc2.ctex"]
 
 [params]
 
@@ -23,12 +26,12 @@ compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=1
+compress/normal_map=0
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1
-roughness/mode=1
-roughness/src_normal="res://Models/old_couch/textures/lambert1_normal.png"
+roughness/mode=0
+roughness/src_normal=""
 process/channel_remap/red=0
 process/channel_remap/green=1
 process/channel_remap/blue=2

@@ -2,18 +2,21 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dmgddr5ssooq4"
-path.s3tc="res://.godot/imported/lambert1_metallicRoughness.png-c81a0e6d5ca3cce9890d71cef941a42c.s3tc.ctex"
-path.etc2="res://.godot/imported/lambert1_metallicRoughness.png-c81a0e6d5ca3cce9890d71cef941a42c.etc2.ctex"
+uid="uid://ce0tlaqr37vyd"
+path.s3tc="res://.godot/imported/Security Camera Chandelier_GLASS.png-44b20792309095e3b95bf75b9bfb7129.s3tc.ctex"
+path.etc2="res://.godot/imported/Security Camera Chandelier_GLASS.png-44b20792309095e3b95bf75b9bfb7129.etc2.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
+generator_parameters={
+"md5": "489f947d7c38c3f70b9896f68e982090"
+}
 
 [deps]
 
-source_file="res://Models/old_couch/textures/lambert1_metallicRoughness.png"
-dest_files=["res://.godot/imported/lambert1_metallicRoughness.png-c81a0e6d5ca3cce9890d71cef941a42c.s3tc.ctex", "res://.godot/imported/lambert1_metallicRoughness.png-c81a0e6d5ca3cce9890d71cef941a42c.etc2.ctex"]
+source_file="res://Models/Camera_Chandelier/Security Camera Chandelier_GLASS.png"
+dest_files=["res://.godot/imported/Security Camera Chandelier_GLASS.png-44b20792309095e3b95bf75b9bfb7129.s3tc.ctex", "res://.godot/imported/Security Camera Chandelier_GLASS.png-44b20792309095e3b95bf75b9bfb7129.etc2.ctex"]
 
 [params]
 
@@ -27,8 +30,8 @@ compress/normal_map=0
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1
-roughness/mode=8
-roughness/src_normal="res://Models/old_couch/textures/lambert1_normal.png"
+roughness/mode=0
+roughness/src_normal=""
 process/channel_remap/red=0
 process/channel_remap/green=1
 process/channel_remap/blue=2

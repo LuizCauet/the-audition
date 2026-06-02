@@ -2,18 +2,21 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cndinf8x67qfv"
-path.s3tc="res://.godot/imported/lambert1_baseColor.png-2f3861e01ec14dc6519746dd0e3876f4.s3tc.ctex"
-path.etc2="res://.godot/imported/lambert1_baseColor.png-2f3861e01ec14dc6519746dd0e3876f4.etc2.ctex"
+uid="uid://d4qn0cwo46pv"
+path.s3tc="res://.godot/imported/Security Camera Chandelier_white-marble_albedo.png-a09291947d5d352cf728902e52605aea.s3tc.ctex"
+path.etc2="res://.godot/imported/Security Camera Chandelier_white-marble_albedo.png-a09291947d5d352cf728902e52605aea.etc2.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
+generator_parameters={
+"md5": "0e781bb0884c15788de9f05867893371"
+}
 
 [deps]
 
-source_file="res://Models/old_couch/textures/lambert1_baseColor.png"
-dest_files=["res://.godot/imported/lambert1_baseColor.png-2f3861e01ec14dc6519746dd0e3876f4.s3tc.ctex", "res://.godot/imported/lambert1_baseColor.png-2f3861e01ec14dc6519746dd0e3876f4.etc2.ctex"]
+source_file="res://Models/Camera_Chandelier/Security Camera Chandelier_white-marble_albedo.png"
+dest_files=["res://.godot/imported/Security Camera Chandelier_white-marble_albedo.png-a09291947d5d352cf728902e52605aea.s3tc.ctex", "res://.godot/imported/Security Camera Chandelier_white-marble_albedo.png-a09291947d5d352cf728902e52605aea.etc2.ctex"]
 
 [params]
 

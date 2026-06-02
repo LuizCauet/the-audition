@@ -12,10 +12,10 @@ signal the_first
 func apply_new_variant(PropsContainer: Node3D) -> VariantResource:
 	var variant : VariantResource = pick_variant()
 	
-	var minRunCount : int = 1
+	var avoidFirstRunCount : int = 1
 	
-	# Avoid TheFirst on first minRunCount runs
-	if Globals.run_count <= minRunCount and (variant.id == "TheFirst" or variant.id == "Near-Future" or variant.id == "Future"):
+	# Avoid TheFirst and future on first avoidFirstRunCount runs
+	if Globals.run_count <= avoidFirstRunCount and (variant.id == "TheFirst" or variant.id == "Near-Future" or variant.id == "Future"):
 		while variant.id == "TheFirst" or variant.id == "Near-Future" or variant.id == "Future":
 			print("rolling new variant")
 			variant = pick_variant()

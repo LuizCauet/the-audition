@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://c1ok8k208owvb"
-path="res://.godot/imported/scene.gltf-2317e2b7add82ebcf7e4d5525077ade7.scn"
+uid="uid://bnbikjmvrsprs"
+path="res://.godot/imported/Security Camera Chandelier.glb-c43f2456b8ba40759dd141ed6d5c83db.scn"
 
 [deps]
 
-source_file="res://Models/old_couch/scene.gltf"
-dest_files=["res://.godot/imported/scene.gltf-2317e2b7add82ebcf7e4d5525077ade7.scn"]
+source_file="res://Models/Camera_Chandelier/Security Camera Chandelier.glb"
+dest_files=["res://.godot/imported/Security Camera Chandelier.glb-c43f2456b8ba40759dd141ed6d5c83db.scn"]
 
 [params]
 
@@ -17,7 +17,7 @@ nodes/root_type=""
 nodes/root_name=""
 nodes/root_script=null
 nodes/apply_root_scale=true
-nodes/root_scale=0.1
+nodes/root_scale=1.0
 nodes/import_as_skeleton_bones=false
 nodes/use_name_suffixes=true
 nodes/use_node_type_suffixes=true
@@ -38,5 +38,5 @@ materials/extract=0
 materials/extract_format=0
 materials/extract_path=""
 _subresources={}
-gltf/naming_version=1
+gltf/naming_version=2
 gltf/embedded_image_handling=1
