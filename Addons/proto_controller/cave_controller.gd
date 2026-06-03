@@ -128,11 +128,8 @@ func rotate_look(rot_input : Vector2):
 	look_rotation.x -= rot_input.y * look_speed
 	look_rotation.x = clamp(look_rotation.x, deg_to_rad(-85), deg_to_rad(85))
 	look_rotation.y -= rot_input.x * look_speed
-	transform.basis = Basis()
-	rotate_y(look_rotation.y)
-	
-	head.transform.basis = Basis()
-	head.rotate_x(look_rotation.x)
+	rotation.y = look_rotation.y
+	head.rotation.x = look_rotation.x
 
 
 func enable_freefly():

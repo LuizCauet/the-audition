@@ -87,7 +87,7 @@ grow_vertical = 2
 mouse_filter = 2
 
 [node name="Player" parent="." instance=ExtResource("1_qwv7y")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.003194, 23.896555)
+transform = Transform3D(1.6303433, 0, 0, 0, 1.6303433, 0, 0, 0, 1.6303433, 0, 5.003194, 23.896555)
 script = ExtResource("2_gc3nt")
 can_move = false
 has_gravity = true
@@ -107,8 +107,14 @@ input_jump = "ui_accept"
 input_sprint = "sprint"
 input_freefly = "freefly"
 
+[node name="Mesh" parent="Player" index="0"]
+visible = false
+
+[node name="Collider" parent="Player" index="1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9439798, 0)
+
 [node name="Camera3D" parent="Player/Head" index="0"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.76485825, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.10228777, 0)
 
 [node name="Flashlight" type="SpotLight3D" parent="Player/Head" index="1"]
 transform = Transform3D(1, 0, 0, 0, 0.99170935, -0.12850136, 0, 0.12850136, 0.99170935, 0, -0.6000004, 0)
@@ -222,15 +228,15 @@ transform = Transform3D(2.9802322e-07, 0, -2.3999999, 0, 2.3999999, 0, 2.3999999
 transform = Transform3D(-2.4, 0, -2.9207015e-07, 0, 2.3590004, 0, 3.4332595e-07, 0, -2.5910003, -26.46123, 7.0066237, -58.728634)
 
 [node name="Big Cave Entrance" parent="." instance=ExtResource("10_v4f15")]
-transform = Transform3D(-1.0490733e-07, 0, 2.3999999, 0, 2.3999999, 0, -2.3999999, 0, -1.0490733e-07, 0, 7.747676, 10.871041)
+transform = Transform3D(-1.0490733e-07, 0, 2.3999999, 0, 2.3999999, 0, -2.3999999, 0, -1.0490733e-07, 9.056293e-09, 7.747676, 11.078225)
 
 [node name="ExitDoorTex" parent="." instance=ExtResource("11_w8i7m")]
 transform = Transform3D(5.2245312e-08, 0, -0.39841112, 0, 0.39841112, 0, 0.39841112, 0, 5.2245312e-08, 0, 5.2014103, 25.483524)
 
-[node name="Area3D" type="Area3D" parent="ExitDoorTex"]
+[node name="StaticBody3D" type="StaticBody3D" parent="ExitDoorTex"]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="ExitDoorTex/Area3D"]
-transform = Transform3D(6.2118893, 0, 3.1207037e-11, 0, 6.2118893, 0, -3.1207037e-11, 0, 6.2118893, 0.1205101, 4.17855, -0.05364884)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ExitDoorTex/StaticBody3D"]
+transform = Transform3D(6.2118893, 0, 3.126388e-11, 0, 6.2118893, 0, -3.126388e-11, 0, 6.2118893, 0.1205101, 4.17855, -0.05364884)
 shape = SubResource("BoxShape3D_jyawc")
 
 [node name="stringlightbulb" parent="." instance=ExtResource("12_8eatj")]
@@ -261,7 +267,7 @@ transform = Transform3D(4.017397, 0, 1.1920929e-07, 0, 2.3652666, 0, -2.0247657e
 shape = SubResource("BoxShape3D_bi23t")
 
 [node name="Flashlight" parent="." instance=ExtResource("15_olft2")]
-transform = Transform3D(-0.045933068, 0, 0.12408002, 0, 0.1323091, 0, -0.12408002, 0, -0.045933068, -3.2076755, 6.237148, 22.229868)
+transform = Transform3D(-0.045612417, 0.00541796, 0.12408002, 0.015606305, 0.13138546, -4.656613e-10, -0.123213835, 0.014635656, -0.045933068, -3.2076755, 6.3079476, 22.229868)
 
 [node name="Area3D" type="Area3D" parent="Flashlight"]
 
