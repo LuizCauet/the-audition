@@ -2,6 +2,7 @@
 # CC0 License
 # Intended for rapid prototyping of first-person games.
 # Happy prototyping!
+# Modified
 
 extends CharacterBody3D
 
@@ -60,11 +61,12 @@ func _ready() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	# Mouse capturing
-	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
-		capture_mouse()
-	if Input.is_key_pressed(KEY_ESCAPE):
-		release_mouse()
-	
+	#if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+	#	capture_mouse()
+	#if Input.is_key_pressed(KEY_ESCAPE):
+	#	release_mouse()
+	if not flashlight_grabbed and near_flashlight and Input.is_action_just_pressed("Interact"):
+		grab_flashlight()
 	# Look around
 	if mouse_captured and event is InputEventMouseMotion:
 		rotate_look(event.relative)
@@ -123,7 +125,6 @@ func _physics_process(delta: float) -> void:
 ## Base of controller rotates around y (left/right). Head rotates around x (up/down).
 ## Modifies look_rotation based on rot_input, then resets basis and rotates by look_rotation.
 func rotate_look(rot_input : Vector2):
-	print(rot_input)
 	look_rotation.x -= rot_input.y * look_speed
 	look_rotation.x = clamp(look_rotation.x, deg_to_rad(-85), deg_to_rad(85))
 	look_rotation.y -= rot_input.x * look_speed
@@ -178,3 +179,41 @@ func check_input_mappings():
 	if can_freefly and not InputMap.has_action(input_freefly):
 		push_error("Freefly disabled. No InputAction found for input_freefly: " + input_freefly)
 		can_freefly = false
+
+#region Flashlight
+var near_flashlight : bool = false
+
+func _on_flashlight_area_body_entered(_body: Node3D) -> void:
+	near_flashlight = true
+	print("near flashlight")
+
+func on_flashlight_body_exited(_body: Node3D) -> void:
+	near_flashlight = false
+	print("not near flashlight")
+	
+@onready var flashlight_model : Node3D = $"../Flashlight"
+@onready var flashlight_light : SpotLight3D = $Head/Flashlight
+var flashlight_grabbed : bool = false
+
+func grab_flashlight():
+	flashlight_model.visible = false
+	flashlight_light.visible = true
+	flashlight_grabbed = true
+#endregion
+
+#region Light Bulb Interaction
+func _on_bulb_mouse_entered() -> void:
+	Input.set_default_cursor_shape(Input.CURSOR_POINTING_HAND)
+
+func _on_bulb_mouse_exited() -> void:
+	Input.set_default_cursor_shape(Input.CURSOR_ARROW)
+
+@onready var lightbulb : OmniLight3D = $"../stringlightbulb/OmniLight3D"
+
+func _on_bulb_input_event(_camera: Node, event: InputEvent, _event_position: Vector3, _normal: Vector3, _shape_idx: int) -> void:
+	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		lightbulb.visible = true
+		capture_mouse()
+		can_move = true
+
+#endregion

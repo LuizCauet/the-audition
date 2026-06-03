@@ -1,5 +1,6 @@
-[gd_scene load_steps=14 format=3 uid="uid://b7h13lp4eaoj3"]
+[gd_scene load_steps=25 format=3 uid="uid://b7h13lp4eaoj3"]
 
+[ext_resource type="Script" uid="uid://cqpeg12p6nsl5" path="res://Scripts/Cave.gd" id="1_8eatj"]
 [ext_resource type="PackedScene" uid="uid://bs72ogkvdd7d6" path="res://Addons/proto_controller/proto_controller.tscn" id="1_qwv7y"]
 [ext_resource type="Shader" uid="uid://ucg7xr2h1px6" path="res://Shader/Test Shaders/current+brutal.gdshader" id="1_ri4iq"]
 [ext_resource type="Script" uid="uid://bxfpkxw3aiv4d" path="res://Addons/proto_controller/cave_controller.gd" id="2_gc3nt"]
@@ -9,6 +10,12 @@
 [ext_resource type="PackedScene" uid="uid://p7ek8bken4sk" path="res://Models/Cave Modules/Upwards_Tube/upwards.tscn" id="7_q6vw4"]
 [ext_resource type="PackedScene" uid="uid://r0ikv7rhjw7n" path="res://Models/Cave Modules/Y Piece/t_piece.tscn" id="8_q4rbn"]
 [ext_resource type="PackedScene" uid="uid://b6kxk3hs7jpuq" path="res://Models/Cave Modules/Bend/bend.tscn" id="9_5hyb0"]
+[ext_resource type="PackedScene" uid="uid://bdidgjyajjhfu" path="res://Models/Cave Modules/Final Modules/Big Cave Entrance/big_cave_entrance.tscn" id="10_v4f15"]
+[ext_resource type="PackedScene" uid="uid://bcwpmrdnn82u7" path="res://Models/Exit Door/ExitDoorTex.glb" id="11_w8i7m"]
+[ext_resource type="PackedScene" uid="uid://cvx0yuqgdjau8" path="res://Models/StringLightBulb/stringlightbulb.glb" id="12_8eatj"]
+[ext_resource type="Material" uid="uid://dd0cpgpie66x2" path="res://Materials/black.tres" id="13_bi23t"]
+[ext_resource type="PackedScene" uid="uid://yyuqwfjdmcnp" path="res://Models/Wooden Crate/Long Wooden Crate.glb" id="14_x6dm6"]
+[ext_resource type="PackedScene" uid="uid://cam4df77j273e" path="res://Models/Flashlight/Flashlight.glb" id="15_olft2"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_272bh"]
 sky_top_color = Color(0, 0, 0, 1)
@@ -53,7 +60,17 @@ shader_parameter/black_crush = 0.0
 shader_parameter/white_clip = 1.0
 shader_parameter/shadow_noise_strength = 0.0
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_jyawc"]
+size = Vector3(0.09472656, 1.1401367, 0.77679443)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_8eatj"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bi23t"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8eatj"]
+
 [node name="Cave" type="Node3D"]
+script = ExtResource("1_8eatj")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_ri4iq")
@@ -69,10 +86,10 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="ProtoController" parent="." instance=ExtResource("1_qwv7y")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.4, 8.1)
+[node name="Player" parent="." instance=ExtResource("1_qwv7y")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.003194, 23.896555)
 script = ExtResource("2_gc3nt")
-can_move = true
+can_move = false
 has_gravity = true
 can_jump = true
 can_sprint = false
@@ -90,15 +107,16 @@ input_jump = "ui_accept"
 input_sprint = "sprint"
 input_freefly = "freefly"
 
-[node name="Mesh" parent="ProtoController" index="0"]
-visible = false
+[node name="Camera3D" parent="Player/Head" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.76485825, 0)
 
-[node name="SpotLight3D" type="SpotLight3D" parent="ProtoController/Head" index="1"]
+[node name="Flashlight" type="SpotLight3D" parent="Player/Head" index="1"]
 transform = Transform3D(1, 0, 0, 0, 0.99170935, -0.12850136, 0, 0.12850136, 0.99170935, 0, -0.6000004, 0)
+visible = false
 spot_range = 17.58438
 spot_angle = 37.312664
 
-[node name="idleAnimation" parent="ProtoController" index="3"]
+[node name="idleAnimation" parent="Player" index="3"]
 autoplay = ""
 
 [node name="Cave_Modules" type="Node3D" parent="."]
@@ -123,6 +141,7 @@ transform = Transform3D(2.4, 0, 0, 0, 2.4, 0, 0, 0, 2.4, -28.5, 1.7, -0.8)
 
 [node name="Dead_End2" parent="." instance=ExtResource("5_ri4iq")]
 transform = Transform3D(-2.3999999, 0, -2.0981466e-07, 0, 2.3999999, 0, 2.0981466e-07, 0, -2.3999999, 0, 7, 6.500001)
+visible = false
 
 [node name="upwards2" parent="." instance=ExtResource("7_q6vw4")]
 transform = Transform3D(-2.3999999, 0, -2.0981466e-07, 0, 2.3999999, 0, 2.0981466e-07, 0, -2.3999999, 0, 4.4, -3.6)
@@ -202,4 +221,62 @@ transform = Transform3D(2.9802322e-07, 0, -2.3999999, 0, 2.3999999, 0, 2.3999999
 [node name="straight12" parent="." instance=ExtResource("6_v4f15")]
 transform = Transform3D(-2.4, 0, -2.9207015e-07, 0, 2.3590004, 0, 3.4332595e-07, 0, -2.5910003, -26.46123, 7.0066237, -58.728634)
 
-[editable path="ProtoController"]
+[node name="Big Cave Entrance" parent="." instance=ExtResource("10_v4f15")]
+transform = Transform3D(-1.0490733e-07, 0, 2.3999999, 0, 2.3999999, 0, -2.3999999, 0, -1.0490733e-07, 0, 7.747676, 10.871041)
+
+[node name="ExitDoorTex" parent="." instance=ExtResource("11_w8i7m")]
+transform = Transform3D(5.2245312e-08, 0, -0.39841112, 0, 0.39841112, 0, 0.39841112, 0, 5.2245312e-08, 0, 5.2014103, 25.483524)
+
+[node name="Area3D" type="Area3D" parent="ExitDoorTex"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ExitDoorTex/Area3D"]
+transform = Transform3D(6.2118893, 0, 3.1207037e-11, 0, 6.2118893, 0, -3.1207037e-11, 0, 6.2118893, 0.1205101, 4.17855, -0.05364884)
+shape = SubResource("BoxShape3D_jyawc")
+
+[node name="stringlightbulb" parent="." instance=ExtResource("12_8eatj")]
+transform = Transform3D(0.094393216, 0, 0, 0, 0.094393216, 0, 0, 0, 0.094393216, 0, 7.7222357, 22.126413)
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="stringlightbulb"]
+transform = Transform3D(0.24171677, 0, 0, 0, 8.8180685, 0, 0, 0, 0.24171677, 0, 33.53649, 0)
+height = 3.3378906
+material = ExtResource("13_bi23t")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="stringlightbulb"]
+visible = false
+light_color = Color(1, 0.66703266, 0.41392553, 1)
+
+[node name="Area3D" type="Area3D" parent="stringlightbulb"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="stringlightbulb/Area3D"]
+transform = Transform3D(3.8833523, 0, 0, 0, 3.8833523, 0, 0, 0, 3.8833523, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_8eatj")
+
+[node name="Long Wooden Crate" parent="." instance=ExtResource("14_x6dm6")]
+transform = Transform3D(0.3813194, 0, -0.36362082, 0, 0.52690095, 0, 0.36362082, 0, 0.3813194, -3.3446324, 5.257986, 22.536198)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Long Wooden Crate"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Long Wooden Crate/StaticBody3D"]
+transform = Transform3D(4.017397, 0, 1.1920929e-07, 0, 2.3652666, 0, -2.0247657e-07, 0, 2.3652663, 0, 0.91834414, 0)
+shape = SubResource("BoxShape3D_bi23t")
+
+[node name="Flashlight" parent="." instance=ExtResource("15_olft2")]
+transform = Transform3D(-0.045933068, 0, 0.12408002, 0, 0.1323091, 0, -0.12408002, 0, -0.045933068, -3.2076755, 6.237148, 22.229868)
+
+[node name="Area3D" type="Area3D" parent="Flashlight"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Flashlight/Area3D"]
+transform = Transform3D(14.760241, 0, 8.9278555, 0, 17.25026, 0, -8.9278555, 0, 14.760241, -1.7124877, 0, 1.2032471)
+shape = SubResource("BoxShape3D_8eatj")
+
+[connection signal="input_event" from="stringlightbulb/Area3D" to="Player" method="_on_bulb_input_event"]
+[connection signal="mouse_entered" from="stringlightbulb/Area3D" to="Player" method="_on_bulb_mouse_entered"]
+[connection signal="mouse_exited" from="stringlightbulb/Area3D" to="Player" method="_on_bulb_mouse_exited"]
+[connection signal="area_entered" from="Flashlight/Area3D" to="Player" method="_on_flashlight_area_entered"]
+[connection signal="area_exited" from="Flashlight/Area3D" to="Player" method="_on_flashlight_area_exited"]
+[connection signal="body_entered" from="Flashlight/Area3D" to="Player" method="_on_flashlight_area_body_entered"]
+[connection signal="body_exited" from="Flashlight/Area3D" to="Player" method="on_flashlight_body_exited"]
+
+[editable path="Player"]
+[editable path="Big Cave Entrance"]
+[editable path="stringlightbulb"]
