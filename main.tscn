@@ -1,4 +1,4 @@
-[gd_scene load_steps=331 format=4 uid="uid://c00klomkb2a75"]
+[gd_scene load_steps=334 format=4 uid="uid://c00klomkb2a75"]
 
 [ext_resource type="Texture2D" uid="uid://buupsjpi3x1v4" path="res://Textures/painted_concrete_02_4k.gltf/textures/painted_concrete_02_diff_4k.jpg" id="1_h2yge"]
 [ext_resource type="PackedScene" uid="uid://bs72ogkvdd7d6" path="res://Addons/proto_controller/proto_controller.tscn" id="1_ig7tw"]
@@ -55,6 +55,7 @@
 [ext_resource type="PackedScene" uid="uid://c0mbfo1uijrf1" path="res://Scenes/Venues/Props/future_props.tscn" id="30_ryg4g"]
 [ext_resource type="AudioStream" uid="uid://cyv3q1pq3441h" path="res://Audio/Individual Notes/D4.ogg" id="30_seu75"]
 [ext_resource type="AudioStream" uid="uid://bubqb0e0aqp2g" path="res://Audio/Individual Notes/A4.ogg" id="31_htxhm"]
+[ext_resource type="Shader" uid="uid://bp1r6cvfmgfh5" path="res://Scripts/tvshader_future.gdshader" id="31_oiuw5"]
 [ext_resource type="AudioStream" uid="uid://dkhkyg0ivkcyg" path="res://Audio/Individual Notes/A#4.ogg" id="32_h8e4i"]
 [ext_resource type="AudioStream" uid="uid://c3r316gqmjuk0" path="res://Audio/Individual Notes/D5.ogg" id="33_4lmeg"]
 [ext_resource type="PackedScene" uid="uid://bv6a2rcj04m56" path="res://Models/3DStuffChart-main/Modified/DJDeskSpeaker.glb" id="33_rqtf5"]
@@ -1151,6 +1152,22 @@ _data = {
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_f6a44"]
 size = Vector3(1.0064087, 0.049804688, 1.3553467)
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_mldrc"]
+viewport_path = NodePath("GreenRoom/Props/VISUALIZE_FutureProps/TvManager/TVViewport")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1tiwm"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("31_oiuw5")
+shader_parameter/tv_texture = SubResource("ViewportTexture_mldrc")
+shader_parameter/curvature = 0.2
+shader_parameter/scanline_strength = 0.08
+shader_parameter/vignette_strength = 0.4
+shader_parameter/glow_strength = 1.5
+shader_parameter/pixel_size = 1.0
+shader_parameter/transparency = 0.7
+shader_parameter/hologram_strength = 0.5
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_swlj1"]
 size = Vector3(4.435364, 0.039367676, 0.61102295)
@@ -2681,6 +2698,9 @@ light_color = Color(0, 0.28351763, 0.5134667, 1)
 [node name="Mirror3" parent="GreenRoom/Props/VISUALIZE_FutureProps" index="41"]
 transform = Transform3D(-3.2882719e-09, 7.9224166e-10, -0.17565177, 0.008438048, 0.16158246, 0, 0.07522689, -0.018124375, -7.677983e-09, 5.2733483, 0.8055591, 4.2469616)
 
+[node name="TV" parent="GreenRoom/Props/VISUALIZE_FutureProps" index="51"]
+surface_material_override/0 = SubResource("ShaderMaterial_1tiwm")
+
 [node name="OmniLight3D" type="OmniLight3D" parent="GreenRoom/Props"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.0835533, 0.490875, 5.4930115)
 visible = false
@@ -2919,6 +2939,7 @@ transform = Transform3D(0.49725848, 0, 0, 0, -0.49725848, 4.3471715e-08, 0, -4.3
 
 [node name="TV_TEXTURED_FINALMAYBE" parent="GreenRoom" instance=ExtResource("20_jbvwl")]
 transform = Transform3D(0.032659877, 0, 0.043027796, 0, 0.054019064, 0, -0.043027796, 0, 0.032659877, 4.744586, 0.9610597, 4.6964335)
+visible = false
 
 [node name="TvScreen" type="MeshInstance3D" parent="GreenRoom/TV_TEXTURED_FINALMAYBE"]
 transform = Transform3D(1.801872, -0.00121665, 2.0268232e-11, -4.6791345e-15, -3.0403152e-07, -1.4948525, 0.00031507015, 6.9554243, -1.1593127e-07, -3.2401106, -0.12331581, 0.5221948)
@@ -75431,6 +75452,7 @@ stream = ExtResource("50_uypp3")
 volume_db = -7.0
 
 [node name="MainMenu" parent="." instance=ExtResource("46_qnost")]
+debugging = true
 debug_door_time = 5
 
 [node name="Start Button" parent="MainMenu/CanvasLayer" index="0"]
@@ -77469,7 +77491,6 @@ visible = false
 [editable path="GreenRoom/Props/VISUALIZE_FutureProps"]
 [editable path="GreenRoom/Props/VISUALIZE_FutureProps/Hallway Props/Pipes/pipes_FORAUDITION4"]
 [editable path="GreenRoom/Props/VISUALIZE_FutureProps/Hallway Props/Pipes/pipes_FORAUDITION5"]
-[editable path="GreenRoom/Props/VISUALIZE_FutureProps/Hallway Props/ExitDoorRotator/ExitDoorTex"]
 [editable path="GreenRoom/Props/VISUALIZE_FutureProps/audio_receiver/AudioReceiverCables"]
 [editable path="GreenRoom/GuitarNeck"]
 [editable path="GreenRoom/Name Entering Device/3D Model"]
