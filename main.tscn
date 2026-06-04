@@ -1,4 +1,4 @@
-[gd_scene load_steps=330 format=4 uid="uid://c00klomkb2a75"]
+[gd_scene load_steps=331 format=4 uid="uid://c00klomkb2a75"]
 
 [ext_resource type="Texture2D" uid="uid://buupsjpi3x1v4" path="res://Textures/painted_concrete_02_4k.gltf/textures/painted_concrete_02_diff_4k.jpg" id="1_h2yge"]
 [ext_resource type="PackedScene" uid="uid://bs72ogkvdd7d6" path="res://Addons/proto_controller/proto_controller.tscn" id="1_ig7tw"]
@@ -151,6 +151,7 @@
 [ext_resource type="Script" uid="uid://c3kbhtborirfa" path="res://Models/Exit Door/lab_door.gd" id="130_ldnlw"]
 [ext_resource type="PackedScene" uid="uid://dgy1b5whdsg2" path="res://Models/Railing/RailingV2.glb" id="147_5s44m"]
 [ext_resource type="PackedScene" uid="uid://c3h6dqmkssysl" path="res://Models/Stage/StageWider.glb" id="148_ibca3"]
+[ext_resource type="PackedScene" uid="uid://c4etjti5rgcuv" path="res://Models/Vat/NORMAL_LAB_TUBE.glb" id="148_mldrc"]
 [ext_resource type="Script" uid="uid://d2h1yvmhml8k3" path="res://Addons/proto_controller/first_proto_controller.gd" id="149_wm5rm"]
 [ext_resource type="PackedScene" uid="uid://yyuqwfjdmcnp" path="res://Models/Wooden Crate/Long Wooden Crate.glb" id="150_y0aao"]
 [ext_resource type="Script" uid="uid://dipjqmox5vt04" path="res://the_first.gd" id="151_s0om5"]
@@ -1558,6 +1559,21 @@ font_names = PackedStringArray("Monospace")
 albedo_color = Color(0.07082722, 0.07082721, 0.07082722, 1)
 metallic = 1.0
 
+[sub_resource type="Animation" id="Animation_xxpw2"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-1.9516451, 0.9331307, 1.6614367)]
+}
+
 [sub_resource type="Animation" id="Animation_1tiwm"]
 resource_name = "duck_guitar"
 length = 0.5
@@ -1588,21 +1604,6 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0.016666718)
 }
 tracks/1/use_blend = true
-
-[sub_resource type="Animation" id="Animation_xxpw2"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector3(-1.9516451, 0.9331307, 1.6614367)]
-}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_wghq8"]
 _data = {
@@ -1726,6 +1727,21 @@ _data = {
 &"Z_to_X": SubResource("Animation_g3y5b")
 }
 
+[sub_resource type="Animation" id="Animation_mldrc"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.053192362, 0.69922525, 0.26187342)]
+}
+
 [sub_resource type="Animation" id="Animation_p5pln"]
 resource_name = "ejecto_seato_cuz"
 length = 0.5
@@ -1756,21 +1772,6 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0.03333333)
 }
 tracks/1/use_blend = true
-
-[sub_resource type="Animation" id="Animation_mldrc"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector3(0.053192362, 0.69922525, 0.26187342)]
-}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_1tiwm"]
 _data = {
@@ -75707,6 +75708,7 @@ vertical_alignment = 1
 transform = Transform3D(-1.4381047e-08, 0, -0.329, 0, 0.329, 0, 0.329, 0, -1.4381047e-08, -4.0469403, 0.15373155, 5.5354137)
 
 [node name="JesusTubes" type="Node3D" parent="LabRoom"]
+visible = false
 
 [node name="A_Tube4" parent="LabRoom/JesusTubes" instance=ExtResource("102_m74q3")]
 transform = Transform3D(2.0877863e-08, 0, -0.15920995, 0, 0.15920995, 0, 0.15920995, 0, 2.0877863e-08, -4.4929543, 0.23461866, 4.4852805)
@@ -75776,6 +75778,9 @@ libraries = {
 [node name="ExitDoorTex" parent="LabRoom/LabDoor_Rotator" instance=ExtResource("105_k1udn")]
 transform = Transform3D(0.14225914, 0, 0, 0, 0.14225914, 0, 0, 0, 0.14225914, -0.006412983, 0.026606739, -0.31975985)
 script = ExtResource("130_ldnlw")
+
+[node name="NORMAL_LAB_TUBE" parent="LabRoom" instance=ExtResource("148_mldrc")]
+transform = Transform3D(-6.9211388e-09, 0, -0.1583372, 0, 0.1583372, 0, 0.1583372, 0, -6.9211388e-09, -3.0116184, 0.2324551, 4.498666)
 
 [node name="GreyBox" type="CSGCombiner3D" parent="."]
 use_collision = true

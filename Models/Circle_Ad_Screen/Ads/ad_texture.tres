@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" load_steps=2 format=3 uid="uid://6ries0ma5ekl"]
+
+[ext_resource type="Texture2D" uid="uid://dflxga80hxuvl" path="res://Models/Circle_Ad_Screen/Ads/BuyTheBurger.png" id="1_adbcd"]
+
+[resource]
+transparency = 1
+albedo_color = Color(1, 1, 1, 0.2901961)
+emission_enabled = true
+emission_texture = ExtResource("1_adbcd")
+uv1_scale = Vector3(3.16, 1.98, 1)
