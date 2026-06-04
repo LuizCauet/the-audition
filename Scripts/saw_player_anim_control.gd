@@ -38,9 +38,9 @@ func _process(delta):
 
 		seek(current_ratio * current_animation_length, true)
 
-	if current_ratio >= 1.0 and not finished_emitted:
-		finished_emitted = true
-		emit_signal("animation_finished", current_animation)
+		if current_ratio >= 1.0:
+			finished_emitted = true
+			emit_signal("animation_finished", "approach")
 
 func _on_animation_finished(anim_name : String):
 	if anim_name == "unfold":

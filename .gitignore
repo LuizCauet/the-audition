@@ -26,3 +26,6 @@ Hendrix Engine/Genetic Algorithm/generated-sequences.txt
 # Hendrix model stuff
 **/__pycache__/
 **/*.pyc
+Hendrix Engine/Genetic Algorithm/output/best_genome_constrained.json
+.pyc
+.__pycache__

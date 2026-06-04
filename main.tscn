@@ -2812,7 +2812,6 @@ transform = Transform3D(0.49725848, 0, 0, 0, -0.49725848, 4.3471715e-08, 0, -4.3
 
 [node name="TV_TEXTURED_FINALMAYBE" parent="GreenRoom" instance=ExtResource("20_jbvwl")]
 transform = Transform3D(0.032659877, 0, 0.043027796, 0, 0.054019064, 0, -0.043027796, 0, 0.032659877, 4.744586, 0.9610597, 4.6964335)
-visible = false
 
 [node name="TvScreen" type="MeshInstance3D" parent="GreenRoom/TV_TEXTURED_FINALMAYBE"]
 transform = Transform3D(1.801872, -0.00121665, 2.0268232e-11, -4.6791345e-15, -3.0403152e-07, -1.4948525, 0.00031507015, 6.9554243, -1.1593127e-07, -3.2401106, -0.12331581, 0.5221948)
@@ -75208,7 +75207,6 @@ stream = ExtResource("50_uypp3")
 volume_db = -7.0
 
 [node name="MainMenu" parent="." instance=ExtResource("46_qnost")]
-debugging = true
 debug_door_time = 5
 
 [node name="Start Button" parent="MainMenu/CanvasLayer" index="0"]
