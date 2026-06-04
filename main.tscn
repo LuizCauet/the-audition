@@ -75,7 +75,7 @@
 [ext_resource type="AudioStream" uid="uid://b2lsel1b18r3i" path="res://Audio/Fail Sounds/Fail #1.ogg" id="40_0n3wm"]
 [ext_resource type="AudioStream" uid="uid://b381mlhr8lhtb" path="res://Audio/SFX/Typewriter Bell.mp3" id="40_2n44k"]
 [ext_resource type="Script" uid="uid://camkhv0ougs43" path="res://Scripts/contestant_number_and_date.gd" id="40_7mmqq"]
-[ext_resource type="Script" uid="uid://dy4c7yy8yryoo" path="res://Models/opponent.gd" id="40_wu3dr"]
+[ext_resource type="Script" uid="uid://dy4c7yy8yryoo" path="res://Scripts/opponent.gd" id="40_wu3dr"]
 [ext_resource type="PackedScene" uid="uid://b8phx1wtdp6ea" path="res://Models/NameEnteringDevice/NameEnteringMechWithEnter.glb" id="41_5aa3q"]
 [ext_resource type="AudioStream" uid="uid://s1hppfygvutf" path="res://Audio/Fail Sounds/Fail #2.ogg" id="41_qnost"]
 [ext_resource type="Texture2D" uid="uid://cmf3yw7xm7xc" path="res://THE AUDITION PAPER_new.png" id="42_37eu1"]
@@ -74963,6 +74963,7 @@ visible = false
 transform = Transform3D(0.9999999, 0, 5.9604645e-08, 0, 1, 0, -5.9604645e-08, 0, 0.9999999, -0.09645581, 0, 0.009198427)
 visible = false
 script = ExtResource("40_wu3dr")
+opponent_mode = 2
 fail_rate = 0.1
 
 [node name="Skeleton3D" parent="Opponents/Opponent 1/Armature" index="0"]
@@ -75207,6 +75208,7 @@ stream = ExtResource("50_uypp3")
 volume_db = -7.0
 
 [node name="MainMenu" parent="." instance=ExtResource("46_qnost")]
+debugging = true
 debug_door_time = 5
 
 [node name="Start Button" parent="MainMenu/CanvasLayer" index="0"]

@@ -22,3 +22,7 @@ mono_crash.*.json
 *.godot.tmp
 /Hendrix Engine/Genetic Algorithm/misc
 Hendrix Engine/Genetic Algorithm/generated-sequences.txt
+
+# Hendrix model stuff
+**/__pycache__/
+**/*.pyc

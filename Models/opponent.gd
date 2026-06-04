@@ -1,5 +1,8 @@
 extends Node3D
 
+enum OpponentMode { SIMPLE_RANDOM, GA_MODE, GA_CONSTRAINED }
+@export var opponent_mode: OpponentMode = OpponentMode.SIMPLE_RANDOM
+
 @export var fail_rate : float
 @export var notes_per_bar : int
 @export var string_change_bias : float
@@ -21,6 +24,22 @@ func _ready() -> void:
 	BeatManager.connect("beat", Callable(self, "_on_beat"))
 	audioNode = get_node("/root/Main/Audio")
 	
+	# Create the timer used by GA playback modes (not started until _start_performance)
+	ga_tick_timer = Timer.new()
+	ga_tick_timer.one_shot = false
+	add_child(ga_tick_timer)
+	ga_tick_timer.connect("timeout", Callable(self, "_on_ga_tick"))
+
+	# HTTPRequest node for triggering the GA API (fire-and-forget)
+	_ga_http = HTTPRequest.new()
+	add_child(_ga_http)
+
+	# Start the FastAPI server in the background using the project venv
+	_start_ga_server()
+
+	# Listen for turn switches so we can kick off GA during the player's turn
+	TurnHandler.connect("onTurnSwitch", Callable(self, "_on_turn_switch"))
+
 	failPlayers = [
 		audioNode.get_node("Fail Sounds/Fail1"),
 		audioNode.get_node("Fail Sounds/Fail2"),
@@ -61,7 +80,11 @@ func _ready() -> void:
 	"C" : audioNode.get_node("IndividualNotes/F#5") ,
 	"V" : audioNode.get_node("IndividualNotes/A#5")
 	}
-	
+
+	# Fire a first-turn request after a short delay (server needs time to start)
+	await get_tree().create_timer(3.0).timeout
+	_trigger_ga_request()
+
 var note_map = { 
 	"Q" : {"string": 3, "fret": 1},
 	"W" : {"string": 3, "fret": 2},
@@ -105,24 +128,60 @@ var currentPlayer : AudioStreamPlayer
 
 var light_to_starting_key = Globals.light_to_starting_key
 
+# GA playback state
+var ga_genome: Array = []
+var ga_event_idx: int = 0
+var ga_duration_countdown: int = 0
+var ga_tick_timer: Timer
+var note_to_key := {0:"Q",1:"W",2:"E",3:"R",4:"A",5:"S",6:"D",7:"F",8:"Z",9:"X",10:"C",11:"V"}
+
+# GA HTTP request node (fire-and-forget — no response handling needed)
+var _ga_http: HTTPRequest
+var _key_to_note_idx := {"Q":0, "W":1, "E":2, "R":3}
+
 func _start_performance():
 	
 	performing = true
 	beat_counter = 0
 	startingKey = light_to_starting_key[Globals.currentLight]
 	
-	# Play first note
-	if Globals.currentScale == Globals.SCALES.D_MINOR:
-		currentPlayer = key_to_player_D_MINOR[startingKey]
-	if Globals.currentScale == Globals.SCALES.D_SHARP_PHRYGIAN:
-		currentPlayer = key_to_player_D_SHARP_PHRYGIAN[startingKey]
-	
-	currentKey = startingKey
-	currentPlayer.play()
-	if Globals.points + 100 >= 9999:
-		Globals.points = 9999
+	if opponent_mode == OpponentMode.SIMPLE_RANDOM:
+		# Original behaviour: play first note immediately, rest handled by _on_beat
+		if Globals.currentScale == Globals.SCALES.D_MINOR:
+			currentPlayer = key_to_player_D_MINOR[startingKey]
+		if Globals.currentScale == Globals.SCALES.D_SHARP_PHRYGIAN:
+			currentPlayer = key_to_player_D_SHARP_PHRYGIAN[startingKey]
+		currentKey = startingKey
+		currentPlayer.play()
+		if Globals.points + 100 >= 9999:
+			Globals.points = 9999
+		else:
+			Globals.points += 100
 	else:
-		Globals.points += 100
+		# GA modes: load genome JSON and play via 16th-note timer
+		var genome_file = "best_genome_constrained.json" if opponent_mode == OpponentMode.GA_CONSTRAINED else "best_genome.json"
+		var genome_path = "res://Hendrix Engine/Genetic Algorithm/output/" + genome_file
+		var file = FileAccess.open(genome_path, FileAccess.READ)
+		if file != null:
+			var parsed = JSON.parse_string(file.get_as_text())
+			file.close()
+			if parsed != null and parsed.has("genome"):
+				ga_genome = parsed["genome"]
+				print("[Opponent] Using GA-generated genome (%d events): " % ga_genome.size(), ga_genome)
+			else:
+				push_warning("GA genome JSON invalid, using fallback.")
+				ga_genome = _generate_fallback_genome(startingKey)
+				print("[Opponent] Using FALLBACK genome (JSON invalid, %d events): " % ga_genome.size(), ga_genome)
+		else:
+			push_warning("GA genome not ready yet, using fallback: " + genome_path)
+			ga_genome = _generate_fallback_genome(startingKey)
+			print("[Opponent] Using FALLBACK genome (file missing, %d events): " % ga_genome.size(), ga_genome)
+		ga_event_idx = 0
+		ga_duration_countdown = 0
+		currentKey = startingKey
+		ga_tick_timer.wait_time = 60.0 / BeatManager.BPM / 4.0
+		ga_tick_timer.start()
+		_ga_play_current_event()
 	
 
 var beat_counter = 0
@@ -130,6 +189,10 @@ var beats_per_bar = 4
 var bars_per_turn = 8
 
 func _on_beat(_beat_count):
+	# GA modes handle their own timing via ga_tick_timer
+	if opponent_mode != OpponentMode.SIMPLE_RANDOM:
+		return
+	
 	if not performing:
 		return 
 	
@@ -198,7 +261,121 @@ func stop_all_players():
 	
 	for key in key_to_player_D_SHARP_PHRYGIAN.keys():
 		key_to_player_D_SHARP_PHRYGIAN[key].stop()
+
+# ---------------------------------------------------------------------------
+# GA playback
+# ---------------------------------------------------------------------------
+
+func _on_ga_tick():
+	if ga_duration_countdown > 0:
+		ga_duration_countdown -= 1
+		return
+	ga_event_idx += 1
+	if ga_event_idx >= ga_genome.size():
+		ga_tick_timer.stop()
+		performing = false
+		stop_all_players()
+		currentKey = ""
+		return
+	_ga_play_current_event()
+
+func _ga_play_current_event():
+	var event = ga_genome[ga_event_idx]
+	var note: int = int(event[0])
+	var duration: int = int(event[1])
+	ga_duration_countdown = duration - 1  # current tick counts as 1
 	
+	if note == 12:  # rest — stop audio, no animation, no point deduction
+		if currentPlayer:
+			currentPlayer.stop()
+		return
+	
+	var key: String = note_to_key[note]
+	if currentPlayer:
+		currentPlayer.stop()
+	
+	if Globals.currentScale == Globals.SCALES.D_MINOR:
+		currentPlayer = key_to_player_D_MINOR[key]
+	elif Globals.currentScale == Globals.SCALES.D_SHARP_PHRYGIAN:
+		currentPlayer = key_to_player_D_SHARP_PHRYGIAN[key]
+	
+	currentPlayer.play()
+	currentKey = key
+	
+	anim_name = "play_%s" % [key]
+	if OpponentAnim.has_animation(anim_name):
+		lastKey = currentKey
+		$"../blendTreeTest2".set_anim(anim_name)
+	else:
+		push_warning("Missing animation: " + anim_name)
+	
+	# Deduct points only on non-rest notes (halved vs SIMPLE_RANDOM to compensate for higher note density)
+	Globals.points -= 50
+	
+# ---------------------------------------------------------------------------
+# GA server management
+# ---------------------------------------------------------------------------
+
+func _start_ga_server() -> void:
+	if opponent_mode == OpponentMode.SIMPLE_RANDOM:
+		return  # Server not needed in simple random mode
+	# Reuse existing server process across scene reloads
+	if Globals.ga_server_pid != -1 and OS.is_process_running(Globals.ga_server_pid):
+		print("GA server already running, PID: ", Globals.ga_server_pid)
+		return
+	var project_root: String = ProjectSettings.globalize_path("res://")
+	var python_path: String = project_root + ".venv/Scripts/python.exe"
+	var script_path: String = project_root + "Hendrix Engine/Genetic Algorithm/api.py"
+	if not FileAccess.file_exists(python_path):
+		push_warning("GA server: venv python not found at " + python_path)
+		return
+	Globals.ga_server_pid = OS.create_process(python_path, [script_path])
+	print("GA server started, PID: ", Globals.ga_server_pid)
+
+
+func _generate_fallback_genome(starting_key_str: String) -> Array:
+	# Instant GDScript fallback: walk valid_move_map for 128 total beats.
+	# Used when the GA JSON isn't ready yet at opponent turn start.
+	var genome: Array = []
+	var total_beats: int = 0
+	var max_beats: int = 128
+	var rest_chance: float = 0.15
+	var dur_choices: Array = [1, 2, 3, 4]
+	var current: String = starting_key_str
+	while total_beats < max_beats:
+		var remaining: int = max_beats - total_beats
+		var dur: int = dur_choices.pick_random()
+		if dur > remaining:
+			dur = remaining
+		if randf() < rest_chance:
+			genome.append([12, dur])  # REST — current key unchanged
+		else:
+			genome.append([_key_to_note_idx.get(current, 0), dur])
+			var moves: Array = valid_move_map.get(current, [])
+			if not moves.is_empty():
+				current = moves.pick_random()
+		total_beats += dur
+	return genome
+
+
+func _trigger_ga_request() -> void:
+	if opponent_mode == OpponentMode.SIMPLE_RANDOM:
+		return
+	var starting_key_idx: int = _key_to_note_idx.get(light_to_starting_key.get(Globals.currentLight, "Q"), 0)
+	var url: String = "http://127.0.0.1:8000/generate?starting_key=%d" % starting_key_idx
+	# Ignore any previous request result — fire and forget
+	_ga_http.request(url, [], HTTPClient.METHOD_POST, "")
+	print("GA request fired for starting_key ", starting_key_idx)
+
+
+func _on_turn_switch() -> void:
+	# TurnHandler emits onTurnSwitch *before* flipping currentTurn.
+	# So when currentTurn == OPPONENT at the time of the signal, we are
+	# switching TO the player turn — the right moment to start generating.
+	if TurnHandler.currentTurn == TurnHandler.OPPONENT:
+		_trigger_ga_request()
+
+
 # Tutorial Pre_Performance
 @onready var OpponentAnim = $"../blendTreeTest2/AnimationPlayer"
 var lastKey = ""

@@ -19,6 +19,7 @@ var light_to_starting_key = {
 var points = 0
 
 var run_count : int = 1
+var ga_server_pid: int = -1
 
 var names : Array[String] = ["ALEXIS", "ALEX", "ARCHIE", "ADAN", "AARON", "DUNCAN", "ERI", "LUIZ", "SIYAN", "SEAN", "GIGI", "JESUS", "JESS", "TYANA", "VIVIAN", "WILIAM",
 	 "BROC", "ARJUN", "ONELUV", "COPALM", "COREIS", "TRACES", "FIVEW", "DELUX", "EVAN", "GRIEF", "GRIEFP", "HENRY", "DRACO", "LIL L", "LOMINI",
