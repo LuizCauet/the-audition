@@ -12,7 +12,6 @@ func _ready():
 
 var finished_emitted := false
 
-
 func _process(delta):
 	if current_animation != "approach":
 		return

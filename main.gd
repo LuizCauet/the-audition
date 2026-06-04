@@ -100,6 +100,7 @@ var player_killed : bool = false
 @onready var eyelid_shader = $"Eyelid Shader"
 @onready var eyelid_rect = $"Eyelid Shader/ColorRect"
 @onready var camera_shake = $Player/Head/Camera3D
+@onready var player_guitar_anim : AnimationPlayer = $Stage/Guitar2/AnimationPlayer
 
 func kill_and_reset():
 	if player_killed:
@@ -118,6 +119,7 @@ func kill_and_reset():
 	Opponent1.stop_all_players()
 	song_manager.end_and_resolve()
 	PlayerIdleAnim.stop()
+	player_guitar_anim.play("duck_guitar")
 	$Player/AnimationPlayer.play("playerFall")
 	ChainsawHit.play()
 	camera_shake.start_shake(4.0)
@@ -139,6 +141,8 @@ func report_death_to_database():
 	
 	http.request(url, headers, HTTPClient.METHOD_POST, "{}")
 
+@onready var opponent_guitar_anim : AnimationPlayer = $Opponents/Guitar2/AnimationPlayer
+
 func kill_opponent_and_reset():
 	set_process(false) # Don't think this actually helps but might as well keep
 	$"Stage/Stage Lighting/OpponentSpotLight/Spotlight".visible = true
@@ -153,6 +157,7 @@ func kill_opponent_and_reset():
 	
 	$Player/AnimationPlayer.play("look_at_opponent")
 	oppponent_arm_animations.play("kill_opponent")
+	opponent_guitar_anim.play("ejecto_seato_cuz")
 	
 	opponent_top.set_anim("t_Bisection")
 	
@@ -213,12 +218,14 @@ func _on_stage_entrance_mouse_exited() -> void:
 @onready var OpponentSawHit: AudioStreamPlayer3D = $Saws/Opponent_sawNEW/Rotator/ImprovedArmSeperateJoint/Armature/Skeleton3D/BoneAttachment3D/sawblade_Blood/ChainsawHit
 
 #region Door Area
+signal walking_to_hallway
 func _on_door_area_input_event(_camera: Node, event: InputEvent, _event_position: Vector3, _normal: Vector3, _shape_idx: int) -> void: # Eliminated Extra Parameters
 	if not inspecting and door_open and event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		Input.set_default_cursor_shape(Input.CURSOR_ARROW)
 		door_clicked = true
 		PlayerIdleAnim.stop()
 		$Player/AnimationPlayer.play("LeaveGreenRoom")
+		emit_signal("walking_to_hallway")
 		WalkOnLightNoise.play()
 		StageWalkOn.play()
 		FlickeringLight.play()
@@ -482,6 +489,7 @@ func _on_song_timer_timeout() -> void:
 		
 		$Player/AnimationPlayer.play("look_at_opponent")
 		$Saws/Opponent_Saw/Approach.play("kill_opponent")
+		opponent_guitar_anim.play("ejecto_seato_cuz")
 		opponent_top.set_anim("t_Bisection")
 		opponent_bottom.play("BisectionAnimation/b_Bisection")
 		

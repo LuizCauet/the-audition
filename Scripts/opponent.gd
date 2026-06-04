@@ -89,6 +89,11 @@ func _ready() -> void:
 
 	# Poll /health until the server is ready, then fire the first generate request
 	_poll_server_health()
+	
+	var mesh = guitar_mesh.mesh
+	for i in mesh.get_blend_shape_count():
+		var button_name = mesh.get_blend_shape_name(i)
+		blendshape_map[button_name] = i
 
 var note_map = { 
 	"Q" : {"string": 3, "fret": 1},
@@ -433,7 +438,7 @@ func press_random_valid_key():
 		anim_name = "play_%s" % [currentKey]
 		$"../blendTreeTest2".set_anim(anim_name)
 		return
-		
+
 	var possible_moves : Array = valid_move_map.get(currentKey, [])
 	if possible_moves.is_empty():
 		return
@@ -446,15 +451,48 @@ func press_random_valid_key():
 	if not OpponentAnim.has_animation(anim_name):
 		push_warning("Missing animation: " + anim_name)
 		return
-		
+	
+	release_button(currentKey)
 	lastKey = currentKey
 	$"../blendTreeTest2".set_anim(anim_name)
+	press_button(next_key)
 	currentKey = next_key
 	#print("playing anim: " + anim_name)
 	#OpponentAnim.play(anim_name)
 	
 	#await OpponentAnim.animation_finished
-	
+
+@onready var guitar_mesh = $"../Guitar2/Guitar"
+var blendshape_map = {}
+
+var key_to_blendshape := {
+	"Q": "Key 3",
+	"W": "Key 6",
+	"E": "Key 9",
+	"R": "Key 12",
+	"A": "Key 2",
+	"S": "Key 5",
+	"D": "Key 8",
+	"F": "Key 11",
+	"Z": "Key 1",
+	"X": "Key 4",
+	"C": "Key 7",
+	"V": "Key 10",
+}
+
+func press_button(shape_name: String):
+	await get_tree().create_timer(0.1).timeout
+	var blend_name = key_to_blendshape.get(shape_name, shape_name)
+	var index = blendshape_map.get(blend_name, -1)
+	if index != -1:
+		guitar_mesh.set_blend_shape_value(index, 1.0)
+
+func release_button(shape_name: String):
+	var blend_name = key_to_blendshape.get(shape_name, shape_name)
+	var index = blendshape_map.get(blend_name, -1)
+	if index != -1:
+		guitar_mesh.set_blend_shape_value(index, 0.0)
+
 func _on_BGM_stop():
 	pre_performing = false
 
