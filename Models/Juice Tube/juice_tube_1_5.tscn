@@ -1,0 +1,222 @@
+[gd_scene load_steps=12 format=3 uid="uid://dae8i0y7d5sig"]
+
+[ext_resource type="PackedScene" uid="uid://x86be6ynx2x2" path="res://Models/Juice Tube/JuiceTube1.5.glb" id="1_hsamb"]
+[ext_resource type="PackedScene" uid="uid://caqlhkxm5lml" path="res://Models/Juice Tube/Juice1.52.glb" id="2_k46c0"]
+[ext_resource type="Script" uid="uid://cl0h8c3uauvyd" path="res://Models/Juice Tube/tube_objects_delay.gd" id="3_k46c0"]
+[ext_resource type="PackedScene" uid="uid://c8mn7apkaj8nn" path="res://Models/Juice Tube/JuiceArm1.6.glb" id="3_mb8da"]
+[ext_resource type="PackedScene" uid="uid://n2rdv342xqmf" path="res://Models/Juice Tube/JuiceLeg1.5.glb" id="4_mh6ty"]
+
+[sub_resource type="Animation" id="Animation_6pypl"]
+resource_name = "spin"
+length = 2.25
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.37, 1.58, 2, 2.25),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0.2617994, 0.17453292, 0), Vector3(0.9791298, 0, 0), Vector3(1.5707964, 0, 0), Vector3(1.5707964, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.01, 1.58, 2, 2.25),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 4.2601233, 0), Vector3(0, 7.014202, 0.044547677), Vector3(0, 8.051745, 2.9371042), Vector3(0, 8.051745, 4.2258434)]
+}
+
+[sub_resource type="Animation" id="Animation_gq3i2"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_n01av"]
+_data = {
+&"RESET": SubResource("Animation_gq3i2"),
+&"spin": SubResource("Animation_6pypl")
+}
+
+[sub_resource type="Animation" id="Animation_k46c0"]
+resource_name = "spin"
+length = 2.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 6.2831855, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_mb8da"]
+length = 0.001
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_mh6ty"]
+_data = {
+&"RESET": SubResource("Animation_mb8da"),
+&"spin": SubResource("Animation_k46c0")
+}
+
+[node name="JuiceTube1_5" instance=ExtResource("1_hsamb")]
+
+[node name="Juice" type="Node3D" parent="." index="1"]
+
+[node name="Juice1_52" parent="Juice" index="0" instance=ExtResource("2_k46c0")]
+
+[node name="Juice1_53" parent="Juice" index="1" instance=ExtResource("2_k46c0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3551524, 0)
+
+[node name="Juice1_54" parent="Juice" index="2" instance=ExtResource("2_k46c0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.6527615, 0)
+
+[node name="Juice1_56" parent="Juice" index="3" instance=ExtResource("2_k46c0")]
+transform = Transform3D(1, 0, 0, 0, 0.7071068, -0.7071068, 0, 0.7071068, 0.7071068, 0, 6.5734844, -0.14660743)
+
+[node name="Juice1_57" parent="Juice" index="4" instance=ExtResource("2_k46c0")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 8.090377, 0.9473982)
+
+[node name="Juice1_58" parent="Juice" index="5" instance=ExtResource("2_k46c0")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 8.090377, 2.3220243)
+
+[node name="Objects" type="Node3D" parent="." index="2"]
+transform = Transform3D(0.6911911, 0, 0, 0, 0.6911912, 0, 0, 0, 0.6911912, 0, 0, 0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Objects" index="0"]
+libraries = {
+&"": SubResource("AnimationLibrary_n01av")
+}
+script = ExtResource("3_k46c0")
+delay = 0.5
+
+[node name="Rotator" type="Node3D" parent="Objects" index="1"]
+transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
+
+[node name="JuiceLeg1_5" parent="Objects/Rotator" index="0" instance=ExtResource("4_mh6ty")]
+transform = Transform3D(0.5132341, 0, 0.2219155, 0, 0.55915636, 0, -0.2219155, 0, 0.5132341, -0.3724882, 0, -0.8903633)
+
+[node name="JuiceArm1_7" parent="Objects/Rotator" index="1" instance=ExtResource("3_mb8da")]
+transform = Transform3D(0.7659257, 0.063645825, 0.19700882, -0.0735977, 0.7893801, 0.03111302, -0.1935116, -0.048309844, 0.7679356, -1.0018357, 0.50206953, 0.46588418)
+
+[node name="JuiceArm1_8" parent="Objects/Rotator" index="2" instance=ExtResource("3_mb8da")]
+transform = Transform3D(-0.56383616, 0.014191638, -0.5580257, -0.034297742, -0.7925398, 0.014499315, -0.5571517, 0.034426294, 0.56382847, 0.49190247, 1.6348035, 0.97248137)
+
+[node name="JuiceLeg1_6" parent="Objects/Rotator" index="3" instance=ExtResource("4_mh6ty")]
+transform = Transform3D(0.5132341, 0, 0.22191551, 0, 0.55915636, 0, -0.22191551, 0, 0.5132341, 1.1292784, 0, 0.47641045)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Objects/Rotator" index="4"]
+libraries = {
+&"": SubResource("AnimationLibrary_mh6ty")
+}
+autoplay = "spin"
+
+[node name="Objects2" type="Node3D" parent="." index="3"]
+transform = Transform3D(0.6911911, 0, 0, 0, 0.6911912, 0, 0, 0, 0.6911912, 0, 0, 0)
+
+[node name="Rotator" type="Node3D" parent="Objects2" index="0"]
+transform = Transform3D(0.9999998, 0, 0, 0, 0.9999998, 0, 0, 0, 0.9999998, 0, 0, 0)
+
+[node name="JuiceLeg1_5" parent="Objects2/Rotator" index="0" instance=ExtResource("4_mh6ty")]
+transform = Transform3D(0.5132341, 0, 0.2219155, 0, 0.55915636, 0, -0.2219155, 0, 0.5132341, -0.3724882, 0, -0.8903633)
+
+[node name="JuiceArm1_7" parent="Objects2/Rotator" index="1" instance=ExtResource("3_mb8da")]
+transform = Transform3D(0.7659257, 0.063645825, 0.19700882, -0.0735977, 0.7893801, 0.03111302, -0.1935116, -0.048309844, 0.7679356, -1.0018357, 0.50206953, 0.46588418)
+
+[node name="JuiceArm1_8" parent="Objects2/Rotator" index="2" instance=ExtResource("3_mb8da")]
+transform = Transform3D(-0.56383616, 0.014191638, -0.5580257, -0.034297742, -0.7925398, 0.014499315, -0.5571517, 0.034426294, 0.56382847, 0.49190247, 1.6348035, 0.97248137)
+
+[node name="JuiceLeg1_6" parent="Objects2/Rotator" index="3" instance=ExtResource("4_mh6ty")]
+transform = Transform3D(0.5132341, 0, 0.22191551, 0, 0.55915636, 0, -0.22191551, 0, 0.5132341, 1.1292784, 0, 0.47641045)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Objects2/Rotator" index="4"]
+libraries = {
+&"": SubResource("AnimationLibrary_mh6ty")
+}
+autoplay = "spin"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Objects2" index="1"]
+libraries = {
+&"": SubResource("AnimationLibrary_n01av")
+}
+script = ExtResource("3_k46c0")
+delay = 1.5
+
+[node name="Objects3" type="Node3D" parent="." index="4"]
+transform = Transform3D(0.6911911, 0, 0, 0, 0.6911912, 0, 0, 0, 0.6911912, 0, 0, 0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Objects3" index="0"]
+libraries = {
+&"": SubResource("AnimationLibrary_n01av")
+}
+script = ExtResource("3_k46c0")
+delay = 2.0
+
+[node name="Rotator" type="Node3D" parent="Objects3" index="1"]
+transform = Transform3D(0.9999998, 0, 0, 0, 0.9999998, 0, 0, 0, 0.9999998, 0, 0, 0)
+
+[node name="JuiceLeg1_5" parent="Objects3/Rotator" index="0" instance=ExtResource("4_mh6ty")]
+transform = Transform3D(0.5132341, 0, 0.2219155, 0, 0.55915636, 0, -0.2219155, 0, 0.5132341, -0.3724882, 0, -0.8903633)
+
+[node name="JuiceArm1_7" parent="Objects3/Rotator" index="1" instance=ExtResource("3_mb8da")]
+transform = Transform3D(0.7659257, 0.063645825, 0.19700882, -0.0735977, 0.7893801, 0.03111302, -0.1935116, -0.048309844, 0.7679356, -1.0018357, 0.50206953, 0.46588418)
+
+[node name="JuiceArm1_8" parent="Objects3/Rotator" index="2" instance=ExtResource("3_mb8da")]
+transform = Transform3D(-0.56383616, 0.014191638, -0.5580257, -0.034297742, -0.7925398, 0.014499315, -0.5571517, 0.034426294, 0.56382847, 0.49190247, 1.6348035, 0.97248137)
+
+[node name="JuiceLeg1_6" parent="Objects3/Rotator" index="3" instance=ExtResource("4_mh6ty")]
+transform = Transform3D(0.5132341, 0, 0.22191551, 0, 0.55915636, 0, -0.22191551, 0, 0.5132341, 1.1292784, 0, 0.47641045)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Objects3/Rotator" index="4"]
+libraries = {
+&"": SubResource("AnimationLibrary_mh6ty")
+}
+autoplay = "spin"
