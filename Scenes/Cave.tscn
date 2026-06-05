@@ -1,21 +1,50 @@
-[gd_scene load_steps=25 format=3 uid="uid://b7h13lp4eaoj3"]
+[gd_scene load_steps=59 format=3 uid="uid://b7h13lp4eaoj3"]
 
-[ext_resource type="Script" uid="uid://cqpeg12p6nsl5" path="res://Scripts/Cave.gd" id="1_8eatj"]
 [ext_resource type="PackedScene" uid="uid://bs72ogkvdd7d6" path="res://Addons/proto_controller/proto_controller.tscn" id="1_qwv7y"]
 [ext_resource type="Shader" uid="uid://ucg7xr2h1px6" path="res://Shader/Test Shaders/current+brutal.gdshader" id="1_ri4iq"]
+[ext_resource type="Shader" uid="uid://byn1mpbrmtmwl" path="res://eyelids.gdshader" id="2_ahujf"]
 [ext_resource type="Script" uid="uid://bxfpkxw3aiv4d" path="res://Addons/proto_controller/cave_controller.gd" id="2_gc3nt"]
+[ext_resource type="Script" uid="uid://dqdwynvucpbhm" path="res://Scripts/cave_event_manager.gd" id="2_x6dm6"]
+[ext_resource type="Script" uid="uid://cfvsdl4k4udde" path="res://Scripts/color_rect.gd" id="3_4nhsp"]
 [ext_resource type="PackedScene" uid="uid://bk66t7dlnptn3" path="res://Models/Cave Modules/4 Way/cave_part_4_way.tscn" id="4_kpbna"]
 [ext_resource type="PackedScene" uid="uid://cmcawcswqi3q6" path="res://Models/Cave Modules/Dead_End/dead_end.tscn" id="5_ri4iq"]
+[ext_resource type="AudioStream" uid="uid://c6rqm7d8ss8xc" path="res://Audio/SFX/Cave/gravel_run.ogg" id="6_3r8vc"]
+[ext_resource type="Script" uid="uid://eesvmk613ro1" path="res://Scenes/cave_flashlight_flicker.gd" id="6_olft2"]
 [ext_resource type="PackedScene" uid="uid://snya07en5kiq" path="res://Models/Cave Modules/Straight/striaght.tscn" id="6_v4f15"]
 [ext_resource type="PackedScene" uid="uid://p7ek8bken4sk" path="res://Models/Cave Modules/Upwards_Tube/upwards.tscn" id="7_q6vw4"]
+[ext_resource type="AudioStream" uid="uid://bke1d7rnjsq34" path="res://Audio/SFX/Cave/flashlight_click.ogg" id="8_0pdb5"]
 [ext_resource type="PackedScene" uid="uid://r0ikv7rhjw7n" path="res://Models/Cave Modules/Y Piece/t_piece.tscn" id="8_q4rbn"]
 [ext_resource type="PackedScene" uid="uid://b6kxk3hs7jpuq" path="res://Models/Cave Modules/Bend/bend.tscn" id="9_5hyb0"]
+[ext_resource type="AudioStream" uid="uid://tw8lvq0p3unm" path="res://Audio/SFX/Cave/falling_impact.ogg" id="9_ahujf"]
+[ext_resource type="AudioStream" uid="uid://cw38sijx3p1gk" path="res://Audio/SFX/Cave/Roar.mp3" id="10_4nhsp"]
 [ext_resource type="PackedScene" uid="uid://bdidgjyajjhfu" path="res://Models/Cave Modules/Final Modules/Big Cave Entrance/big_cave_entrance.tscn" id="10_v4f15"]
+[ext_resource type="AudioStream" uid="uid://bjgytsfaau521" path="res://Audio/SFX/Cave/flesh_and_the_power_it_holds.ogg" id="11_apdqd"]
 [ext_resource type="PackedScene" uid="uid://bcwpmrdnn82u7" path="res://Models/Exit Door/ExitDoorTex.glb" id="11_w8i7m"]
 [ext_resource type="PackedScene" uid="uid://cvx0yuqgdjau8" path="res://Models/StringLightBulb/stringlightbulb.glb" id="12_8eatj"]
 [ext_resource type="Material" uid="uid://dd0cpgpie66x2" path="res://Materials/black.tres" id="13_bi23t"]
 [ext_resource type="PackedScene" uid="uid://yyuqwfjdmcnp" path="res://Models/Wooden Crate/Long Wooden Crate.glb" id="14_x6dm6"]
 [ext_resource type="PackedScene" uid="uid://cam4df77j273e" path="res://Models/Flashlight/Flashlight.glb" id="15_olft2"]
+[ext_resource type="PackedScene" uid="uid://d22cyjwy41i0a" path="res://Models/DJ/monsterRig_v8_walk&crawl&jumpscare.glb" id="17_bi23t"]
+[ext_resource type="AudioStream" uid="uid://b5prruduivg52" path="res://Audio/SFX/Cave/light_pulleywav.ogg" id="18_q8ler"]
+[ext_resource type="AudioStream" uid="uid://bh0m4u0q6uqr5" path="res://Audio/BGM techno.ogg" id="21_q8ler"]
+[ext_resource type="AudioStream" uid="uid://dyuwcg62hp2yd" path="res://Audio/SFX/Cave/door_closing.ogg" id="22_gkdf6"]
+[ext_resource type="AudioStream" uid="uid://bqnxc4e8c5tiv" path="res://Audio/SFX/WalkOnLightNoise.ogg" id="22_nyywh"]
+[ext_resource type="PackedScene" uid="uid://b5a45bcfhau3n" path="res://Models/Skeleton/BackRibs_New.glb" id="29_w0dcd"]
+[ext_resource type="PackedScene" uid="uid://rfse7bd7ives" path="res://Models/Skeleton/LegBones_New.glb" id="30_uq51k"]
+[ext_resource type="PackedScene" uid="uid://d4bnlun5u76pr" path="res://Models/Skeleton/Pelvis_New.glb" id="31_gkdf6"]
+[ext_resource type="PackedScene" uid="uid://d04gdavljmadb" path="res://Models/Skeleton/Ribs_New.glb" id="32_4ppc3"]
+[ext_resource type="PackedScene" uid="uid://byy7ta8xbm2ua" path="res://Models/Skeleton/Sacrum_New.glb" id="33_w5dlf"]
+[ext_resource type="PackedScene" uid="uid://v5kree621l84" path="res://Models/Skeleton/Skull_Bottom.glb" id="34_ha6fa"]
+[ext_resource type="PackedScene" uid="uid://b6sgrgtcatv1o" path="res://Models/Skeleton/Skull_Top.glb" id="35_dent7"]
+[ext_resource type="PackedScene" uid="uid://b7vmt1w02gviq" path="res://Models/Skeleton/Spine_New.glb" id="36_2pbcj"]
+[ext_resource type="PackedScene" uid="uid://dc7g3dryen41x" path="res://Models/Sink/Sink.glb" id="37_uq51k"]
+[ext_resource type="AudioStream" uid="uid://p4v2e0lgt8eb" path="res://Audio/SFX/Cave/water_drops.ogg" id="39_4ppc3"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_apdqd"]
+shader = ExtResource("2_ahujf")
+shader_parameter/openness = 0.0
+shader_parameter/softness = 0.15
+shader_parameter/curve_amount = 0.15
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_272bh"]
 sky_top_color = Color(0, 0, 0, 1)
@@ -60,6 +89,388 @@ shader_parameter/black_crush = 0.0
 shader_parameter/white_clip = 1.0
 shader_parameter/shadow_noise_strength = 0.0
 
+[sub_resource type="Animation" id="Animation_jyawc"]
+resource_name = "jumpScare"
+length = 9.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Head/Camera3D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.5814999, 1.98),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, -0.10228777, 0), Vector3(0, -0.10228777, 0), Vector3(0.03448425, -1.0537307, -1.3228359)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Head/Camera3D:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(1.2333333, 1.5666333, 1.98),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 3.1415927, 0), Vector3(1.0402162, 3.1415927, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Head/Flashlight:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.36666667, 0.4, 0.43333334, 0.46666667, 0.9, 1.3, 1.3333334, 1.3666667, 1.4, 1.4333333, 1.4666667, 1.5, 1.5333333, 1.5666667, 1.6, 1.6333333, 1.6666666),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [false, true, false, true, false, true, true, false, true, false, true, false, true, false, true, false, true, false]
+}
+tracks/3/type = "audio"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("NearPlayer SFX")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"clips": [{
+"end_offset": 2.8421233,
+"start_offset": 0.70897627,
+"stream": ExtResource("6_3r8vc")
+}],
+"times": PackedFloat32Array(0)
+}
+tracks/3/use_blend = true
+tracks/4/type = "audio"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("NearPlayer SFX2")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"clips": [{
+"end_offset": 3.2722318,
+"start_offset": 0.09535288,
+"stream": ExtResource("8_0pdb5")
+}, {
+"end_offset": 3.2722318,
+"start_offset": 0.09535288,
+"stream": ExtResource("8_0pdb5")
+}, {
+"end_offset": 3.2722318,
+"start_offset": 0.09535288,
+"stream": ExtResource("8_0pdb5")
+}, {
+"end_offset": 3.0375254,
+"start_offset": 0.09535288,
+"stream": ExtResource("8_0pdb5")
+}, {
+"end_offset": 5.180687,
+"start_offset": 0.26977888,
+"stream": ExtResource("9_ahujf")
+}],
+"times": PackedFloat32Array(0, 0.33333334, 0.43333334, 0.8666667, 1.9)
+}
+tracks/4/use_blend = true
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Head/jumpScare_flashlight:visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 1.7, 1.7333335, 1.7666668, 1.8000001, 1.8333335, 1.8666668, 1.9000001, 1.9333334, 1.9666667, 2, 2.0333333, 2.0666666, 2.1024146),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [false, true, false, true, false, true, false, true, false, true, false, true, false, true]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Head/jumpScare_flashlight:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(1.9333333, 2.3333333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(-0.024543274, -0.8910248, -1.3317947), Vector3(-1.2206587, -1.1327698, -0.7165241)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Head/jumpScare_flashlight:rotation")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(1.9333333, 2.3333333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0.73598415, -2.870059, -0.083240144), Vector3(0.73652893, -1.5358897, -0.0837758)]
+}
+tracks/8/type = "audio"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("NearPlayer SFX3")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("10_4nhsp")
+}],
+"times": PackedFloat32Array(1.1666666)
+}
+tracks/8/use_blend = true
+tracks/9/type = "audio"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("NearPlayer SFX4")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"clips": [{
+"end_offset": 5.8985324,
+"start_offset": 0.0,
+"stream": ExtResource("11_apdqd")
+}, {
+"end_offset": 0.0,
+"start_offset": 6.610189,
+"stream": ExtResource("11_apdqd")
+}],
+"times": PackedFloat32Array(0.9, 5.3)
+}
+tracks/9/use_blend = true
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Monster:rotation")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0, 2, 2.2270672, 2.6, 3, 3.6, 4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, -3.1415925, 0), Vector3(0, -3.1415925, 0), Vector3(0.07679449, -3.159046, 0), Vector3(0.06806784, -3.1415927, 0), Vector3(0.07679449, -3.1415927, 0), Vector3(0.064577185, -3.1503193, 0), Vector3(0.082030475, -3.1241393, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_nyywh"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Head/Camera3D:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Head/Camera3D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, -0.10228777, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Head/jumpScare_flashlight:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Head/jumpScare_flashlight:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-1.2206587, -1.1327698, -0.7165241)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Head/jumpScare_flashlight:rotation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.7359841, -1.5401354, -0.08324016)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Monster:rotation")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, -3.1415925, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_gkdf6"]
+resource_name = "door_closing"
+length = 5.0
+tracks/0/type = "audio"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("NearPlayer SFX")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"clips": [{
+"end_offset": 6.3586507,
+"start_offset": 0.78183866,
+"stream": ExtResource("22_gkdf6")
+}, {
+"end_offset": 0.0,
+"start_offset": 1.7086449,
+"stream": ExtResource("22_gkdf6")
+}],
+"times": PackedFloat32Array(0.011412621, 0.23333333)
+}
+tracks/0/use_blend = true
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_0pdb5"]
+_data = {
+&"RESET": SubResource("Animation_nyywh"),
+&"door_closing": SubResource("Animation_gkdf6"),
+&"jumpScare": SubResource("Animation_jyawc")
+}
+
+[sub_resource type="Animation" id="Animation_q8ler"]
+resource_name = "jumpScare"
+length = 3.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ScareCam:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.2667, 1.98),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(1.1957509e-06, 3.5152512, 17.317844), Vector3(1.1957509e-06, 3.5152512, 17.317844), Vector3(-0.14407721, 1.4852781, 20.488731)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ScareCam:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.7667, 1.1, 1.98),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 3.1415925, 0), Vector3(0, 0, 0), Vector3(0.980875, 0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../Head/Flashlight:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.36666667, 0.4, 0.43333334, 0.46666667, 0.9, 1.3, 1.3333334, 1.3666667, 1.4, 1.4333333, 1.4666667, 1.5, 1.5333333, 1.5666667, 1.6, 1.6333333, 1.6666666, 1.6999999, 1.7333333, 1.7666667, 1.8, 1.8333334, 1.8666667, 1.9, 1.9333333, 1.9666666, 2, 2.0333333, 2.0666666, 2.1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [false, true, false, true, false, true, true, false, true, false, true, false, true, false, true, false, true, false, true, false, true, false, true, false, true, false, true, false, true, false, true]
+}
+
+[sub_resource type="Animation" id="Animation_olft2"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ScareCam:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(1.1957509e-06, 3.5152512, 17.317844)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ScareCam:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 3.1415925, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../Head/Flashlight:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_nyywh"]
+_data = {
+&"RESET": SubResource("Animation_olft2"),
+&"jumpScare": SubResource("Animation_q8ler")
+}
+
+[sub_resource type="Animation" id="Animation_0pdb5"]
+resource_name = "flashlight_click"
+length = 4.0
+tracks/0/type = "audio"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("8_0pdb5")
+}],
+"times": PackedFloat32Array(0)
+}
+tracks/0/use_blend = true
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_3r8vc"]
+_data = {
+&"flashlight_click": SubResource("Animation_0pdb5")
+}
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_jyawc"]
 size = Vector3(0.09472656, 1.1401367, 0.77679443)
 
@@ -69,8 +480,32 @@ size = Vector3(0.09472656, 1.1401367, 0.77679443)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_8eatj"]
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_gkdf6"]
+size = Vector3(1.155, 4.205, 1.85)
+
 [node name="Cave" type="Node3D"]
-script = ExtResource("1_8eatj")
+
+[node name="Eyelid Shader" type="CanvasLayer" parent="."]
+layer = 3
+visible = false
+
+[node name="ColorRect" type="ColorRect" parent="Eyelid Shader"]
+material = SubResource("ShaderMaterial_apdqd")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("3_4nhsp")
+metadata/_edit_use_anchors_ = true
+
+[node name="Event Manager" type="Node" parent="."]
+script = ExtResource("2_x6dm6")
+
+[node name="Timer" type="Timer" parent="Event Manager"]
+wait_time = 120.0
+one_shot = true
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_ri4iq")
@@ -95,6 +530,7 @@ mouse_filter = 2
 transform = Transform3D(1.63, 0, 0, 0, 1.63, 0, 0, 0, 1.63, 0, 5, 23.897)
 script = ExtResource("2_gc3nt")
 can_move = false
+can_look = true
 has_gravity = true
 can_jump = true
 can_sprint = false
@@ -112,23 +548,207 @@ input_jump = "ui_accept"
 input_sprint = "sprint"
 input_freefly = "freefly"
 
-[node name="Mesh" parent="Player" index="0"]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Player"]
+libraries = {
+&"": SubResource("AnimationLibrary_0pdb5")
+}
+autoplay = "door_closing"
+
+[node name="Mesh" parent="Player" index="1"]
 visible = false
 
-[node name="Collider" parent="Player" index="1"]
+[node name="Collider" parent="Player" index="2"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.94397974, 0)
 
 [node name="Camera3D" parent="Player/Head" index="0"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.10228777, 0)
+transform = Transform3D(0.61349696, 0, 0, 0, 0.61349696, 0, 0, 0, 0.61349696, 0, -0.10228777, 0)
+current = true
 
 [node name="Flashlight" type="SpotLight3D" parent="Player/Head" index="1"]
 transform = Transform3D(1, 0, 0, 0, 0.99170935, -0.12850136, 0, 0.12850136, 0.99170935, 0, -0.6000004, 0)
 visible = false
 spot_range = 17.58438
 spot_angle = 37.312664
+script = ExtResource("6_olft2")
+max_intensity = 1.0
 
-[node name="idleAnimation" parent="Player" index="3"]
+[node name="jumpScare_flashlight" type="SpotLight3D" parent="Player/Head" index="2"]
+transform = Transform3D(0.052969187, -0.4086683, -0.4544921, -0.03780609, 0.45313147, -0.4118508, 0.61003566, 0.06356671, 0.013939525, -1.2206587, -1.1327698, -0.7165241)
+visible = false
+spot_range = 17.58438
+spot_angle = 37.312664
+script = ExtResource("6_olft2")
+max_intensity = 1.0
+
+[node name="idleAnimation" parent="Player" index="4"]
 autoplay = ""
+
+[node name="Monster" parent="Player" instance=ExtResource("17_bi23t")]
+transform = Transform3D(-0.4375944, 0, -6.6074925e-08, 0, 0.43759435, 0, 6.607492e-08, 0, -0.43759444, 1.1857603e-06, 0.059458017, 7.5781918)
+
+[node name="Skeleton3D" parent="Player/Monster/Armature" index="0"]
+bones/0/position = Vector3(0, -0.2447778, 1.6311861)
+bones/0/rotation = Quaternion(0.4734536, 0, 0, 0.8808188)
+bones/1/rotation = Quaternion(0.35792214, -0.0071415296, 0.018626977, 0.9335383)
+bones/2/rotation = Quaternion(0.19748765, 3.052747e-09, 2.4311165e-08, 0.98030543)
+bones/3/rotation = Quaternion(0.03335924, 2.1510093e-07, 1.3282587e-07, 0.9994434)
+bones/4/rotation = Quaternion(0.15194874, -6.862723e-10, 1.0739898e-07, 0.9883884)
+bones/5/rotation = Quaternion(0.012719439, -3.559439e-07, 4.1726715e-09, 0.9999192)
+bones/6/rotation = Quaternion(-0.38147116, 7.004186e-07, -1.4514269e-07, 0.9243807)
+bones/7/rotation = Quaternion(-0.3956022, 0.008063813, -0.014690031, 0.91826904)
+bones/10/rotation = Quaternion(0.031216726, -0.218622, -0.6995844, 0.6795673)
+bones/11/rotation = Quaternion(0.23253855, 0.022609988, -0.20725381, 0.9499793)
+bones/12/rotation = Quaternion(0.17438471, -0.23682848, 0.80152225, 0.52063835)
+bones/13/rotation = Quaternion(-0.002951269, -0.07258724, 0.2115968, 0.97465336)
+bones/14/position = Vector3(-0.042742703, 0.55706483, 0.22614497)
+bones/14/rotation = Quaternion(-0.0063736215, -0.068825014, -0.23309885, 0.96999353)
+bones/15/rotation = Quaternion(0.062398635, -0.011078371, -0.28473854, 0.9565081)
+bones/16/rotation = Quaternion(0.03220961, 0.010011062, -0.25247973, 0.9670142)
+bones/17/rotation = Quaternion(0.33321404, 0.20348479, 0.10691057, 0.9144029)
+bones/18/rotation = Quaternion(-0.06793417, -0.13062356, -0.20228523, 0.9681959)
+bones/19/rotation = Quaternion(-0.28160468, -0.032293506, 0.11752239, 0.9517587)
+bones/20/position = Vector3(-0.051118884, 0.5737703, 0.085027225)
+bones/20/rotation = Quaternion(-0.07219618, -0.06927961, -0.25426766, 0.96194386)
+bones/21/rotation = Quaternion(0.05474396, -0.080348544, -0.252152, 0.962791)
+bones/22/rotation = Quaternion(-0.0283937, 0.11780664, -0.19079025, 0.97412246)
+bones/23/position = Vector3(-0.025645236, 0.5519653, -0.066444896)
+bones/23/rotation = Quaternion(-0.08252963, -0.065539576, -0.22829215, 0.967872)
+bones/24/rotation = Quaternion(-0.008287898, -0.038932353, -0.20399682, 0.978162)
+bones/25/rotation = Quaternion(-0.052118022, 0.032487407, -0.25477955, 0.96504694)
+bones/26/position = Vector3(-0.003636326, 0.5430558, -0.20407447)
+bones/26/rotation = Quaternion(-0.13501853, -0.049081564, -0.16564177, 0.9756658)
+bones/27/rotation = Quaternion(-0.011560179, -0.015059154, -0.38529944, 0.9225964)
+bones/28/rotation = Quaternion(0.060866322, 0.06024955, -0.20073298, 0.97589535)
+bones/29/rotation = Quaternion(0.03121669, 0.21862201, 0.69958436, 0.6795673)
+bones/30/rotation = Quaternion(0.20987536, -0.0011265501, 0.168273, 0.9631382)
+bones/31/rotation = Quaternion(0.21821505, 0.19859858, -0.71404505, 0.63488626)
+bones/32/rotation = Quaternion(-0.01205226, 0.07164047, -0.33243486, 0.94032425)
+bones/33/position = Vector3(0.042742368, 0.55706483, 0.22614525)
+bones/33/rotation = Quaternion(-0.010894632, 0.06825548, 0.16867955, 0.9832445)
+bones/34/rotation = Quaternion(0.061533093, 0.015165713, 0.22109576, 0.9731909)
+bones/35/rotation = Quaternion(0.032799233, -0.007867042, 0.18821475, 0.9815486)
+bones/36/rotation = Quaternion(0.33321404, -0.20348479, -0.10691057, 0.9144029)
+bones/37/rotation = Quaternion(-0.06793419, 0.13062358, 0.2022852, 0.9681959)
+bones/38/rotation = Quaternion(-0.22450298, 0.025247045, -0.119234994, 0.9668217)
+bones/39/position = Vector3(0.05111861, 0.5737707, 0.085027084)
+bones/39/rotation = Quaternion(-0.07660427, 0.06437186, 0.19033006, 0.9766077)
+bones/40/rotation = Quaternion(0.049330916, 0.08378103, 0.188166, 0.9773131)
+bones/41/rotation = Quaternion(-0.020569744, -0.119421504, 0.12619096, 0.98457676)
+bones/42/position = Vector3(0.025644612, 0.5519661, -0.0664453)
+bones/42/rotation = Quaternion(-0.08666883, 0.05995904, 0.16402064, 0.98081124)
+bones/43/rotation = Quaternion(-0.010835124, 0.03830168, 0.13910183, 0.98947775)
+bones/44/rotation = Quaternion(-0.049864184, -0.035850868, 0.19063926, 0.9797373)
+bones/45/position = Vector3(0.00363714, 0.5430554, -0.20407389)
+bones/45/rotation = Quaternion(-0.13795908, 0.040078603, 0.10099538, 0.9844597)
+bones/46/rotation = Quaternion(-0.012527289, 0.014264702, 0.32367247, 0.9459787)
+bones/47/rotation = Quaternion(0.06470397, -0.056108054, 0.13599364, 0.987001)
+bones/48/rotation = Quaternion(-0.78330195, -7.835599e-10, -3.2485553e-10, 0.62164146)
+bones/49/rotation = Quaternion(-0.8003327, 7.092569e-08, -6.67314e-07, 0.59955615)
+bones/50/rotation = Quaternion(0.1339868, -0.08604339, -0.6454807, 0.7469932)
+bones/51/rotation = Quaternion(0.40829766, 0.02374794, -0.22291866, 0.8848934)
+bones/52/rotation = Quaternion(0.15090823, -0.07623723, 0.6897563, 0.70402485)
+bones/53/rotation = Quaternion(-0.03813984, -0.22310731, 0.438715, 0.8696538)
+bones/54/rotation = Quaternion(0.42632046, 0.05370554, -0.09795964, 0.8976472)
+bones/55/rotation = Quaternion(-0.17058691, -0.00057658984, -0.053599462, 0.98388356)
+bones/56/rotation = Quaternion(-0.12839852, -0.0027948115, 0.092174254, 0.9874259)
+bones/57/rotation = Quaternion(0.067428626, 0.11587273, -0.21861047, 0.96655905)
+bones/58/rotation = Quaternion(-0.0035809334, 0.027432568, -0.2519628, 0.9673415)
+bones/59/rotation = Quaternion(0.05633295, -0.022049626, -0.3170572, 0.94647515)
+bones/60/rotation = Quaternion(-0.028157871, 0.09565991, -0.23001048, 0.9680659)
+bones/61/rotation = Quaternion(0.05377201, 0.040340874, -0.284674, 0.9562647)
+bones/62/rotation = Quaternion(-0.0069099227, -0.049282223, -0.16582891, 0.9848981)
+bones/63/rotation = Quaternion(-0.06919846, 0.1001246, -0.27384356, 0.9540422)
+bones/64/rotation = Quaternion(0.011070319, 0.049645144, -0.23162134, 0.9714754)
+bones/65/rotation = Quaternion(0.0039686225, -0.041233853, -0.15793064, 0.986581)
+bones/66/rotation = Quaternion(-0.079145476, 0.101209015, -0.29166254, 0.94785327)
+bones/67/rotation = Quaternion(0.009123143, 0.053307395, -0.2719819, 0.96078146)
+bones/68/rotation = Quaternion(0.060233384, -0.016739417, -0.096584894, 0.9933595)
+bones/69/rotation = Quaternion(0.13398628, 0.08604276, 0.64548075, 0.74699324)
+bones/70/rotation = Quaternion(0.40813679, -0.025147151, 0.22594213, 0.88416183)
+bones/71/rotation = Quaternion(0.1660213, 0.0319739, -0.47047272, 0.86606586)
+bones/72/rotation = Quaternion(-0.10436564, 0.20084658, -0.68303925, 0.6944249)
+bones/73/rotation = Quaternion(0.42632052, -0.05370543, 0.09795963, 0.8976472)
+bones/74/rotation = Quaternion(-0.17058693, 0.0005765813, 0.053599477, 0.98388356)
+bones/75/rotation = Quaternion(-0.12839845, 0.002794806, -0.09217431, 0.9874259)
+bones/76/rotation = Quaternion(0.07490769, -0.1111842, 0.15453073, 0.97884995)
+bones/77/rotation = Quaternion(-0.0017679023, -0.027608778, 0.18775934, 0.9818254)
+bones/78/rotation = Quaternion(0.054759778, 0.025709, 0.25408575, 0.96528804)
+bones/79/rotation = Quaternion(-0.021801503, -0.097305454, 0.16580425, 0.98110414)
+bones/80/rotation = Quaternion(0.056310143, -0.036714856, 0.22112843, 0.97292525)
+bones/81/rotation = Quaternion(-0.010138151, 0.048720717, 0.10065394, 0.9936762)
+bones/82/rotation = Quaternion(-0.06245945, -0.10446127, 0.21046609, 0.9699953)
+bones/83/rotation = Quaternion(0.014313395, -0.048809014, 0.16718785, 0.9846121)
+bones/84/rotation = Quaternion(0.0012464436, 0.0414056, 0.09266206, 0.99483556)
+bones/85/rotation = Quaternion(-0.07231339, -0.10619792, 0.22865269, 0.96499264)
+bones/86/rotation = Quaternion(0.012611513, -0.052591503, 0.20816404, 0.9765976)
+bones/87/rotation = Quaternion(0.05900117, 0.02066706, 0.031003691, 0.9975623)
+bones/88/rotation = Quaternion(-0.75286037, 1.4829836e-09, -5.4036116e-07, 0.6581803)
+bones/89/rotation = Quaternion(-0.7478603, 1.8364639e-09, -5.35227e-07, 0.66385615)
+bones/90/rotation = Quaternion(-0.4535953, 0.2738248, 0.6448317, -0.55087525)
+bones/91/rotation = Quaternion(0.93111974, 0.35047555, 0.044537075, -0.09055124)
+bones/92/rotation = Quaternion(0.5494403, 0.41912723, -0.5096847, 0.5125126)
+bones/93/rotation = Quaternion(0.7260113, -0.08229848, -0.04117421, 0.6814978)
+bones/94/position = Vector3(0.30591112, 1.054876, 0.0005021692)
+bones/94/rotation = Quaternion(0.12786768, 0.000668574, -0.39714098, 0.9088061)
+bones/96/position = Vector3(0.17401282, 1.5098386, -0.027491072)
+bones/96/rotation = Quaternion(0.2705047, -0.021277457, -0.15550806, 0.9498377)
+bones/98/position = Vector3(-0.068151824, 1.661533, 0.03442804)
+bones/98/rotation = Quaternion(0.29546112, 0.0331108, 0.080087565, 0.951416)
+bones/100/position = Vector3(-0.31565532, 1.511482, 0.01915955)
+bones/100/rotation = Quaternion(0.031745747, -0.053603034, 0.27956975, 0.95810217)
+bones/102/rotation = Quaternion(0.47827178, 0.1680003, 0.66403687, 0.5496246)
+bones/103/rotation = Quaternion(0.9639701, -0.25049117, -0.04838819, -0.075328104)
+bones/104/rotation = Quaternion(0.560938, -0.4082812, 0.5256617, 0.49227515)
+bones/105/rotation = Quaternion(0.6517988, 0.095391385, 0.13903122, 0.7394114)
+bones/106/position = Vector3(-0.30591133, 1.0548761, 0.0005022567)
+bones/106/rotation = Quaternion(0.1497533, 0.008911753, 0.39704153, 0.9054572)
+bones/108/position = Vector3(-0.17401324, 1.509839, -0.027490636)
+bones/108/rotation = Quaternion(0.3113969, 0.02799402, 0.15444042, 0.93722814)
+bones/110/position = Vector3(0.06815212, 1.6615331, 0.034428716)
+bones/110/rotation = Quaternion(0.34960198, -0.03765469, -0.07805427, 0.93288165)
+bones/112/position = Vector3(0.315655, 1.5114821, 0.019160407)
+bones/112/rotation = Quaternion(0.059424043, 0.04550029, -0.2810022, 0.95678437)
+bones/114/position = Vector3(1.4226913, -2.5255675, 4.8685513)
+bones/115/position = Vector3(2.0057282, -2.7657225, -0.38839686)
+bones/115/rotation = Quaternion(-0.00013692923, 0.5720918, 0.80377775, -0.16325557)
+bones/116/position = Vector3(-1.4226913, -2.5255675, 4.8685513)
+bones/117/position = Vector3(-1.9963815, -1.6776876, -0.54457015)
+bones/117/rotation = Quaternion(-0.03891061, 0.36326036, 0.917273, 0.1585504)
+
+[node name="Plane" parent="Player/Monster" index="1"]
+visible = false
+
+[node name="Model_001" parent="Player/Monster" index="2"]
+visible = false
+
+[node name="uhq5zTcMPM3tOW_fbUz4PayDt_5pkEXdyXXoRWs3XOg" parent="Player/Monster" index="3"]
+visible = false
+
+[node name="ScareCam" type="Camera3D" parent="Player/Monster"]
+transform = Transform3D(-1.4019762, 0, 2.1169254e-07, 0, 1.4019763, 0, -2.1169252e-07, 0, -1.4019763, 1.1957509e-06, 3.5152512, 17.317844)
+
+[node name="ScareCam_anim" type="AnimationPlayer" parent="Player/Monster"]
+libraries = {
+&"": SubResource("AnimationLibrary_nyywh")
+}
+
+[node name="NearPlayer SFX" type="AudioStreamPlayer3D" parent="Player"]
+transform = Transform3D(0.61349696, 0, 0, 0, 0.61349696, 0, 0, 0, 0.61349696, 0, 1.3972383, -0.7367182)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Player/NearPlayer SFX"]
+libraries = {
+&"": SubResource("AnimationLibrary_3r8vc")
+}
+
+[node name="NearPlayer SFX2" type="AudioStreamPlayer3D" parent="Player"]
+transform = Transform3D(0.61349696, 0, 0, 0, 0.61349696, 0, 0, 0, 0.61349696, 0, 1.3972383, -0.7367182)
+
+[node name="NearPlayer SFX3" type="AudioStreamPlayer3D" parent="Player"]
+transform = Transform3D(0.61349696, 0, 0, 0, 0.61349696, 0, 0, 0, 0.61349696, 0, 1.3972383, -0.7367182)
+volume_db = 12.0
+
+[node name="NearPlayer SFX4" type="AudioStreamPlayer3D" parent="Player"]
+transform = Transform3D(0.61349696, 0, 0, 0, 0.61349696, 0, 0, 0, 0.61349696, 0, 1.3972383, -0.7367182)
 
 [node name="Old_Cave_Modules" type="Node3D" parent="."]
 
@@ -235,6 +855,7 @@ transform = Transform3D(-2.4, 0, -2.9207015e-07, 0, 2.3590004, 0, 3.4332595e-07,
 transform = Transform3D(-1.0490733e-07, 0, 2.3999999, 0, 2.3999999, 0, -2.3999999, 0, -1.0490733e-07, 9.056293e-09, 7.747676, 11.078225)
 
 [node name="CollisionShape3D" parent="Big Cave Entrance/StaticBody3D" index="0"]
+transform = Transform3D(0, 8.940697e-08, 1, -1, 0, 0, 0, -1, 5.9604645e-08, 0.0042672157, 0.004327297, -0.0007853903)
 debug_fill = false
 
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="Big Cave Entrance/StaticBody3D" index="1"]
@@ -266,6 +887,9 @@ light_color = Color(1, 0.66703266, 0.41392553, 1)
 transform = Transform3D(3.8833523, 0, 0, 0, 3.8833523, 0, 0, 0, 3.8833523, 0, 0, 0)
 shape = SubResource("CapsuleShape3D_8eatj")
 
+[node name="Click" type="AudioStreamPlayer3D" parent="stringlightbulb"]
+stream = ExtResource("18_q8ler")
+
 [node name="Long Wooden Crate" parent="." instance=ExtResource("14_x6dm6")]
 transform = Transform3D(0.3813194, 0, -0.36362082, 0, 0.52690095, 0, 0.36362082, 0, 0.3813194, -3.3446324, 5.257986, 22.536198)
 
@@ -281,9 +905,663 @@ transform = Transform3D(-0.045612417, 0.00541796, 0.12408002, 0.015606305, 0.131
 [node name="Area3D" type="Area3D" parent="Flashlight"]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Flashlight/Area3D"]
-transform = Transform3D(14.760241, 0, 8.9278555, 0, 17.25026, 0, -8.9278555, 0, 14.760241, -1.7124877, 0, 1.2032471)
+transform = Transform3D(14.7602415, 1.1920929e-07, 8.9278555, 0, 17.250261, 1.1920929e-07, -8.927856, 5.9604645e-08, 14.760241, -1.727356, 0.018882751, 1.2020645)
 shape = SubResource("BoxShape3D_8eatj")
 
+[node name="Audio" type="Node3D" parent="."]
+
+[node name="BGM" type="AudioStreamPlayer3D" parent="Audio"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.304733, 5.0968657, 93.75603)
+stream = ExtResource("21_q8ler")
+volume_db = -15.726
+autoplay = true
+
+[node name="Noise" type="AudioStreamPlayer3D" parent="Audio"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.9842052, 18.28321, 13.484716)
+stream = ExtResource("22_nyywh")
+volume_db = -24.615
+autoplay = true
+
+[node name="OmniLight3D" type="OmniLight3D" parent="."]
+transform = Transform3D(-0.9584024, -0.28542072, -5.436923e-08, -4.371139e-08, -4.37114e-08, 1, -0.28542072, 0.9584024, 2.941697e-08, 31.333689, 2.644162, -49.798306)
+visible = false
+
+[node name="Skelly_Base" type="Node3D" parent="."]
+transform = Transform3D(-0.95840234, -0.2854207, -5.436923e-08, -4.371139e-08, -4.371139e-08, 1, -0.2854207, 0.95840234, 2.941696e-08, -3.4155846, 5.094266, 7.742831)
+visible = false
+
+[node name="BackRibs_New" parent="Skelly_Base" instance=ExtResource("29_w0dcd")]
+
+[node name="LegBones_New" parent="Skelly_Base" instance=ExtResource("30_uq51k")]
+
+[node name="Pelvis_New" parent="Skelly_Base" instance=ExtResource("31_gkdf6")]
+
+[node name="Ribs_New" parent="Skelly_Base" instance=ExtResource("32_4ppc3")]
+
+[node name="Sacrum_New" parent="Skelly_Base" instance=ExtResource("33_w5dlf")]
+
+[node name="Skull_Bottom" parent="Skelly_Base" instance=ExtResource("34_ha6fa")]
+
+[node name="Skull_Top" parent="Skelly_Base" instance=ExtResource("35_dent7")]
+
+[node name="Spine_New" parent="Skelly_Base" instance=ExtResource("36_2pbcj")]
+
+[node name="Skelly2" type="Node3D" parent="."]
+transform = Transform3D(-0.95840234, -0.2854207, -5.436923e-08, -4.371139e-08, -4.371139e-08, 1, -0.2854207, 0.95840234, 2.941696e-08, -3.4155846, 5.094266, 7.742831)
+
+[node name="BackRibs_New" parent="Skelly2" instance=ExtResource("29_w0dcd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.52962273, 4.3157663, 0.30551338)
+
+[node name="LegBones_New" parent="Skelly2" instance=ExtResource("30_uq51k")]
+transform = Transform3D(0.90753585, -0.41997492, -2.2399421e-08, 0.41997492, 0.90753585, 1.43159475e-08, 1.4315956e-08, -2.2399439e-08, 1, 0.68581796, -0.33476353, 0)
+
+[node name="Pelvis_New" parent="Skelly2" instance=ExtResource("31_gkdf6")]
+
+[node name="Ribs_New" parent="Skelly2" instance=ExtResource("32_4ppc3")]
+transform = Transform3D(0.91372293, -0.406338, -2.1532895e-08, 0.406338, 0.91372293, 1.3990302e-08, 1.3990306e-08, -2.1532907e-08, 1, -7.75696, 2.4620066, 2.861023e-06)
+
+[node name="Sacrum_New" parent="Skelly2" instance=ExtResource("33_w5dlf")]
+
+[node name="Spine_New" parent="Skelly2" instance=ExtResource("36_2pbcj")]
+transform = Transform3D(0.9601572, 0, -0.27946034, -2.9802322e-08, 1, 0, 0.2794604, -3.5527137e-15, 0.9601572, -8.239748, 2.8858242, 0.20803833)
+
+[node name="Skull" type="Node3D" parent="Skelly2"]
+transform = Transform3D(-0.13982989, 0.49508774, -0.85751724, -0.9901755, -0.06991502, 0.12109619, -9.1256226e-08, 0.86602545, 0.49999997, 1.0472333, 1.5877001, 0.24330866)
+
+[node name="Skull_Bottom" parent="Skelly2/Skull" instance=ExtResource("34_ha6fa")]
+transform = Transform3D(1, 0, 8.881784e-16, 0, 1, 0, 8.881784e-16, 5.3290705e-15, 1, 0.29920864, -4.1162405, -0.10146475)
+
+[node name="Skull_Top" parent="Skelly2/Skull" instance=ExtResource("35_dent7")]
+transform = Transform3D(1, 0, 8.881784e-16, 0, 1, 0, 8.881784e-16, 5.3290705e-15, 1, 0.29920864, -4.1162405, -0.10146475)
+
+[node name="Skull2" type="Node3D" parent="Skelly2"]
+transform = Transform3D(-0.13982987, 0.49508774, -0.85751736, -0.9901755, -0.06991501, 0.121096194, -9.1256226e-08, 0.86602545, 0.49999997, 0.052284956, -5.303219, 2.620862)
+
+[node name="Skull_Bottom" parent="Skelly2/Skull2" instance=ExtResource("34_ha6fa")]
+transform = Transform3D(1, 0, 8.881784e-16, 0, 1, 0, 8.881784e-16, 5.3290705e-15, 1, 0.29920864, -4.1162405, -0.10146475)
+
+[node name="Skull_Top" parent="Skelly2/Skull2" instance=ExtResource("35_dent7")]
+transform = Transform3D(1, 0, 8.881784e-16, 0, 1, 0, 8.881784e-16, 5.3290705e-15, 1, 0.29920864, -4.1162405, -0.10146475)
+
+[node name="Skelly3" type="Node3D" parent="."]
+transform = Transform3D(-0.57503384, -0.81812966, -5.436923e-08, -7.1972597e-09, -6.1396825e-08, 1, -0.81812966, 0.57503384, 2.941696e-08, -0.9936509, 0.40373507, -25.784966)
+
+[node name="BackRibs_New" parent="Skelly3" instance=ExtResource("29_w0dcd")]
+transform = Transform3D(0.1778577, -0.98405623, 0, 0.98405623, 0.1778577, 0, 0, 0, 1, 2.3673031, 2.8261042, -0.30511594)
+
+[node name="Ribs_New" parent="Skelly3" instance=ExtResource("32_4ppc3")]
+transform = Transform3D(0.1778577, -0.98405623, 0, 0.98405623, 0.1778577, 1.7763568e-15, -1.748035e-15, 3.236775e-15, 1, 2.3673031, 2.8261042, -0.30511594)
+
+[node name="LegBones_New" parent="Skelly3" instance=ExtResource("30_uq51k")]
+visible = false
+
+[node name="Pelvis_New" parent="Skelly3" instance=ExtResource("31_gkdf6")]
+visible = false
+
+[node name="Sacrum_New" parent="Skelly3" instance=ExtResource("33_w5dlf")]
+visible = false
+
+[node name="Skull_Bottom" parent="Skelly3" instance=ExtResource("34_ha6fa")]
+visible = false
+
+[node name="Skull_Top" parent="Skelly3" instance=ExtResource("35_dent7")]
+transform = Transform3D(0.94580233, 0, 0.3247429, 0, 1, 0, -0.3247429, 0, 0.94580233, -0.48750752, -1.6310488, -0.0010147095)
+
+[node name="Spine_New" parent="Skelly3" instance=ExtResource("36_2pbcj")]
+visible = false
+
+[node name="Skelly Pile" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.207535, 0, -49.583775)
+
+[node name="Skull" type="Node3D" parent="Skelly Pile"]
+transform = Transform3D(0.20790617, 0.024852127, -0.97783315, -0.04896547, 0.99868804, 0.014971107, 0.97692215, 0.04476741, 0.20885041, 0.6067467, 0.8328351, -1.3090935)
+
+[node name="Skull_Bottom" parent="Skelly Pile/Skull" instance=ExtResource("34_ha6fa")]
+transform = Transform3D(1, 0, 8.881784e-16, 0, 1, 0, 8.881784e-16, 5.3290705e-15, 1, 0.29920864, -4.1162405, -0.10146475)
+
+[node name="Skull_Top" parent="Skelly Pile/Skull" instance=ExtResource("35_dent7")]
+transform = Transform3D(1, 0, 8.881784e-16, 0, 1, 0, 8.881784e-16, 5.3290705e-15, 1, 0.29920864, -4.1162405, -0.10146475)
+
+[node name="Skelly4" type="Node3D" parent="Skelly Pile"]
+transform = Transform3D(-0.95840234, -0.2854207, -5.436923e-08, -4.371139e-08, -4.371139e-08, 1, -0.2854207, 0.95840234, 2.941696e-08, 0.26514435, 0.19797659, -2.6049805)
+
+[node name="BackRibs_New" parent="Skelly Pile/Skelly4" instance=ExtResource("29_w0dcd")]
+transform = Transform3D(1, 0, 8.881784e-16, 0, 1, 0, 8.881784e-16, -1.0658141e-14, 1, -1.0108318, 0.07054901, -0.060980797)
+
+[node name="Ribs_New" parent="Skelly Pile/Skelly4" instance=ExtResource("32_4ppc3")]
+transform = Transform3D(1, 0, 8.881784e-16, 0, 1, 0, 8.881784e-16, -1.4210855e-14, 1, -1.0108318, 0.07054901, -0.060980797)
+
+[node name="LegBones_New" parent="Skelly Pile/Skelly4" instance=ExtResource("30_uq51k")]
+transform = Transform3D(0.88667214, -0.4623987, -2.51658e-08, 0.4623987, 0.88667214, 1.5258372e-08, 1.5258372e-08, -2.5165829e-08, 1, -0.6690426, 1.7599068, -0.19666614)
+
+[node name="Pelvis_New" parent="Skelly Pile/Skelly4" instance=ExtResource("31_gkdf6")]
+transform = Transform3D(1, 0, 8.881784e-16, 0, 1, 0, 8.881784e-16, -7.1054274e-15, 1, -1.003088, 0.20739365, -2.9802322e-08)
+
+[node name="Sacrum_New" parent="Skelly Pile/Skelly4" instance=ExtResource("33_w5dlf")]
+transform = Transform3D(1, 0, 8.881784e-16, 0, 1, 0, 8.881784e-16, -3.5527137e-15, 1, -0.9584961, -0.28544998, -5.9604645e-08)
+
+[node name="Spine_New" parent="Skelly Pile/Skelly4" instance=ExtResource("36_2pbcj")]
+transform = Transform3D(-0.9998443, -0.017644376, -8.818723e-08, 0.017644376, -0.9998443, -8.664471e-08, -8.664471e-08, -8.8187235e-08, 1, -1.0699902, 5.0317345, 0.11664255)
+
+[node name="BackRibs_New2" parent="Skelly Pile/Skelly4" instance=ExtResource("29_w0dcd")]
+transform = Transform3D(-0.8694002, 0.49410874, -6.0115894e-08, -0.49410874, -0.8694002, -1.0331226e-07, -1.0331226e-07, -6.011591e-08, 1, -2.1294022, 4.4386864, -0.060980663)
+
+[node name="Ribs_New2" parent="Skelly Pile/Skelly4" instance=ExtResource("32_4ppc3")]
+transform = Transform3D(-0.8694002, 0.49410874, -6.0115894e-08, -0.49410874, -0.8694002, -1.0331226e-07, -1.0331226e-07, -6.011591e-08, 1, -2.1294022, 4.4386864, -0.060980663)
+
+[node name="Pelvis_New2" parent="Skelly Pile/Skelly4" instance=ExtResource("31_gkdf6")]
+transform = Transform3D(-0.8694002, 0.49410874, -6.0115894e-08, -0.49410874, -0.8694002, -1.0331226e-07, -1.0331226e-07, -6.01159e-08, 1, -2.0685139, 4.3158836, 8.940697e-08)
+
+[node name="Sacrum_New2" parent="Skelly Pile/Skelly4" instance=ExtResource("33_w5dlf")]
+transform = Transform3D(-0.8694002, 0.49410874, -6.0115894e-08, -0.49410874, -0.8694002, -1.0331226e-07, -1.0331226e-07, -6.01159e-08, 1, -2.3508034, 4.722332, 8.940697e-08)
+
+[node name="Spine_New2" parent="Skelly Pile/Skelly4" instance=ExtResource("36_2pbcj")]
+transform = Transform3D(0.8779831, -0.47869194, -2.6257815e-08, 0.47869194, 0.8779831, 1.5590768e-08, 1.5590773e-08, -2.6257826e-08, 1, 0.37339973, 0.15465927, 0.11664246)
+
+[node name="BackRibs_New3" parent="Skelly Pile/Skelly4" instance=ExtResource("29_w0dcd")]
+transform = Transform3D(0.9479909, 0.31829762, 1.16398375e-08, -0.31829762, 0.9479909, -1.6186618e-08, -1.618662e-08, 1.16398216e-08, 1, -1.7233486, 0.10058212, 0.029570788)
+
+[node name="Ribs_New3" parent="Skelly Pile/Skelly4" instance=ExtResource("32_4ppc3")]
+transform = Transform3D(0.9479909, 0.31829762, 1.16398375e-08, -0.31829762, 0.9479909, -1.6186618e-08, -1.618662e-08, 1.1639818e-08, 1, -1.7233486, 0.10058212, 0.029570788)
+
+[node name="LegBones_New2" parent="Skelly Pile/Skelly4" instance=ExtResource("30_uq51k")]
+transform = Transform3D(0.98773754, -0.1561242, -7.3603994e-09, 0.1561242, 0.98773754, 6.2883885e-09, 6.288395e-09, -7.3604483e-09, 1, -0.86161995, 1.5932884, -0.10611454)
+
+[node name="Pelvis_New3" parent="Skelly Pile/Skelly4" instance=ExtResource("31_gkdf6")]
+transform = Transform3D(0.9479909, 0.31829762, 1.16398375e-08, -0.31829762, 0.9479909, -1.6186618e-08, -1.618662e-08, 1.1639825e-08, 1, -1.6724548, 0.22785187, 0.09055154)
+
+[node name="Sacrum_New3" parent="Skelly Pile/Skelly4" instance=ExtResource("33_w5dlf")]
+transform = Transform3D(0.9479909, 0.31829762, 1.16398375e-08, -0.31829762, 0.9479909, -1.6186618e-08, -1.618662e-08, 1.1639829e-08, 1, -1.7870541, -0.2535553, 0.09055151)
+
+[node name="Spine_New3" parent="Skelly Pile/Skelly4" instance=ExtResource("36_2pbcj")]
+transform = Transform3D(-0.9422272, -0.33497477, -9.953965e-08, 0.33497477, -0.9422272, -7.0255226e-08, -7.0255226e-08, -9.953966e-08, 1, -0.20030403, 4.8225746, 0.20719422)
+
+[node name="BackRibs_New4" parent="Skelly Pile/Skelly4" instance=ExtResource("29_w0dcd")]
+transform = Transform3D(-0.9814571, 0.19168262, -7.823352e-08, -0.19168262, -0.9814571, -9.499096e-08, -9.499095e-08, -7.823354e-08, 1, -1.3933773, 4.597576, 0.029570982)
+
+[node name="Ribs_New4" parent="Skelly Pile/Skelly4" instance=ExtResource("32_4ppc3")]
+transform = Transform3D(-0.9814571, 0.19168262, -7.823352e-08, -0.19168262, -0.9814571, -9.499096e-08, -9.499095e-08, -7.823354e-08, 1, -1.3933773, 4.597576, 0.029570982)
+
+[node name="Pelvis_New4" parent="Skelly Pile/Skelly4" instance=ExtResource("31_gkdf6")]
+transform = Transform3D(-0.9814571, 0.19168262, -7.823352e-08, -0.19168262, -0.9814571, -9.499096e-08, -9.499095e-08, -7.8233526e-08, 1, -1.3747444, 4.4617844, 0.09055175)
+
+[node name="Sacrum_New4" parent="Skelly Pile/Skelly4" instance=ExtResource("33_w5dlf")]
+transform = Transform3D(-0.9814571, 0.19168262, -7.823352e-08, -0.19168262, -0.9814571, -9.499096e-08, -9.499095e-08, -7.8233526e-08, 1, -1.5129795, 4.936947, 0.09055178)
+
+[node name="Spine_New4" parent="Skelly Pile/Skelly4" instance=ExtResource("36_2pbcj")]
+transform = Transform3D(0.9846864, -0.17433561, -8.289823e-09, 0.17433561, 0.9846864, 6.9510833e-09, 6.9510877e-09, -8.28984e-09, 1, -0.38433647, -0.2602768, 0.20719405)
+
+[node name="Skelly5" type="Node3D" parent="Skelly Pile"]
+transform = Transform3D(0.9052651, -0.4248473, 2.0999728e-08, -4.371139e-08, -4.371139e-08, 1, -0.4248473, -0.9052651, -5.814106e-08, 2.7332, 0.41460037, 2.006691)
+
+[node name="BackRibs_New" parent="Skelly Pile/Skelly5" instance=ExtResource("29_w0dcd")]
+transform = Transform3D(1, 0, 8.881784e-16, 0, 1, 0, 8.881784e-16, -1.0658141e-14, 1, -1.0108318, 0.07054901, -0.060980797)
+
+[node name="Ribs_New" parent="Skelly Pile/Skelly5" instance=ExtResource("32_4ppc3")]
+transform = Transform3D(1, 0, 8.881784e-16, 0, 1, 0, 8.881784e-16, -1.4210855e-14, 1, -1.0108318, 0.07054901, -0.060980797)
+
+[node name="LegBones_New" parent="Skelly Pile/Skelly5" instance=ExtResource("30_uq51k")]
+transform = Transform3D(0.88667214, -0.4623987, -2.51658e-08, 0.4623987, 0.88667214, 1.5258372e-08, 1.5258372e-08, -2.5165829e-08, 1, -0.6690426, 1.7599068, -0.19666614)
+
+[node name="Pelvis_New" parent="Skelly Pile/Skelly5" instance=ExtResource("31_gkdf6")]
+transform = Transform3D(1, 0, 8.881784e-16, 0, 1, 0, 8.881784e-16, -7.1054274e-15, 1, -1.003088, 0.20739365, -2.9802322e-08)
+
+[node name="Sacrum_New" parent="Skelly Pile/Skelly5" instance=ExtResource("33_w5dlf")]
+transform = Transform3D(1, 0, 8.881784e-16, 0, 1, 0, 8.881784e-16, -3.5527137e-15, 1, -0.9584961, -0.28544998, -5.9604645e-08)
+
+[node name="Spine_New" parent="Skelly Pile/Skelly5" instance=ExtResource("36_2pbcj")]
+transform = Transform3D(-0.9998443, -0.017644376, -8.818723e-08, 0.017644376, -0.9998443, -8.664471e-08, -8.664471e-08, -8.8187235e-08, 1, -1.0699902, 5.0317345, 0.11664255)
+
+[node name="BackRibs_New2" parent="Skelly Pile/Skelly5" instance=ExtResource("29_w0dcd")]
+transform = Transform3D(-0.8694002, 0.49410874, -6.0115894e-08, -0.49410874, -0.8694002, -1.0331226e-07, -1.0331226e-07, -6.011591e-08, 1, -2.1294022, 4.4386864, -0.060980663)
+
+[node name="Ribs_New2" parent="Skelly Pile/Skelly5" instance=ExtResource("32_4ppc3")]
+transform = Transform3D(-0.8694002, 0.49410874, -6.0115894e-08, -0.49410874, -0.8694002, -1.0331226e-07, -1.0331226e-07, -6.011591e-08, 1, -2.1294022, 4.4386864, -0.060980663)
+
+[node name="Pelvis_New2" parent="Skelly Pile/Skelly5" instance=ExtResource("31_gkdf6")]
+transform = Transform3D(-0.8694002, 0.49410874, -6.0115894e-08, -0.49410874, -0.8694002, -1.0331226e-07, -1.0331226e-07, -6.01159e-08, 1, -2.0685139, 4.3158836, 8.940697e-08)
+
+[node name="Sacrum_New2" parent="Skelly Pile/Skelly5" instance=ExtResource("33_w5dlf")]
+transform = Transform3D(-0.8694002, 0.49410874, -6.0115894e-08, -0.49410874, -0.8694002, -1.0331226e-07, -1.0331226e-07, -6.01159e-08, 1, -2.3508034, 4.722332, 8.940697e-08)
+
+[node name="Spine_New2" parent="Skelly Pile/Skelly5" instance=ExtResource("36_2pbcj")]
+transform = Transform3D(0.8779831, -0.47869194, -2.6257815e-08, 0.47869194, 0.8779831, 1.5590768e-08, 1.5590773e-08, -2.6257826e-08, 1, 0.37339973, 0.15465927, 0.11664246)
+
+[node name="BackRibs_New3" parent="Skelly Pile/Skelly5" instance=ExtResource("29_w0dcd")]
+transform = Transform3D(0.9479909, 0.31829762, 1.16398375e-08, -0.31829762, 0.9479909, -1.6186618e-08, -1.618662e-08, 1.16398216e-08, 1, -1.7233486, 0.10058212, 0.029570788)
+
+[node name="Ribs_New3" parent="Skelly Pile/Skelly5" instance=ExtResource("32_4ppc3")]
+transform = Transform3D(0.9479909, 0.31829762, 1.16398375e-08, -0.31829762, 0.9479909, -1.6186618e-08, -1.618662e-08, 1.1639818e-08, 1, -1.7233486, 0.10058212, 0.029570788)
+
+[node name="LegBones_New2" parent="Skelly Pile/Skelly5" instance=ExtResource("30_uq51k")]
+transform = Transform3D(0.98773754, -0.1561242, -7.3603994e-09, 0.1561242, 0.98773754, 6.2883885e-09, 6.288395e-09, -7.3604483e-09, 1, -0.86161995, 1.5932884, -0.10611454)
+
+[node name="Pelvis_New3" parent="Skelly Pile/Skelly5" instance=ExtResource("31_gkdf6")]
+transform = Transform3D(0.9479909, 0.31829762, 1.16398375e-08, -0.31829762, 0.9479909, -1.6186618e-08, -1.618662e-08, 1.1639825e-08, 1, -1.6724548, 0.22785187, 0.09055154)
+
+[node name="Sacrum_New3" parent="Skelly Pile/Skelly5" instance=ExtResource("33_w5dlf")]
+transform = Transform3D(0.9479909, 0.31829762, 1.16398375e-08, -0.31829762, 0.9479909, -1.6186618e-08, -1.618662e-08, 1.1639829e-08, 1, -1.7870541, -0.2535553, 0.09055151)
+
+[node name="Spine_New3" parent="Skelly Pile/Skelly5" instance=ExtResource("36_2pbcj")]
+transform = Transform3D(-0.9422272, -0.33497477, -9.953965e-08, 0.33497477, -0.9422272, -7.0255226e-08, -7.0255226e-08, -9.953966e-08, 1, -0.20030403, 4.8225746, 0.20719422)
+
+[node name="BackRibs_New4" parent="Skelly Pile/Skelly5" instance=ExtResource("29_w0dcd")]
+transform = Transform3D(-0.9814571, 0.19168262, -7.823352e-08, -0.19168262, -0.9814571, -9.499096e-08, -9.499095e-08, -7.823354e-08, 1, -1.3933773, 4.597576, 0.029570982)
+
+[node name="Ribs_New4" parent="Skelly Pile/Skelly5" instance=ExtResource("32_4ppc3")]
+transform = Transform3D(-0.9814571, 0.19168262, -7.823352e-08, -0.19168262, -0.9814571, -9.499096e-08, -9.499095e-08, -7.823354e-08, 1, -1.3933773, 4.597576, 0.029570982)
+
+[node name="Pelvis_New4" parent="Skelly Pile/Skelly5" instance=ExtResource("31_gkdf6")]
+transform = Transform3D(-0.9814571, 0.19168262, -7.823352e-08, -0.19168262, -0.9814571, -9.499096e-08, -9.499095e-08, -7.8233526e-08, 1, -1.3747444, 4.4617844, 0.09055175)
+
+[node name="Sacrum_New4" parent="Skelly Pile/Skelly5" instance=ExtResource("33_w5dlf")]
+transform = Transform3D(-0.9814571, 0.19168262, -7.823352e-08, -0.19168262, -0.9814571, -9.499096e-08, -9.499095e-08, -7.8233526e-08, 1, -1.5129795, 4.936947, 0.09055178)
+
+[node name="Spine_New4" parent="Skelly Pile/Skelly5" instance=ExtResource("36_2pbcj")]
+transform = Transform3D(0.9846864, -0.17433561, -8.289823e-09, 0.17433561, 0.9846864, 6.9510833e-09, 6.9510877e-09, -8.28984e-09, 1, -0.38433647, -0.2602768, 0.20719405)
+
+[node name="Skull2" type="Node3D" parent="Skelly Pile"]
+transform = Transform3D(0.20790617, 0.024852127, -0.97783315, -0.04896547, 0.99868804, 0.014971107, 0.97692215, 0.04476741, 0.20885041, 0.6067467, 0.8328351, -0.8767128)
+
+[node name="Skull_Bottom" parent="Skelly Pile/Skull2" instance=ExtResource("34_ha6fa")]
+transform = Transform3D(1, 0, 8.881784e-16, 0, 1, 0, 8.881784e-16, 5.3290705e-15, 1, 0.29920864, -4.1162405, -0.10146475)
+
+[node name="Skull_Top" parent="Skelly Pile/Skull2" instance=ExtResource("35_dent7")]
+transform = Transform3D(1, 0, 8.881784e-16, 0, 1, 0, 8.881784e-16, 5.3290705e-15, 1, 0.29920864, -4.1162405, -0.10146475)
+
+[node name="Skull3" type="Node3D" parent="Skelly Pile"]
+transform = Transform3D(0.20790617, 0.024852127, -0.97783315, -0.04896547, 0.99868804, 0.014971107, 0.97692215, 0.04476741, 0.20885041, 0.6067467, 0.8328351, -0.4522133)
+
+[node name="Skull_Bottom" parent="Skelly Pile/Skull3" instance=ExtResource("34_ha6fa")]
+transform = Transform3D(1, 0, 8.881784e-16, 0, 1, 0, 8.881784e-16, 5.3290705e-15, 1, 0.29920864, -4.1162405, -0.10146475)
+
+[node name="Skull_Top" parent="Skelly Pile/Skull3" instance=ExtResource("35_dent7")]
+transform = Transform3D(1, 0, 8.881784e-16, 0, 1, 0, 8.881784e-16, 5.3290705e-15, 1, 0.29920864, -4.1162405, -0.10146475)
+
+[node name="Skull4" type="Node3D" parent="Skelly Pile"]
+transform = Transform3D(0.20790617, 0.024852127, -0.97783315, -0.04896547, 0.99868804, 0.014971107, 0.97692215, 0.04476741, 0.20885041, 0.6067467, 0.8328351, -0.049892426)
+
+[node name="Skull_Bottom" parent="Skelly Pile/Skull4" instance=ExtResource("34_ha6fa")]
+transform = Transform3D(1, 0, 8.881784e-16, 0, 1, 0, 8.881784e-16, 5.3290705e-15, 1, 0.29920864, -4.1162405, -0.10146475)
+
+[node name="Skull_Top" parent="Skelly Pile/Skull4" instance=ExtResource("35_dent7")]
+transform = Transform3D(1, 0, 8.881784e-16, 0, 1, 0, 8.881784e-16, 5.3290705e-15, 1, 0.29920864, -4.1162405, -0.10146475)
+
+[node name="Skull5" type="Node3D" parent="Skelly Pile"]
+transform = Transform3D(0.20790617, 0.024852127, -0.97783315, -0.04896547, 0.99868804, 0.014971107, 0.97692215, 0.04476741, 0.20885041, 0.6067467, 0.8328351, 0.3540001)
+
+[node name="Skull_Bottom" parent="Skelly Pile/Skull5" instance=ExtResource("34_ha6fa")]
+transform = Transform3D(1, 0, 8.881784e-16, 0, 1, 0, 8.881784e-16, 5.3290705e-15, 1, 0.29920864, -4.1162405, -0.10146475)
+
+[node name="Skull_Top" parent="Skelly Pile/Skull5" instance=ExtResource("35_dent7")]
+transform = Transform3D(1, 0, 8.881784e-16, 0, 1, 0, 8.881784e-16, 5.3290705e-15, 1, 0.29920864, -4.1162405, -0.10146475)
+
+[node name="Skull6" type="Node3D" parent="Skelly Pile"]
+transform = Transform3D(0.20790617, 0.024852127, -0.97783315, -0.04896547, 0.99868804, 0.014971107, 0.97692215, 0.04476741, 0.20885041, 0.6067467, 0.8328351, 0.75654984)
+
+[node name="Skull_Bottom" parent="Skelly Pile/Skull6" instance=ExtResource("34_ha6fa")]
+transform = Transform3D(1, 0, 8.881784e-16, 0, 1, 0, 8.881784e-16, 5.3290705e-15, 1, 0.29920864, -4.1162405, -0.10146475)
+
+[node name="Skull_Top" parent="Skelly Pile/Skull6" instance=ExtResource("35_dent7")]
+transform = Transform3D(1, 0, 8.881784e-16, 0, 1, 0, 8.881784e-16, 5.3290705e-15, 1, 0.29920864, -4.1162405, -0.10146475)
+
+[node name="Skull7" type="Node3D" parent="Skelly Pile"]
+transform = Transform3D(0.20790617, 0.024852127, -0.97783315, -0.04896547, 0.99868804, 0.014971107, 0.97692215, 0.04476741, 0.20885041, 0.6067467, 1.1889061, -1.0928574)
+
+[node name="Skull_Bottom" parent="Skelly Pile/Skull7" instance=ExtResource("34_ha6fa")]
+transform = Transform3D(1, 0, 8.881784e-16, 0, 1, 0, 8.881784e-16, 5.3290705e-15, 1, 0.29920864, -4.1162405, -0.10146475)
+visible = false
+
+[node name="Skull_Top" parent="Skelly Pile/Skull7" instance=ExtResource("35_dent7")]
+transform = Transform3D(1, 0, 8.881784e-16, 0, 1, 0, 8.881784e-16, 5.3290705e-15, 1, 0.29920864, -4.1162405, -0.10146475)
+
+[node name="Skull8" type="Node3D" parent="Skelly Pile"]
+transform = Transform3D(0.20790617, 0.024852127, -0.97783315, -0.04896547, 0.99868804, 0.014971107, 0.97692215, 0.04476741, 0.20885041, 0.6067467, 1.1889061, -0.66835785)
+
+[node name="Skull_Bottom" parent="Skelly Pile/Skull8" instance=ExtResource("34_ha6fa")]
+transform = Transform3D(1, 0, 8.881784e-16, 0, 1, 0, 8.881784e-16, 5.3290705e-15, 1, 0.29920864, -4.1162405, -0.10146475)
+visible = false
+
+[node name="Skull_Top" parent="Skelly Pile/Skull8" instance=ExtResource("35_dent7")]
+transform = Transform3D(1, 0, 8.881784e-16, 0, 1, 0, 8.881784e-16, 5.3290705e-15, 1, 0.29920864, -4.1162405, -0.10146475)
+
+[node name="Skull9" type="Node3D" parent="Skelly Pile"]
+transform = Transform3D(0.20790617, 0.024852127, -0.97783315, -0.04896547, 0.99868804, 0.014971107, 0.97692215, 0.04476741, 0.20885041, 0.6067467, 1.1889061, -0.266037)
+
+[node name="Skull_Bottom" parent="Skelly Pile/Skull9" instance=ExtResource("34_ha6fa")]
+transform = Transform3D(1, 0, 8.881784e-16, 0, 1, 0, 8.881784e-16, 5.3290705e-15, 1, 0.29920864, -4.1162405, -0.10146475)
+visible = false
+
+[node name="Skull_Top" parent="Skelly Pile/Skull9" instance=ExtResource("35_dent7")]
+transform = Transform3D(1, 0, 8.881784e-16, 0, 1, 0, 8.881784e-16, 5.3290705e-15, 1, 0.29920864, -4.1162405, -0.10146475)
+
+[node name="Skull10" type="Node3D" parent="Skelly Pile"]
+transform = Transform3D(0.20790617, 0.024852127, -0.97783315, -0.04896547, 0.99868804, 0.014971107, 0.97692215, 0.04476741, 0.20885041, 0.6067467, 1.1889061, 0.13785553)
+
+[node name="Skull_Bottom" parent="Skelly Pile/Skull10" instance=ExtResource("34_ha6fa")]
+transform = Transform3D(1, 0, 8.881784e-16, 0, 1, 0, 8.881784e-16, 5.3290705e-15, 1, 0.29920864, -4.1162405, -0.10146475)
+visible = false
+
+[node name="Skull_Top" parent="Skelly Pile/Skull10" instance=ExtResource("35_dent7")]
+transform = Transform3D(1, 0, 8.881784e-16, 0, 1, 0, 8.881784e-16, 5.3290705e-15, 1, 0.29920864, -4.1162405, -0.10146475)
+
+[node name="Skull11" type="Node3D" parent="Skelly Pile"]
+transform = Transform3D(0.20790617, 0.024852127, -0.97783315, -0.04896547, 0.99868804, 0.014971107, 0.97692215, 0.04476741, 0.20885041, 0.6067467, 1.1889061, 0.5404053)
+
+[node name="Skull_Bottom" parent="Skelly Pile/Skull11" instance=ExtResource("34_ha6fa")]
+transform = Transform3D(1, 0, 8.881784e-16, 0, 1, 0, 8.881784e-16, 5.3290705e-15, 1, 0.29920864, -4.1162405, -0.10146475)
+visible = false
+
+[node name="Skull_Top" parent="Skelly Pile/Skull11" instance=ExtResource("35_dent7")]
+transform = Transform3D(1, 0, 8.881784e-16, 0, 1, 0, 8.881784e-16, 5.3290705e-15, 1, 0.29920864, -4.1162405, -0.10146475)
+
+[node name="Skull12" type="Node3D" parent="Skelly Pile"]
+transform = Transform3D(0.20790617, 0.024852127, -0.97783315, -0.04896547, 0.99868804, 0.014971107, 0.97692215, 0.04476741, 0.20885041, 0.6067467, 1.5219141, -0.86071014)
+
+[node name="Skull_Bottom" parent="Skelly Pile/Skull12" instance=ExtResource("34_ha6fa")]
+transform = Transform3D(1, 0, 8.881784e-16, 0, 1, 0, 8.881784e-16, 5.3290705e-15, 1, 0.29920864, -4.1162405, -0.10146475)
+visible = false
+
+[node name="Skull_Top" parent="Skelly Pile/Skull12" instance=ExtResource("35_dent7")]
+transform = Transform3D(1, 0, 8.881784e-16, 0, 1, 0, 8.881784e-16, 5.3290705e-15, 1, 0.29920864, -4.1162405, -0.10146475)
+
+[node name="Skull13" type="Node3D" parent="Skelly Pile"]
+transform = Transform3D(0.20790617, 0.024852127, -0.97783315, -0.04896547, 0.99868804, 0.014971107, 0.97692215, 0.04476741, 0.20885041, 0.6067467, 1.5219141, -0.43621063)
+
+[node name="Skull_Bottom" parent="Skelly Pile/Skull13" instance=ExtResource("34_ha6fa")]
+transform = Transform3D(1, 0, 8.881784e-16, 0, 1, 0, 8.881784e-16, 5.3290705e-15, 1, 0.29920864, -4.1162405, -0.10146475)
+visible = false
+
+[node name="Skull_Top" parent="Skelly Pile/Skull13" instance=ExtResource("35_dent7")]
+transform = Transform3D(1, 0, 8.881784e-16, 0, 1, 0, 8.881784e-16, 5.3290705e-15, 1, 0.29920864, -4.1162405, -0.10146475)
+
+[node name="Skull14" type="Node3D" parent="Skelly Pile"]
+transform = Transform3D(0.20790617, 0.024852127, -0.97783315, -0.04896547, 0.99868804, 0.014971107, 0.97692215, 0.04476741, 0.20885041, 0.6067467, 1.5219141, -0.03388977)
+
+[node name="Skull_Bottom" parent="Skelly Pile/Skull14" instance=ExtResource("34_ha6fa")]
+transform = Transform3D(1, 0, 8.881784e-16, 0, 1, 0, 8.881784e-16, 5.3290705e-15, 1, 0.29920864, -4.1162405, -0.10146475)
+visible = false
+
+[node name="Skull_Top" parent="Skelly Pile/Skull14" instance=ExtResource("35_dent7")]
+transform = Transform3D(1, 0, 8.881784e-16, 0, 1, 0, 8.881784e-16, 5.3290705e-15, 1, 0.29920864, -4.1162405, -0.10146475)
+
+[node name="Skull15" type="Node3D" parent="Skelly Pile"]
+transform = Transform3D(0.20790617, 0.024852127, -0.97783315, -0.04896547, 0.99868804, 0.014971107, 0.97692215, 0.04476741, 0.20885041, 0.6067467, 1.5219141, 0.37000275)
+
+[node name="Skull_Bottom" parent="Skelly Pile/Skull15" instance=ExtResource("34_ha6fa")]
+transform = Transform3D(1, 0, 8.881784e-16, 0, 1, 0, 8.881784e-16, 5.3290705e-15, 1, 0.29920864, -4.1162405, -0.10146475)
+visible = false
+
+[node name="Skull_Top" parent="Skelly Pile/Skull15" instance=ExtResource("35_dent7")]
+transform = Transform3D(1, 0, 8.881784e-16, 0, 1, 0, 8.881784e-16, 5.3290705e-15, 1, 0.29920864, -4.1162405, -0.10146475)
+
+[node name="Skull16" type="Node3D" parent="Skelly Pile"]
+transform = Transform3D(0.20790617, 0.024852127, -0.97783315, -0.04896547, 0.99868804, 0.014971107, 0.97692215, 0.04476741, 0.20885041, 0.6067467, 1.5219141, 0.7725525)
+
+[node name="Skull_Bottom" parent="Skelly Pile/Skull16" instance=ExtResource("34_ha6fa")]
+transform = Transform3D(1, 0, 8.881784e-16, 0, 1, 0, 8.881784e-16, 5.3290705e-15, 1, 0.29920864, -4.1162405, -0.10146475)
+visible = false
+
+[node name="Skull_Top" parent="Skelly Pile/Skull16" instance=ExtResource("35_dent7")]
+transform = Transform3D(1, 0, 8.881784e-16, 0, 1, 0, 8.881784e-16, 5.3290705e-15, 1, 0.29920864, -4.1162405, -0.10146475)
+
+[node name="Skull17" type="Node3D" parent="Skelly Pile"]
+transform = Transform3D(0.20790617, 0.024852127, -0.97783315, -0.04896547, 0.99868804, 0.014971107, 0.97692215, 0.04476741, 0.20885041, 0.6067467, 1.1889061, 0.9321327)
+
+[node name="Skull_Bottom" parent="Skelly Pile/Skull17" instance=ExtResource("34_ha6fa")]
+transform = Transform3D(1, 0, 8.881784e-16, 0, 1, 0, 8.881784e-16, 5.3290705e-15, 1, 0.29920864, -4.1162405, -0.10146475)
+visible = false
+
+[node name="Skull_Top" parent="Skelly Pile/Skull17" instance=ExtResource("35_dent7")]
+transform = Transform3D(1, 0, 8.881784e-16, 0, 1, 0, 8.881784e-16, 5.3290705e-15, 1, 0.29920864, -4.1162405, -0.10146475)
+
+[node name="Skull18" type="Node3D" parent="Skelly Pile"]
+transform = Transform3D(0.5535014, 0.039609008, -0.83190596, -0.04896547, 0.99868804, 0.014971109, 0.83140725, 0.032448053, 0.55471504, 0.6067467, 0.81472945, 1.166214)
+
+[node name="Skull_Bottom" parent="Skelly Pile/Skull18" instance=ExtResource("34_ha6fa")]
+transform = Transform3D(1, 0, 8.881784e-16, 0, 1, 0, 8.881784e-16, 5.3290705e-15, 1, 0.29920864, -4.1162405, -0.10146475)
+visible = false
+
+[node name="Skull_Top" parent="Skelly Pile/Skull18" instance=ExtResource("35_dent7")]
+transform = Transform3D(1, 0, 8.881784e-16, 0, 1, 0, 8.881784e-16, 5.3290705e-15, 1, 0.29920864, -4.1162405, -0.10146475)
+
+[node name="Skull19" type="Node3D" parent="Skelly Pile"]
+transform = Transform3D(-0.023473904, 0.013834357, -0.999629, -0.04896547, 0.99868804, 0.014971109, 0.99852437, 0.04929868, -0.022765726, 0.68169785, 1.1889901, -1.5184288)
+
+[node name="Skull_Bottom" parent="Skelly Pile/Skull19" instance=ExtResource("34_ha6fa")]
+transform = Transform3D(1, 0, 8.881784e-16, 0, 1, 0, 8.881784e-16, 5.3290705e-15, 1, 0.29920864, -4.1162405, -0.10146475)
+visible = false
+
+[node name="Skull_Top" parent="Skelly Pile/Skull19" instance=ExtResource("35_dent7")]
+transform = Transform3D(1, 0, 8.881784e-16, 0, 1, 0, 8.881784e-16, 5.3290705e-15, 1, 0.29920864, -4.1162405, -0.10146475)
+
+[node name="Skull20" type="Node3D" parent="Skelly Pile"]
+transform = Transform3D(0.20790617, 0.024852127, -0.97783315, -0.04896547, 0.99868804, 0.014971107, 0.97692215, 0.04476741, 0.20885041, 0.6067467, 1.5219141, -1.261013)
+
+[node name="Skull_Bottom" parent="Skelly Pile/Skull20" instance=ExtResource("34_ha6fa")]
+transform = Transform3D(1, 0, 8.881784e-16, 0, 1, 0, 8.881784e-16, 5.3290705e-15, 1, 0.29920864, -4.1162405, -0.10146475)
+visible = false
+
+[node name="Skull_Top" parent="Skelly Pile/Skull20" instance=ExtResource("35_dent7")]
+transform = Transform3D(1, 0, 8.881784e-16, 0, 1, 0, 8.881784e-16, 5.3290705e-15, 1, 0.29920864, -4.1162405, -0.10146475)
+
+[node name="Skull21" type="Node3D" parent="Skelly Pile"]
+transform = Transform3D(0.20790617, 0.024852127, -0.97783315, -0.04896547, 0.99868804, 0.014971107, 0.97692215, 0.04476741, 0.20885041, 0.6067467, 1.8456773, -0.63991547)
+
+[node name="Skull_Bottom" parent="Skelly Pile/Skull21" instance=ExtResource("34_ha6fa")]
+transform = Transform3D(1, 0, 8.881784e-16, 0, 1, 0, 8.881784e-16, 5.3290705e-15, 1, 0.29920864, -4.1162405, -0.10146475)
+visible = false
+
+[node name="Skull_Top" parent="Skelly Pile/Skull21" instance=ExtResource("35_dent7")]
+transform = Transform3D(1, 0, 8.881784e-16, 0, 1, 0, 8.881784e-16, 5.3290705e-15, 1, 0.29920864, -4.1162405, -0.10146475)
+
+[node name="Skull22" type="Node3D" parent="Skelly Pile"]
+transform = Transform3D(0.20790617, 0.024852127, -0.97783315, -0.04896547, 0.99868804, 0.014971107, 0.97692215, 0.04476741, 0.20885041, 0.6067467, 1.8456773, -0.21541595)
+
+[node name="Skull_Bottom" parent="Skelly Pile/Skull22" instance=ExtResource("34_ha6fa")]
+transform = Transform3D(1, 0, 8.881784e-16, 0, 1, 0, 8.881784e-16, 5.3290705e-15, 1, 0.29920864, -4.1162405, -0.10146475)
+visible = false
+
+[node name="Skull_Top" parent="Skelly Pile/Skull22" instance=ExtResource("35_dent7")]
+transform = Transform3D(1, 0, 8.881784e-16, 0, 1, 0, 8.881784e-16, 5.3290705e-15, 1, 0.29920864, -4.1162405, -0.10146475)
+
+[node name="Skull23" type="Node3D" parent="Skelly Pile"]
+transform = Transform3D(0.20790617, 0.024852127, -0.97783315, -0.04896547, 0.99868804, 0.014971107, 0.97692215, 0.04476741, 0.20885041, 0.6067467, 1.8456773, 0.1869049)
+
+[node name="Skull_Bottom" parent="Skelly Pile/Skull23" instance=ExtResource("34_ha6fa")]
+transform = Transform3D(1, 0, 8.881784e-16, 0, 1, 0, 8.881784e-16, 5.3290705e-15, 1, 0.29920864, -4.1162405, -0.10146475)
+visible = false
+
+[node name="Skull_Top" parent="Skelly Pile/Skull23" instance=ExtResource("35_dent7")]
+transform = Transform3D(1, 0, 8.881784e-16, 0, 1, 0, 8.881784e-16, 5.3290705e-15, 1, 0.29920864, -4.1162405, -0.10146475)
+
+[node name="Skull24" type="Node3D" parent="Skelly Pile"]
+transform = Transform3D(0.20790617, 0.024852127, -0.97783315, -0.04896547, 0.99868804, 0.014971107, 0.97692215, 0.04476741, 0.20885041, 0.6067467, 1.8456773, 0.5907974)
+
+[node name="Skull_Bottom" parent="Skelly Pile/Skull24" instance=ExtResource("34_ha6fa")]
+transform = Transform3D(1, 0, 8.881784e-16, 0, 1, 0, 8.881784e-16, 5.3290705e-15, 1, 0.29920864, -4.1162405, -0.10146475)
+visible = false
+
+[node name="Skull_Top" parent="Skelly Pile/Skull24" instance=ExtResource("35_dent7")]
+transform = Transform3D(1, 0, 8.881784e-16, 0, 1, 0, 8.881784e-16, 5.3290705e-15, 1, 0.29920864, -4.1162405, -0.10146475)
+
+[node name="Skull25" type="Node3D" parent="Skelly Pile"]
+transform = Transform3D(0.20790617, 0.024852127, -0.97783315, -0.04896547, 0.99868804, 0.014971107, 0.97692215, 0.04476741, 0.20885041, 0.6067467, 1.8456773, 0.99334717)
+
+[node name="Skull_Bottom" parent="Skelly Pile/Skull25" instance=ExtResource("34_ha6fa")]
+transform = Transform3D(1, 0, 8.881784e-16, 0, 1, 0, 8.881784e-16, 5.3290705e-15, 1, 0.29920864, -4.1162405, -0.10146475)
+visible = false
+
+[node name="Skull_Top" parent="Skelly Pile/Skull25" instance=ExtResource("35_dent7")]
+transform = Transform3D(1, 0, 8.881784e-16, 0, 1, 0, 8.881784e-16, 5.3290705e-15, 1, 0.29920864, -4.1162405, -0.10146475)
+
+[node name="Skull26" type="Node3D" parent="Skelly Pile"]
+transform = Transform3D(0.20790617, 0.024852127, -0.97783315, -0.04896547, 0.99868804, 0.014971107, 0.97692215, 0.04476741, 0.20885041, 0.6067467, 1.8456773, -1.0402184)
+
+[node name="Skull_Bottom" parent="Skelly Pile/Skull26" instance=ExtResource("34_ha6fa")]
+transform = Transform3D(1, 0, 8.881784e-16, 0, 1, 0, 8.881784e-16, 5.3290705e-15, 1, 0.29920864, -4.1162405, -0.10146475)
+visible = false
+
+[node name="Skull_Top" parent="Skelly Pile/Skull26" instance=ExtResource("35_dent7")]
+transform = Transform3D(1, 0, 8.881784e-16, 0, 1, 0, 8.881784e-16, 5.3290705e-15, 1, 0.29920864, -4.1162405, -0.10146475)
+
+[node name="Skull27" type="Node3D" parent="Skelly Pile"]
+transform = Transform3D(0.20790617, 0.024852127, -0.97783315, -0.04896547, 0.99868804, 0.014971107, 0.97692215, 0.04476741, 0.20885041, 0.6067467, 2.1225352, -0.8257675)
+
+[node name="Skull_Bottom" parent="Skelly Pile/Skull27" instance=ExtResource("34_ha6fa")]
+transform = Transform3D(1, 0, 8.881784e-16, 0, 1, 0, 8.881784e-16, 5.3290705e-15, 1, 0.29920864, -4.1162405, -0.10146475)
+visible = false
+
+[node name="Skull_Top" parent="Skelly Pile/Skull27" instance=ExtResource("35_dent7")]
+transform = Transform3D(1, 0, 8.881784e-16, 0, 1, 0, 8.881784e-16, 5.3290705e-15, 1, 0.29920864, -4.1162405, -0.10146475)
+
+[node name="Skull28" type="Node3D" parent="Skelly Pile"]
+transform = Transform3D(0.20790617, 0.024852127, -0.97783315, -0.04896547, 0.99868804, 0.014971107, 0.97692215, 0.04476741, 0.20885041, 0.6067467, 2.1225352, -0.401268)
+
+[node name="Skull_Bottom" parent="Skelly Pile/Skull28" instance=ExtResource("34_ha6fa")]
+transform = Transform3D(1, 0, 8.881784e-16, 0, 1, 0, 8.881784e-16, 5.3290705e-15, 1, 0.29920864, -4.1162405, -0.10146475)
+visible = false
+
+[node name="Skull_Top" parent="Skelly Pile/Skull28" instance=ExtResource("35_dent7")]
+transform = Transform3D(1, 0, 8.881784e-16, 0, 1, 0, 8.881784e-16, 5.3290705e-15, 1, 0.29920864, -4.1162405, -0.10146475)
+
+[node name="Skull29" type="Node3D" parent="Skelly Pile"]
+transform = Transform3D(0.20790617, 0.024852127, -0.97783315, -0.04896547, 0.99868804, 0.014971107, 0.97692215, 0.04476741, 0.20885041, 0.6067467, 2.1225352, 0.0010528564)
+
+[node name="Skull_Bottom" parent="Skelly Pile/Skull29" instance=ExtResource("34_ha6fa")]
+transform = Transform3D(1, 0, 8.881784e-16, 0, 1, 0, 8.881784e-16, 5.3290705e-15, 1, 0.29920864, -4.1162405, -0.10146475)
+visible = false
+
+[node name="Skull_Top" parent="Skelly Pile/Skull29" instance=ExtResource("35_dent7")]
+transform = Transform3D(1, 0, 8.881784e-16, 0, 1, 0, 8.881784e-16, 5.3290705e-15, 1, 0.29920864, -4.1162405, -0.10146475)
+
+[node name="Skull30" type="Node3D" parent="Skelly Pile"]
+transform = Transform3D(0.20790617, 0.024852127, -0.97783315, -0.04896547, 0.99868804, 0.014971107, 0.97692215, 0.04476741, 0.20885041, 0.6067467, 2.1225352, 0.40494537)
+
+[node name="Skull_Bottom" parent="Skelly Pile/Skull30" instance=ExtResource("34_ha6fa")]
+transform = Transform3D(1, 0, 8.881784e-16, 0, 1, 0, 8.881784e-16, 5.3290705e-15, 1, 0.29920864, -4.1162405, -0.10146475)
+visible = false
+
+[node name="Skull_Top" parent="Skelly Pile/Skull30" instance=ExtResource("35_dent7")]
+transform = Transform3D(1, 0, 8.881784e-16, 0, 1, 0, 8.881784e-16, 5.3290705e-15, 1, 0.29920864, -4.1162405, -0.10146475)
+
+[node name="Skull31" type="Node3D" parent="Skelly Pile"]
+transform = Transform3D(0.20790617, 0.024852127, -0.97783315, -0.04896547, 0.99868804, 0.014971107, 0.97692215, 0.04476741, 0.20885041, 0.6067467, 2.1225352, 0.8074951)
+
+[node name="Skull_Bottom" parent="Skelly Pile/Skull31" instance=ExtResource("34_ha6fa")]
+transform = Transform3D(1, 0, 8.881784e-16, 0, 1, 0, 8.881784e-16, 5.3290705e-15, 1, 0.29920864, -4.1162405, -0.10146475)
+visible = false
+
+[node name="Skull_Top" parent="Skelly Pile/Skull31" instance=ExtResource("35_dent7")]
+transform = Transform3D(1, 0, 8.881784e-16, 0, 1, 0, 8.881784e-16, 5.3290705e-15, 1, 0.29920864, -4.1162405, -0.10146475)
+
+[node name="Skull32" type="Node3D" parent="Skelly Pile"]
+transform = Transform3D(0.20790617, 0.024852127, -0.97783315, -0.04896547, 0.99868804, 0.014971107, 0.97692215, 0.04476741, 0.20885041, 0.6067467, 2.1225352, -1.2260704)
+
+[node name="Skull_Bottom" parent="Skelly Pile/Skull32" instance=ExtResource("34_ha6fa")]
+transform = Transform3D(1, 0, 8.881784e-16, 0, 1, 0, 8.881784e-16, 5.3290705e-15, 1, 0.29920864, -4.1162405, -0.10146475)
+visible = false
+
+[node name="Skull_Top" parent="Skelly Pile/Skull32" instance=ExtResource("35_dent7")]
+transform = Transform3D(1, 0, 8.881784e-16, 0, 1, 0, 8.881784e-16, 5.3290705e-15, 1, 0.29920864, -4.1162405, -0.10146475)
+
+[node name="Skelly6" type="Node3D" parent="Skelly Pile"]
+transform = Transform3D(-0.87249166, 0.41501004, -0.2579245, -0.23586096, 0.1045881, 0.9661424, 0.4279346, 0.90378547, 0.0066324235, -1.6446323, 0.09294671, -1.9632149)
+
+[node name="BackRibs_New" parent="Skelly Pile/Skelly6" instance=ExtResource("29_w0dcd")]
+transform = Transform3D(1, 0, 8.881784e-16, 0, 1, 0, 8.881784e-16, -1.0658141e-14, 1, -1.0108318, 0.07054901, -0.060980797)
+
+[node name="Ribs_New" parent="Skelly Pile/Skelly6" instance=ExtResource("32_4ppc3")]
+transform = Transform3D(1, 0, 8.881784e-16, 0, 1, 0, 8.881784e-16, -1.4210855e-14, 1, -1.0108318, 0.07054901, -0.060980797)
+
+[node name="LegBones_New" parent="Skelly Pile/Skelly6" instance=ExtResource("30_uq51k")]
+transform = Transform3D(0.88667214, -0.4623987, -2.51658e-08, 0.4623987, 0.88667214, 1.5258372e-08, 1.5258372e-08, -2.5165829e-08, 1, -0.6690426, 1.7599068, -0.19666614)
+
+[node name="Pelvis_New" parent="Skelly Pile/Skelly6" instance=ExtResource("31_gkdf6")]
+transform = Transform3D(1, 0, 8.881784e-16, 0, 1, 0, 8.881784e-16, -7.1054274e-15, 1, -1.003088, 0.20739365, -2.9802322e-08)
+
+[node name="Sacrum_New" parent="Skelly Pile/Skelly6" instance=ExtResource("33_w5dlf")]
+transform = Transform3D(1, 0, 8.881784e-16, 0, 1, 0, 8.881784e-16, -3.5527137e-15, 1, -0.9584961, -0.28544998, -5.9604645e-08)
+
+[node name="Spine_New" parent="Skelly Pile/Skelly6" instance=ExtResource("36_2pbcj")]
+transform = Transform3D(-0.9998443, -0.017644376, -8.818723e-08, 0.017644376, -0.9998443, -8.664471e-08, -8.664471e-08, -8.8187235e-08, 1, -1.0699902, 5.0317345, 0.11664255)
+
+[node name="BackRibs_New2" parent="Skelly Pile/Skelly6" instance=ExtResource("29_w0dcd")]
+transform = Transform3D(-0.8694002, 0.49410874, -6.0115894e-08, -0.49410874, -0.8694002, -1.0331226e-07, -1.0331226e-07, -6.011591e-08, 1, -2.1294022, 4.4386864, -0.060980663)
+
+[node name="Ribs_New2" parent="Skelly Pile/Skelly6" instance=ExtResource("32_4ppc3")]
+transform = Transform3D(-0.8694002, 0.49410874, -6.0115894e-08, -0.49410874, -0.8694002, -1.0331226e-07, -1.0331226e-07, -6.011591e-08, 1, -2.1294022, 4.4386864, -0.060980663)
+
+[node name="Pelvis_New2" parent="Skelly Pile/Skelly6" instance=ExtResource("31_gkdf6")]
+transform = Transform3D(-0.8694002, 0.49410874, -6.0115894e-08, -0.49410874, -0.8694002, -1.0331226e-07, -1.0331226e-07, -6.01159e-08, 1, -2.0685139, 4.3158836, 8.940697e-08)
+
+[node name="Sacrum_New2" parent="Skelly Pile/Skelly6" instance=ExtResource("33_w5dlf")]
+transform = Transform3D(-0.8694002, 0.49410874, -6.0115894e-08, -0.49410874, -0.8694002, -1.0331226e-07, -1.0331226e-07, -6.01159e-08, 1, -2.3508034, 4.722332, 8.940697e-08)
+
+[node name="Spine_New2" parent="Skelly Pile/Skelly6" instance=ExtResource("36_2pbcj")]
+transform = Transform3D(0.8779831, -0.47869194, -2.6257815e-08, 0.47869194, 0.8779831, 1.5590768e-08, 1.5590773e-08, -2.6257826e-08, 1, 0.37339973, 0.15465927, 0.11664246)
+
+[node name="BackRibs_New3" parent="Skelly Pile/Skelly6" instance=ExtResource("29_w0dcd")]
+transform = Transform3D(0.9479909, 0.31829762, 1.16398375e-08, -0.31829762, 0.9479909, -1.6186618e-08, -1.618662e-08, 1.16398216e-08, 1, -1.7233486, 0.10058212, 0.029570788)
+
+[node name="Ribs_New3" parent="Skelly Pile/Skelly6" instance=ExtResource("32_4ppc3")]
+transform = Transform3D(0.9479909, 0.31829762, 1.16398375e-08, -0.31829762, 0.9479909, -1.6186618e-08, -1.618662e-08, 1.1639818e-08, 1, -1.7233486, 0.10058212, 0.029570788)
+
+[node name="LegBones_New2" parent="Skelly Pile/Skelly6" instance=ExtResource("30_uq51k")]
+transform = Transform3D(0.98773754, -0.1561242, -7.3603994e-09, 0.1561242, 0.98773754, 6.2883885e-09, 6.288395e-09, -7.3604483e-09, 1, -0.86161995, 1.5932884, -0.10611454)
+
+[node name="Pelvis_New3" parent="Skelly Pile/Skelly6" instance=ExtResource("31_gkdf6")]
+transform = Transform3D(0.9479909, 0.31829762, 1.16398375e-08, -0.31829762, 0.9479909, -1.6186618e-08, -1.618662e-08, 1.1639825e-08, 1, -1.6724548, 0.22785187, 0.09055154)
+
+[node name="Sacrum_New3" parent="Skelly Pile/Skelly6" instance=ExtResource("33_w5dlf")]
+transform = Transform3D(0.9479909, 0.31829762, 1.16398375e-08, -0.31829762, 0.9479909, -1.6186618e-08, -1.618662e-08, 1.1639829e-08, 1, -1.7870541, -0.2535553, 0.09055151)
+
+[node name="Spine_New3" parent="Skelly Pile/Skelly6" instance=ExtResource("36_2pbcj")]
+transform = Transform3D(-0.9422272, -0.33497477, -9.953965e-08, 0.33497477, -0.9422272, -7.0255226e-08, -7.0255226e-08, -9.953966e-08, 1, -0.20030403, 4.8225746, 0.20719422)
+
+[node name="BackRibs_New4" parent="Skelly Pile/Skelly6" instance=ExtResource("29_w0dcd")]
+transform = Transform3D(-0.9814571, 0.19168262, -7.823352e-08, -0.19168262, -0.9814571, -9.499096e-08, -9.499095e-08, -7.823354e-08, 1, -1.3933773, 4.597576, 0.029570982)
+
+[node name="Ribs_New4" parent="Skelly Pile/Skelly6" instance=ExtResource("32_4ppc3")]
+transform = Transform3D(-0.9814571, 0.19168262, -7.823352e-08, -0.19168262, -0.9814571, -9.499096e-08, -9.499095e-08, -7.823354e-08, 1, -1.3933773, 4.597576, 0.029570982)
+
+[node name="Pelvis_New4" parent="Skelly Pile/Skelly6" instance=ExtResource("31_gkdf6")]
+transform = Transform3D(-0.9814571, 0.19168262, -7.823352e-08, -0.19168262, -0.9814571, -9.499096e-08, -9.499095e-08, -7.8233526e-08, 1, -1.3747444, 4.4617844, 0.09055175)
+
+[node name="Sacrum_New4" parent="Skelly Pile/Skelly6" instance=ExtResource("33_w5dlf")]
+transform = Transform3D(-0.9814571, 0.19168262, -7.823352e-08, -0.19168262, -0.9814571, -9.499096e-08, -9.499095e-08, -7.8233526e-08, 1, -1.5129795, 4.936947, 0.09055178)
+
+[node name="Spine_New4" parent="Skelly Pile/Skelly6" instance=ExtResource("36_2pbcj")]
+transform = Transform3D(0.9846864, -0.17433561, -8.289823e-09, 0.17433561, 0.9846864, 6.9510833e-09, 6.9510877e-09, -8.28984e-09, 1, -0.38433647, -0.2602768, 0.20719405)
+
+[node name="BackRibs_New5" parent="Skelly Pile/Skelly6" instance=ExtResource("29_w0dcd")]
+transform = Transform3D(0.947991, 0.31829768, 1.6530976e-08, -0.31829762, 0.9479907, -1.3969839e-09, 3.678724e-08, 1.3969839e-09, 0.9999999, -1.2485886, 0.87298584, -0.3336239)
+
+[node name="BackRibs_New6" parent="Skelly Pile/Skelly6" instance=ExtResource("29_w0dcd")]
+transform = Transform3D(-0.7378597, 0.65639895, 0.15717122, 0.6633966, 0.74819684, -0.010325693, -0.12437299, 0.09664782, -0.98751736, -2.7969131, 1.6314278, -0.96373844)
+
+[node name="BackRibs_New7" parent="Skelly Pile/Skelly6" instance=ExtResource("29_w0dcd")]
+transform = Transform3D(-0.73785985, 0.65639895, 0.15717123, 0.6633966, 0.74819684, -0.010325715, -0.12437305, 0.09664781, -0.98751736, -3.0159912, 1.734766, -0.9103136)
+
+[node name="BackRibs_New8" parent="Skelly Pile/Skelly6" instance=ExtResource("29_w0dcd")]
+transform = Transform3D(-0.7378598, 0.65639895, 0.15717122, 0.6633966, 0.74819684, -0.0103257, -0.12437302, 0.096647814, -0.98751736, -2.9570885, 1.293148, -0.9662218)
+
+[node name="Sink2" parent="." instance=ExtResource("37_uq51k")]
+transform = Transform3D(0.020864367, 0, -0.5017855, 0, 0.5022191, 0, 0.5017855, 0, 0.020864367, 5.0670137, 5.1356845, 6.2903886)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Sink2"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Sink2/StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8249998, 0)
+shape = SubResource("BoxShape3D_gkdf6")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.270009, 6.5435476, -59.00425)
+stream = ExtResource("39_4ppc3")
+autoplay = true
+
+[connection signal="timeout" from="Event Manager/Timer" to="Event Manager" method="_on_timer_timeout"]
+[connection signal="flashlight_picked_up" from="Player" to="Event Manager" method="_on_player_flashlight_picked_up"]
 [connection signal="input_event" from="stringlightbulb/Area3D" to="Player" method="_on_bulb_input_event"]
 [connection signal="mouse_entered" from="stringlightbulb/Area3D" to="Player" method="_on_bulb_mouse_entered"]
 [connection signal="mouse_exited" from="stringlightbulb/Area3D" to="Player" method="_on_bulb_mouse_exited"]
@@ -293,5 +1571,6 @@ shape = SubResource("BoxShape3D_8eatj")
 [connection signal="body_exited" from="Flashlight/Area3D" to="Player" method="on_flashlight_body_exited"]
 
 [editable path="Player"]
+[editable path="Player/Monster"]
 [editable path="Big Cave Entrance"]
 [editable path="stringlightbulb"]
