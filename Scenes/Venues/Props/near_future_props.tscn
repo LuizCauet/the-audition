@@ -1,4 +1,4 @@
-[gd_scene load_steps=54 format=4 uid="uid://j87k8crb3f34"]
+[gd_scene load_steps=55 format=4 uid="uid://j87k8crb3f34"]
 
 [ext_resource type="PackedScene" uid="uid://cf24qp0rd0xx4" path="res://Models/beercancrushed.glb" id="1_2kuye"]
 [ext_resource type="PackedScene" uid="uid://8cq80dhajds0" path="res://Models/beercancrushedv2.glb" id="2_oa6hu"]
@@ -37,6 +37,7 @@
 [ext_resource type="PackedScene" uid="uid://outu23u8akk8" path="res://Models/Vat/Vat_With_CLone.tscn" id="35_eewkk"]
 [ext_resource type="PackedScene" uid="uid://c8nep6uep1itr" path="res://Models/Vat/BROKEN_LAB_TUBE.glb" id="36_60hqv"]
 [ext_resource type="PackedScene" uid="uid://cebxe5vg0pu8c" path="res://Models/Puddle/Puddle.glb" id="37_1v8sp"]
+[ext_resource type="Script" uid="uid://csdcukyrfuqiq" path="res://Scripts/PanelLight.gd" id="38_1v8sp"]
 
 [sub_resource type="Image" id="Image_t430j"]
 data = {
@@ -630,6 +631,31 @@ transform = Transform3D(-6.9501107e-09, 0, -0.159, 0, 0.159, 0, 0.159, 0, -6.950
 
 [node name="Puddle2" parent="LabRoom" instance=ExtResource("37_1v8sp")]
 transform = Transform3D(0.15866444, 0, -0.30092123, 0, 0.34018818, 0, 0.30092123, 0, 0.15866444, -3.3375616, 0.13325018, 4.731263)
+
+[node name="Panel Light" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5178243, 1.7016866, 3.0489612)
+light_color = Color(1, 0, 0, 1)
+light_energy = 2.445
+spot_range = 4.844
+spot_angle = 80.0
+script = ExtResource("38_1v8sp")
+on_time = 0.1
+off_time = 0.1
+on_energy = 0.5
+
+[node name="DJ SpotLight" type="SpotLight3D" parent="."]
+transform = Transform3D(0.6868466, 0.097834036, -0.7201875, 0.72680235, -0.09245564, 0.6805956, -5.490283e-09, -0.99089885, -0.13460883, -0.037693143, 2.608393, 0.22529125)
+light_color = Color(1, 0, 0, 1)
+light_energy = 3.29
+light_volumetric_fog_energy = 1.5
+spot_angle = 32.825687
+spot_angle_attenuation = 3.4822025
+
+[node name="CrowdLightRed" type="OmniLight3D" parent="."]
+transform = Transform3D(0.99117166, 0, -0.1325851, 0, 1, 0, 0.1325851, 0, 0.99117166, -0.009691983, 0.7979052, 2.3260534)
+light_color = Color(0.4632935, 0, 0.050901026, 1)
+light_energy = 1.252
+omni_range = 1.095
 
 [editable path="Hallway Props/Pipes/pipes_FORAUDITION2"]
 [editable path="Hallway Props/Pipes/pipes_FORAUDITION3"]
