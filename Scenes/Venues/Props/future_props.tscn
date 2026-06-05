@@ -29,7 +29,7 @@
 [ext_resource type="PackedScene" uid="uid://dmvr16gjo205j" path="res://Models/Fan_Separate/SeperatedFan.glb" id="29_2kuye"]
 [ext_resource type="PackedScene" uid="uid://dlr05ixyu5l2y" path="res://Models/Thermostat/thermostat.glb" id="30_n5dvw"]
 [ext_resource type="FontFile" uid="uid://f75ewrq77knp" path="res://Fonts/Digit Tech/DigitTech14-Regular.ttf" id="31_gvpw8"]
-[ext_resource type="Script" uid="uid://c87k82pahwtr" path="res://Models/Circle_Ad_Screen/ad_ring.gd" id="32_b265a"]
+[ext_resource type="Script" path="res://Models/Circle_Ad_Screen/ad_ring.gd" id="32_b265a"]
 [ext_resource type="PackedScene" uid="uid://bnbikjmvrsprs" path="res://Models/Camera_Chandelier/Security Camera Chandelier.glb" id="32_fh5y6"]
 [ext_resource type="Material" uid="uid://6ries0ma5ekl" path="res://Models/Circle_Ad_Screen/Ads/ad_texture.tres" id="33_gvpw8"]
 [ext_resource type="Script" uid="uid://j0fbic62nquh" path="res://Scripts/tv_manager.gd" id="34_fh5y6"]
@@ -533,8 +533,8 @@ spot_range = 1.195
 transform = Transform3D(0.57259077, 0.123954415, 0.81041664, 0.4703561, 0.75997114, -0.44856355, -0.6714946, 0.63802767, 0.37684965, 4.987079, 0.58233416, 5.6605463)
 light_color = Color(0.039215688, 0.105882354, 0.6156863, 1)
 light_energy = 7.689
-spot_range = 18.427
-spot_attenuation = 0.02
+spot_range = 9.0
+spot_attenuation = -0.2
 spot_angle = 33.13
 
 [node name="2FloorHighlight4" type="SpotLight3D" parent="Lighting"]
@@ -825,7 +825,7 @@ spot_angle = 21.512907
 [node name="TUBELIGHT" type="SpotLight3D" parent="Main Room Lights"]
 transform = Transform3D(0.99990255, 0, -0.01396212, 0, 1, 0, 0.01396212, 0, 0.99990255, 0.76847553, 1.131938, -0.23864293)
 light_color = Color(0.5921569, 0.94509804, 0.9882353, 1)
-light_energy = 14.757
+light_energy = 5.88
 spot_range = 4.32
 spot_angle = 49.29742
 

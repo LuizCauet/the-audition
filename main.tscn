@@ -3090,7 +3090,7 @@ script = ExtResource("37_1iygd")
 max_intensity = 0.4
 max_flicker_time = 0.1
 base_interval = 0.5
-future_color = Color(0, 0, 1, 1)
+future_color = Color(0.8, 0.9633333, 1, 1)
 
 [node name="Name" type="Label3D" parent="GreenRoom/Name Entering Device"]
 transform = Transform3D(0.07346193, 0.0032668945, 0.03842977, -2.8478025e-10, 0.08267276, -0.0070279646, -0.03856837, 0.006222518, 0.0731979, 5.566852, 1.0384977, 5.523249)
@@ -3354,7 +3354,7 @@ skeleton = NodePath("")
 [node name="SpotLight3D" type="SpotLight3D" parent="Stage/Meter"]
 transform = Transform3D(5.4289785e-08, -0.62304336, 0.08231294, 0.52043736, 0.04614075, 0.34924838, -0.35228312, 0.068164885, 0.5159541, 0.040737778, 0.28466344, 0.09067154)
 light_energy = 0.452
-spot_range = 1.6
+spot_range = 1.8
 spot_angle = 52.49774
 
 [node name="Meter2" type="CSGBox3D" parent="Stage"]
@@ -72160,7 +72160,6 @@ stream = ExtResource("20_uypp3")
 
 [node name="TV light" type="SpotLight3D" parent="TheFirst/GreenRoom"]
 transform = Transform3D(-0.83353895, 0.33414346, 0.43995568, -0.41759312, -0.9024583, -0.10575977, 0.36170268, -0.27187732, 0.89177006, 5.4443793, 1.033773, 5.7210054)
-visible = false
 light_color = Color(0.6392157, 0.57254905, 0.5254902, 1)
 light_energy = 1.907
 spot_range = 1.268
