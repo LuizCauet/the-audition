@@ -1,9 +1,10 @@
-[gd_scene load_steps=8 format=3 uid="uid://outu23u8akk8"]
+[gd_scene load_steps=9 format=3 uid="uid://outu23u8akk8"]
 
 [ext_resource type="PackedScene" uid="uid://c4etjti5rgcuv" path="res://Models/Vat/NORMAL_LAB_TUBE.glb" id="1_syc67"]
 [ext_resource type="PackedScene" uid="uid://gxlp1wxxn6ra" path="res://Models/Clone/CLONE_FINAL_RIGGED.glb" id="2_i8ym2"]
 [ext_resource type="PackedScene" uid="uid://ctvsrqe8crmyy" path="res://Models/Clone/CLone_Flesh_Rig_2.glb" id="3_a2t2x"]
 [ext_resource type="PackedScene" uid="uid://dfr6351xvrpj6" path="res://Models/Clone/SKINNNEDDONE.glb" id="4_1y416"]
+[ext_resource type="Script" uid="uid://cyipn5cevowbg" path="res://Models/Vat/random_buffer.gd" id="5_i8ym2"]
 
 [sub_resource type="Animation" id="Animation_56cbj"]
 resource_name = "bounce"
@@ -92,6 +93,7 @@ libraries = {
 &"": SubResource("AnimationLibrary_l0dba")
 }
 autoplay = "bounce"
+script = ExtResource("5_i8ym2")
 
 [editable path="Clone_Options/CLONE_FINAL_RIGGED"]
 [editable path="Clone_Options/CLone_Flesh_Rig_2"]
