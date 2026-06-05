@@ -6,6 +6,33 @@
 [ext_resource type="PackedScene" uid="uid://c8mn7apkaj8nn" path="res://Models/Juice Tube/JuiceArm1.6.glb" id="3_mb8da"]
 [ext_resource type="PackedScene" uid="uid://n2rdv342xqmf" path="res://Models/Juice Tube/JuiceLeg1.5.glb" id="4_mh6ty"]
 
+[sub_resource type="Animation" id="Animation_gq3i2"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
 [sub_resource type="Animation" id="Animation_6pypl"]
 resource_name = "spin"
 length = 2.25
@@ -35,8 +62,15 @@ tracks/1/keys = {
 "values": [Vector3(0, 0, 0), Vector3(0, 4.2601233, 0), Vector3(0, 7.014202, 0.044547677), Vector3(0, 8.051745, 2.9371042), Vector3(0, 8.051745, 4.2258434)]
 }
 
-[sub_resource type="Animation" id="Animation_gq3i2"]
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_n01av"]
+_data = {
+&"RESET": SubResource("Animation_gq3i2"),
+&"spin": SubResource("Animation_6pypl")
+}
+
+[sub_resource type="Animation" id="Animation_mb8da"]
 length = 0.001
+loop_mode = 2
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -48,24 +82,6 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [Vector3(0, 0, 0)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath(".:position")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector3(0, 0, 0)]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_n01av"]
-_data = {
-&"RESET": SubResource("Animation_gq3i2"),
-&"spin": SubResource("Animation_6pypl")
 }
 
 [sub_resource type="Animation" id="Animation_k46c0"]
@@ -83,22 +99,6 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Vector3(0, 0, 0), Vector3(0, 6.2831855, 0)]
-}
-
-[sub_resource type="Animation" id="Animation_mb8da"]
-length = 0.001
-loop_mode = 2
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:rotation")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector3(0, 0, 0)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_mh6ty"]
@@ -220,3 +220,5 @@ libraries = {
 &"": SubResource("AnimationLibrary_mh6ty")
 }
 autoplay = "spin"
+
+[editable path="Juice/Juice1_52"]
