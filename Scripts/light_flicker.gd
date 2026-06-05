@@ -6,6 +6,7 @@ extends Light3D
 @export var min_flicker_time := 0.03    # shortest flicker blink
 @export var max_flicker_time := 0.12    # longest flicker blink
 @export var base_interval := 0.2        # how often to *try* flickering
+var default_color = "b2d9b9"
 
 var _base_energy := 0.0
 
