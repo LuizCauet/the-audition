@@ -75,6 +75,11 @@ script = ExtResource("1_8eatj")
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_ri4iq")
 
+[node name="Debug OmniLight3D" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.6138268, 12.689524)
+visible = false
+omni_range = 60.629
+
 [node name="Main Shader" type="CanvasLayer" parent="."]
 
 [node name="ColorRect" type="ColorRect" parent="Main Shader"]
@@ -87,7 +92,7 @@ grow_vertical = 2
 mouse_filter = 2
 
 [node name="Player" parent="." instance=ExtResource("1_qwv7y")]
-transform = Transform3D(1.6303433, 0, 0, 0, 1.6303433, 0, 0, 0, 1.6303433, 0, 5.003194, 23.896555)
+transform = Transform3D(1.63, 0, 0, 0, 1.63, 0, 0, 0, 1.63, 0, 5, 23.897)
 script = ExtResource("2_gc3nt")
 can_move = false
 has_gravity = true
@@ -111,7 +116,7 @@ input_freefly = "freefly"
 visible = false
 
 [node name="Collider" parent="Player" index="1"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9439798, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.94397974, 0)
 
 [node name="Camera3D" parent="Player/Head" index="0"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.10228777, 0)
@@ -125,113 +130,117 @@ spot_angle = 37.312664
 [node name="idleAnimation" parent="Player" index="3"]
 autoplay = ""
 
-[node name="Cave_Modules" type="Node3D" parent="."]
+[node name="Old_Cave_Modules" type="Node3D" parent="."]
 
-[node name="Cave_Part_4_way_split2" parent="." instance=ExtResource("4_kpbna")]
+[node name="Cave_Part_4_way_split2" parent="Old_Cave_Modules" instance=ExtResource("4_kpbna")]
 transform = Transform3D(2.4, 0, 0, 0, 2.4, 0, 0, 0, 2.4, -15.5, 1.7, -1.9900761)
 
-[node name="Dead_End" parent="." instance=ExtResource("5_ri4iq")]
+[node name="Dead_End" parent="Old_Cave_Modules" instance=ExtResource("5_ri4iq")]
 transform = Transform3D(2.4, 0, 0, 0, 2.4, 0, 0, 0, 2.4, -15.5, 1.7, -31.6)
 
-[node name="straight" parent="." instance=ExtResource("6_v4f15")]
+[node name="straight" parent="Old_Cave_Modules" instance=ExtResource("6_v4f15")]
 transform = Transform3D(2.4, 0, 0, 0, 2.4, 0, 0, 0, 2.4, -28.5, 1.7, -37.4)
 
-[node name="upwards" parent="." instance=ExtResource("7_q6vw4")]
+[node name="upwards" parent="Old_Cave_Modules" instance=ExtResource("7_q6vw4")]
 transform = Transform3D(2.4, 0, 0, 0, 2.4, 0, 0, 0, 2.4, -28.5, 1.7, -17.800001)
 
-[node name="y_piece" parent="." instance=ExtResource("8_q4rbn")]
+[node name="y_piece" parent="Old_Cave_Modules" instance=ExtResource("8_q4rbn")]
 transform = Transform3D(2.4, 0, 0, 0, 2.4, 0, 0, 0, 2.4, -15.599999, 1.7, -16.9)
 
-[node name="Bend" parent="." instance=ExtResource("9_5hyb0")]
+[node name="Bend" parent="Old_Cave_Modules" instance=ExtResource("9_5hyb0")]
 transform = Transform3D(2.4, 0, 0, 0, 2.4, 0, 0, 0, 2.4, -28.5, 1.7, -0.8)
 
-[node name="Dead_End2" parent="." instance=ExtResource("5_ri4iq")]
-transform = Transform3D(-2.3999999, 0, -2.0981466e-07, 0, 2.3999999, 0, 2.0981466e-07, 0, -2.3999999, 0, 7, 6.500001)
-visible = false
+[node name="Dead_End2" parent="Old_Cave_Modules" instance=ExtResource("5_ri4iq")]
+transform = Transform3D(-2.3999999, 0, -2.0981466e-07, 0, 2.3999999, 0, 2.0981466e-07, 0, -2.3999999, -17.876823, 7, 6.5000024)
 
-[node name="upwards2" parent="." instance=ExtResource("7_q6vw4")]
-transform = Transform3D(-2.3999999, 0, -2.0981466e-07, 0, 2.3999999, 0, 2.0981466e-07, 0, -2.3999999, 0, 4.4, -3.6)
+[node name="upwards2" parent="Old_Cave_Modules" instance=ExtResource("7_q6vw4")]
+transform = Transform3D(-2.3999999, 0, -2.0981466e-07, 0, 2.3999999, 0, 2.0981466e-07, 0, -2.3999999, -7.4046342e-09, 4.335577, -3.684699)
 
-[node name="straight2" parent="." instance=ExtResource("6_v4f15")]
+[node name="straight2" parent="Old_Cave_Modules" instance=ExtResource("6_v4f15")]
 transform = Transform3D(2.4, 0, 0, 0, 2.4, 0, 0, 0, 2.4, 0, 1.7, -13)
 
-[node name="y_piece2" parent="." instance=ExtResource("8_q4rbn")]
+[node name="y_piece2" parent="Old_Cave_Modules" instance=ExtResource("8_q4rbn")]
 transform = Transform3D(-0.4167557, 0, -2.3635385, 0, 2.3999999, 0, 2.3635385, 0, -0.4167557, -0.599999, 1.7305119, -21.7)
 
-[node name="Bend2" parent="." instance=ExtResource("9_5hyb0")]
+[node name="Bend2" parent="Old_Cave_Modules" instance=ExtResource("9_5hyb0")]
 transform = Transform3D(-2.3999999, 0, -2.0981467e-07, 0, 2.3999999, 0, 2.0981467e-07, 0, -2.3999999, 3.4, 1.7, -28.600002)
 
-[node name="straight3" parent="." instance=ExtResource("6_v4f15")]
+[node name="straight3" parent="Old_Cave_Modules" instance=ExtResource("6_v4f15")]
 transform = Transform3D(-1.0490733e-07, 0, 2.3999999, 0, 2.3999999, 0, -2.3999999, 0, -1.0490733e-07, 11.100001, 1.7, -30.4583)
 
-[node name="Bend3" parent="." instance=ExtResource("9_5hyb0")]
+[node name="Bend3" parent="Old_Cave_Modules" instance=ExtResource("9_5hyb0")]
 transform = Transform3D(2.3999999, 0, 4.1962926e-07, 0, 2.3999999, 0, -4.1962926e-07, 0, 2.3999999, 18.80407, 1.7, -32.31116)
 
-[node name="straight4" parent="." instance=ExtResource("6_v4f15")]
+[node name="straight4" parent="Old_Cave_Modules" instance=ExtResource("6_v4f15")]
 transform = Transform3D(-2.3999999, 0, -2.0981464e-07, 0, 2.3999999, 0, 2.0981464e-07, 0, -2.3999999, 20.679937, 1.7, -40.004765)
 
-[node name="Cave_Part_4_way_split3" parent="." instance=ExtResource("4_kpbna")]
+[node name="Cave_Part_4_way_split3" parent="Old_Cave_Modules" instance=ExtResource("4_kpbna")]
 transform = Transform3D(2.4, 0, 0, 0, 2.4, 0, 0, 0, 2.4, 20.678133, 1.7, -49.547367)
 
-[node name="Dead_End3" parent="." instance=ExtResource("5_ri4iq")]
+[node name="Dead_End3" parent="Old_Cave_Modules" instance=ExtResource("5_ri4iq")]
 transform = Transform3D(3.1472197e-07, 0, -2.3999999, 0, 2.3999999, 0, 2.3999999, 0, 3.1472197e-07, 30.784653, 1.6327693, -49.52683)
 
-[node name="Bend4" parent="." instance=ExtResource("9_5hyb0")]
+[node name="Bend4" parent="Old_Cave_Modules" instance=ExtResource("9_5hyb0")]
 transform = Transform3D(-0.41675532, 0, -2.3635385, 0, 2.3999999, 0, 2.3635385, 0, -0.41675532, -6.424099, 1.7, -24.624144)
 
-[node name="straight5" parent="." instance=ExtResource("6_v4f15")]
+[node name="straight5" parent="Old_Cave_Modules" instance=ExtResource("6_v4f15")]
 transform = Transform3D(2.4, 0, 0, 0, 2.4, 0, 0, 0, 2.4, -7.8, 1.7, -32.2)
 
-[node name="straight6" parent="." instance=ExtResource("6_v4f15")]
+[node name="straight6" parent="Old_Cave_Modules" instance=ExtResource("6_v4f15")]
 transform = Transform3D(2.4, 0, 0, 0, 2.4, 0, 0, 0, 2.4, -7.8, 1.7, -41.5)
 
-[node name="straight7" parent="." instance=ExtResource("6_v4f15")]
+[node name="straight7" parent="Old_Cave_Modules" instance=ExtResource("6_v4f15")]
 transform = Transform3D(2.4, 0, 0, 0, 2.4, 0, 0, 0, 2.4, -7.8, 1.7, -41.5)
 
-[node name="y_piece3" parent="." instance=ExtResource("8_q4rbn")]
+[node name="y_piece3" parent="Old_Cave_Modules" instance=ExtResource("8_q4rbn")]
 transform = Transform3D(2.4, 0, 0, 0, 2.4, 0, 0, 0, 2.4, -7.799999, 1.7, -49.5)
 
-[node name="upwards3" parent="." instance=ExtResource("7_q6vw4")]
+[node name="upwards3" parent="Old_Cave_Modules" instance=ExtResource("7_q6vw4")]
 transform = Transform3D(-1.04907315e-07, 0, 2.3999999, 0, 2.3999999, 0, -2.3999999, 0, -1.04907315e-07, -17.199999, 4.3803377, -50.9)
 
-[node name="straight8" parent="." instance=ExtResource("6_v4f15")]
+[node name="straight8" parent="Old_Cave_Modules" instance=ExtResource("6_v4f15")]
 transform = Transform3D(-1.0490733e-07, 0, 2.6399999, 0, 2.3999999, 0, -2.3999999, 0, -1.15398066e-07, 10.699999, 1.7, -49.500004)
 
-[node name="straight9" parent="." instance=ExtResource("6_v4f15")]
+[node name="straight9" parent="Old_Cave_Modules" instance=ExtResource("6_v4f15")]
 transform = Transform3D(0.42399243, 0, 2.5963018, 0, 2.3999999, 0, -2.404581, 0, 0.45779794, 1.3999987, 1.7, -50.200005)
 
-[node name="Bend5" parent="." instance=ExtResource("9_5hyb0")]
+[node name="Bend5" parent="Old_Cave_Modules" instance=ExtResource("9_5hyb0")]
 transform = Transform3D(-1.0490733e-07, 0, 2.3999999, 0, 2.3999999, 0, -2.3999999, 0, -1.0490733e-07, 18.800001, 1.7, -57.200005)
 
-[node name="upwards4" parent="." instance=ExtResource("7_q6vw4")]
+[node name="upwards4" parent="Old_Cave_Modules" instance=ExtResource("7_q6vw4")]
 transform = Transform3D(-1.04907315e-07, 0, 2.3999999, 0, 2.3999999, 0, -2.3999999, 0, -1.04907315e-07, 11.189149, 4.4, -59)
 
-[node name="Bend6" parent="." instance=ExtResource("9_5hyb0")]
+[node name="Bend6" parent="Old_Cave_Modules" instance=ExtResource("9_5hyb0")]
 transform = Transform3D(3.14722e-07, 0, -2.3999999, 0, 2.3999999, 0, 2.3999999, 0, 3.14722e-07, 3.7000017, 6.9999995, -60.900005)
 
-[node name="Bend7" parent="." instance=ExtResource("9_5hyb0")]
+[node name="Bend7" parent="Old_Cave_Modules" instance=ExtResource("9_5hyb0")]
 transform = Transform3D(-5.2453663e-07, 0, 2.3999999, 0, 2.3999999, 0, -2.3999999, 0, -5.2453663e-07, 1.7657876e-06, 6.9999995, -66.50001)
 
-[node name="straight10" parent="." instance=ExtResource("6_v4f15")]
+[node name="straight10" parent="Old_Cave_Modules" instance=ExtResource("6_v4f15")]
 transform = Transform3D(-2.3841858e-07, 0, 2.591, 0, 2.3590002, 0, -2.4, 0, -1.7881393e-07, -7.4000006, 7, -68.241646)
 
-[node name="straight11" parent="." instance=ExtResource("6_v4f15")]
+[node name="straight11" parent="Old_Cave_Modules" instance=ExtResource("6_v4f15")]
 transform = Transform3D(-1.04907336e-07, 0, 2.4, 0, 2.4, 0, -2.4, 0, -1.04907336e-07, -17.322983, 7, -68.2)
 
-[node name="Bend8" parent="." instance=ExtResource("9_5hyb0")]
+[node name="Bend8" parent="Old_Cave_Modules" instance=ExtResource("9_5hyb0")]
 transform = Transform3D(-2.3999999, 0, -6.2944395e-07, 0, 2.3999999, 0, 6.2944395e-07, 0, -2.3999999, -24.96879, 7.0111003, -66.32132)
 
-[node name="Bend9" parent="." instance=ExtResource("9_5hyb0")]
+[node name="Bend9" parent="Old_Cave_Modules" instance=ExtResource("9_5hyb0")]
 transform = Transform3D(2.9802322e-07, 0, -2.3999999, 0, 2.3999999, 0, 2.3999999, 0, 2.9802322e-07, -24.786, 7, -52.776)
 
-[node name="straight12" parent="." instance=ExtResource("6_v4f15")]
+[node name="straight12" parent="Old_Cave_Modules" instance=ExtResource("6_v4f15")]
 transform = Transform3D(-2.4, 0, -2.9207015e-07, 0, 2.3590004, 0, 3.4332595e-07, 0, -2.5910003, -26.46123, 7.0066237, -58.728634)
 
 [node name="Big Cave Entrance" parent="." instance=ExtResource("10_v4f15")]
 transform = Transform3D(-1.0490733e-07, 0, 2.3999999, 0, 2.3999999, 0, -2.3999999, 0, -1.0490733e-07, 9.056293e-09, 7.747676, 11.078225)
 
+[node name="CollisionShape3D" parent="Big Cave Entrance/StaticBody3D" index="0"]
+debug_fill = false
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Big Cave Entrance/StaticBody3D" index="1"]
+
 [node name="ExitDoorTex" parent="." instance=ExtResource("11_w8i7m")]
-transform = Transform3D(5.2245312e-08, 0, -0.39841112, 0, 0.39841112, 0, 0.39841112, 0, 5.2245312e-08, 0, 5.2014103, 25.483524)
+transform = Transform3D(5.3563284e-08, 0, -0.4084617, 0, 0.4084617, 0, 0.4084617, 0, 5.3563284e-08, 0, 5.104066, 25.632072)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="ExitDoorTex"]
 
