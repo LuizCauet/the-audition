@@ -5,7 +5,10 @@ var colors = [Color.BLACK, Color.BLACK, Color.RED]
 var t = 0.0
 var mat: StandardMaterial3D
 
+@onready var Light_Manager = get_node("/root/Main/Managers/Light Panel Manager")
+
 func _ready():
+	Light_Manager.connect("flash_colors", self._set_colors)
 	mat = material_override
 	if mat == null:
 		mat = get_material()
@@ -13,6 +16,9 @@ func _ready():
 		mat = StandardMaterial3D.new()
 		mat.emission_enabled = true
 		material_override = mat
+
+func _set_colors(current_colors):
+	colors = current_colors
 
 func _process(delta):
 	if mat == null:
