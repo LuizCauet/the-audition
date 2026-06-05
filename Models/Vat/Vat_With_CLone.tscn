@@ -1,0 +1,100 @@
+[gd_scene load_steps=9 format=3 uid="uid://outu23u8akk8"]
+
+[ext_resource type="PackedScene" uid="uid://c4etjti5rgcuv" path="res://Models/Vat/NORMAL_LAB_TUBE.glb" id="1_syc67"]
+[ext_resource type="PackedScene" uid="uid://gxlp1wxxn6ra" path="res://Models/Clone/CLONE_FINAL_RIGGED.glb" id="2_i8ym2"]
+[ext_resource type="PackedScene" uid="uid://ctvsrqe8crmyy" path="res://Models/Clone/CLone_Flesh_Rig_2.glb" id="3_a2t2x"]
+[ext_resource type="PackedScene" uid="uid://dfr6351xvrpj6" path="res://Models/Clone/SKINNNEDDONE.glb" id="4_1y416"]
+[ext_resource type="Script" uid="uid://cyipn5cevowbg" path="res://Models/Vat/random_buffer.gd" id="5_i8ym2"]
+
+[sub_resource type="Animation" id="Animation_56cbj"]
+resource_name = "bounce"
+length = 40.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 10.1303, 19.998327, 30.063059, 40),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, -0.2908945, 0), Vector3(0, -0.2320162, -0.05158019), Vector3(0, -0.34479344, 0.041301943), Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_3u144"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_l0dba"]
+_data = {
+&"RESET": SubResource("Animation_3u144"),
+&"bounce": SubResource("Animation_56cbj")
+}
+
+[node name="NORMAL_LAB_TUBE" instance=ExtResource("1_syc67")]
+transform = Transform3D(0.159, 0, 0, 0, 0.159, 0, 0, 0, 0.159, 0, 0, 0)
+
+[node name="Clone_Options" type="Node3D" parent="." index="1"]
+
+[node name="CLONE_FINAL_RIGGED" parent="Clone_Options" index="0" instance=ExtResource("2_i8ym2")]
+transform = Transform3D(-1.5790063e-08, 0, 0.36123452, 0, 0.36123452, 0, -0.36123452, 0, -1.5790063e-08, -0.281, 4.081, 0)
+
+[node name="Skeleton3D" parent="Clone_Options/CLONE_FINAL_RIGGED/Combined" index="0"]
+bones/1/rotation = Quaternion(0.2, 0, 0, 0.999)
+bones/5/rotation = Quaternion(0.57, 0.06, 0.004, 0.998)
+bones/9/rotation = Quaternion(0.251, 0.083, -0.067, 0.994)
+bones/13/rotation = Quaternion(0.396, -0.083, 0.067, 0.994)
+bones/17/rotation = Quaternion(0.997, -0.015, 0, 1.218)
+bones/18/rotation = Quaternion(4.252, 0.001, -0.015, 0.998)
+bones/22/rotation = Quaternion(0.377, 0.015, 0, 0.238)
+bones/23/rotation = Quaternion(1.082, -0.001, 0.015, 0.428)
+
+[node name="CLone_Flesh_Rig_2" parent="Clone_Options" index="1" instance=ExtResource("3_a2t2x")]
+transform = Transform3D(-1.5790063e-08, 0, 0.36123452, 0, 0.36123452, 0, -0.36123452, 0, -1.5790063e-08, -0.2813599, 4.0810685, 1.2298632e-08)
+
+[node name="Skeleton3D" parent="Clone_Options/CLone_Flesh_Rig_2/FLESHRIG" index="0"]
+bones/1/rotation = Quaternion(0.2, 0, 0, 0.999)
+bones/5/rotation = Quaternion(0.57, 0.06, 0.004, 0.998)
+bones/9/rotation = Quaternion(0.251, 0.083, -0.067, 0.994)
+bones/13/rotation = Quaternion(0.396, -0.083, 0.067, 0.994)
+bones/17/rotation = Quaternion(0.997, -0.015, 0, 1.218)
+bones/18/rotation = Quaternion(4.252, 0.001, -0.015, 0.998)
+bones/22/rotation = Quaternion(0.377, 0.015, 0, 0.238)
+bones/23/rotation = Quaternion(1.082, -0.001, 0.015, 0.428)
+
+[node name="SKINNNEDDONE" parent="Clone_Options" index="2" instance=ExtResource("4_1y416")]
+transform = Transform3D(-1.5790063e-08, 0, 0.36123452, 0, 0.36123452, 0, -0.36123452, 0, -1.5790063e-08, -0.281, 4.081, 0)
+
+[node name="Skeleton3D" parent="Clone_Options/SKINNNEDDONE/RigV1" index="0"]
+bones/1/rotation = Quaternion(0.2, 0, 0, 0.999)
+bones/5/rotation = Quaternion(0.57, 0.06, 0.004, 0.998)
+bones/9/rotation = Quaternion(0.251, 0.083, -0.067, 0.994)
+bones/13/rotation = Quaternion(0.396, -0.083, 0.067, 0.994)
+bones/17/rotation = Quaternion(0.997, -0.015, 0, 1.218)
+bones/18/rotation = Quaternion(4.252, 0.001, -0.015, 0.998)
+bones/22/rotation = Quaternion(0.377, 0.015, 0, 0.238)
+bones/23/rotation = Quaternion(1.082, -0.001, 0.015, 0.428)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Clone_Options" index="3"]
+libraries = {
+&"": SubResource("AnimationLibrary_l0dba")
+}
+autoplay = "bounce"
+script = ExtResource("5_i8ym2")
+
+[editable path="Clone_Options/CLONE_FINAL_RIGGED"]
+[editable path="Clone_Options/CLone_Flesh_Rig_2"]
+[editable path="Clone_Options/SKINNNEDDONE"]
