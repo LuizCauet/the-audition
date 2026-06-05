@@ -3090,6 +3090,7 @@ script = ExtResource("37_1iygd")
 max_intensity = 0.4
 max_flicker_time = 0.1
 base_interval = 0.5
+future_color = Color(0, 0, 1, 1)
 
 [node name="Name" type="Label3D" parent="GreenRoom/Name Entering Device"]
 transform = Transform3D(0.07346193, 0.0032668945, 0.03842977, -2.8478025e-10, 0.08267276, -0.0070279646, -0.03856837, 0.006222518, 0.0731979, 5.566852, 1.0384977, 5.523249)
@@ -73441,6 +73442,7 @@ visible = false
 [connection signal="RANDOMIZE_AND_START_TIMER" from="." to="MainMenu" method="_on_main_randomize_and_start_timer"]
 [connection signal="chosen_variant_signal" from="." to="GreenRoom/Name Entering Device" method="_on_main_chosen_variant_signal"]
 [connection signal="chosen_variant_signal" from="." to="GreenRoom/Name Entering Device/PAPER/Names" method="_on_main_chosen_variant_signal"]
+[connection signal="chosen_variant_signal" from="." to="GreenRoom/Name Entering Device/KeyboardLight" method="_on_main_chosen_variant_signal"]
 [connection signal="chosen_variant_signal" from="." to="GreenRoom/Name Entering Device/Contestant Number and Date" method="_on_main_chosen_variant_signal"]
 [connection signal="chosen_variant_signal" from="." to="TheFirst/GreenRoom/Name Entering Device" method="_on_main_chosen_variant_signal"]
 [connection signal="chosen_variant_signal" from="." to="TheFirst/GreenRoom/Name Entering Device/PAPER/Names" method="_on_main_chosen_variant_signal"]

@@ -1,14 +1,18 @@
 extends Light3D
 
+@export_group("Light Flicker Settings")
 @export var min_intensity := 0.2        # lowest energy during flicker
 @export var max_intensity := 3.0        # normal brightness
 @export var flicker_chance := 0.25      # chance to flicker each cycle
 @export var min_flicker_time := 0.03    # shortest flicker blink
 @export var max_flicker_time := 0.12    # longest flicker blink
 @export var base_interval := 0.2        # how often to *try* flickering
-var default_color = "b2d9b9"
+@export_group("Light Color")
+@export var default_color : Color = Color("b2d9b9")
+@export var future_color : Color = Color("000000")
 
 var _base_energy := 0.0
+@onready var Main = get_node("/root/Main")
 
 func _ready():
 	_base_energy = light_energy
@@ -34,3 +38,12 @@ func flicker_loop() -> void:
 
 		# After flickering, restore normal light
 		light_energy = _base_energy
+
+
+func _on_main_chosen_variant_signal(variant: VariantResource) -> void:
+	light_color = default_color
+	var variant_id = variant.id
+	match variant_id:
+		"Future":
+			light_color = future_color
+	
