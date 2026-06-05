@@ -2,9 +2,9 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dflxga80hxuvl"
-path.s3tc="res://.godot/imported/BuyTheBurger.png-bd57042b8272f032ba140ff6ccb2d51a.s3tc.ctex"
-path.etc2="res://.godot/imported/BuyTheBurger.png-bd57042b8272f032ba140ff6ccb2d51a.etc2.ctex"
+uid="uid://cxyaynagpqmyk"
+path.s3tc="res://.godot/imported/Injured.png-073e1cc990af9c845fcccb5f7236ccc1.s3tc.ctex"
+path.etc2="res://.godot/imported/Injured.png-073e1cc990af9c845fcccb5f7236ccc1.etc2.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
@@ -12,8 +12,8 @@ metadata={
 
 [deps]
 
-source_file="res://Models/Circle_Ad_Screen/Ads/BuyTheBurger.png"
-dest_files=["res://.godot/imported/BuyTheBurger.png-bd57042b8272f032ba140ff6ccb2d51a.s3tc.ctex", "res://.godot/imported/BuyTheBurger.png-bd57042b8272f032ba140ff6ccb2d51a.etc2.ctex"]
+source_file="res://Models/Circle_Ad_Screen/Ads/Injured.png"
+dest_files=["res://.godot/imported/Injured.png-073e1cc990af9c845fcccb5f7236ccc1.s3tc.ctex", "res://.godot/imported/Injured.png-073e1cc990af9c845fcccb5f7236ccc1.etc2.ctex"]
 
 [params]
 

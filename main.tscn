@@ -1,4 +1,4 @@
-[gd_scene load_steps=333 format=4 uid="uid://c00klomkb2a75"]
+[gd_scene load_steps=332 format=4 uid="uid://c00klomkb2a75"]
 
 [ext_resource type="Texture2D" uid="uid://buupsjpi3x1v4" path="res://Textures/painted_concrete_02_4k.gltf/textures/painted_concrete_02_diff_4k.jpg" id="1_h2yge"]
 [ext_resource type="PackedScene" uid="uid://bs72ogkvdd7d6" path="res://Addons/proto_controller/proto_controller.tscn" id="1_ig7tw"]
@@ -102,7 +102,6 @@
 [ext_resource type="AudioStream" uid="uid://db0ne22p858gx" path="res://Audio/Individual Notes/C#6.ogg" id="58_cyx1q"]
 [ext_resource type="PackedScene" uid="uid://cmdqvp247nsl4" path="res://Models/DJ/dj_2.glb" id="58_qwt6e"]
 [ext_resource type="Texture2D" uid="uid://dynbmg42plkae" path="res://Models/Meter/Gauge_Meter_Update(1)_0.png" id="60_0wkqm"]
-[ext_resource type="Script" uid="uid://csdcukyrfuqiq" path="res://Scripts/PanelLight.gd" id="60_dij0e"]
 [ext_resource type="AudioStream" uid="uid://bo74jma6vq2br" path="res://Audio/SFX/nameplates_moving.ogg" id="62_l0gw7"]
 [ext_resource type="PackedScene" uid="uid://diqva5d06quve" path="res://Models/3DStuffChart-main/Modified/DJMainDesk.glb" id="63_sm6fg"]
 [ext_resource type="PackedScene" uid="uid://c1ivyasb52mw5" path="res://Models/3DStuffChart-main/Modified/DJSideDesk.glb" id="64_b17eg"]
@@ -3521,14 +3520,6 @@ script = ExtResource("28_0cp0l")
 transform = Transform3D(0.99899274, 0, -0.044874802, 0, 1, 0, 0.044874802, 0, 0.99899274, -1.532651, 0.91406006, 2.6684668)
 shape = SubResource("BoxShape3D_d2t1y")
 debug_fill = false
-
-[node name="DJ SpotLight" type="SpotLight3D" parent="Stage"]
-transform = Transform3D(0.6868466, 0.097834036, -0.7201875, 0.72680235, -0.09245564, 0.6805956, -5.490283e-09, -0.99089885, -0.13460883, -0.037693143, 2.608393, 0.22529125)
-light_color = Color(1, 0, 0, 1)
-light_energy = 3.29
-light_volumetric_fog_energy = 1.5
-spot_angle = 32.825687
-spot_angle_attenuation = 3.4822025
 
 [node name="Speakers" type="Node3D" parent="Stage"]
 
@@ -74918,23 +74909,6 @@ bones/62/rotation = Quaternion(0.47090912, 0.038124323, -0.020375263, 0.881122)
 bones/63/position = Vector3(9.298325e-06, 62.467922, 1.66893e-05)
 bones/63/rotation = Quaternion(0.29617772, 0.09714529, -0.030296171, 0.94969666)
 bones/64/position = Vector3(3.0636787e-05, 25.076574, -5.2452087e-06)
-
-[node name="CrowdLightRed" type="OmniLight3D" parent="Stage"]
-transform = Transform3D(0.99117166, 0, -0.1325851, 0, 1, 0, 0.1325851, 0, 0.99117166, -0.009691983, 0.7979052, 2.3260534)
-light_color = Color(0.4632935, 0, 0.050901026, 1)
-light_energy = 1.252
-omni_range = 1.095
-
-[node name="Panel Light" type="SpotLight3D" parent="Stage"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5178243, 1.7016866, 3.0489612)
-light_color = Color(1, 0, 0, 1)
-light_energy = 2.445
-spot_range = 4.844
-spot_angle = 80.0
-script = ExtResource("60_dij0e")
-on_time = 0.1
-off_time = 0.1
-on_energy = 0.5
 
 [node name="stairs2" parent="Stage" instance=ExtResource("112_8dc3g")]
 transform = Transform3D(-2.3008224e-09, 0, -0.1341214, 0, 0.05263669, 0, 0.052636698, 0, -5.862631e-09, -1.5009232, 0.4094841, 4.1804914)
