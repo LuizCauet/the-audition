@@ -764,7 +764,9 @@ text = "."
 outline_size = 0
 script = ExtResource("26_05f7x")
 
-[node name="Panel Light" type="SpotLight3D" parent="."]
+[node name="Main Room Lights" type="Node3D" parent="."]
+
+[node name="Panel Light" type="SpotLight3D" parent="Main Room Lights"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5178243, 1.7016866, 3.0489612)
 light_color = Color(1, 0, 0, 1)
 light_energy = 2.445
@@ -775,15 +777,15 @@ on_time = 0.1
 off_time = 0.1
 on_energy = 0.5
 
-[node name="DJ SpotLight" type="SpotLight3D" parent="."]
-transform = Transform3D(0.6868466, 0.097834036, -0.7201875, 0.72680235, -0.09245564, 0.6805956, -5.490283e-09, -0.99089885, -0.13460883, -0.037693143, 2.608393, 0.22529125)
+[node name="DJ SpotLight" type="SpotLight3D" parent="Main Room Lights"]
+transform = Transform3D(0.6868467, 0.09783403, -0.7201876, 0.7268024, -0.09245565, 0.6805956, -5.4902833e-09, -0.99089885, -0.13460886, -0.037693143, 2.608393, 0.22529125)
 light_color = Color(1, 0, 0, 1)
 light_energy = 3.29
 light_volumetric_fog_energy = 1.5
 spot_angle = 32.825687
 spot_angle_attenuation = 3.4822025
 
-[node name="CrowdLightRed" type="OmniLight3D" parent="."]
+[node name="CrowdLightRed" type="OmniLight3D" parent="Main Room Lights"]
 transform = Transform3D(0.99117166, 0, -0.1325851, 0, 1, 0, 0.1325851, 0, 0.99117166, -0.009691983, 0.7979052, 2.3260534)
 light_color = Color(0.4632935, 0, 0.050901026, 1)
 light_energy = 1.252

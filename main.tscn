@@ -1,4 +1,4 @@
-[gd_scene load_steps=332 format=4 uid="uid://c00klomkb2a75"]
+[gd_scene load_steps=333 format=4 uid="uid://c00klomkb2a75"]
 
 [ext_resource type="Texture2D" uid="uid://buupsjpi3x1v4" path="res://Textures/painted_concrete_02_4k.gltf/textures/painted_concrete_02_diff_4k.jpg" id="1_h2yge"]
 [ext_resource type="PackedScene" uid="uid://bs72ogkvdd7d6" path="res://Addons/proto_controller/proto_controller.tscn" id="1_ig7tw"]
@@ -12,6 +12,7 @@
 [ext_resource type="Script" uid="uid://chm7secalkf7v" path="res://Scripts/Tutorial.gd" id="3_yjja3"]
 [ext_resource type="Material" uid="uid://du6haphlfafh" path="res://Materials/BigWall.tres" id="4_7mycd"]
 [ext_resource type="Material" uid="uid://d3gttutmgwt6g" path="res://Materials/Ceiling.tres" id="4_lquwl"]
+[ext_resource type="Script" uid="uid://cmijxgwa6ywcb" path="res://Scripts/light_panel_manger.gd" id="4_p5pln"]
 [ext_resource type="Environment" uid="uid://dxyivphinxpfj" path="res://AuditionWorldEnvironment.tres" id="4_wy5fy"]
 [ext_resource type="Material" uid="uid://d1sm8gymxu7sg" path="res://Materials/MainFloor.tres" id="5_272bh"]
 [ext_resource type="FontFile" uid="uid://dx8e5y26lcoj7" path="res://Fonts/CAT DyFa/CAT_DyFa.ttf" id="7_yvsr8"]
@@ -2435,6 +2436,9 @@ script = ExtResource("2_vieuh")
 [node name="Tutorial Manager" type="Node" parent="Managers"]
 script = ExtResource("3_yjja3")
 
+[node name="Light Panel Manager" type="Node" parent="Managers"]
+script = ExtResource("4_p5pln")
+
 [node name="Eyelid Shader" type="CanvasLayer" parent="."]
 layer = 3
 visible = false
@@ -3482,14 +3486,12 @@ script = ExtResource("19_4k2k6")
 
 [node name="TEXT PANEL" type="CSGBox3D" parent="Stage/Light Panels"]
 transform = Transform3D(2.9, 0, 0, 0, 1.0141042e-08, -2.9, 0, -0.232, -1.2676303e-07, 3.2147422, 1.6784487, 3.4652057)
-visible = false
 size = Vector3(2.5719483, 0.2, 1.0758178)
 material = SubResource("StandardMaterial3D_4lmeg")
 script = ExtResource("26_h8e4i")
 
 [node name="Label3D" type="Label3D" parent="Stage/Light Panels/TEXT PANEL"]
-transform = Transform3D(-1.808166, -3.0493018e-07, 4.9002943e-14, 6.811748e-14, -3.9153015e-06, -1, 1.580751e-07, -3.4879901, 1.1225096e-06, 0.015190244, 1.689765, -0.033694386)
-visible = false
+transform = Transform3D(-1.808166, -3.0493018e-07, 4.9002943e-14, 6.811748e-14, -3.915302e-06, -1, 1.580751e-07, -3.4879901, 1.1225097e-06, 0.015190244, 0.11383915, -0.033694386)
 text = "MAKE"
 font = SubResource("FontFile_come4")
 font_size = 100
