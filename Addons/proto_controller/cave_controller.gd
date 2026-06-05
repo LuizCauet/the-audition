@@ -8,6 +8,8 @@ extends CharacterBody3D
 
 ## Can we move around?
 @export var can_move : bool = true
+## Can look?
+@export var can_look : bool = true
 ## Are we affected by gravity?
 @export var has_gravity : bool = true
 ## Can we press to jump?
@@ -68,7 +70,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if not flashlight_grabbed and near_flashlight and Input.is_action_just_pressed("Interact"):
 		grab_flashlight()
 	# Look around
-	if mouse_captured and event is InputEventMouseMotion:
+	if can_look and mouse_captured and event is InputEventMouseMotion:
 		rotate_look(event.relative)
 	
 	# Toggle freefly mode
@@ -77,8 +79,12 @@ func _unhandled_input(event: InputEvent) -> void:
 			enable_freefly()
 		else:
 			disable_freefly()
+			
+var stop_physics : bool = false
 
 func _physics_process(delta: float) -> void:
+	if stop_physics:
+		return
 	# If freeflying, handle freefly and nothing else
 	if can_freefly and freeflying:
 		var input_dir := Input.get_vector(input_left, input_right, input_forward, input_back)
@@ -119,7 +125,6 @@ func _physics_process(delta: float) -> void:
 	
 	# Use velocity to actually move
 	move_and_slide()
-
 
 ## Rotate us to look around.
 ## Base of controller rotates around y (left/right). Head rotates around x (up/down).
@@ -192,10 +197,14 @@ func on_flashlight_body_exited(_body: Node3D) -> void:
 @onready var flashlight_light : SpotLight3D = $Head/Flashlight
 var flashlight_grabbed : bool = false
 
+signal flashlight_picked_up
+@onready var player_sfx = $"NearPlayer SFX/AnimationPlayer"
 func grab_flashlight():
 	flashlight_model.visible = false
 	flashlight_light.visible = true
 	flashlight_grabbed = true
+	player_sfx.play("flashlight_click")
+	emit_signal("flashlight_picked_up")
 #endregion
 
 #region Light Bulb Interaction
@@ -212,5 +221,6 @@ func _on_bulb_input_event(_camera: Node, event: InputEvent, _event_position: Vec
 		lightbulb.visible = true
 		capture_mouse()
 		can_move = true
+		$"../stringlightbulb/Click".play()
 
 #endregion
