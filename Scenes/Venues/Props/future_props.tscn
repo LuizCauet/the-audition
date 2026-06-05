@@ -1,4 +1,4 @@
-[gd_scene load_steps=58 format=4 uid="uid://c0mbfo1uijrf1"]
+[gd_scene load_steps=59 format=4 uid="uid://c0mbfo1uijrf1"]
 
 [ext_resource type="PackedScene" uid="uid://cf24qp0rd0xx4" path="res://Models/beercancrushed.glb" id="1_25yo7"]
 [ext_resource type="PackedScene" uid="uid://8cq80dhajds0" path="res://Models/beercancrushedv2.glb" id="2_wsqf6"]
@@ -33,6 +33,7 @@
 [ext_resource type="Material" uid="uid://6ries0ma5ekl" path="res://Models/Circle_Ad_Screen/Ads/ad_texture.tres" id="33_gvpw8"]
 [ext_resource type="Script" uid="uid://j0fbic62nquh" path="res://Scripts/tv_manager.gd" id="34_fh5y6"]
 [ext_resource type="Shader" uid="uid://bp1r6cvfmgfh5" path="res://Scripts/tvshader_future.gdshader" id="35_2s636"]
+[ext_resource type="Script" uid="uid://csdcukyrfuqiq" path="res://Scripts/PanelLight.gd" id="35_3xspv"]
 [ext_resource type="PackedScene" uid="uid://c5xl571ljpvyf" path="res://Models/FutureExitDoor/furturedoor_smooth.glb" id="35_b265a"]
 
 [sub_resource type="Image" id="Image_2s636"]
@@ -762,6 +763,31 @@ modulate = Color(0.54640853, 7.3399394e-07, 3.85046e-07, 1)
 text = "."
 outline_size = 0
 script = ExtResource("26_05f7x")
+
+[node name="Panel Light" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5178243, 1.7016866, 3.0489612)
+light_color = Color(1, 0, 0, 1)
+light_energy = 2.445
+spot_range = 4.844
+spot_angle = 80.0
+script = ExtResource("35_3xspv")
+on_time = 0.1
+off_time = 0.1
+on_energy = 0.5
+
+[node name="DJ SpotLight" type="SpotLight3D" parent="."]
+transform = Transform3D(0.6868466, 0.097834036, -0.7201875, 0.72680235, -0.09245564, 0.6805956, -5.490283e-09, -0.99089885, -0.13460883, -0.037693143, 2.608393, 0.22529125)
+light_color = Color(1, 0, 0, 1)
+light_energy = 3.29
+light_volumetric_fog_energy = 1.5
+spot_angle = 32.825687
+spot_angle_attenuation = 3.4822025
+
+[node name="CrowdLightRed" type="OmniLight3D" parent="."]
+transform = Transform3D(0.99117166, 0, -0.1325851, 0, 1, 0, 0.1325851, 0, 0.99117166, -0.009691983, 0.7979052, 2.3260534)
+light_color = Color(0.4632935, 0, 0.050901026, 1)
+light_energy = 1.252
+omni_range = 1.095
 
 [editable path="Hallway Props/Pipes/pipes_FORAUDITION4"]
 [editable path="Hallway Props/Pipes/pipes_FORAUDITION5"]
