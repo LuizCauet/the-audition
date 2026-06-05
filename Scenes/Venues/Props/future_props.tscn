@@ -349,10 +349,11 @@ transform = Transform3D(0.03613973, 4.440892e-16, 2.842171e-14, -3.330669e-16, 0
 transform = Transform3D(0.019602632, 4.440892e-16, 0.03036144, 2.4322784e-16, 0.03613973, -1.0828016e-14, -0.03036144, 4.4408926e-16, 0.019602632, 5.674526, 0.17315516, 4.3865705)
 
 [node name="brokenbeerbottle3" parent="." instance=ExtResource("4_g33tv")]
-transform = Transform3D(0.032406874, -3.9030135e-16, -0.015996072, 2.4322781e-16, 0.036139727, -1.0828015e-14, 0.015996072, 4.920318e-16, 0.032406874, 4.434524, 0.17169765, 4.597287)
+transform = Transform3D(0.032406874, -3.9030135e-16, -0.015996072, 2.4322781e-16, 0.036139727, -1.0828015e-14, 0.015996072, 4.920318e-16, 0.032406874, 4.3198514, 0.17169765, 4.597287)
 
 [node name="brokenbeerbottle4" parent="." instance=ExtResource("4_g33tv")]
 transform = Transform3D(-0.0024385406, -3.9030135e-16, 0.03605736, 5.75597e-16, 0.036139727, -9.791439e-15, -0.03605736, 4.920318e-16, -0.0024385406, 4.1382713, 0.17169765, 4.7383738)
+visible = false
 
 [node name="cigarettebox" parent="." instance=ExtResource("12_nxhy1")]
 transform = Transform3D(0.024902022, -0.02100388, 0.0072227865, 0, 0.010850986, 0.03155469, -0.022211073, -0.023548577, 0.0080978535, 4.870517, 0.7781566, 4.51357)
@@ -383,21 +384,25 @@ transform = Transform3D(0.022064924, 0, 0, 0, 0.022064924, 0, 0, 0, 0.022064924,
 
 [node name="beercancrushed" parent="." instance=ExtResource("1_25yo7")]
 transform = Transform3D(0.024544775, 3.9373936e-05, -2.261725e-05, 0, 0.012225633, 0.021283371, 4.5407563e-05, -0.021283334, 0.012225613, 4.47517, 0.1733322, 4.5541883)
+visible = false
 
 [node name="beercancrushed2" parent="." instance=ExtResource("1_25yo7")]
 transform = Transform3D(0.022486806, 0, -0.009838267, -6.414425e-17, 0.024544815, 8.1356323e-16, 0.009838267, 1.6002906e-16, 0.022486806, 4.6198335, 0.1733322, 4.4555783)
+visible = false
 
 [node name="beercancrushed3" parent="." instance=ExtResource("1_25yo7")]
 transform = Transform3D(0.022486806, 0, -0.009838267, -6.414425e-17, 0.024544815, 8.1356323e-16, 0.009838267, 1.6002906e-16, 0.022486806, 5.7004285, 0.1733322, 4.1930237)
 
 [node name="beerbottlenocap" parent="." instance=ExtResource("14_05mvi")]
 transform = Transform3D(0.02328732, 0, 0.034021735, 0, 0.04122836, 0, -0.034021735, 0, 0.02328732, 4.5652957, 0.16878387, 4.196859)
+visible = false
 
 [node name="beerbottlenocap2" parent="." instance=ExtResource("14_05mvi")]
 transform = Transform3D(-0.04110536, 0, 0.0031823702, 0, 0.04122836, 0, -0.0031823702, 0, -0.04110536, 4.399319, 0.16878387, 4.196859)
 
 [node name="beerbottlenocap3" parent="." instance=ExtResource("14_05mvi")]
 transform = Transform3D(-0.039059356, -0.012970946, 0.0024288886, -0.012862121, 0.03911669, 0.0020562056, -0.002951391, 0.0011902825, -0.04110536, 4.174162, 0.18466789, 4.5047565)
+visible = false
 
 [node name="beerbottlenocap4" parent="." instance=ExtResource("14_05mvi")]
 transform = Transform3D(0.041228365, 0, 0, 0, 0.04122836, 0, 0, 0, 0.041228365, 6.1952863, 0.17355563, 4.5938826)
@@ -483,19 +488,19 @@ omni_range = 0.852
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5705814, 0.95186746, 4.476033)
 light_color = Color(0, 0.28235295, 0.5137255, 1)
 light_energy = 5.313
-omni_range = 0.8
+omni_range = 0.70183
 
 [node name="Hallway Yellow" type="OmniLight3D" parent="Lighting"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.987, 1.539, 5.2354107)
-light_color = Color(0, 0.28235295, 0.5137255, 1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.987, 1.539, 5.179757)
+light_color = Color(6.545782e-06, 0.8349948, 0.9783396, 1)
 distance_fade_enabled = true
 distance_fade_begin = 0.0
 distance_fade_length = 5.0
-omni_range = 2.0
+omni_range = 1.2
 
 [node name="Hallway Yellow2" type="OmniLight3D" parent="Lighting"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.19729996, 1.53946, 5.235)
-light_color = Color(0, 0.28235295, 0.5137255, 1)
+light_color = Color(0.039215688, 0.105882354, 0.6156863, 1)
 distance_fade_enabled = true
 distance_fade_begin = 0.0
 distance_fade_length = 5.0
@@ -503,44 +508,55 @@ omni_range = 2.0
 script = ExtResource("28_37vdl")
 
 [node name="Hallway Green2" type="OmniLight3D" parent="Lighting"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8835692, 1.4756765, 5.2032046)
-light_color = Color(0, 0.28235295, 0.5137255, 1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5983434, 1.1545178, 5.2032046)
+light_color = Color(0.28235295, 0.6392157, 1, 1)
+light_energy = 0.5
 distance_fade_enabled = true
 distance_fade_begin = 0.0
 distance_fade_length = 4.0
-omni_range = 1.7824309
+omni_range = 1.5745636
 
 [node name="FloorHighlight" type="SpotLight3D" parent="Lighting"]
-transform = Transform3D(0.86140484, -0.10319777, 0.49732468, -0.20399499, 0.82640815, 0.5248196, -0.46515337, -0.5535339, 0.69082016, 5.1838675, 0.56510925, 5.6174974)
-light_energy = 0.114
-spot_range = 1.9
+transform = Transform3D(0.80375046, -0.10050651, 0.58641607, 0.09935906, 0.9944618, 0.03425894, -0.5866116, 0.030730102, 0.8092853, 5.1838675, 0.21191928, 5.6174974)
+light_color = Color(0.039215688, 0.105882354, 0.6156863, 1)
+light_energy = 16.0
+spot_range = 1.9014453
+spot_angle = 19.91564
 
 [node name="FloorHighlight2" type="SpotLight3D" parent="Lighting"]
 transform = Transform3D(-0.98146343, -0.16394943, 0.09924782, -0.06420978, 0.76923114, 0.6357363, -0.1805731, 0.6175792, -0.7654994, 5.782629, 1.1853372, 4.423718)
+visible = false
 light_energy = 0.07
 spot_range = 1.195
 
 [node name="2FloorHighlight3" type="SpotLight3D" parent="Lighting"]
 transform = Transform3D(0.57259077, 0.123954415, 0.81041664, 0.4703561, 0.75997114, -0.44856355, -0.6714946, 0.63802767, 0.37684965, 4.987079, 0.58233416, 5.6605463)
-light_energy = 0.155
-spot_range = 1.6993285
+light_color = Color(0.039215688, 0.105882354, 0.6156863, 1)
+light_energy = 7.689
+spot_range = 18.427
+spot_attenuation = 0.02
 spot_angle = 33.13
 
 [node name="2FloorHighlight4" type="SpotLight3D" parent="Lighting"]
 transform = Transform3D(0.6060477, 0.12944354, 0.78482527, -0.2270133, 0.9737808, 0.014692787, -0.7623459, -0.18707031, 0.6195429, 6.1068826, 1.6092906, 5.1422477)
+visible = false
 light_color = Color(0.7607843, 0.69803923, 0.6, 1)
 light_energy = 0.3
 spot_range = 1.607
 
 [node name="FloorHighlight3" type="SpotLight3D" parent="Lighting"]
-transform = Transform3D(0.8788372, -0.111505896, -0.46390873, 0.09351351, 0.99370456, -0.061694868, 0.4678676, 0.010838019, 0.88373196, 6.087736, 0.4687457, 5.6984324)
-light_energy = 0.07
-spot_range = 1.55
+transform = Transform3D(0.82269764, -0.12911326, -0.553623, 0.017132863, 0.97905576, -0.20287076, 0.568221, 0.1574161, 0.80767876, 6.087736, 0.4687457, 5.6984324)
+light_color = Color(0.028240575, 0.08444918, 0.53119576, 1)
+light_energy = 1.826
+spot_range = 1.899
 
 [node name="FloorHighlight4" type="SpotLight3D" parent="Lighting"]
-transform = Transform3D(0.96898794, 0.22020704, 0.112122074, -0.11696632, 0.8084168, -0.57687193, -0.21767253, 0.5458675, 0.8091028, 5.6333303, 0.39339316, 5.5008492)
-light_energy = 0.07
-spot_range = 1.1
+transform = Transform3D(0.50930494, 0.33651033, 0.79206645, -0.047638595, 0.9299932, -0.36447662, -0.8592666, 0.14789684, 0.489681, 5.6333303, 0.15729254, 5.5008492)
+light_color = Color(0.039215688, 0.105882354, 0.6156863, 1)
+light_energy = 7.245
+spot_range = 1.3
+spot_attenuation = -10.0
+spot_angle = 45.525867
 
 [node name="Mirror3" parent="." instance=ExtResource("28_4380p")]
 transform = Transform3D(-3.2882719e-09, 7.9224166e-10, -0.17565177, 0.008438048, 0.16158246, 0, 0.07522689, -0.018124375, -7.677983e-09, 5.305818, 0.8055591, 4.2469616)
@@ -602,29 +618,29 @@ outline_size = 0
 script = ExtResource("26_05f7x")
 
 [node name="HallwayLights" parent="." instance=ExtResource("8_fdeq6")]
-transform = Transform3D(-1.944087e-08, 0, 0.59576964, -3.888174e-08, -0.44475526, -2.2766566e-15, 0.44475526, -3.888174e-08, 2.6041919e-08, 5.482756, 1.708224, 4.676998)
+transform = Transform3D(-1.944087e-08, 0, 0.59576964, -3.888174e-08, -0.44475526, -2.2766566e-15, 0.44475526, -3.888174e-08, 2.6041919e-08, 5.3880634, 1.708224, 4.623162)
 
 [node name="OmniLight3D" type="OmniLight3D" parent="HallwayLights"]
 transform = Transform3D(-1, 1.509958e-07, -6.5263045e-08, -1.509958e-07, -1, -2.8527381e-15, -6.5263045e-08, 7.0017073e-15, 1, 0.001420389, 0.30198935, -0.82417387)
-light_color = Color(0, 0.28235295, 0.5137255, 1)
+light_color = Color(0, 0.44139686, 0.7780574, 1)
 light_energy = 0.25
 omni_range = 2.0
 
 [node name="OmniLight3D2" type="OmniLight3D" parent="HallwayLights"]
 transform = Transform3D(-1, 1.509958e-07, -6.5263045e-08, -1.509958e-07, -1, -2.8527381e-15, -6.5263045e-08, 7.0017073e-15, 1, 0.0014203592, 0.30198935, -0.36739582)
-light_color = Color(0, 0.28235295, 0.5137255, 1)
+light_color = Color(0, 0.4003054, 0.7110082, 1)
 light_energy = 0.25
 omni_range = 2.0
 
 [node name="OmniLight3D3" type="OmniLight3D" parent="HallwayLights"]
 transform = Transform3D(-1, 1.509958e-07, -6.5263045e-08, -1.509958e-07, -1, -2.8527381e-15, -6.5263045e-08, 7.0017073e-15, 1, 0.0014203306, 0.30198935, 0.07189089)
-light_color = Color(0, 0.28235295, 0.5137255, 1)
+light_color = Color(0.039215688, 0.105882354, 0.6156863, 1)
 light_energy = 0.25
 omni_range = 2.0
 
 [node name="OmniLight3D4" type="OmniLight3D" parent="HallwayLights"]
-transform = Transform3D(-1, 1.509958e-07, -6.5263045e-08, -1.509958e-07, -1, -2.8527381e-15, -6.5263045e-08, 7.0017073e-15, 1, 0.0014202963, 0.30198935, 0.5975576)
-light_color = Color(0, 0.28235295, 0.5137255, 1)
+transform = Transform3D(-2.2484276, 3.3950312e-07, -1.9656379e-07, -3.3950312e-07, -2.2484276, -8.592074e-15, -1.4673924e-07, 1.5742832e-14, 1.6785011, 0.001420021, 0.30198932, 0.59755707)
+light_color = Color(0.025313502, 0.07902997, 0.5039327, 1)
 light_energy = 0.25
 omni_range = 2.0
 
@@ -632,26 +648,26 @@ omni_range = 2.0
 transform = Transform3D(0.44475526, -3.888174e-08, -1.7763568e-15, -3.888174e-08, -0.44475526, -2.2766568e-15, 1.7763568e-15, 1.699575e-15, -0.59576964, 4.631116, 1.708224, 5.4250383)
 
 [node name="OmniLight3D" type="OmniLight3D" parent="HallwayLights2"]
-transform = Transform3D(-1, 1.509958e-07, -6.5263045e-08, -1.509958e-07, -1, -2.8527381e-15, -6.5263045e-08, 7.0017073e-15, 1, 0.001420389, 0.30198935, -0.82417387)
-light_color = Color(0, 0.28235295, 0.5137255, 1)
+transform = Transform3D(-2.2484276, 3.3950312e-07, -1.9656378e-07, -3.3950312e-07, -2.2484276, -8.592074e-15, -1.4673921e-07, 1.5742832e-14, 1.6785011, 0.001420021, 0.30198932, -0.8241739)
+light_color = Color(0.068051316, 0.63207376, 0.9583034, 1)
 light_energy = 0.25
 omni_range = 2.0
 
 [node name="OmniLight3D2" type="OmniLight3D" parent="HallwayLights2"]
-transform = Transform3D(-1, 1.509958e-07, -6.5263045e-08, -1.509958e-07, -1, -2.8527381e-15, -6.5263045e-08, 7.0017073e-15, 1, 0.0014203592, 0.30198935, -0.36739582)
-light_color = Color(0, 0.28235295, 0.5137255, 1)
+transform = Transform3D(-2.2484276, 3.3950312e-07, -1.9656378e-07, -3.3950312e-07, -2.2484276, -8.592074e-15, -1.4673921e-07, 1.5742832e-14, 1.6785011, 0.001420021, 0.30198932, -0.36739635)
+light_color = Color(0.47951704, 0.7727963, 0.99701065, 1)
 light_energy = 0.25
 omni_range = 2.0
 
 [node name="OmniLight3D3" type="OmniLight3D" parent="HallwayLights2"]
 transform = Transform3D(-1, 1.509958e-07, -6.5263045e-08, -1.509958e-07, -1, -2.8527381e-15, -6.5263045e-08, 7.0017073e-15, 1, 0.0014203306, 0.30198935, 0.07189089)
-light_color = Color(0, 0.28235295, 0.5137255, 1)
+light_color = Color(0.3780062, 0.7443351, 0.99627715, 1)
 light_energy = 0.25
 omni_range = 2.0
 
 [node name="OmniLight3D4" type="OmniLight3D" parent="HallwayLights2"]
 transform = Transform3D(-1, 1.509958e-07, -6.5263045e-08, -1.509958e-07, -1, -2.8527381e-15, -6.5263045e-08, 7.0017073e-15, 1, 0.0014202963, 0.30198935, 0.5975576)
-light_color = Color(0, 0.28235295, 0.5137255, 1)
+light_color = Color(0.0001297605, 0.55972534, 0.98130983, 1)
 light_energy = 0.25
 omni_range = 2.0
 
@@ -690,7 +706,7 @@ script = ExtResource("34_fh5y6")
 size = Vector2i(1920, 1080)
 
 [node name="CCTV" type="Camera3D" parent="TvManager/TVViewport"]
-transform = Transform3D(0.728144, 0.3418, -0.594121, 1.49012e-08, 0.866792, 0.498669, 0.685425, -0.363103, 0.631149, -0.358184, 2.7591, 3.26813)
+transform = Transform3D(0.72814363, 0.34180027, -0.59412074, 1.4901193e-08, 0.86679226, 0.49866942, 0.6854247, -0.36310294, 0.6311493, -0.358184, 2.7591, 3.26813)
 
 [node name="CCTV2" type="Camera3D" parent="TvManager/TVViewport"]
 transform = Transform3D(-0.5410478, -0.4435148, 0.7145362, 2.8871002e-08, 0.84963506, 0.5273711, -0.8409919, 0.28533298, -0.45969313, 5.736452, 1.5788676, -2.3906083)
@@ -773,9 +789,8 @@ script = ExtResource("26_05f7x")
 
 [node name="Panel Light" type="SpotLight3D" parent="Main Room Lights"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5178243, 1.7016866, 3.0489612)
-visible = false
-light_color = Color(1, 0, 0, 1)
-light_energy = 2.445
+light_color = Color(1.92523e-07, 0.25567457, 0.6839169, 1)
+light_energy = 2.0
 spot_range = 4.844
 spot_angle = 80.0
 script = ExtResource("35_3xspv")
@@ -784,19 +799,47 @@ off_time = 0.1
 on_energy = 0.5
 
 [node name="DJ SpotLight" type="SpotLight3D" parent="Main Room Lights"]
-transform = Transform3D(0.6868467, 0.09783403, -0.7201876, 0.7268024, -0.09245565, 0.6805956, -5.4902833e-09, -0.99089885, -0.13460886, -0.037693143, 2.608393, 0.22529125)
-visible = false
-light_color = Color(1, 0, 0, 1)
-light_energy = 3.29
+transform = Transform3D(0.96071136, 0.0028272567, 0.27753487, -0.27720144, 0.059818294, 0.95894796, -0.0138904685, -0.9982053, 0.058251843, 1.4065443, 3.8343842, 0.71648407)
+light_color = Color(0.30784413, 0.7482338, 0.99999624, 1)
+light_energy = 5.0
 light_volumetric_fog_energy = 1.5
+spot_range = 4.374017
 spot_angle = 32.825687
 spot_angle_attenuation = 3.4822025
 
 [node name="CrowdLightRed" type="OmniLight3D" parent="Main Room Lights"]
-transform = Transform3D(0.99117166, 0, -0.1325851, 0, 1, 0, 0.1325851, 0, 0.99117166, -0.009691983, 0.7979052, 2.3260534)
-light_color = Color(0.4632935, 0, 0.050901026, 1)
-light_energy = 1.252
-omni_range = 1.095
+transform = Transform3D(0.99117166, 0, -0.1325851, 0, 1, 0, 0.1325851, 0, 0.99117166, 4.2689447, 0.7979052, 0.27779508)
+light_color = Color(0.12300599, 0.38123667, 1, 1)
+light_energy = 2.155
+omni_range = 2.87
+
+[node name="DJ SpotLightNew" type="SpotLight3D" parent="Main Room Lights"]
+transform = Transform3D(-0.027280547, -0.726464, -0.68666285, -0.014484562, 0.68713367, -0.7263866, 0.99952286, -0.009870213, -0.029267894, 1.4885697, 0.4863577, 0.53751874)
+light_color = Color(0.039215688, 0.105882354, 0.6156863, 1)
+light_energy = 2.0
+light_specular = 1.0
+spot_range = 2.0
+spot_attenuation = 3.65
+spot_angle = 21.512907
+
+[node name="TUBELIGHT" type="SpotLight3D" parent="Main Room Lights"]
+transform = Transform3D(0.99990255, 0, -0.01396212, 0, 1, 0, 0.01396212, 0, 0.99990255, 0.76847553, 1.131938, -0.23864293)
+light_color = Color(0.5921569, 0.94509804, 0.9882353, 1)
+light_energy = 14.757
+spot_range = 4.32
+spot_angle = 49.29742
+
+[node name="StageHighlight" type="SpotLight3D" parent="."]
+transform = Transform3D(0.5060639, -0.3437124, 0.7910506, -1.1896683e-08, 0.9171645, 0.3985089, -0.862496, -0.201671, 0.46414375, -1.4012973, 2.7801645, 2.5216682)
+light_energy = 1.5
+light_volumetric_fog_energy = 0.0
+spot_angle = 36.602367
+
+[node name="StageHighlight2" type="SpotLight3D" parent="."]
+transform = Transform3D(-0.48782924, -0.34787405, 0.8006287, 7.644578e-09, 0.9171645, 0.39850897, -0.8729391, 0.19440432, -0.44741964, -1.4012973, 2.7801645, -1.0009773)
+light_energy = 1.5
+light_volumetric_fog_energy = 0.0
+spot_angle = 36.602367
 
 [node name="NORMAL_LAB_TUBE" parent="." instance=ExtResource("37_3xspv")]
 transform = Transform3D(-6.9501107e-09, 0, -0.159, 0, 0.159, 0, 0.159, 0, -6.9501107e-09, 0, 0.51822686, -2.8602805)

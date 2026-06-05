@@ -4583,6 +4583,28 @@ bones/62/rotation = Quaternion(0.47090912, 0.038124323, -0.020375263, 0.881122)
 bones/63/position = Vector3(9.298325e-06, 62.467922, 1.66893e-05)
 bones/63/rotation = Quaternion(0.29617772, 0.09714529, -0.030296171, 0.94969666)
 bones/64/position = Vector3(3.0636787e-05, 25.076574, -5.2452087e-06)
+[node name="StageHighlight" type="SpotLight3D" parent="."]
+transform = Transform3D(0.5060639, -0.3437124, 0.7910506, -1.1896683e-08, 0.9171645, 0.3985089, -0.862496, -0.201671, 0.46414375, -1.4012973, 2.7801645, 2.5216682)
+light_color = Color(1, 0.6431373, 0.6509804, 1)
+light_energy = 1.12
+light_volumetric_fog_energy = 0.0
+spot_angle = 36.602367
+
+[node name="StageHighlight2" type="SpotLight3D" parent="."]
+transform = Transform3D(-0.4878292, -0.34787405, 0.8006287, 7.644577e-09, 0.9171645, 0.3985089, -0.87293905, 0.19440432, -0.44741964, -1.4012973, 2.7801645, -1.0009773)
+light_color = Color(0.9999997, 0.64492476, 0.6494485, 1)
+light_energy = 1.12
+light_volumetric_fog_energy = 0.0
+spot_angle = 36.602367
+
+[node name="TV light" type="SpotLight3D" parent="."]
+transform = Transform3D(-0.83353895, 0.33414346, 0.43995568, -0.41759312, -0.9024583, -0.10575977, 0.36170268, -0.27187732, 0.89177006, 5.4443793, 1.033773, 5.7210054)
+visible = false
+light_color = Color(0.6392157, 0.57254905, 0.5254902, 1)
+light_energy = 1.907
+spot_range = 1.268
+spot_attenuation = -2.48
+spot_angle = 23.91
 
 [editable path="Hallway Props/Pipes/pipes_FORAUDITION2"]
 [editable path="Hallway Props/Pipes/pipes_FORAUDITION3"]
