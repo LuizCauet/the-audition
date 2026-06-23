@@ -89,6 +89,104 @@ shader_parameter/black_crush = 0.0
 shader_parameter/white_clip = 1.0
 shader_parameter/shadow_noise_strength = 0.0
 
+[sub_resource type="Animation" id="Animation_nyywh"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Head/Camera3D:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Head/Camera3D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, -0.10228777, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Head/jumpScare_flashlight:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Head/jumpScare_flashlight:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-1.2206587, -1.1327698, -0.7165241)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Head/jumpScare_flashlight:rotation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.7359841, -1.5401354, -0.08324016)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Monster:rotation")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, -3.1415925, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_gkdf6"]
+resource_name = "door_closing"
+length = 5.0
+tracks/0/type = "audio"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("NearPlayer SFX")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"clips": [{
+"end_offset": 6.3586507,
+"start_offset": 0.78183866,
+"stream": ExtResource("22_gkdf6")
+}, {
+"end_offset": 0.0,
+"start_offset": 1.7086449,
+"stream": ExtResource("22_gkdf6")
+}],
+"times": PackedFloat32Array(0.011412621, 0.23333333)
+}
+tracks/0/use_blend = true
+
 [sub_resource type="Animation" id="Animation_jyawc"]
 resource_name = "jumpScare"
 length = 9.0
@@ -257,36 +355,43 @@ tracks/10/keys = {
 "values": [Vector3(0, -3.1415925, 0), Vector3(0, -3.1415925, 0), Vector3(0.07679449, -3.159046, 0), Vector3(0.06806784, -3.1415927, 0), Vector3(0.07679449, -3.1415927, 0), Vector3(0.064577185, -3.1503193, 0), Vector3(0.082030475, -3.1241393, 0)]
 }
 
-[sub_resource type="Animation" id="Animation_nyywh"]
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_0pdb5"]
+_data = {
+&"RESET": SubResource("Animation_nyywh"),
+&"door_closing": SubResource("Animation_gkdf6"),
+&"jumpScare": SubResource("Animation_jyawc")
+}
+
+[sub_resource type="Animation" id="Animation_olft2"]
 length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Head/Camera3D:rotation")
+tracks/0/path = NodePath("ScareCam:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0, 0, 0)]
+"values": [Vector3(1.1957509e-06, 3.5152512, 17.317844)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Head/Camera3D:position")
+tracks/1/path = NodePath("ScareCam:rotation")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0, -0.10228777, 0)]
+"values": [Vector3(0, 3.1415925, 0)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("Head/jumpScare_flashlight:visible")
+tracks/2/path = NodePath("../Head/Flashlight:visible")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
@@ -294,72 +399,6 @@ tracks/2/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [false]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("Head/jumpScare_flashlight:position")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector3(-1.2206587, -1.1327698, -0.7165241)]
-}
-tracks/4/type = "value"
-tracks/4/imported = false
-tracks/4/enabled = true
-tracks/4/path = NodePath("Head/jumpScare_flashlight:rotation")
-tracks/4/interp = 1
-tracks/4/loop_wrap = true
-tracks/4/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector3(0.7359841, -1.5401354, -0.08324016)]
-}
-tracks/5/type = "value"
-tracks/5/imported = false
-tracks/5/enabled = true
-tracks/5/path = NodePath("Monster:rotation")
-tracks/5/interp = 1
-tracks/5/loop_wrap = true
-tracks/5/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector3(0, -3.1415925, 0)]
-}
-
-[sub_resource type="Animation" id="Animation_gkdf6"]
-resource_name = "door_closing"
-length = 5.0
-tracks/0/type = "audio"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("NearPlayer SFX")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"clips": [{
-"end_offset": 6.3586507,
-"start_offset": 0.78183866,
-"stream": ExtResource("22_gkdf6")
-}, {
-"end_offset": 0.0,
-"start_offset": 1.7086449,
-"stream": ExtResource("22_gkdf6")
-}],
-"times": PackedFloat32Array(0.011412621, 0.23333333)
-}
-tracks/0/use_blend = true
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_0pdb5"]
-_data = {
-&"RESET": SubResource("Animation_nyywh"),
-&"door_closing": SubResource("Animation_gkdf6"),
-&"jumpScare": SubResource("Animation_jyawc")
 }
 
 [sub_resource type="Animation" id="Animation_q8ler"]
@@ -400,45 +439,6 @@ tracks/2/keys = {
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
 "values": [false, true, false, true, false, true, true, false, true, false, true, false, true, false, true, false, true, false, true, false, true, false, true, false, true, false, true, false, true, false, true]
-}
-
-[sub_resource type="Animation" id="Animation_olft2"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("ScareCam:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector3(1.1957509e-06, 3.5152512, 17.317844)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("ScareCam:rotation")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector3(0, 3.1415925, 0)]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("../Head/Flashlight:visible")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [false]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_nyywh"]
@@ -504,7 +504,7 @@ metadata/_edit_use_anchors_ = true
 script = ExtResource("2_x6dm6")
 
 [node name="Timer" type="Timer" parent="Event Manager"]
-wait_time = 120.0
+wait_time = 10.0
 one_shot = true
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
@@ -548,16 +548,10 @@ input_jump = "ui_accept"
 input_sprint = "sprint"
 input_freefly = "freefly"
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="Player"]
-libraries = {
-&"": SubResource("AnimationLibrary_0pdb5")
-}
-autoplay = "door_closing"
-
-[node name="Mesh" parent="Player" index="1"]
+[node name="Mesh" parent="Player" index="0"]
 visible = false
 
-[node name="Collider" parent="Player" index="2"]
+[node name="Collider" parent="Player" index="1"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.94397974, 0)
 
 [node name="Camera3D" parent="Player/Head" index="0"]
@@ -580,8 +574,14 @@ spot_angle = 37.312664
 script = ExtResource("6_olft2")
 max_intensity = 1.0
 
-[node name="idleAnimation" parent="Player" index="4"]
+[node name="idleAnimation" parent="Player" index="3"]
 autoplay = ""
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Player"]
+libraries = {
+&"": SubResource("AnimationLibrary_0pdb5")
+}
+autoplay = "door_closing"
 
 [node name="Monster" parent="Player" instance=ExtResource("17_bi23t")]
 transform = Transform3D(-0.4375944, 0, -6.6074925e-08, 0, 0.43759435, 0, 6.607492e-08, 0, -0.43759444, 1.1857603e-06, 0.059458017, 7.5781918)
