@@ -31,3 +31,4 @@ Hendrix Engine/Genetic Algorithm/output/best_genome_constrained.json
 .__pycache__
 
 /Hendrix Engine/.venv
+/Hendrix Engine/Neural Network/checkpoints

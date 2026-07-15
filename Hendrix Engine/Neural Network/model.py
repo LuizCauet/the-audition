@@ -116,7 +116,7 @@ def count_parameters(model: nn.Module) -> int:
 def score_solo(
     sequence: List[List[int]],
     model_path: Union[str, Path] = None,
-    device: str = "cpu",
+    device: str = None,
     _cached_model: dict = {},
 ) -> float:
     """
@@ -129,7 +129,7 @@ def score_solo(
         sequence: List of [note, duration] pairs, e.g. [[3, 16], [7, 16], ...]
         model_path: Path to saved model checkpoint (.pt file).
                     Defaults to best_model.pt in this directory.
-        device: 'cpu' or 'cuda'.
+        device: 'cpu' or 'cuda'. If None, auto-selects cuda when available.
 
     Returns:
         float — predicted quality score (relative ordering is what matters).
@@ -139,11 +139,17 @@ def score_solo(
     """
     # Resolve default model path
     if model_path is None:
-        model_path = Path(__file__).parent / "best_model_pairwise.pt"
+        model_path = Path(__file__).parent / "best_model.pt"
     model_path = Path(model_path)
 
+    # Prefer CUDA for GA scoring when available.
+    if device is None:
+        device = "cuda" if torch.cuda.is_available() else "cpu"
+    elif device == "cuda" and not torch.cuda.is_available():
+        device = "cpu"
+
     # Cache key
-    cache_key = str(model_path)
+    cache_key = f"{model_path}:{device}"
 
     # Load model once, cache for subsequent calls
     if cache_key not in _cached_model:

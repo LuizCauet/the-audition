@@ -1,0 +1,16 @@
+{
+  "regression": {
+    "checkpoint": "best_model.pt",
+    "seed": 4019754480,
+    "epoch": 76,
+    "val_loss": 0.014848196879029274,
+    "spearman": 0.8081445394229969
+  },
+  "pairwise": {
+    "checkpoint": "best_model_pairwise.pt",
+    "seed": 2844865664,
+    "epochs": 20,
+    "pre_spearman": 0.7930672159262991,
+    "post_spearman": 0.7335117881143433
+  }
+}

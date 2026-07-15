@@ -71039,6 +71039,7 @@ visible = false
 transform = Transform3D(0.9999999, 0, 5.9604645e-08, 0, 1, 0, -5.9604645e-08, 0, 0.9999999, -0.09645581, 0, 0.009198427)
 visible = false
 script = ExtResource("40_wu3dr")
+opponent_mode = 2
 fail_rate = 0.1
 
 [node name="Skeleton3D" parent="Opponents/Opponent 1/Armature" index="0"]

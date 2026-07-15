@@ -16,7 +16,7 @@ from pathlib import Path
 
 import numpy as np
 import torch
-from torch.utils.data import DataLoader
+from torch.utils.data import DataLoader, Subset
 
 from dataset import SoloRegressionDataset
 from model import SoloModel
@@ -38,7 +38,9 @@ def parse_args():
     parser.add_argument("--top-k", type=int, default=10,
                         help="Number of top solos to compare")
     parser.add_argument("--seed", type=int, default=42,
-                        help="Random seed")
+                        help="Random seed (must match the seed used during training)")
+    parser.add_argument("--val-split", type=float, default=0.2,
+                        help="Fraction of data held out for validation (must match training)")
     return parser.parse_args()
 
 
@@ -73,9 +75,19 @@ def main():
     solos, elos = load_data(args.data_dir)
     print(f"Loaded {len(solos)} solos")
 
-    # Build dataset
-    dataset = SoloRegressionDataset(solos, elos)
-    solo_ids = np.array(dataset.get_solo_ids())
+    # Reproduce the exact 80/20 split used during training
+    full_dataset = SoloRegressionDataset(solos, elos)
+    n_total = len(full_dataset)
+    n_val = max(1, int(args.val_split * n_total))
+
+    generator = torch.Generator().manual_seed(args.seed)
+    indices = torch.randperm(n_total, generator=generator).tolist()
+    val_indices = indices[n_total - n_val:]
+
+    dataset = Subset(full_dataset, val_indices)
+    solo_ids = np.array(full_dataset.get_solo_ids())[val_indices]
+    print(f"Evaluating on {n_val}/{n_total} held-out validation solos "
+          f"(seed={args.seed}, val_split={args.val_split})")
 
     # Load model
     model_path = Path(__file__).parent / args.model_path
