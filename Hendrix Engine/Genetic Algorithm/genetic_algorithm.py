@@ -135,7 +135,7 @@ class Individual_Seq(object):
         self.genome = _normalize_genome(genome)
         self._fitness = None
 
-    def mutate(self, genome):
+    def mutate(self, genome, constrained=True):
         # Copy genome so we don't modify the parent
         new_genome = _normalize_genome(genome)
 
@@ -149,12 +149,14 @@ class Individual_Seq(object):
         # Change a random note (keeps the rhythm but changes the melody)
         if mutation_type == "random_note":
             idx = random.randrange(len(new_genome))
-            # If constrained, pick a valid successor of the previous non-rest note
-            prev = _prev_non_rest_note(new_genome, idx)
             if random.random() < REST_CHANCE:
                 new_genome[idx][0] = REST
-            else:
+            elif constrained:
+                # In constrained mode, pick a valid successor of the previous non-rest note.
+                prev = _prev_non_rest_note(new_genome, idx)
                 new_genome[idx][0] = _valid_note_after(prev)
+            else:
+                new_genome[idx][0] = random.randrange(MAX_NOTE)
 
         # Swap two notes, preserves the rhythm but changes note order
         elif mutation_type == "swap" and len(new_genome) > 1:
@@ -171,7 +173,7 @@ class Individual_Seq(object):
             del sequence_scores[highest_fitness]
         return Individual_Seq(rated_sequence)
     
-    def generate_children(self, other):
+    def generate_children(self, other, constrained=True):
         new_genome = []
         total_beats = 0
         x_self = 0
@@ -191,11 +193,14 @@ class Individual_Seq(object):
                 if chosen_len <= 0:
                     chosen_len = _choose_duration(remaining)
             else:
-                chosen_note = REST
+                if random.random() < REST_CHANCE:
+                    chosen_note = REST
+                else:
+                    chosen_note = random.randrange(MAX_NOTE)
                 chosen_len = _choose_duration(remaining)
 
-            # Enforce valid_move_map: fix non-rest notes that violate the constraint
-            if chosen_note != REST:
+            # Enforce valid_move_map only in constrained mode.
+            if constrained and chosen_note != REST:
                 prev = _prev_non_rest_note(new_genome, len(new_genome))
                 if prev is not None and chosen_note not in VALID_MOVE_MAP[prev]:
                     chosen_note = random.choice(VALID_MOVE_MAP[prev])
@@ -209,7 +214,7 @@ class Individual_Seq(object):
                 x_other += 1
 
         if random.random() < MUTATION_RATE:
-            return Individual_Seq(self.mutate(new_genome))
+            return Individual_Seq(self.mutate(new_genome, constrained=constrained))
 
         return Individual_Seq(new_genome)
     def fitness(self):
@@ -233,9 +238,9 @@ class Individual_Seq(object):
         return cls([])
 
     @classmethod
-    def random_individual(cls, starting_key=None):
-        # Create a constrained random sequence that sums to exactly 128 beats.
-        # All non-rest transitions follow VALID_MOVE_MAP from the given starting key.
+    def random_individual(cls, starting_key=None, constrained=True):
+        # Create a random sequence that sums to exactly 128 beats.
+        # In constrained mode, non-rest transitions follow VALID_MOVE_MAP.
         genome = []
         total_beats = 0
 
@@ -245,12 +250,17 @@ class Individual_Seq(object):
 
         while total_beats < MAX_BEAT_LEN:
             remaining = MAX_BEAT_LEN - total_beats
-            if random.random() < REST_CHANCE:
+            if constrained and random.random() < REST_CHANCE:
                 chosen_note = REST
-                # current_note unchanged — rest preserves position
-            else:
+                # current_note unchanged: rest preserves position in constrained mode.
+            elif constrained:
                 chosen_note = current_note
                 current_note = random.choice(VALID_MOVE_MAP[current_note])
+            else:
+                if random.random() < REST_CHANCE:
+                    chosen_note = REST
+                else:
+                    chosen_note = random.randrange(MAX_NOTE)
             chosen_len = _choose_duration(remaining)
             genome.append([chosen_note, chosen_len])
             total_beats += chosen_len
@@ -258,7 +268,7 @@ class Individual_Seq(object):
         return cls(genome)
 
 
-def generate_successors(population, generation):
+def generate_successors(population, generation, constrained=True):
     # Breed the next generation from the scored population.
     if not population:
         return []
@@ -287,7 +297,7 @@ def generate_successors(population, generation):
             while parent2 is parent1:
                 parent2 = random.choice(parent_pool)
 
-        results.append(parent1.generate_children(parent2))
+        results.append(parent1.generate_children(parent2, constrained=constrained))
 
     return results
 
@@ -306,11 +316,14 @@ def _write_best_genome_json(best, starting_key, filename="best_genome_constraine
     print(f"Saved best genome to {out_path}")
 
 
-def ga(starting_key=None):
+def ga(starting_key=None, constrained=True):
     # Run the full GA loop and return the final scored population.
     # starting_key: int 0-3 (Q/W/E/R). None = random each individual.
+    # constrained: True enforces valid_move_map transitions, False does not.
     if starting_key is None:
         starting_key = random.choice(STARTING_KEYS)
+    mode_name = "constrained" if constrained else "unconstrained"
+    print(f"Mode: {mode_name}")
     print(f"Starting key: {_KEY_ORDER[starting_key]} (note index {starting_key})")
 
     cpu_count = os.cpu_count() or 1
@@ -326,7 +339,7 @@ def ga(starting_key=None):
             population.append(Individual.get_rated_solo(population))
 
         while len(population) < POP_LIMIT:
-            population.append(Individual.random_individual(starting_key))
+            population.append(Individual.random_individual(starting_key, constrained=constrained))
         population = pool.map(Individual.calculate_fitness, population, batch_size)
         init_done = time.time()
         print("Created and calculated initial population statistics in:", init_done - init_time, "seconds")
@@ -345,7 +358,7 @@ def ga(starting_key=None):
                     print("Net time:", now - start)
 
                 generation += 1
-                next_population = generate_successors(population, generation)
+                next_population = generate_successors(population, generation, constrained=constrained)
                 gendone = time.time()
                 print("Generated successors in:", gendone - now, "seconds")
 
@@ -361,13 +374,17 @@ def ga(starting_key=None):
 
 if __name__ == "__main__":
     import argparse
-    parser = argparse.ArgumentParser(description="Evolve guitar solos with constrained GA.")
+    parser = argparse.ArgumentParser(description="Evolve guitar solos with constrained or unconstrained GA.")
     parser.add_argument("--starting-key", type=int, choices=[0, 1, 2, 3], default=None,
                         help="Starting key index: 0=Q 1=W 2=E 3=R (default: random)")
+    parser.add_argument("--mode", choices=["constrained", "unconstrained"], default="constrained",
+                        help="GA mode: constrained follows valid_move_map; unconstrained ignores it")
     args = parser.parse_args()
 
-    population, used_key = ga(starting_key=args.starting_key)
+    constrained = args.mode == "constrained"
+    population, used_key = ga(starting_key=args.starting_key, constrained=constrained)
     best = best_individual(population)
     print("Best fitness:", best.fitness())
     print(format_sequence(best.genome))
-    _write_best_genome_json(best, used_key, filename="best_genome_constrained.json")
+    out_name = "best_genome_constrained.json" if constrained else "best_genome.json"
+    _write_best_genome_json(best, used_key, filename=out_name)

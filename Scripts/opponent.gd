@@ -148,7 +148,7 @@ var note_to_key := {0:"Q",1:"W",2:"E",3:"R",4:"A",5:"S",6:"D",7:"F",8:"Z",9:"X",
 # GA HTTP request node (fire-and-forget — no response handling needed)
 var _ga_http: HTTPRequest
 var _ga_health_http: HTTPRequest
-var _key_to_note_idx := {"Q":0, "W":1, "E":2, "R":3}
+var _key_to_note_idx := {"Q":0, "W":1, "E":2, "R":3, "A":4, "S":5, "D":6, "F":7, "Z":8, "X":9, "C":10, "V":11}
 
 func _start_performance():
 	
@@ -173,20 +173,22 @@ func _start_performance():
 		var genome_file = "best_genome_constrained.json" if opponent_mode == OpponentMode.GA_CONSTRAINED else "best_genome.json"
 		var genome_path = "res://Hendrix Engine/Genetic Algorithm/output/" + genome_file
 		var file = FileAccess.open(genome_path, FileAccess.READ)
+		var constrained_mode := opponent_mode == OpponentMode.GA_CONSTRAINED
+		var ga_mode_name := "CONSTRAINED" if constrained_mode else "UNCONSTRAINED"
 		if file != null:
 			var parsed = JSON.parse_string(file.get_as_text())
 			file.close()
 			if parsed != null and parsed.has("genome"):
 				ga_genome = parsed["genome"]
-				print("[Opponent] Using GA-generated genome (%d events): " % ga_genome.size(), ga_genome)
+				print("[Opponent] Using %s GA genome (%d events): " % [ga_mode_name, ga_genome.size()], ga_genome)
 			else:
 				push_warning("GA genome JSON invalid, using fallback.")
-				ga_genome = _generate_fallback_genome(startingKey)
-				print("[Opponent] Using FALLBACK genome (JSON invalid, %d events): " % ga_genome.size(), ga_genome)
+				ga_genome = _generate_fallback_genome(startingKey, constrained_mode)
+				print("[Opponent] Using %s GA FALLBACK genome (JSON invalid, %d events): " % [ga_mode_name, ga_genome.size()], ga_genome)
 		else:
 			push_warning("GA genome not ready yet, using fallback: " + genome_path)
-			ga_genome = _generate_fallback_genome(startingKey)
-			print("[Opponent] Using FALLBACK genome (file missing, %d events): " % ga_genome.size(), ga_genome)
+			ga_genome = _generate_fallback_genome(startingKey, constrained_mode)
+			print("[Opponent] Using %s GA FALLBACK genome (file missing, %d events): " % [ga_mode_name, ga_genome.size()], ga_genome)
 		ga_event_idx = 0
 		ga_duration_countdown = 0
 		currentKey = startingKey
@@ -344,8 +346,8 @@ func _start_ga_server() -> void:
 		print("GA server started, PID: ", Globals.ga_server_pid)
 
 
-func _generate_fallback_genome(starting_key_str: String) -> Array:
-	# Instant GDScript fallback: walk valid_move_map for 128 total beats.
+func _generate_fallback_genome(starting_key_str: String, constrained: bool) -> Array:
+	# Instant GDScript fallback that mirrors the selected GA mode.
 	# Used when the GA JSON isn't ready yet at opponent turn start.
 	var genome: Array = []
 	var total_beats: int = 0
@@ -353,6 +355,7 @@ func _generate_fallback_genome(starting_key_str: String) -> Array:
 	var rest_chance: float = 0.15
 	var dur_choices: Array = [1, 2, 3, 4]
 	var current: String = starting_key_str
+	var all_keys: Array = ["Q", "W", "E", "R", "A", "S", "D", "F", "Z", "X", "C", "V"]
 	while total_beats < max_beats:
 		var remaining: int = max_beats - total_beats
 		var dur: int = dur_choices.pick_random()
@@ -361,10 +364,14 @@ func _generate_fallback_genome(starting_key_str: String) -> Array:
 		if randf() < rest_chance:
 			genome.append([12, dur])  # REST — current key unchanged
 		else:
-			genome.append([_key_to_note_idx.get(current, 0), dur])
-			var moves: Array = valid_move_map.get(current, [])
-			if not moves.is_empty():
-				current = moves.pick_random()
+			if constrained:
+				genome.append([_key_to_note_idx.get(current, 0), dur])
+				var moves: Array = valid_move_map.get(current, [])
+				if not moves.is_empty():
+					current = moves.pick_random()
+			else:
+				var random_key: String = all_keys.pick_random()
+				genome.append([_key_to_note_idx.get(random_key, 0), dur])
 		total_beats += dur
 	return genome
 
@@ -373,13 +380,16 @@ func _trigger_ga_request() -> void:
 	if opponent_mode == OpponentMode.SIMPLE_RANDOM:
 		return
 	var starting_key_idx: int = _key_to_note_idx.get(light_to_starting_key.get(Globals.currentLight, "Q"), 0)
-	var url: String = "http://127.0.0.1:8000/generate?starting_key=%d" % starting_key_idx
+	var constrained_mode: bool = opponent_mode == OpponentMode.GA_CONSTRAINED
+	var constrained_param: String = "true" if constrained_mode else "false"
+	var url: String = "http://127.0.0.1:8000/generate?starting_key=%d&constrained=%s" % [starting_key_idx, constrained_param]
 	_ga_http.cancel_request()
 	var err = _ga_http.request(url, [], HTTPClient.METHOD_POST, "")
 	if err != OK:
 		push_warning("GA HTTP request failed to send, error code: %d" % err)
 	else:
-		print("GA request fired for starting_key ", starting_key_idx)
+		var ga_mode_name := "CONSTRAINED" if constrained_mode else "UNCONSTRAINED"
+		print("GA request fired (%s) for starting_key %d" % [ga_mode_name, starting_key_idx])
 
 
 func _on_ga_http_completed(result: int, response_code: int, _headers: PackedStringArray, body: PackedByteArray) -> void:

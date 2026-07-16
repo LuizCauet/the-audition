@@ -12,18 +12,26 @@ app = FastAPI(title="Hendrix Engine API")
 # GA background state
 # ---------------------------------------------------------------------------
 _lock = threading.Lock()
-_ga_state: dict = {"running": False, "done": False, "starting_key": None, "error": None}
+_ga_state: dict = {
+    "running": False,
+    "done": False,
+    "starting_key": None,
+    "constrained": True,
+    "error": None,
+}
 
 
-def _run_ga(starting_key: Optional[int]) -> None:
+def _run_ga(starting_key: Optional[int], constrained: bool) -> None:
     """Run the full GA in a background thread and write the genome JSON."""
     try:
-        population, used_key = ga(starting_key=starting_key)
+        population, used_key = ga(starting_key=starting_key, constrained=constrained)
         best = best_individual(population)
-        _write_best_genome_json(best, used_key, filename="best_genome_constrained.json")
+        filename = "best_genome_constrained.json" if constrained else "best_genome.json"
+        _write_best_genome_json(best, used_key, filename=filename)
         with _lock:
             _ga_state["done"] = True
             _ga_state["starting_key"] = used_key
+            _ga_state["constrained"] = constrained
     except Exception as exc:
         with _lock:
             _ga_state["error"] = str(exc)
@@ -40,6 +48,8 @@ def _run_ga(starting_key: Optional[int]) -> None:
 def generate(
     starting_key: Optional[int] = Query(default=None, ge=0, le=3,
                                         description="Starting key index: 0=Q 1=W 2=E 3=R (default: random)"),
+    constrained: bool = Query(default=True,
+                              description="True = constrained GA, False = unconstrained GA"),
 ):
     """Kick off the genetic algorithm in the background. Returns 202 immediately.
     Returns 409 if a run is already in progress."""
@@ -50,10 +60,14 @@ def generate(
         _ga_state["done"] = False
         _ga_state["error"] = None
         _ga_state["starting_key"] = starting_key
+        _ga_state["constrained"] = constrained
 
-    thread = threading.Thread(target=_run_ga, args=(starting_key,), daemon=True)
+    thread = threading.Thread(target=_run_ga, args=(starting_key, constrained), daemon=True)
     thread.start()
-    return JSONResponse(status_code=202, content={"status": "started", "starting_key": starting_key})
+    return JSONResponse(
+        status_code=202,
+        content={"status": "started", "starting_key": starting_key, "constrained": constrained},
+    )
 
 
 @app.get("/status")
