@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="SongData" load_steps=7 format=3 uid="uid://diw6ouj4inlhv"]
+
+[ext_resource type="Script" uid="uid://fytnxr6wdqs1" path="res://Data/SongData/KeyChangeData.gd" id="1_hr67v"]
+[ext_resource type="AudioStream" uid="uid://cl7dsu06qy1v6" path="res://Audio/toy v1.mp3" id="1_mhv01"]
+[ext_resource type="Script" uid="uid://dwc2gxb7w8u3b" path="res://Data/SongData/SongData.gd" id="2_mhv01"]
+
+[sub_resource type="Resource" id="Resource_vw8oy"]
+script = ExtResource("1_hr67v")
+beat = 96
+starting_key = 3
+metadata/_custom_type_script = "uid://fytnxr6wdqs1"
+
+[sub_resource type="Resource" id="Resource_1kkfg"]
+script = ExtResource("1_hr67v")
+beat = 160
+metadata/_custom_type_script = "uid://fytnxr6wdqs1"
+
+[sub_resource type="Resource" id="Resource_gyxne"]
+script = ExtResource("1_hr67v")
+beat = 256
+starting_key = 1
+metadata/_custom_type_script = "uid://fytnxr6wdqs1"
+
+[resource]
+script = ExtResource("2_mhv01")
+name = "Toy"
+bpm = 135
+key_changes = Array[ExtResource("1_hr67v")]([SubResource("Resource_vw8oy"), SubResource("Resource_1kkfg"), SubResource("Resource_gyxne")])
+audio_stream = ExtResource("1_mhv01")
+length = 185.0
+metadata/_custom_type_script = "uid://dwc2gxb7w8u3b"

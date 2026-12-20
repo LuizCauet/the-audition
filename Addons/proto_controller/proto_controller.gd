@@ -4,17 +4,13 @@ extends CharacterBody3D
 @onready var head: Node3D = $Head
 @onready var collider: CollisionShape3D = $Collider
 
-# Points Tracking For Testing
-@onready var ScoreLabel: Label3D = get_node("/root/Main/ScoreLabel")
-
 @onready var DjAnimationPlayer: AnimationPlayer = get_node("/root/Main/Stage/dj/AnimationPlayer")
-@onready var Song1 := get_node("/root/Main/Audio/Song1")
 @onready var jumpscareSFX := get_node("/root/Main/Audio/jumpscare")
 @onready var audioNode : Node3D = get_node("/root/Main/Audio")
 
 # Guitar Buttons
-@onready var guitar_neck = get_node("/root/Main/GuitarNeck")
-@onready var guitar_mesh := get_node("/root/Main/GuitarNeck/Cube")
+@onready var guitar_neck = $"../GreenRoom/GuitarNeck"
+@onready var guitar_mesh := $"../GreenRoom/GuitarNeck/Cube"
 var blendshape_map := {}
 
 var player_alive := true
@@ -46,6 +42,18 @@ func get_string_and_fret(key_code: int) -> Dictionary:
 			return {"string": string_num, "fret": index + 1}
 	return {"string": -1, "fret": -1}
 
+func decode_starting_key(key: KeyChangeData.starting_keys) -> Dictionary:
+	match key:
+		KeyChangeData.starting_keys.Q:
+			return {"string": 3, "fret": 1}
+		KeyChangeData.starting_keys.W:
+			return {"string": 3, "fret": 2}
+		KeyChangeData.starting_keys.E:
+			return {"string": 3, "fret": 3}
+		KeyChangeData.starting_keys.R:
+			return {"string": 3, "fret": 4}
+	return {}
+
 func _on_turn_switch():
 	print("Turn Switch")
 	key_or_turn_switch = true
@@ -65,8 +73,8 @@ func _ready() -> void:
 	
 	key_bindings_D_MINOR = [
 	{"key": KEY_Q, "player": audioNode.get_node("IndividualNotes/D4")} ,
-	{"key": KEY_W, "player": audioNode.get_node("Fail Sounds/Fail1")},
-	{"key": KEY_E, "player": audioNode.get_node("Fail Sounds/Fail1")},
+	{"key": KEY_W, "player": audioNode.get_node("IndividualNotes/E4")},
+	{"key": KEY_E, "player": audioNode.get_node("IndividualNotes/G4")},
 	{"key": KEY_R, "player": audioNode.get_node("IndividualNotes/A4")} ,
 	
 	{"key": KEY_A, "player": audioNode.get_node("IndividualNotes/A#4")} ,
@@ -101,27 +109,39 @@ func _ready() -> void:
 
 var key_or_turn_switch = false
 
+@onready var song_manager : SongManager = 	$"../Audio/SongManager"
+
+var currentKeyChangeIndex : int = 0
+
 func _on_beat(_beat_count):
-	if _beat_count == 128:
-		key_or_turn_switch = true
-		stop_all_players()
-		Globals.currentScale = Globals.SCALES.D_SHARP_PHRYGIAN
-
-		currentStartingString = 3
-		currentStartingFret = 2
-
-		currentString = currentStartingString
-		currentFret = currentStartingFret
-	
-	if _beat_count == 192:
-		key_or_turn_switch = true
-		stop_all_players()
-		Globals.currentScale = Globals.SCALES.D_MINOR
-		currentStartingString = 3
-		currentStartingFret = 1
+	var song = song_manager.get_current_song()
+	if song == null:
+		return
 		
+	var key_changes = song.key_changes
+	
+	if currentKeyChangeIndex >= key_changes.size():
+		return
+	
+	var next_change : KeyChangeData = key_changes[currentKeyChangeIndex]
+	
+	if _beat_count == next_change.beat: # Key Switch
+		print("Key Change!")
+		key_or_turn_switch = true
+		stop_all_players()
+		Globals.currentScale = next_change.scale
+		print("Scale changed to " + str(next_change.scale))
+		var new_string_and_fret : Dictionary = decode_starting_key(next_change.starting_key)
+		
+		currentStartingString = new_string_and_fret["string"]
+		currentStartingFret = new_string_and_fret["fret"]
 		currentString = currentStartingString
 		currentFret = currentStartingFret
+		
+		print("new starting string = " + str(currentStartingString))
+		print("new starting fret = " + str(currentStartingFret))
+		
+		currentKeyChangeIndex += 1
 	
 func stop_all_players():
 	for item in key_bindings_D_MINOR:
@@ -177,9 +197,11 @@ var valid_move_map = {
 	"V" : ["Q", "S", "C"],
 }
 
-var highlighted := ["Q"]
+var highlighted : Array[String] = []
 
 func highlight_valid_moves(key_pressed: String):
+	if not TutorialManager.started:
+		return
 	clear_highlights()
 
 	if not valid_move_map.has(key_pressed):
@@ -190,7 +212,6 @@ func highlight_valid_moves(key_pressed: String):
 	for key in valid_moves:
 		highlight_key(key)
 		highlighted.append(key)
-
 
 func clear_highlights():
 	for key in valid_move_map.keys():
@@ -204,7 +225,6 @@ func highlight_key(key_name):
 
 func clear_highlight(key_name):
 	guitar_neck.get_node("%s_HL" % key_name).visible = false
-
 
 var recentKeys = []	  # For Catching Repeated Sequences
 
@@ -253,7 +273,8 @@ func isValidMove(key_code) -> bool:
 var previousKeyCode;
 var previousString;
 var points_to_gain = 100
-
+var practiceFails = 0
+@onready var TutorialManager = $"../Managers/Tutorial Manager"
 
 func handle_key_input(binding: Dictionary):
 	var key_code = binding["key"]
@@ -267,9 +288,9 @@ func handle_key_input(binding: Dictionary):
 				
 				# Press Button
 				press_button(key_to_shape[key_code])
-				highlight_valid_moves(key_to_shape[key_code])
 				
 				if practicing:
+					highlight_valid_moves(key_to_shape[key_code])
 					points_to_gain = 0
 				# Diminishing returns on repetition
 				elif previousString == currentString or previousKeyCode == key_code:
@@ -293,14 +314,19 @@ func handle_key_input(binding: Dictionary):
 				currentFret = key_info["fret"]
 				currentString = key_info["string"]
 			else: # Invalid Move
-				# Reduce Points
+				# Feedback
 				var randomNumber = randi_range(1, 4)
 				var path = "../Audio/Fail Sounds/Fail%d" % randomNumber
 				var FailPlayer: AudioStreamPlayer = get_node(path)
 				press_button(key_to_shape[key_code])
 				FailPlayer.play() # Play shitty sound
+				# Punishment
 				if practicing:
 					key_playing[key_code] = true # For pressing animation
+					practiceFails += 1
+					if practiceFails >= 3:
+						practiceFails = 0
+						TutorialManager.start()
 				else:
 					Globals.points -= 50 # per frame held down
 				
@@ -326,7 +352,6 @@ func isPlayerLooping() -> bool:
 		return false
 
 func _physics_process(_delta: float) -> void:
-	ScoreLabel.text = "%04d" % [Globals.points]
 	if Globals.points < -5000 and player_alive:
 		player_alive = false
 		get_node("/root/Main").kill_and_reset()

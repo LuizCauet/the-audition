@@ -2,8 +2,8 @@
 
 [ext_resource type="Script" uid="uid://d4go3e2kq37rr" path="res://Scenes/main_menu.gd" id="1_tt5f1"]
 [ext_resource type="FontFile" uid="uid://ds0hc4hdb3wq5" path="res://Fonts/Magnolia MVB Std Regular/Magnolia MVB Std Regular.otf" id="2_853f1"]
-[ext_resource type="Shader" uid="uid://byn1mpbrmtmwl" path="res://main.gdshader" id="2_ghw46"]
-[ext_resource type="Script" uid="uid://cfvsdl4k4udde" path="res://color_rect.gd" id="3_df05h"]
+[ext_resource type="Shader" uid="uid://byn1mpbrmtmwl" path="res://eyelids.gdshader" id="2_ghw46"]
+[ext_resource type="Script" uid="uid://cfvsdl4k4udde" path="res://Scripts/color_rect.gd" id="3_df05h"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_8um5k"]
 shader = ExtResource("2_ghw46")

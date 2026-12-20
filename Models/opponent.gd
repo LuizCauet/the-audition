@@ -15,6 +15,9 @@ var audioNode : Node3D
 # 1 Z  X  C  V
 
 func _ready() -> void:
+	_pre_perform()
+	
+	GlobalCrowdManager.connect("start_crowd_idle", Callable(self, "_on_BGM_stop"))
 	BeatManager.connect("beat", Callable(self, "_on_beat"))
 	audioNode = get_node("/root/Main/Audio")
 	
@@ -92,8 +95,9 @@ var valid_move_map = {
 	"V" : ["Q", "S", "C"],
 }
 
+var pre_performing = true
 var performing := false
-var startingKey : String
+var startingKey : String = "Q"
 var currentKey : String
 
 var previousPlayer : AudioStreamPlayer
@@ -152,30 +156,40 @@ func playValidMove():
 	var next : String
 	var possible_moves : Array
 	
-	if not currentKey: # The first note
+	if not currentKey: # First note
 		next = startingKey
 	else:
 		possible_moves = valid_move_map[currentKey]
 		next = possible_moves.pick_random()
 	
-	print("Playing Valid Move: " + next)
-	
+	# Stop previous audio
 	if currentPlayer:
 		currentPlayer.stop()
 	previousPlayer = currentPlayer
 	
+	# Select correct audio player
 	if Globals.currentScale == Globals.SCALES.D_MINOR:
 		currentPlayer = key_to_player_D_MINOR[next]
 	elif Globals.currentScale == Globals.SCALES.D_SHARP_PHRYGIAN:
 		currentPlayer = key_to_player_D_SHARP_PHRYGIAN[next]
-		
+	
 	currentPlayer.play()
 	currentKey = next
+	
+
+	anim_name = "play_%s" % [next]
+	
+	if not OpponentAnim.has_animation(anim_name):
+		push_warning("Missing animation: " + anim_name)
+		return
+	
+	lastKey = currentKey
+	$"../blendTreeTest2".set_anim(anim_name)
 		
 func playInvalidMove():
 	currentPlayer.stop()
 	var chosenFailSound : AudioStreamPlayer = failPlayers.pick_random()
-	print("playing fail sound")
+	#print("Playing Invalid Move")
 	chosenFailSound.play()
 
 func stop_all_players():
@@ -185,3 +199,55 @@ func stop_all_players():
 	for key in key_to_player_D_SHARP_PHRYGIAN.keys():
 		key_to_player_D_SHARP_PHRYGIAN[key].stop()
 	
+# Tutorial Pre_Performance
+@onready var OpponentAnim = $"../blendTreeTest2/AnimationPlayer"
+var lastKey = ""
+
+func _pre_perform():
+	await get_tree().create_timer(2).timeout # Node Setup Time
+	while(true):
+		if not pre_performing:
+			print("no more pre performing")
+			return
+		press_random_valid_key()
+		await get_tree().create_timer(0.5).timeout
+
+var anim_name : String
+
+func press_random_valid_key():
+	# First key: use startingKey
+	if currentKey == "" or currentKey == null:
+		currentKey = startingKey
+		anim_name = "play_%s" % [currentKey]
+		$"../blendTreeTest2".set_anim(anim_name)
+		return
+		
+	var possible_moves : Array = valid_move_map.get(currentKey, [])
+	if possible_moves.is_empty():
+		return
+		
+	var next_key : String = possible_moves.pick_random()
+	
+	# Build animation name
+	anim_name = "play_%s" % [next_key]
+	
+	if not OpponentAnim.has_animation(anim_name):
+		push_warning("Missing animation: " + anim_name)
+		return
+		
+	lastKey = currentKey
+	$"../blendTreeTest2".set_anim(anim_name)
+	currentKey = next_key
+	#print("playing anim: " + anim_name)
+	#OpponentAnim.play(anim_name)
+	
+	#await OpponentAnim.animation_finished
+	
+func _on_BGM_stop():
+	pre_performing = false
+
+var opponent_alive = true
+func _process(_delta: float) -> void:
+	if Globals.points >= 5000 and opponent_alive:
+		opponent_alive = false
+		get_node("/root/Main").kill_opponent_and_reset()

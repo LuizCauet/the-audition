@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="VariantResource" load_steps=3 format=3 uid="uid://p5u2kx70rd26"]
+
+[ext_resource type="PackedScene" uid="uid://7vgpfefsg0ur" path="res://Scenes/Venues/Props/the_first_props.tscn" id="1_5uwu7"]
+[ext_resource type="Script" uid="uid://c862s1wryf0a" path="res://Scenes/Venues/VariantsResources/VariantResource.gd" id="1_tvgyn"]
+
+[resource]
+script = ExtResource("1_tvgyn")
+id = "TheFirst"
+props_and_lighting_scene = ExtResource("1_5uwu7")
+flags = {
+"HIDE_GUITAR": true,
+"HIDE_NPC": true,
+"HIDE_TV": true
+}
+color_tint = Color(0.5526956, 0.34661952, 0, 1)
+metadata/_custom_type_script = "uid://c862s1wryf0a"

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="VariantResource" load_steps=3 format=3 uid="uid://cb4l18ne1jyv0"]
+
+[ext_resource type="PackedScene" uid="uid://vduj652xd6gy" path="res://Scenes/Venues/Props/base_props_and_lighting.tscn" id="1_1owc5"]
+[ext_resource type="Script" uid="uid://c862s1wryf0a" path="res://Scenes/Venues/VariantsResources/VariantResource.gd" id="1_i8ivk"]
+
+[resource]
+script = ExtResource("1_i8ivk")
+id = "Base"
+props_and_lighting_scene = ExtResource("1_1owc5")
+weight = 3
+metadata/_custom_type_script = "uid://c862s1wryf0a"

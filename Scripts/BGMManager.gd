@@ -33,3 +33,11 @@ func stop_all_bgm(fade_time := 5):
 			tween.tween_callback(func():
 				bgm.stop()
 				bgm.volume_db = original_db)
+
+func raise_volume():
+	var tween := create_tween()
+	var fade_time : int = 3
+	var target_volume : int = -7
+	for bgm_player in bgms:
+		if bgm_player.playing:
+			tween.tween_property(bgm_player, "volume_db", target_volume, fade_time)

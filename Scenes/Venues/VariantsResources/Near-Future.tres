@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="VariantResource" load_steps=3 format=3 uid="uid://dh1ll0db7s4xc"]
+
+[ext_resource type="Script" uid="uid://c862s1wryf0a" path="res://Scenes/Venues/VariantsResources/VariantResource.gd" id="1_k4l4s"]
+[ext_resource type="PackedScene" uid="uid://j87k8crb3f34" path="res://Scenes/Venues/Props/near_future_props.tscn" id="1_l54ol"]
+
+[resource]
+script = ExtResource("1_k4l4s")
+id = "Near-Future"
+props_and_lighting_scene = ExtResource("1_l54ol")
+weight = 3
+metadata/_custom_type_script = "uid://c862s1wryf0a"

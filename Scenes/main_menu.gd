@@ -1,11 +1,14 @@
 extends Control
 
 @onready var base_size = Vector2(1920, 1080)
-@onready var doorAnimationPlayer = get_node("/root/Main/GreenRoom/door/AnimationPlayer")
+@onready var doorAnimationPlayer = $"../GreenRoom/GreenRoomDoor/AnimationPlayer"
 @onready var eyelid = $EyelidOverlay/ColorRect
 @onready var start_button = $"CanvasLayer/Start Button"
 @onready var main_title = $"CanvasLayer/Main Title"
 @onready var Main = $/root/Main
+
+@export var debugging : bool = false
+@export var debug_door_time : int = 0
 
 var menu_tween: Tween
 
@@ -17,10 +20,10 @@ func _ready():
 	# Start with menu hidden
 	start_button.modulate.a = 0.0
 	main_title.modulate.a = 0.0
-	
-	# After 1.5 seconds, start eye idle
+
+	# After 1.5 seconds, start initial wake-up sequence
 	await get_tree().create_timer(1.5).timeout
-	eyelid.start_idle()
+	eyelid.initial_wake_up()
 
 func _on_idle_started():
 	menu_tween = create_tween().set_parallel(true)
@@ -33,8 +36,6 @@ func _scale_ui():
 	scale = Vector2(min(scale_factor.x, scale_factor.y), min(scale_factor.x, scale_factor.y))
 
 func _on_start_pressed() -> void:
-	Main.game_started = true
-	
 	# Kill menu fade if still running
 	if menu_tween and menu_tween.is_valid():
 		menu_tween.kill()
@@ -47,29 +48,52 @@ func _on_start_pressed() -> void:
 	
 	# Trigger wake up animation
 	eyelid.wake_up()
-
-	var tween := create_tween()
-	var fade_time : int = 3
-	var target_volume : int = -7
-	var bgms = BGMManager.bgms
-	for bgm_player in bgms:
-		if bgm_player.playing:
-			tween.tween_property(bgm_player, "volume_db", target_volume, fade_time) # target_vol, fade_time
-
+	flicker_and_turn_on_light($"../GreenRoom/Name Entering Device/KeyboardLight")
+	
+	BGMManager.raise_volume()
+	
 func _on_eyes_opened():
 	hide()
 	$GreenRoomDoorTimer.wait_time = _randomizeWaitTime()
-	$GreenRoomDoorTimer.start()
+
+func flicker_and_turn_on_light(light : Light3D):
+	var starting_energy = light.light_energy
+	light.light_energy = 0.2
+	light.visible = true
+	await get_tree().create_timer(0.1).timeout
+	light.visible = false
+	await get_tree().create_timer(0.5).timeout
+	light.visible = true
+	light.light_energy = starting_energy
+	await get_tree().create_timer(0.25).timeout
+	light.visible = false
+	await get_tree().create_timer(0.1).timeout
+	light.visible = true
 
 func _randomizeWaitTime() -> float:
 	var random = randf()
 	var wait_time : float
 	
-	if random < 0.1:
-		wait_time = randf_range(10, 20)
-	elif random < 0.8:
-		wait_time = randf_range(15, 25)
+	if debugging:
+		return debug_door_time
+	
+	if Globals.run_count <= 2:
+		if random < 0.1:
+			wait_time = randf_range(10, 20)
+		elif random < 0.8:
+			wait_time = randf_range(15, 25)
+		else:
+			wait_time = randf_range(25, 40)
 	else:
-		wait_time = randf_range(25, 40)
+		if random < 0.1:
+			wait_time = randf_range(3, 10)
+		elif random < 0.8:
+			wait_time = randf_range(10, 25)
+		else:
+			wait_time = randf_range(15, 25)
 	
 	return wait_time
+
+func _on_main_randomize_and_start_timer() -> void:
+	$GreenRoomDoorTimer.wait_time = _randomizeWaitTime()
+	$GreenRoomDoorTimer.start()
