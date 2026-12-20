@@ -5,7 +5,7 @@ The Audition is a music-based psychological horror game where you participate in
 
 You must navigate through a cruel and unforgiving industrialized dystopian world to survive. You’ve always dreamed of making it big in the music industry and your passion drives you, but passion alone will not please the investors. As you navigate the world, you will be faced with questions you cannot answer, but diligence is rewarded, and nothing is a coincidence. 
 
-Becoming the world’s next SUPERSTAR is no easy task. To achieve your dreams, you must prove you are worthy in a 1v1 guitar duel. Use your keyboard’s rows as guitar strings, 
+Becoming the world's next SUPERSTAR is no easy task. To achieve your dreams, you must prove you are worthy in a 1v1 guitar duel. Use your keyboard's rows as guitar strings, freestyle a performance to show that you are a valuable asset, and endure the investor's mysterious criteria for success.
 
 > **Hendrix Engine ML code**  
 > Start with the [PyTorch model](Hendrix%20Engine/Neural%20Network/model.py) that scores each solo. See how we [trained it on Elo ratings](Hendrix%20Engine/Neural%20Network/train_regression.py), [fine-tuned it on pairs of solos](Hendrix%20Engine/Neural%20Network/train_pairwise.py) and [used it in the genetic algorithm](Hendrix%20Engine/Genetic%20Algorithm/genetic_algorithm.py).
