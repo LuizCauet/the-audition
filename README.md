@@ -1,15 +1,18 @@
-# The Audition
+<img width="4200" height="700" alt="wide_banner" src="https://github.com/user-attachments/assets/749ee9b8-cb12-424e-a7f5-b5e8bb7dcd8a" />
 
-Godot • PyTorch • 2025–present
+
+The Audition is a music-based psychological horror game where you participate in a deadly contest to become the world’s next SUPERSTAR. 
+
+You must navigate through a cruel and unforgiving industrialized dystopian world to survive. You’ve always dreamed of making it big in the music industry and your passion drives you, but passion alone will not please the investors. As you navigate the world, you will be faced with questions you cannot answer, but diligence is rewarded, and nothing is a coincidence. 
+
+Becoming the world’s next SUPERSTAR is no easy task. To achieve your dreams, you must prove you are worthy in a 1v1 guitar duel. Use your keyboard’s rows as guitar strings, 
 
 > **Hendrix Engine ML code**  
 > Start with the [PyTorch model](Hendrix%20Engine/Neural%20Network/model.py) that scores each solo. See how we [trained it on Elo ratings](Hendrix%20Engine/Neural%20Network/train_regression.py), [fine-tuned it on pairs of solos](Hendrix%20Engine/Neural%20Network/train_pairwise.py) and [used it in the genetic algorithm](Hendrix%20Engine/Genetic%20Algorithm/genetic_algorithm.py).
 
-In The Audition, you face a rival guitarist in a solo duel. Our Hendrix Engine uses a genetic algorithm and a neural network to write your opponent’s solos on the fly, chasing the fictional investors’ idea of a hit that will top the charts.
-
 [View on itch.io](https://bhranthrok.itch.io/the-audition-v0) · [Watch the Hendrix Engine demo](https://youtu.be/Rl3XyJPOzEw) · [Read the case study](https://luizblum.com/#project/audition)
 
-![The performance stage in our Windows demo.](https://luizblum.com/assets/The%20Audition/Stage.png)
+
 
 # Hendrix Engine
 
@@ -61,3 +64,28 @@ Mixing individual notes from two parents often produced frantic solos. We got mo
 Title screen | Hallway | Laboratory
 :---: | :---: | :---:
 ![The Audition / title screen](https://luizblum.com/assets/The%20Audition/Main%20Screen.png) | ![The Audition / hallway environment](https://luizblum.com/assets/The%20Audition/Hallway.png) | ![The Audition / laboratory environment](https://luizblum.com/assets/The%20Audition/lab.png)
+
+## Credits
+
+### Creative Director
+Eri Foulds
+### Project Lead
+Luiz Blum
+### Project Manager 
+Aaron Spalding
+### Software Development 
+Luiz Blum, Aaron Spalding, Vivian Kim, William Liu, Elijah Martiniano
+### UI/UX
+Aaron Spalding, Luiz Blum
+### Animations 
+Duncan Moran, Alexander Boria
+### 3D Modeling 
+Eri Foulds, Siyan Li, Giselle Torres, Jessica Chen, Alexander Boria, Jesus Barrios
+### 2D Illustration 
+Eri Foulds, Jessica Chen, Vivian Kim
+### Texturing
+Sean Lee, Giselle Torres
+### SFX
+Luiz Blum, Vivian Kim, Jessica Chen
+### Original Soundtrack
+Luiz Blum
