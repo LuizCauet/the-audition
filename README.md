@@ -61,7 +61,7 @@ Mixing individual notes from two parents often produced frantic solos. We got mo
 
 ## Screenshots
 
-[![The guitar duel under purple stage lights](https://luizblum.com/assets/The%20Audition/spotlight.png)](https://luizblum.com/assets/The%20Audition/spotlight.png)
+<p align="center"><a href="https://luizblum.com/assets/The%20Audition/spotlight.png"><img src="https://luizblum.com/assets/The%20Audition/spotlight.png" width="48%" alt="The guitar duel under purple stage lights"></a></p>
 
 | [![A dimly lit brick corridor](https://luizblum.com/assets/The%20Audition/corridor.png)](https://luizblum.com/assets/The%20Audition/corridor.png) | [![A workstation lit in green](https://luizblum.com/assets/The%20Audition/workstation.png)](https://luizblum.com/assets/The%20Audition/workstation.png) |
 |---|---|
