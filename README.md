@@ -61,12 +61,11 @@ Mixing individual notes from two parents often produced frantic solos. We got mo
 
 ## Screenshots
 
-<p align="center"><a href="https://luizblum.com/assets/The%20Audition/spotlight.png"><img src="https://luizblum.com/assets/The%20Audition/spotlight.png" width="48%" alt="The guitar duel under purple stage lights"></a></p>
-
-| [![A dimly lit brick corridor](https://luizblum.com/assets/The%20Audition/corridor.png)](https://luizblum.com/assets/The%20Audition/corridor.png) | [![A workstation lit in green](https://luizblum.com/assets/The%20Audition/workstation.png)](https://luizblum.com/assets/The%20Audition/workstation.png) |
+| [![The guitar duel under purple stage lights](https://luizblum.com/assets/The%20Audition/spotlight.png)](https://luizblum.com/assets/The%20Audition/spotlight.png) | [![A dimly lit brick corridor](https://luizblum.com/assets/The%20Audition/corridor.png)](https://luizblum.com/assets/The%20Audition/corridor.png) |
 |---|---|
-| [![The audition sign-in screen](https://luizblum.com/assets/The%20Audition/sign-in.png)](https://luizblum.com/assets/The%20Audition/sign-in.png) | [![The terminal asks, “Aren’t you excited?”](https://luizblum.com/assets/The%20Audition/dialogue.png)](https://luizblum.com/assets/The%20Audition/dialogue.png) |
-| [![A stage feed on the monitor](https://luizblum.com/assets/The%20Audition/monitor.png)](https://luizblum.com/assets/The%20Audition/monitor.png) | [![The crowd silhouetted in red](https://luizblum.com/assets/The%20Audition/audience.png)](https://luizblum.com/assets/The%20Audition/audience.png) |
+| [![A workstation lit in green](https://luizblum.com/assets/The%20Audition/workstation.png)](https://luizblum.com/assets/The%20Audition/workstation.png) | [![The audition sign-in screen](https://luizblum.com/assets/The%20Audition/sign-in.png)](https://luizblum.com/assets/The%20Audition/sign-in.png) |
+| [![The terminal asks, “Aren’t you excited?”](https://luizblum.com/assets/The%20Audition/dialogue.png)](https://luizblum.com/assets/The%20Audition/dialogue.png) | [![A stage feed on the monitor](https://luizblum.com/assets/The%20Audition/monitor.png)](https://luizblum.com/assets/The%20Audition/monitor.png) |
+| [![The crowd silhouetted in red](https://luizblum.com/assets/The%20Audition/audience.png)](https://luizblum.com/assets/The%20Audition/audience.png) |  |
 
 ## Credits
 
