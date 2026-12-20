@@ -11,6 +11,8 @@ In The Audition, you face a rival guitarist in a solo duel. Our Hendrix Engine u
 
 ![The performance stage in our Windows demo.](https://luizblum.com/assets/The%20Audition/Stage.png)
 
+# Hendrix Engine
+
 ## The problem
 
 Our fictional investors would take a catchy hook over a flashy guitar solo. We wanted the player’s rival to improvise the kind of music they thought would sell. How could we teach a computer to share their taste?
@@ -26,7 +28,7 @@ I led the 13-person team behind The Audition and programmed gameplay for the Win
 - A PyTorch neural network scores each candidate solo against the fictional investors’ musical preferences.
 - A genetic algorithm combines high-scoring riffs and varies their pitches to create new solos that fit a 32-beat turn.
 
-## Hendrix Engine
+## Engine
 
 Generate solos → Compare pairs → Calculate Elo ratings → Train the network → Evolve new solos
 
